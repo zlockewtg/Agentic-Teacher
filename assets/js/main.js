@@ -1201,70 +1201,34 @@
       selectClusterBench('libero', false);
     }
 
-    /* ===== MODULE 2a: Code-Policy Synthesis & Execution (Sequential Fail -> Repair) ===== */
-    const a3FailFrame = document.getElementById('a3FailFrame');
-    const a3RepFrame = document.getElementById('a3RepFrame');
-    const a3Fail = document.getElementById('a3FailVideo');
-    const a3RepWide = document.getElementById('a3RepWideVideo');
-    const a3RepWrist = document.getElementById('a3RepWristVideo');
-    const a3PlayBtn = document.getElementById('a3PlayBtn');
-    const a3PlayIcon = document.getElementById('a3PlayIcon');
-    const a3Scrubber = document.getElementById('a3Scrubber');
-    const a3SplitTick = document.getElementById('a3SplitTick');
-    const a3Clock = document.getElementById('a3Clock');
-    const a3SpeedBtns = Array.from(document.querySelectorAll('#a3SpeedGroup .speed-btn'));
-    const a3CodeLines = Array.from(document.querySelectorAll('#a3CodeListing .code-line'));
-    const a3StdoutItems = Array.from(document.querySelectorAll('#a3StdoutList .stdout-item'));
-    const a3CodePhase = document.getElementById('a3CodePhase');
-    const a3StepBadge = document.getElementById('a3StepBadge');
-    const a3RepPill = document.getElementById('a3RepPill');
+    /* ===== MODULE 2: Real Simulation Iterative Exploration (LIBERO-10 two-moka-stove ep20) ===== */
+    const m2Iter1Vid = document.getElementById('m2Iter1Vid');
+    const m2Iter2Vid = document.getElementById('m2Iter2Vid');
+    const m2Iter3Vid = document.getElementById('m2Iter3Vid');
+    const m2Iter3Wrist = document.getElementById('m2Iter3Wrist');
 
-    const PHASES_A3 = [
-      { name: 'acquire() #1 · locate', pill: 'Locating stove & pot #1' },
-      { name: 'acquire() #1 · knob grasp', pill: 'Grasping pot #1 apex' },
-      { name: 'place(first=True) · slot', pill: 'Planning stove half-slot' },
-      { name: 'place(first=True) · release', pill: 'Pot #1 placed on stove ✓' },
-      { name: 'acquire() #2 · pot #2', pill: 'Acquiring second moka pot' },
-      { name: 'place(first=False) · retry', pill: 'SUCCESS · Both pots placed ✓' }
-    ];
-
-    const a3Seq = createSequentialPairController({
-      failVideo: a3Fail,
-      repVideo: a3RepWide,
-      repWristVideo: a3RepWrist,
-      hasWristFn: () => true,
-      failFrame: a3FailFrame,
-      repFrame: a3RepFrame,
-      waitOverlay: document.getElementById('a3WaitOverlay'),
-      playBtn: a3PlayBtn,
-      playIcon: a3PlayIcon,
-      scrubber: a3Scrubber,
-      splitTick: a3SplitTick,
-      clockEl: a3Clock,
-      speedBtns: a3SpeedBtns,
-      onPhaseTick: (phase, pct) => {
-        if (phase === 'fail') {
-          a3StepBadge.textContent = 'Prefix · waiting for f=155';
-          a3CodePhase.textContent = 'queued · t* = f155';
-          a3RepPill.textContent = 'Waiting for t* (f=155)';
-          a3CodeLines.forEach((ln) => ln.classList.remove('active'));
-          a3StdoutItems.forEach((it) => { it.classList.remove('active', 'seen'); });
-          return;
+    function syncModule2Videos() {
+      const m2On = (activeMod === 2);
+      const vids = [m2Iter1Vid, m2Iter2Vid, m2Iter3Vid, m2Iter3Wrist];
+      vids.forEach((v) => {
+        if (!v) return;
+        if (m2On) {
+          v.playbackRate = 2.0;
+          v.play().catch(() => {});
+        } else {
+          v.pause();
         }
-        const step = Math.round(pct * demo.repair.numSteps);
-        const phaseIdx = pct < 0.14 ? 0 : pct < 0.30 ? 1 : pct < 0.44 ? 2 : pct < 0.58 ? 3 : pct < 0.78 ? 4 : 5;
-        a3StepBadge.textContent = `Step ${step} / ${demo.repair.numSteps}`;
-        a3CodePhase.textContent = PHASES_A3[phaseIdx].name;
-        a3RepPill.textContent = PHASES_A3[phaseIdx].pill;
-        a3CodeLines.forEach((ln) => ln.classList.toggle('active', Number(ln.dataset.step) === phaseIdx));
-        a3StdoutItems.forEach((it) => {
-          const s = Number(it.dataset.step);
-          it.classList.toggle('active', s === phaseIdx);
-          it.classList.toggle('seen', s < phaseIdx);
-        });
+      });
+    }
+
+    function syncModule2Wrist() {
+      if (activeMod !== 2 || !m2Iter3Vid || !m2Iter3Wrist) return;
+      if (m2Iter3Wrist.readyState >= 2 && Math.abs(m2Iter3Wrist.currentTime - m2Iter3Vid.currentTime) > 0.18) {
+        m2Iter3Wrist.currentTime = m2Iter3Vid.currentTime;
       }
-    });
-    a3Seq.setHandoff(155, 520);
+      if (m2Iter3Vid.paused && !m2Iter3Wrist.paused) m2Iter3Wrist.pause();
+      else if (!m2Iter3Vid.paused && m2Iter3Wrist.paused) m2Iter3Wrist.play().catch(() => {});
+    }
 
     /* ===== MODULE 3: Video-Inspired 3-Step Animated Repair-Data Curation Studio ===== */
     const m3Data = window.AGENTIC_CURATION_DIST && window.AGENTIC_CURATION_DIST.module3;
@@ -1794,12 +1758,8 @@
         if (m1HeaderEyebrow && activeMod === 1) m1HeaderEyebrow.textContent = 'Rollout and Failure Diagnosis · LIBERO-10 two-moka-stove';
         clSeq.pauseAll();
       }
-      // Module 2a branching repair videos
-      if (activeMod === 2 && m2Sub === 'code') {
-        a3Seq.resetAndPlay(true);
-      } else {
-        a3Seq.pauseAll();
-      }
+      // Module 2 real simulation iterative exploration videos
+      syncModule2Videos();
       // Module 3 curation studio videos
       syncModule3Videos();
     }
@@ -1838,25 +1798,10 @@
       });
     });
 
-    // Module 2 sub-tabs
-    const m2SubBtns = Array.from(document.querySelectorAll('#m2SubTabs .seg-btn'));
-    const m2Panes = {
-      code: document.getElementById('m2PaneCode'),
-      fig2: document.getElementById('m2PaneFig2')
-    };
-    m2SubBtns.forEach((b) => {
-      b.addEventListener('click', () => {
-        m2Sub = b.dataset.sub;
-        m2SubBtns.forEach((x) => x.classList.toggle('active', x === b));
-        Object.keys(m2Panes).forEach((k) => m2Panes[k].classList.toggle('active', k === m2Sub));
-        syncPlaybackState();
-      });
-    });
-
     function rafLoop() {
       if (activeMod === 1 && m1Sub === 'inspect') syncAnim1UI();
       if (activeMod === 1 && m1Sub === 'cluster') clSeq.syncUI();
-      if (activeMod === 2 && m2Sub === 'code') a3Seq.syncUI();
+      if (activeMod === 2) syncModule2Wrist();
       if (activeMod === 3) syncModule3Telemetry();
       requestAnimationFrame(rafLoop);
     }

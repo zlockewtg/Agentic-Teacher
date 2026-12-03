@@ -1624,6 +1624,133 @@ button {
   display: block;
 }
 
+/* ---------- Module 2 Real Simulation Iterative Exploration Grid ---------- */
+.m2-iter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.m2-iter-card {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.m2-iter-card.success {
+  border-color: rgba(125, 99, 168, 0.45);
+  background: linear-gradient(180deg, rgba(125, 99, 168, 0.04) 0%, #ffffff 36%);
+  box-shadow: 0 4px 16px rgba(125, 99, 168, 0.08);
+}
+
+.m2-iter-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.m2-iter-step {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.m2-iter-step.ok {
+  color: var(--at-dark);
+}
+
+.m2-iter-name {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.m2-iter-vid-wrap {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #14121c;
+  border: 1px solid var(--rule);
+  aspect-ratio: 1 / 1;
+}
+
+.m2-iter-vid-wrap.ours {
+  border-color: rgba(125, 99, 168, 0.55);
+}
+
+.m2-iter-vid-wrap > video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.m2-iter-log {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12.6px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.m2-log-row {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg-tint);
+  border: 1px solid var(--rule);
+}
+
+.m2-log-row.warn {
+  background: rgba(196, 83, 77, 0.06);
+  border-color: rgba(196, 83, 77, 0.22);
+}
+
+.m2-log-row.ok {
+  background: rgba(54, 135, 87, 0.07);
+  border-color: rgba(54, 135, 87, 0.26);
+}
+
+.m2-log-k {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  margin-right: 6px;
+}
+
+.m2-log-row.warn .m2-log-k { color: #b53d37; }
+.m2-log-row.ok .m2-log-k { color: #2b7549; }
+
+.m2-iter-log code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--rule);
+  padding: 0 4px;
+  border-radius: 4px;
+  color: var(--ink);
+}
+
+@media (max-width: 960px) {
+  .m2-iter-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .m3-stage-pane + .m3-stage-pane {
   margin-top: 24px;
   padding-top: 24px;

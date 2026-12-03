@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=25" />
+  <link rel="stylesheet" href="assets/css/style.css?v=26" />
 </head>
 <body>
 
@@ -121,15 +121,15 @@
     <div class="hero-media" id="heroMedia">
       <!-- Slide 0: Real-world corn roasting (AI-enhanced studio photograph) -->
       <div class="hero-slide active" data-title="Real-World · Corn roasting">
-        <img class="hero-poster" src="assets/images/hero_rw_corn_enhanced.jpg?v=25" alt="Franka arm placing corn cob into an air fryer" />
+        <img class="hero-poster" src="assets/images/hero_rw_corn_enhanced.jpg?v=26" alt="Franka arm placing corn cob into an air fryer" />
       </div>
       <!-- Slide 1: Real-world tabletop tidying (AI-enhanced studio photograph) -->
       <div class="hero-slide" data-title="Real-World · Tabletop tidying">
-        <img class="hero-poster" src="assets/images/hero_rw_tidying_enhanced.jpg?v=25" alt="Franka arm tidying tabletop objects into a storage bin" />
+        <img class="hero-poster" src="assets/images/hero_rw_tidying_enhanced.jpg?v=26" alt="Franka arm tidying tabletop objects into a storage bin" />
       </div>
       <!-- Slide 2: Real-world water pouring (AI-enhanced studio photograph) -->
       <div class="hero-slide" data-title="Real-World · Water pouring">
-        <img class="hero-poster" src="assets/images/hero_rw_pouring_enhanced.jpg?v=25" alt="Franka arm pouring water from a gooseneck kettle into a glass mug" />
+        <img class="hero-poster" src="assets/images/hero_rw_pouring_enhanced.jpg?v=26" alt="Franka arm pouring water from a gooseneck kettle into a glass mug" />
       </div>
     </div>
 
@@ -157,7 +157,7 @@
           <p class="hero-sub">An Agentic Data Engine for Failure-Driven VLA Post-Training</p>
 
           <p class="insight">
-            Improving pretrained VLAs requires corrective demonstrations at failure states, yet <strong>successful execution alone does not ensure effective learning</strong>. Agentic-Teacher uses coding agents to autonomously construct local code-policy experts and adapts their trajectories into supervision that improves standalone VLAs—without per-intervention human actions.
+            Coding agents autonomously construct <strong>local code-policy experts</strong> and adapt their trajectories into <strong>effective supervision for standalone VLAs</strong>—without per-intervention human actions.
           </p>
 
           <details class="hero-abs">
@@ -219,7 +219,7 @@
   <section class="section section-tint" id="overview">
     <div class="wrap">
       <p class="eyebrow">Overview</p>
-      <h2 class="section-title">Turning VLA failures into <span class="hl">standalone policy improvements</span>.</h2>
+      <h2 class="section-title">Autonomous corrective experts for <span class="hl">failure-driven VLA post-training</span>.</h2>
       <p class="lede">
         Building on intervention-based data aggregation (DAgger), Agentic-Teacher replaces per-intervention human experts with coding agents that diagnose failed VLA rollouts, synthesize and validate local code-policy experts from execution feedback, and adapt corrective trajectories for supervised post-training—yielding an updated VLA that executes independently at test time.
       </p>
@@ -253,7 +253,7 @@
   <section class="section" id="glance">
     <div class="wrap">
       <p class="eyebrow">Failure-Driven Intervention</p>
-      <h2 class="section-title">Intervening on failed VLA rollouts with <span class="hl">local code-policy experts</span>.</h2>
+      <h2 class="section-title">Local code-policy interventions from <span class="hl">causal failure states</span>.</h2>
       <p class="lede">
         Pretrained VLAs already complete portions of a task successfully. By reusing the valid execution prefix and intervening from the causal failure state <em>t</em><sup>*</sup>, coding agents repair failed rollouts across LIBERO-10, MetaWorld-10, RoboCasa, and real-world Franka manipulation—and synthesize full-task demonstrations from initialization when the base policy starts at 0% success.
       </p>
@@ -379,7 +379,7 @@
   <section class="section section-tint" id="method">
     <div class="wrap">
       <p class="eyebrow">Method &middot; Agentic-Teacher</p>
-      <h2 class="section-title">Autonomous expert construction and <span class="hl">trajectory adaptation</span>.</h2>
+      <h2 class="section-title">Diagnose failures, synthesize code policies, and <span class="hl">adapt trajectories for VLA learning</span>.</h2>
       <p class="lede">
         Given a base VLA checkpoint and configured perception and control tools, Agentic-Teacher connects failure diagnosis, closed-loop code-policy exploration, and distribution-aligned trajectory processing into a single post-training loop.
       </p>
@@ -624,99 +624,96 @@
           </div>
         </div>
 
-        <!-- ===== MODULE 2 DETAILED DEMO: CODE-POLICY SYNTHESIS & REPAIR ===== -->
+        <!-- ===== MODULE 2 DETAILED DEMO: REAL SIMULATION ITERATIVE EXPLORATION ===== -->
         <div class="method-demo-pane" id="methodDemo2">
           <div class="stage-toolbar">
             <div>
-              <p class="chart-eyebrow">Agentic Code-Policy Exploration · Execution-Feedback Loop</p>
+              <p class="chart-eyebrow">Agentic Code-Policy Exploration &middot; LIBERO-10 two-moka-stove (ep20 &middot; t* = f70)</p>
               <h3 class="chart-title">Closed-loop repair synthesis via execution feedback and skill reuse</h3>
             </div>
-            <div class="seg" id="m2SubTabs">
-              <button class="seg-btn active" data-sub="code">2a · LIBERO-10 Repair Execution</button>
-              <button class="seg-btn" data-sub="fig2">2b · Real-World Corn Roasting Walkthrough</button>
-            </div>
+            <span class="mono-tag">Failure mode: open_alignment_lost &middot; 11 episodes</span>
           </div>
 
-          <!-- 2a: LIBERO-10 Code Policy + Before/After Video + stdout.log -->
-          <div class="sub-demo-pane active" id="m2PaneCode">
-            <div class="repair-pair-grid">
-              <div>
-                <div class="compare-col-head">
-                  <span class="m-name">Before Repair · Base &pi;<sub>0</sub> (<code>ep04</code>)</span>
-                  <span class="badge fail">FAIL · 520 steps</span>
-                </div>
-                <div class="real-video-frame wide-rect seq-active" id="a3FailFrame">
-                  <span class="cam-tag">Original failed rollout</span>
-                  <span class="frame-status-pill fail" id="a3FailPill">Base &pi;₀ · Fails at handle</span>
-                  <video id="a3FailVideo" src="assets/videos/demo/moka_ep04_fail_wide.mp4" muted playsinline preload="metadata"></video>
-                  <div class="seq-overlay seq-done-overlay"><span>Base &pi;₀ failed · repair completing from t* = f155</span></div>
-                </div>
-              </div>
+          <p class="sub-lede" style="margin: 0 0 14px; max-width: none;">
+            Starting from the verified restored causal state (<code>ep20 · t* = f70</code>), the coding agent iteratively probes candidate code policies, inspects videos and structured execution feedback, revises grounding and target selection, and expands the verified repair across remaining failures in the cluster.
+          </p>
 
-              <div>
-                <div class="compare-col-head">
-                  <span class="m-name ours">After Repair · Code Policy (<code>f = 155</code>)</span>
-                  <span class="badge success">SUCCESS · step 423</span>
+          <div class="m2-iter-grid" id="m2IterGrid">
+            <!-- Iteration 1: candidate_0005 -->
+            <div class="m2-iter-card fail">
+              <div class="m2-iter-head">
+                <div>
+                  <span class="m2-iter-step">ITERATION 1</span>
+                  <strong class="m2-iter-name">candidate_0005</strong>
                 </div>
-                <div class="real-video-frame wide-rect ours seq-standby" id="a3RepFrame" title="Click to jump straight to intervention frame f=155">
-                  <span class="cam-tag">candidate_0001 · repaired suffix</span>
-                  <span class="frame-status-pill success" id="a3RepPill">Waiting for t* (f=155)</span>
-                  <video id="a3RepWideVideo" src="assets/videos/demo/moka_ep04_f155_repair_wide.mp4" muted playsinline preload="metadata"></video>
-                  <div class="pip-wrist">
-                    <span class="pip-label">wrist</span>
-                    <video id="a3RepWristVideo" src="assets/videos/demo/moka_ep04_f155_repair_wrist.mp4" muted playsinline preload="metadata"></video>
-                  </div>
-                  <div class="seq-overlay seq-wait-overlay" id="a3WaitOverlay"><span>&#9203; Waiting for left rollout to reach f=155 · Click to branch now</span></div>
+                <span class="badge fail">FAIL &middot; 201 steps</span>
+              </div>
+              <div class="m2-iter-vid-wrap">
+                <video id="m2Iter1Vid" src="assets/videos/demo/moka_ep20_c0005_wide.mp4" controls muted loop playsinline preload="metadata"></video>
+              </div>
+              <div class="m2-iter-log">
+                <div class="m2-log-row">
+                  <span class="m2-log-k">Proposal</span>
+                  <span class="m2-log-v">Reused guarded lid-knob grasp and burner-support release policy from the skill library.</span>
+                </div>
+                <div class="m2-log-row warn">
+                  <span class="m2-log-k">Feedback</span>
+                  <span class="m2-log-v">Grounding matched <code>'coffee maker'</code> with an oversized footprint (<code>r = 0.096 m</code> vs. target <code>0.053 m</code>); release guard blocked (<code>target_scale_valid = False</code>) above the burner.</span>
                 </div>
               </div>
             </div>
 
-            <div class="repair-exec-panel">
-              <div class="stdout-panel">
-                <div class="stdout-head">
-                  <span>CLOSED-LOOP REPAIR EXECUTION STAGES (e000004 · branches at f = 155)</span>
-                  <span style="display:flex;gap:12px;align-items:center;">
-                    <span id="a3CodePhase" style="color:var(--at-dark);font-weight:700;">queued · t* = f155</span>
-                    <span id="a3StepBadge">Prefix · waiting for f=155</span>
-                  </span>
+            <!-- Iteration 2: candidate_0009 -->
+            <div class="m2-iter-card fail">
+              <div class="m2-iter-head">
+                <div>
+                  <span class="m2-iter-step">ITERATION 2</span>
+                  <strong class="m2-iter-name">candidate_0009</strong>
                 </div>
-                <div class="stdout-list stdout-grid-2" id="a3StdoutList">
-                  <div class="stdout-item" data-step="0"><strong>1. Locate stove &amp; unplaced pot #1</strong> · Grounded stove reference (score 0.87) and target moka pot</div>
-                  <div class="stdout-item" data-step="1"><strong>2. Knob apex grasp</strong> · Aligned gripper above observed knob apex &rarr; grasped cleanly</div>
-                  <div class="stdout-item" data-step="2"><strong>3. Plan burner support slot</strong> · Grounded unoccupied stove support (score 0.91) and first-body slot</div>
-                  <div class="stdout-item" data-step="3"><strong>4. Guarded release pot #1</strong> · Axis alignment converged &rarr; opened gripper cleanly on stove</div>
-                  <div class="stdout-item" data-step="4"><strong>5. Acquire &amp; transport pot #2</strong> · Grasped second moka pot with 0.165 m free-support spacing</div>
-                  <div class="stdout-item ok" data-step="5"><strong>6. Release &amp; settle verification</strong> · Both moka pots stably placed &rarr; <code>task_completed = True</code> (step 423)</div>
+                <span class="badge fail">FAIL &middot; 454 steps</span>
+              </div>
+              <div class="m2-iter-vid-wrap">
+                <video id="m2Iter2Vid" src="assets/videos/demo/moka_ep20_c0009_wide.mp4" controls muted loop playsinline preload="metadata"></video>
+              </div>
+              <div class="m2-iter-log">
+                <div class="m2-log-row">
+                  <span class="m2-log-k">Revision</span>
+                  <span class="m2-log-v">Tightened grounding to <code>'moka pot'</code> and full horizontal stove-top mask so pot #1 passes the release guard and lands cleanly.</span>
+                </div>
+                <div class="m2-log-row warn">
+                  <span class="m2-log-k">Feedback</span>
+                  <span class="m2-log-v">Pot #2 tipped off the burner edge (<code>task_completed = False</code>): target selection switched to the farther pot by text score instead of preserving hand intent.</span>
                 </div>
               </div>
             </div>
 
-            <div class="transport-bar">
-              <button class="play-btn" id="a3PlayBtn" aria-label="Play or pause code-policy repair comparison">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" id="a3PlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg>
-              </button>
-              <div class="scrubber-wrap">
-                <div class="scrubber-ticks">
-                  <span class="scrubber-tick" id="a3SplitTick" style="left: 52%; background: var(--at);" title="Handoff: Original failure ends -> Code-policy repair starts"></span>
+            <!-- Iteration 3: candidate_0011 -->
+            <div class="m2-iter-card success">
+              <div class="m2-iter-head">
+                <div>
+                  <span class="m2-iter-step ok">ITERATION 3</span>
+                  <strong class="m2-iter-name">candidate_0011</strong>
                 </div>
-                <input class="scrubber" type="range" id="a3Scrubber" min="0" max="100" step="0.2" value="0" aria-label="Sequential failure then repair execution scrubber" />
+                <span class="badge success">SUCCESS &middot; 487 steps</span>
               </div>
-              <span class="transport-clock" id="a3Clock">① Fail 0.0s</span>
-              <div class="speed-group" id="a3SpeedGroup">
-                <button class="speed-btn" data-rate="1">1&times;</button>
-                <button class="speed-btn active" data-rate="2">2&times;</button>
+              <div class="m2-iter-vid-wrap ours">
+                <video id="m2Iter3Vid" src="assets/videos/demo/moka_ep20_c0011_wide.mp4" controls muted loop playsinline preload="metadata"></video>
+                <div class="pip-wrist">
+                  <span class="pip-label">wrist</span>
+                  <video id="m2Iter3Wrist" src="assets/videos/demo/moka_ep20_c0011_wrist.mp4" muted loop playsinline preload="metadata"></video>
+                </div>
+              </div>
+              <div class="m2-iter-log">
+                <div class="m2-log-row">
+                  <span class="m2-log-k">Revision</span>
+                  <span class="m2-log-v">Selects the reachable off-stove pot nearest the observed hand while reusing the verified half-support burner placement skill.</span>
+                </div>
+                <div class="m2-log-row ok">
+                  <span class="m2-log-k">Verified</span>
+                  <span class="m2-log-v">Both pots settle upright on the stove (<code>task_completed = True</code>); parallel expansion repairs <strong>4 episodes in one batch</strong> (<code>ep20, ep25, ep28, ep48</code>).</span>
+                </div>
               </div>
             </div>
-          </div>
-
-          <!-- 2b: Real-World Corn Roasting Walkthrough (Figure 2) -->
-          <div class="sub-demo-pane" id="m2PaneFig2">
-            <div class="figure-frame">
-              <img src="assets/images/fig2_repair.png" alt="Real-world failure localization and code-policy repair for corn roasting." class="zoomable" />
-            </div>
-            <p class="sub-lede" style="margin: 14px 0 0; max-width: none;">
-              <strong>Top:</strong> The base &pi;<sub>0</sub> rollout opens the drawer and approaches the corn, but closes the gripper above grasp height; Agentic-Teacher localizes the causal frame at <code>02:25 &middot; t*</code>. <strong>Bottom:</strong> Starting from the restored causal state (<code>00:00 &middot; t*</code>), the synthesized code policy realigns, lowers to grasp height, secures the corn, and completes a successful lift by <code>00:11</code>.
-            </p>
           </div>
         </div>
 
@@ -952,7 +949,7 @@
   <section class="section" id="real-world">
     <div class="wrap">
       <p class="eyebrow">Real-World Experiments</p>
-      <h2 class="section-title">From simulation skills to physical manipulation with <span class="hl">~15 repairs per task</span>.</h2>
+      <h2 class="section-title">Autonomous recovery and corrective post-training on <span class="hl">physical manipulation</span>.</h2>
       <p class="lede">
         Reusing skills accumulated in simulation, the agent constructs executable code policies and stage-wise success checkers (SAM3 visual segmentation or gripper force feedback) on a Franka arm. When a VLA failure is detected, the framework autonomously restores the robot to a recoverable intervention state and collects ~15 corrective segments per task to post-train &pi;<sub>0</sub> for 1,000 gradient steps—evaluated purely standalone.
       </p>
@@ -1117,7 +1114,7 @@
   <section class="section section-tint" id="curation">
     <div class="wrap">
       <p class="eyebrow">Trajectory Adaptation &middot; Ablation</p>
-      <h2 class="section-title">Successful execution is not enough: <span class="hl">0.0% &rarr; 95.0%</span>.</h2>
+      <h2 class="section-title">Successful execution alone does not ensure <span class="hl">effective VLA learning</span>.</h2>
       <p class="lede">
         Raw code-policy trajectories complete the task yet yield 0.0% standalone VLA success when used directly for post-training. Across 120 trajectories on LIBERO-Long task 0 and LIBERO-Object task 0 (evaluated at training step 4,000), each adaptation stage progressively aligns programmatic rollouts with the base policy's action distribution—raising standalone VLA success to 95.0%.
       </p>
@@ -1265,7 +1262,7 @@
   <section class="section" id="results">
     <div class="wrap">
       <p class="eyebrow">Simulation Experiments</p>
-      <h2 class="section-title">Outperforming self-training (RFT) and <span class="hl">unlocking zero-base tasks</span>.</h2>
+      <h2 class="section-title">Stronger standalone VLA performance <span class="hl">beyond RFT and from 0% base</span>.</h2>
       <p class="lede">
         Across 50 unseen evaluation initializations per task on LIBERO-10, MetaWorld-10, and three RoboCasa tasks, augmenting successful rollouts with failure-driven corrective supervision consistently surpasses both the base &pi;<sub>0</sub> checkpoint and Rejected Fine Tune (RFT)—and unlocks RoboCasa tasks where RFT cannot start from 0.0% base success.
       </p>
@@ -1368,7 +1365,7 @@
   <section class="section section-tint" id="analysis">
     <div class="wrap">
       <p class="eyebrow">Analysis</p>
-      <h2 class="section-title">Collection efficiency and <span class="hl">when references matter</span>.</h2>
+      <h2 class="section-title">Efficient trajectory collection and the <span class="hl">role of successful references</span>.</h2>
       <p class="lede">
         Guided by failure diagnosis, reusable skills, and iterative program revision, Agentic-Teacher converts limited interaction budgets into usable demonstrations far more efficiently than sparse-reward RL—while revealing when successful reference trajectories accelerate exploration versus when fine-grained control requires environment interaction.
       </p>
@@ -1433,7 +1430,7 @@
   <section class="section" id="conclusion">
     <div class="wrap narrow">
       <p class="eyebrow">Conclusion</p>
-      <h2 class="section-title">Autonomous corrective teachers for <span class="hl">continual VLA improvement</span>.</h2>
+      <h2 class="section-title">Transferring agentic code-policy expertise into <span class="hl">standalone VLAs</span>.</h2>
       <p class="conclusion-text">
         We presented <strong>Agentic-Teacher</strong>, an autonomous data engine that turns coding agents into corrective teachers—connecting failure diagnosis, executable code-policy exploration, and distribution-aligned trajectory adaptation to improve standalone VLAs without per-intervention human actions. Across three simulation benchmarks and three real-world manipulation tasks, transferring local programmatic expertise back into the policy delivers consistent, verifiable gains.
       </p>
@@ -1496,10 +1493,10 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=25"></script>
-  <script src="assets/js/demo_data.js?v=25"></script>
-  <script src="assets/js/fm_catalog.js?v=25"></script>
-  <script src="assets/js/curation_dist.js?v=25"></script>
-  <script src="assets/js/main.js?v=25"></script>
+  <script src="assets/js/curves_data.js?v=26"></script>
+  <script src="assets/js/demo_data.js?v=26"></script>
+  <script src="assets/js/fm_catalog.js?v=26"></script>
+  <script src="assets/js/curation_dist.js?v=26"></script>
+  <script src="assets/js/main.js?v=26"></script>
 </body>
 </html>
