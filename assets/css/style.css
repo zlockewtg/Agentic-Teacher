@@ -2220,18 +2220,18 @@ button {
 /* ---------- Floating Left-Side Page Navigation Block ---------- */
 .side-toc {
   position: fixed;
-  left: 16px;
+  left: 14px;
   top: 50%;
   transform: translateY(-50%);
-  width: 190px;
-  max-height: calc(100vh - 96px);
+  width: 204px;
+  max-height: calc(100vh - 92px);
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(143, 122, 176, 0.35) transparent;
   z-index: 90;
   padding: 12px 10px 11px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.93);
   border: 1px solid var(--rule);
   box-shadow: 0 10px 28px rgba(23, 22, 29, 0.08);
   backdrop-filter: blur(12px);
@@ -2356,17 +2356,15 @@ button {
 
 .side-toc-sublink {
   display: block;
-  padding: 3px 6px;
+  padding: 3.5px 6px;
   border-radius: 6px;
-  font-size: 11px;
+  font-size: 10.9px;
   line-height: 1.3;
   font-weight: 500;
   color: var(--muted);
   text-decoration: none;
   transition: background 0.14s ease, color 0.14s ease;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
 }
 
 .side-toc-sublink:hover {
@@ -2386,7 +2384,7 @@ button {
   .section .wrap,
   .footer .wrap {
     max-width: 1120px;
-    margin-left: max(222px, calc(50% - 560px));
+    margin-left: max(234px, calc(50% - 560px));
     margin-right: auto;
   }
 }
@@ -4194,6 +4192,253 @@ button {
 
 @media (max-width: 560px) {
   .fm-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Expandable Task Failure-Mode Rows ---------- */
+.fm-task-row {
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.fm-task-row:hover {
+  background: #f9f7fc;
+}
+
+.fm-task-row.expanded {
+  background: #f6f2fb;
+}
+
+.fm-chev {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--at-soft);
+  color: var(--at-dark);
+  font-size: 10px;
+  margin-right: 7px;
+  vertical-align: middle;
+  transition: transform 0.16s ease;
+}
+
+.fm-task-row.expanded .fm-chev {
+  transform: rotate(90deg);
+}
+
+.fm-detail-row {
+  display: none;
+  background: #fbfafd;
+}
+
+.fm-detail-row.open {
+  display: table-row;
+}
+
+.fm-detail-row > td {
+  padding: 0 12px 12px 18px !important;
+  border-top: none !important;
+}
+
+.fm-subtable {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border: 1px solid #e7e2f0;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 12.2px;
+}
+
+.fm-subtable th {
+  background: #f4f1f9;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10.2px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 7px 10px;
+  text-align: left;
+  border-bottom: 1px solid #e7e2f0;
+}
+
+.fm-subtable th.num,
+.fm-subtable td.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.fm-subtable td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #f0edf6;
+  color: var(--ink-soft);
+  vertical-align: middle;
+}
+
+.fm-subtable tr:last-child td {
+  border-bottom: none;
+}
+
+.fm-sub-meta {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ---------- Redesigned Analysis Cards & Clickable Rollout Video ---------- */
+.analysis-card-rich {
+  display: flex;
+  flex-direction: column;
+}
+
+.analysis-kpi-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.analysis-kpi-pill {
+  flex: 1 1 115px;
+  background: var(--bg-tint);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 8px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.analysis-kpi-pill.accent {
+  background: linear-gradient(135deg, #f8f5fc, #f1ebf8);
+  border-color: rgba(143, 122, 176, 0.36);
+}
+
+.analysis-kpi-pill .ak-val {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.analysis-kpi-pill.accent .ak-val {
+  color: var(--at-dark);
+}
+
+.analysis-kpi-pill .ak-lbl {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.25;
+}
+
+.ref-layout-video {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.ref-video-box {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: #14121d;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(23, 22, 29, 0.08);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.ref-video-box:hover {
+  transform: translateY(-1px);
+  border-color: var(--at);
+  box-shadow: 0 10px 24px rgba(125, 99, 168, 0.18);
+}
+
+.ref-video-box video {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.ref-video-badge {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(18, 16, 26, 0.78);
+  color: #ffffff;
+  backdrop-filter: blur(4px);
+}
+
+.ref-video-box.playing .ref-video-badge {
+  background: rgba(62, 134, 92, 0.88);
+}
+
+.ref-video-playbtn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -62%);
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: rgba(125, 99, 168, 0.88);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.ref-video-box.playing .ref-video-playbtn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ref-video-box.playing:hover .ref-video-playbtn {
+  opacity: 0.9;
+}
+
+.ref-video-progress {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.18);
+  width: 100%;
+}
+
+.ref-video-progress span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: #b7a4d6;
+  transition: width 0.08s linear;
+}
+
+.ref-video-box .ref-photo-caption {
+  color: rgba(255, 255, 255, 0.9);
+  background: #1a1726;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 6px 8px;
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .ref-layout-video {
     grid-template-columns: 1fr;
   }
 }

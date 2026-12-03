@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=16" />
+  <link rel="stylesheet" href="assets/css/style.css?v=18" />
 </head>
 <body>
 
@@ -59,7 +59,7 @@
       <li class="toc-group" data-group-sec="glance">
         <a class="side-toc-link" href="#glance" data-sec="glance"><span class="toc-dot"></span>At a Glance</a>
         <ul class="side-toc-sublist">
-          <li><a class="side-toc-sublink" href="#glanceStageCard" data-sec="glance" data-sub-target="glanceStageCard">Multi-Domain Repairs</a></li>
+          <li><a class="side-toc-sublink" href="#glanceStageCard" data-sec="glance" data-sub-target="glanceStageCard">Multi-Domain Repair Showcase</a></li>
           <li><a class="side-toc-sublink" href="#glanceContribs" data-sec="glance" data-sub-target="glanceContribs">Core Contributions</a></li>
         </ul>
       </li>
@@ -67,9 +67,9 @@
       <li class="toc-group" data-group-sec="method">
         <a class="side-toc-link" href="#method" data-sec="method"><span class="toc-dot"></span>Method</a>
         <ul class="side-toc-sublist">
-          <li><a class="side-toc-sublink" href="#methodOverview" data-sec="method" data-sub-target="methodOverview">System Overview</a></li>
-          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="1">Failure Diagnosis</a></li>
-          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="2">Code-Policy Repair</a></li>
+          <li><a class="side-toc-sublink" href="#methodOverview" data-sec="method" data-sub-target="methodOverview">Framework Overview</a></li>
+          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="1">Failure Diagnosis &amp; Clustering</a></li>
+          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="2">Closed-Loop Code-Policy Repair</a></li>
           <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="3">Repair-Data Curation</a></li>
         </ul>
       </li>
@@ -77,9 +77,9 @@
       <li class="toc-group" data-group-sec="real-world">
         <a class="side-toc-link" href="#real-world" data-sec="real-world"><span class="toc-dot"></span>Real World</a>
         <ul class="side-toc-sublist">
-          <li><a class="side-toc-sublink" href="#rwAutoHeading" data-sec="real-world" data-sub-target="rwAutoHeading">Autonomous Rollouts</a></li>
-          <li><a class="side-toc-sublink" href="#rwCompareHeading" data-sec="real-world" data-sub-target="rwCompareHeading">Before vs. After</a></li>
-          <li><a class="side-toc-sublink" href="#rwSrGrid" data-sec="real-world" data-sub-target="rwSrGrid">Success Rates</a></li>
+          <li><a class="side-toc-sublink" href="#rwAutoHeading" data-sec="real-world" data-sub-target="rwAutoHeading">VLA policy rollout after Agentic-Teacher repair</a></li>
+          <li><a class="side-toc-sublink" href="#rwCompareHeading" data-sec="real-world" data-sub-target="rwCompareHeading">Before &amp; Repair</a></li>
+          <li><a class="side-toc-sublink" href="#rwSrHeading" data-sec="real-world" data-sub-target="rwSrHeading">Results</a></li>
         </ul>
       </li>
 
@@ -88,25 +88,26 @@
         <ul class="side-toc-sublist">
           <li><a class="side-toc-sublink" href="#curationAblation" data-sec="curation" data-sub-target="curationAblation" data-jump-step="1">Noise Injection</a></li>
           <li><a class="side-toc-sublink" href="#curationAblation" data-sec="curation" data-sub-target="curationAblation" data-jump-step="2">Idle-Frame Removal</a></li>
-          <li><a class="side-toc-sublink" href="#curationAblation" data-sec="curation" data-sub-target="curationAblation" data-jump-step="3">Flow Matching Filter</a></li>
-          <li><a class="side-toc-sublink" href="#fig3WebCard" data-sec="curation" data-sub-target="fig3WebCard">Trajectory Diagnostics</a></li>
+          <li><a class="side-toc-sublink" href="#curationAblation" data-sec="curation" data-sub-target="curationAblation" data-jump-step="3">Flow-Matching Filtering</a></li>
+          <li><a class="side-toc-sublink" href="#fig3WebCard" data-sec="curation" data-sub-target="fig3WebCard">Distribution Alignment</a></li>
         </ul>
       </li>
 
       <li class="toc-group" data-group-sec="results">
         <a class="side-toc-link" href="#results" data-sec="results"><span class="toc-dot"></span>Results</a>
         <ul class="side-toc-sublist">
-          <li><a class="side-toc-sublink" href="#resultsBenchmarks" data-sec="results" data-sub-target="resultsBenchmarks">Benchmark Gains</a></li>
-          <li><a class="side-toc-sublink" href="#resultsPerTask" data-sec="results" data-sub-target="resultsPerTask">Per-Task Breakdown</a></li>
-          <li><a class="side-toc-sublink" href="#resultsFmReduction" data-sec="results" data-sub-target="resultsFmReduction">Failure Reduction</a></li>
+          <li><a class="side-toc-sublink" href="#resultsBenchmarks" data-sec="results" data-sub-target="resultsBenchmarks">Benchmark Performance</a></li>
+          <li><a class="side-toc-sublink" href="#resultsPerTask" data-sec="results" data-sub-target="resultsPerTask">Per-Task Success Rates</a></li>
+          <li><a class="side-toc-sublink" href="#resultsFmReduction" data-sec="results" data-sub-target="resultsFmReduction">Failure-Mode Reduction</a></li>
         </ul>
       </li>
 
       <li class="toc-group" data-group-sec="analysis">
         <a class="side-toc-link" href="#analysis" data-sec="analysis"><span class="toc-dot"></span>Analysis</a>
         <ul class="side-toc-sublist">
-          <li><a class="side-toc-sublink" href="#analysisCharts" data-sec="analysis" data-sub-target="analysisCharts">Sample Efficiency</a></li>
-          <li><a class="side-toc-sublink" href="#analysisDiscussion" data-sec="analysis" data-sub-target="analysisDiscussion">Discussion</a></li>
+          <li><a class="side-toc-sublink" href="#analysisEffCard" data-sec="analysis" data-sub-target="analysisEffCard">Collection Efficiency</a></li>
+          <li><a class="side-toc-sublink" href="#analysisRefCard" data-sec="analysis" data-sub-target="analysisRefCard">Role of References</a></li>
+          <li><a class="side-toc-sublink" href="#analysisDiscussion" data-sec="analysis" data-sub-target="analysisDiscussion">Limitations &amp; Discussion</a></li>
         </ul>
       </li>
 
@@ -789,9 +790,9 @@
               <h3 class="chart-title">Curating real code-policy trajectories for VLA post-training</h3>
             </div>
             <div class="m3-step-pills" id="m3SubTabs" role="tablist">
-              <button class="m3-step-pill active" data-cur="noise"><span class="m3-step-num">STEP 1</span> Noise injection <span class="m3-step-sr">81.0%</span></button>
-              <button class="m3-step-pill" data-cur="idle"><span class="m3-step-num">STEP 2</span> Idle-frame removal <span class="m3-step-sr">89.0%</span></button>
-              <button class="m3-step-pill" data-cur="filter"><span class="m3-step-num">STEP 3</span> Flow matching loss filter <span class="m3-step-sr">95.0%</span></button>
+              <button class="m3-step-pill active" data-cur="noise"><span class="m3-step-num">STEP 1</span> Noise injection</button>
+              <button class="m3-step-pill" data-cur="idle"><span class="m3-step-num">STEP 2</span> Idle-frame removal</button>
+              <button class="m3-step-pill" data-cur="filter"><span class="m3-step-num">STEP 3</span> Flow matching loss filter</button>
             </div>
           </div>
 
@@ -1002,51 +1003,6 @@
                 </div>
               </div>
             </div>
-
-            <!-- Interactive Filter Trajectories by Mean Block Loss Stage (matching video 02:41-02:48) -->
-            <div class="m3-rank-card" style="margin-top: 14px;">
-              <div class="m3-rank-head">
-                <div>
-                  <span class="inspect-box-title">Filter trajectories by mean block loss</span>
-                  <span class="m3-rank-caption" id="m3s3RankCaption">Rank all 120 trajectories by mean block loss and exclude the high-loss right tail (retaining 110/120 &rarr; 95.0% SR).</span>
-                </div>
-                <div class="seg" id="m3s3RankModes">
-                  <button class="seg-btn" data-rmode="unsorted">1 &middot; Unsorted pool</button>
-                  <button class="seg-btn" data-rmode="ranked">2 &middot; Rank by loss</button>
-                  <button class="seg-btn active" data-rmode="pruned">3 &middot; Remove high-loss (110/120)</button>
-                </div>
-              </div>
-              <div class="m3-rank-bars-wrap" id="m3s3RankBars"></div>
-              <div class="m3-rank-foot">
-                <span>&larr; Lower loss (higher VLA compatibility)</span>
-                <span class="mono-tag" id="m3s3RetainTag">Retained low-loss &rarr; Training Data (110 / 120 &middot; 28,547 frames &middot; 95.0% SR)</span>
-                <span>Higher loss (pruned) &rarr;</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Table 2 Cumulative Impact Strip -->
-          <div class="m3-funnel-strip" id="m3FunnelList">
-            <div class="m3-funnel-item" data-cur="noise">
-              <span class="m3-sr">0.0%</span>
-              <span class="m3-label">Raw code-policy</span>
-              <span class="m3-sub">120 traj &middot; 33,787 fr</span>
-            </div>
-            <div class="m3-funnel-item active" data-cur="noise">
-              <span class="m3-sr">81.0%</span>
-              <span class="m3-label">+ Noise injection</span>
-              <span class="m3-sub">Spread 0.019 &rarr; 0.033</span>
-            </div>
-            <div class="m3-funnel-item" data-cur="idle">
-              <span class="m3-sr">89.0%</span>
-              <span class="m3-label">+ Idle-frame removal</span>
-              <span class="m3-sub">Near-zero 12.9% &rarr; 0.9%</span>
-            </div>
-            <div class="m3-funnel-item" data-cur="filter">
-              <span class="m3-sr">95.0%</span>
-              <span class="m3-label">+ Flow-loss filter</span>
-              <span class="m3-sub">110/120 traj &middot; Loss 0.580</span>
-            </div>
           </div>
         </div>
 
@@ -1071,9 +1027,9 @@
       </div>
 
       <!-- Autonomous Runs Showcase -->
-      <h3 class="sub-heading" id="rwAutoHeading">Autonomous post-trained rollouts</h3>
+      <h3 class="sub-heading" id="rwAutoHeading">VLA policy rollout after Agentic-Teacher repair</h3>
       <p class="sub-lede">
-        Select a real-world task to watch the standalone post-trained &pi;<sub>0</sub> complete the physical task autonomously (wide view, 7&times; playback) and inspect the four execution stages below.
+        Select a real-world task to watch the standalone post-trained &pi;<sub>0</sub> complete the physical task autonomously (wide camera, 7&times; playback) and inspect the four execution stages below.
       </p>
 
       <div class="pill-tabs" id="rwAutoTabs" role="tablist">
@@ -1138,7 +1094,7 @@
       <div class="phases" id="rwPhases"></div>
 
       <!-- Side-by-Side Real-World Comparison -->
-      <h3 class="sub-heading" id="rwCompareHeading">Before vs. After Repair (Base &pi;<sub>0</sub> failure &rarr; Code-Policy repair)</h3>
+      <h3 class="sub-heading" id="rwCompareHeading">Before &amp; Repair</h3>
       <p class="sub-lede">
         Side-by-side physical footage on the same Franka setup comparing Base &pi;<sub>0</sub> failed rollouts (left) against Agentic-Teacher code-policy repairs (right) used to curate post-training data.
       </p>
@@ -1187,7 +1143,8 @@
         </div>
       </div>
 
-      <!-- Real-World Quantitative Summary Cards (Figure 5 Data) -->
+      <!-- Real-World Quantitative Summary Cards -->
+      <h3 class="sub-heading" id="rwSrHeading">Results</h3>
       <div class="rw-sr-grid" id="rwSrGrid">
         <div class="rw-sr-card">
           <div class="rw-sr-card-top">
@@ -1562,14 +1519,17 @@
           <div class="chart-card-head" style="margin-bottom: 14px;">
             <div>
               <p class="chart-eyebrow" id="fmRedEyebrow">All 17 Base-Failing Simulation Tasks &middot; 49 Repaired Failure Modes</p>
-              <h3 class="chart-title" id="fmRedTitle">Failure rate before vs. after repair</h3>
+              <h3 class="chart-title" id="fmRedTitle">Failure rate before vs. after repair <span style="font-size:12.5px;font-weight:500;color:var(--muted);margin-left:6px;">(click any task to expand FMs)</span></h3>
             </div>
-            <div class="seg" id="fmRedTabs" role="tablist">
-              <button class="seg-btn active" data-fmview="all">All (17)</button>
-              <button class="seg-btn" data-fmview="libero">LIBERO-10 (10)</button>
-              <button class="seg-btn" data-fmview="metaworld">MetaWorld-10 (4)</button>
-              <button class="seg-btn" data-fmview="robocasa">RoboCasa (3)</button>
-              <button class="seg-btn" data-fmview="audit">Mode-Level Audit (10 FMs)</button>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div class="seg" id="fmRedTabs" role="tablist">
+                <button class="seg-btn active" data-fmview="all">All (17)</button>
+                <button class="seg-btn" data-fmview="libero">LIBERO-10 (10)</button>
+                <button class="seg-btn" data-fmview="metaworld">MetaWorld-10 (4)</button>
+                <button class="seg-btn" data-fmview="robocasa">RoboCasa (3)</button>
+                <button class="seg-btn" data-fmview="audit">Mode-Level Audit (10 FMs)</button>
+              </div>
+              <button class="copy-btn" id="fmExpandAllBtn" style="padding:6px 10px;font-size:11.5px;">Expand all</button>
             </div>
           </div>
 
@@ -1591,15 +1551,15 @@
       <p class="eyebrow">Efficiency &amp; Analysis</p>
       <h2 class="section-title">Collection efficiency and the <span class="hl">role of references</span>.</h2>
       <p class="lede">
-        Both interactive plots below render the exact cached experimental trajectories from Figures 6 and 7. Hover across any curve to inspect exact attempt counts, repair times, and cumulative yields.
+        Interactive web-native visualizations of corrective-data collection yield against online RL and the acceleration gained from successful reference trajectories—paired with clickable repaired rollouts.
       </p>
 
       <div class="analysis-grid" id="analysisCharts">
-        <!-- Sample & Repair Efficiency -->
-        <div class="chart-card">
+        <!-- Redesigned Collection Efficiency Card -->
+        <div class="chart-card analysis-card-rich" id="analysisEffCard">
           <div class="chart-card-head">
             <div>
-              <p class="chart-eyebrow">Collection Yield · 400 Attempts</p>
+              <p class="chart-eyebrow">Collection Efficiency &middot; 400 Attempts</p>
               <h3 class="chart-title" id="fig6Title">Sample efficiency vs. PPO</h3>
             </div>
             <div class="seg" id="fig6Tabs">
@@ -1607,6 +1567,7 @@
               <button class="seg-btn" data-panel="b">Per Task</button>
             </div>
           </div>
+          <div class="analysis-kpi-strip" id="fig6Kpis"></div>
           <div class="chart-legend-row" id="fig6Legend"></div>
           <div class="svg-chart-box" id="fig6ChartBox"></div>
           <p style="font-size: 13px; color: var(--muted); margin: 12px 0 0;" id="fig6Caption">
@@ -1614,11 +1575,11 @@
           </p>
         </div>
 
-        <!-- Role of Successful References -->
-        <div class="chart-card">
+        <!-- Redesigned Role of References Card with Click-to-Play Rollout Video -->
+        <div class="chart-card analysis-card-rich" id="analysisRefCard">
           <div class="chart-card-head">
             <div>
-              <p class="chart-eyebrow">Reference Ablation</p>
+              <p class="chart-eyebrow">Role of References &middot; Repair Coverage</p>
               <h3 class="chart-title" id="fig7Title">Open middle drawer (LIBERO-Goal)</h3>
             </div>
             <div class="seg" id="fig7Tabs">
@@ -1626,14 +1587,20 @@
               <button class="seg-btn" data-panel="b">Pick &amp; Place</button>
             </div>
           </div>
+          <div class="analysis-kpi-strip" id="fig7Kpis"></div>
           <div class="chart-legend-row">
             <span class="legend-item"><span class="legend-swatch" style="background: var(--at);"></span>With reference</span>
             <span class="legend-item"><span class="legend-swatch dashed" style="color: var(--base);"></span>Without reference</span>
           </div>
-          <div class="ref-layout">
-            <div class="ref-photo-box">
-              <img id="fig7Photo" src="assets/images/ref_open_middle_drawer.png" alt="Open middle drawer task scene" />
-              <div class="ref-photo-caption" id="fig7PhotoCap">(a) Open middle drawer</div>
+          <div class="ref-layout ref-layout-video">
+            <div class="ref-video-box" id="fig7VideoBox" title="Click to play or pause repaired trajectory">
+              <video id="fig7Video" src="assets/videos/demo/ref_open_middle_drawer.mp4" muted loop playsinline preload="metadata"></video>
+              <span class="ref-video-badge" id="fig7VideoBadge">Click to play</span>
+              <button class="ref-video-playbtn" id="fig7VideoPlayBtn" type="button" aria-label="Play repaired rollout">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 3L13 8L4.5 13V3Z"/></svg>
+              </button>
+              <div class="ref-video-progress"><span id="fig7VideoBar"></span></div>
+              <div class="ref-photo-caption" id="fig7PhotoCap">Open middle drawer &middot; Repaired trajectory</div>
             </div>
             <div class="svg-chart-box" id="fig7ChartBox"></div>
           </div>
@@ -1735,10 +1702,10 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=15"></script>
-  <script src="assets/js/demo_data.js?v=15"></script>
-  <script src="assets/js/fm_catalog.js?v=15"></script>
-  <script src="assets/js/curation_dist.js?v=15"></script>
-  <script src="assets/js/main.js?v=15"></script>
+  <script src="assets/js/curves_data.js?v=17"></script>
+  <script src="assets/js/demo_data.js?v=17"></script>
+  <script src="assets/js/fm_catalog.js?v=17"></script>
+  <script src="assets/js/curation_dist.js?v=17"></script>
+  <script src="assets/js/main.js?v=17"></script>
 </body>
 </html>
