@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=20" />
+  <link rel="stylesheet" href="assets/css/style.css?v=21" />
 </head>
 <body>
 
@@ -103,7 +103,6 @@
         <ul class="side-toc-sublist">
           <li><a class="side-toc-sublink" href="#analysisEffCard" data-sec="analysis" data-sub-target="analysisEffCard">Sample &amp; Repair Efficiency</a></li>
           <li><a class="side-toc-sublink" href="#analysisRefCard" data-sec="analysis" data-sub-target="analysisRefCard">Role of References</a></li>
-          <li><a class="side-toc-sublink" href="#analysisDiscussion" data-sec="analysis" data-sub-target="analysisDiscussion">Limitations</a></li>
         </ul>
       </li>
 
@@ -138,12 +137,12 @@
       <!-- Slide 3: LIBERO-10 simulation -->
       <div class="hero-slide" data-title="LIBERO-10 · Autonomous post-trained π₀ (87.8%)">
         <img class="hero-poster" src="assets/images/ref_open_middle_drawer.png" alt="LIBERO simulation rollout" />
-        <video class="auto-video" muted loop playsinline preload="metadata" data-src="assets/videos/hero_libero.mp4"></video>
+        <video class="auto-video" muted loop playsinline preload="metadata" data-src="assets/videos/demo/moka_ep04_f155_repair_wide.mp4"></video>
       </div>
       <!-- Slide 4: RoboCasa simulation -->
       <div class="hero-slide" data-title="RoboCasa · Zero-base recovery (0% → 30.0%)">
         <img class="hero-poster" src="assets/images/ref_pick_and_place.png" alt="Simulation manipulation rollout" />
-        <video class="auto-video" muted loop playsinline preload="metadata" data-src="assets/videos/hero_robocasa.mp4"></video>
+        <video class="auto-video" muted loop playsinline preload="metadata" data-src="assets/videos/demo/robocasa_ep000_repair.mp4"></video>
       </div>
     </div>
 
@@ -199,9 +198,9 @@
           </p>
 
           <div class="hero-actions">
-            <a class="btn-hero primary" href="#overview">
+            <a class="btn-hero primary" href="#glance">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 3.2L12.8 8L4.5 12.8V3.2Z"/></svg>
-              <span>Video</span>
+              <span>Demos</span>
             </a>
             <a class="btn-hero" href="https://arxiv.org/abs/2611.17394" target="_blank" rel="noopener">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 2.5H9.5L12.5 5.5V13.5H4V2.5Z"/><path d="M9.5 2.5V5.5H12.5"/></svg>
@@ -240,21 +239,7 @@
         Agentic-Teacher connects the weaknesses of a target VLA to both the generation and curation of its corrective training data—then distills those repairs back into a standalone policy that executes with zero coding-agent assistance.
       </p>
 
-      <div class="overview-stage video-slot-host" id="overviewStage">
-        <video class="auto-video" controls playsinline preload="metadata" poster="assets/images/fig1_overview.png" data-src="assets/videos/overview.mp4"></video>
-        <div class="overview-poster-layer">
-          <div class="play-emblem" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5L19 12L8 18.5V5.5Z"/></svg>
-          </div>
-          <h3 class="placeholder-title">Overview Video</h3>
-          <p class="placeholder-desc">
-            Full walkthrough covering failure diagnosis, agentic code-policy repair, trajectory curation, and physical &amp; simulation rollouts.
-          </p>
-          <span class="slot-path-pill">Full video coming soon</span>
-        </div>
-      </div>
-
-      <div class="overview-strip">
+      <div class="overview-strip" style="margin-top: 8px;">
         <div class="overview-metric">
           <div class="m-val">87.8%<span class="m-delta">+8.4</span></div>
           <div class="m-label">LIBERO-10 (&pi;<sub>0</sub> base 79.4% · RFT 81.4%)</div>
@@ -926,7 +911,7 @@
               <div class="m3-video-card">
                 <div class="m3-card-head">
                   <span class="m3-step-badge">STEP 3</span>
-                  <strong>LIBERO-10 mugs-plates &middot; Redundant detour rollout (ep41)</strong>
+                  <strong>LIBERO-10 mugs-plates &middot; Detecting anomalous code-policy trajectories</strong>
                   <span class="mono-tag" id="m3s3StepRange">Steps 001&ndash;020</span>
                 </div>
                 <div class="m3-dual-vid-row">
@@ -1002,7 +987,7 @@
         <button class="tab-pill" data-task="pouring">Water pouring</button>
       </div>
 
-      <div class="cam-grid" id="rwAutoStage">
+      <div class="cam-grid single-cam" id="rwAutoStage">
         <div class="video-slot tall video-slot-host" id="rwMainSlot">
           <span class="cam-tag">Wide camera</span>
           <img class="video-poster" id="rwMainPoster" src="assets/images/rw_task1_frame1.png" alt="Real-world wide camera" />
@@ -1011,31 +996,6 @@
             <span class="slot-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5L12.5 8L5 12.5V3.5Z"/></svg></span>
             <span class="slot-caption" id="rwMainCaption">Corn roasting · Autonomous Agentic-Teacher &pi;<sub>0</sub></span>
             <span class="slot-file" id="rwMainFile">Wide camera</span>
-          </div>
-        </div>
-
-        <div class="side-cams">
-          <div>
-            <div class="video-slot side video-slot-host" id="rwWristSlot">
-              <span class="cam-tag">Wrist camera</span>
-              <img class="video-poster" id="rwWristPoster" src="assets/images/rw_task1_frame2.png" alt="Wrist camera view" />
-              <video class="auto-video" id="rwWristVideo" muted playsinline preload="metadata" data-src="assets/videos/rw_corn_ours_wrist.mp4"></video>
-              <div class="video-slot-overlay">
-                <span class="slot-caption" style="font-size: 11.5px;">Wrist camera</span>
-                <span class="slot-file" id="rwWristFile">Preview frame</span>
-              </div>
-            </div>
-            <div class="side-cam-label">Wrist camera</div>
-          </div>
-
-          <div class="rw-sr-card" style="padding: 14px 16px;">
-            <div class="rw-sr-card-top" style="margin-bottom: 6px;">
-              <h4 id="rwCardTask" style="font-size: 14.5px;">Corn roasting</h4>
-              <span class="delta-pill" id="rwCardDelta">+70</span>
-            </div>
-            <div style="font-size: 12.5px; color: var(--muted);" id="rwCardDetail">
-              &pi;<sub>0</sub> base <strong>30%</strong> &rarr; Agentic-Teacher <strong>100%</strong>
-            </div>
           </div>
         </div>
       </div>
@@ -1364,7 +1324,7 @@
             </div>
             <div class="svg-chart-box" id="perTaskChartBox"></div>
             <p style="font-size: 13px; color: var(--muted); margin: 10px 0 0;" id="perTaskNote">
-              Largest LIBERO-10 gain: <code>two-moka-stove</code> improves from <strong>24% to 78% (+54)</strong>. All task outcomes—including decreases on <code>book-caddy</code> (96% &rarr; 88%) and <code>mug-microwave</code> (78% &rarr; 56%)—are retained in the equal-weighted average (79.4% &rarr; 87.8%).
+              Improves 8 of 10 LIBERO-10 tasks—led by <code>two-moka-stove</code> (<strong>24% &rarr; 78%</strong>, +54)—raising the average from 79.4% to <strong>87.8%</strong> (with decreases on <code>book-caddy</code> and <code>mug-microwave</code>).
             </p>
           </div>
         </details>
@@ -1477,24 +1437,6 @@
           </p>
         </div>
       </div>
-
-      <!-- Discussion & Limitations -->
-      <div class="discussion-grid" id="analysisDiscussion">
-        <div class="discussion-card">
-          <p class="chart-eyebrow">Discussion &amp; Limitations</p>
-          <h4>Skill-library coverage and repair-data quality</h4>
-          <p>
-            Repair capability depends on the skills available to the coding agent. Tasks involving complex end-effector control or fine manipulation can require prolonged exploration and remain difficult to repair when the skill library provides insufficient support. Repair-data quality also strongly affects post-training: even a successful code-policy trajectory may contain undesirable behavior patterns that degrade VLA performance if not properly adapted and filtered.
-          </p>
-        </div>
-        <div class="discussion-card">
-          <p class="chart-eyebrow">Discussion &amp; Limitations</p>
-          <h4>Shared training configuration</h4>
-          <p>
-            Optimal training hyperparameters can vary across models and tasks. In joint-training settings, data from multiple tasks share a single training configuration, which may not be optimal for every task—explaining why isolated tasks (such as <code>book-caddy</code> and <code>mug-microwave</code> on LIBERO-10) can regress even as overall benchmark averages rise substantially.
-          </p>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -1565,10 +1507,10 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=20"></script>
-  <script src="assets/js/demo_data.js?v=20"></script>
-  <script src="assets/js/fm_catalog.js?v=20"></script>
-  <script src="assets/js/curation_dist.js?v=20"></script>
-  <script src="assets/js/main.js?v=20"></script>
+  <script src="assets/js/curves_data.js?v=21"></script>
+  <script src="assets/js/demo_data.js?v=21"></script>
+  <script src="assets/js/fm_catalog.js?v=21"></script>
+  <script src="assets/js/curation_dist.js?v=21"></script>
+  <script src="assets/js/main.js?v=21"></script>
 </body>
 </html>

@@ -1961,8 +1961,8 @@
     function selectPhase(i) {
       const t = TASKS[currentTask];
       currentPhase = i;
-      mainPoster.src = t.frames[i].img;
-      wristPoster.src = t.frames[(i + 1) % t.frames.length].img;
+      if (mainPoster) mainPoster.src = t.frames[i].img;
+      if (wristPoster) wristPoster.src = t.frames[(i + 1) % t.frames.length].img;
       clockEl.textContent = `Stage ${i + 1} / 4`;
       scrubber.value = String(Math.round((i / 3) * 100));
 
@@ -1973,7 +1973,7 @@
       if (mainVideo.closest('.video-slot-host').classList.contains('has-video') && mainVideo.duration) {
         const targetTime = (i / 4) * mainVideo.duration;
         mainVideo.currentTime = targetTime;
-        if (wristVideo.duration) wristVideo.currentTime = Math.min(targetTime, wristVideo.duration);
+        if (wristVideo && wristVideo.duration) wristVideo.currentTime = Math.min(targetTime, wristVideo.duration);
       }
     }
 
@@ -1982,15 +1982,15 @@
       const t = TASKS[key];
       tabs.forEach((b) => b.classList.toggle('active', b.dataset.task === key));
 
-      mainCaption.innerHTML = `${t.name} &middot; Autonomous Agentic-Teacher &pi;<sub>0</sub>`;
-      mainFile.textContent = 'Wide camera';
-      wristFile.textContent = 'Preview frame';
-      cardTask.textContent = t.name;
-      cardDelta.textContent = t.delta;
-      cardDetail.innerHTML = `&pi;<sub>0</sub> base <strong>${t.baseSr}</strong> &rarr; Agentic-Teacher <strong>${t.oursSr}</strong>`;
+      if (mainCaption) mainCaption.innerHTML = `${t.name} &middot; Autonomous Agentic-Teacher &pi;<sub>0</sub>`;
+      if (mainFile) mainFile.textContent = 'Wide camera';
+      if (wristFile) wristFile.textContent = 'Preview frame';
+      if (cardTask) cardTask.textContent = t.name;
+      if (cardDelta) cardDelta.textContent = t.delta;
+      if (cardDetail) cardDetail.innerHTML = `&pi;<sub>0</sub> base <strong>${t.baseSr}</strong> &rarr; Agentic-Teacher <strong>${t.oursSr}</strong>`;
 
       attachAutoVideo(mainVideo, t.wideVideo);
-      attachAutoVideo(wristVideo, t.wristVideo);
+      if (wristVideo) attachAutoVideo(wristVideo, t.wristVideo);
 
       // Update side-by-side comparison cards
       cmpBaseSr.textContent = `SR: ${t.baseSr}`;
@@ -2070,7 +2070,7 @@
       if (hasVid && mainVideo.duration) {
         const tm = (val / 100) * mainVideo.duration;
         mainVideo.currentTime = tm;
-        if (wristVideo.duration) wristVideo.currentTime = Math.min(tm, wristVideo.duration);
+        if (wristVideo && wristVideo.duration) wristVideo.currentTime = Math.min(tm, wristVideo.duration);
       } else {
         const idx = Math.min(3, Math.floor((val / 100) * 4));
         selectPhase(idx);
@@ -2082,12 +2082,12 @@
       if (hasVid) {
         if (mainVideo.paused) {
           mainVideo.play().catch(() => {});
-          if (wristVideo.closest('.video-slot-host').classList.contains('has-video')) {
+          if (wristVideo && wristVideo.closest('.video-slot-host').classList.contains('has-video')) {
             wristVideo.play().catch(() => {});
           }
         } else {
           mainVideo.pause();
-          wristVideo.pause();
+          if (wristVideo) wristVideo.pause();
         }
         updateRwPlayIcon();
       } else {
@@ -2100,7 +2100,7 @@
         const rate = parseFloat(b.dataset.rate);
         speedBtns.forEach((x) => x.classList.toggle('active', x === b));
         mainVideo.playbackRate = rate;
-        wristVideo.playbackRate = rate;
+        if (wristVideo) wristVideo.playbackRate = rate;
       });
     });
 
@@ -2392,7 +2392,7 @@
   function initPerTaskChart() {
     const DATA = {
       libero: {
-        note: 'Largest LIBERO-10 gain: <code>two-moka-stove</code> improves from <strong>24% to 78% (+54)</strong>. All task outcomes—including decreases on <code>book-caddy</code> (96% &rarr; 88%) and <code>mug-microwave</code> (78% &rarr; 56%)—are retained in the equal-weighted average (79.4% &rarr; 87.8%).',
+        note: 'Improves 8 of 10 LIBERO-10 tasks—led by <code>two-moka-stove</code> (<strong>24% &rarr; 78%</strong>, +54)—raising the benchmark average from 79.4% to <strong>87.8%</strong> (with decreases on <code>book-caddy</code> and <code>mug-microwave</code>).',
         rows: [
           ['soup-tomato', 88, 94],
           ['cheese-butter', 86, 98],
@@ -2408,7 +2408,7 @@
         avg: [79.4, 87.8]
       },
       metaworld: {
-        note: 'MetaWorld-10 improves on all four base-failing tasks—led by <code>reach-v3</code> (<strong>40% &rarr; 84%</strong>, +44) and <code>push-v3</code> (<strong>58% &rarr; 84%</strong>, +26)—while six tasks already start at <strong>100%</strong> Base &pi;<sub>0</sub> SR (five remain 100% after post-training; <code>drawer-open-v3</code> is 100% &rarr; 98%), raising the equal-weighted average from 80.4% to <strong>90.6%</strong>.',
+        note: 'Improves all four base-failing MetaWorld-10 tasks—led by <code>reach-v3</code> (<strong>40% &rarr; 84%</strong>, +44) and <code>push-v3</code> (<strong>58% &rarr; 84%</strong>, +26)—while the six 100%-base tasks remain near ceiling (98–100%), lifting the average from 80.4% to <strong>90.6%</strong>.',
         rows: [
           ['reach-v3', 40, 84],
           ['push-v3', 58, 84],
@@ -2792,9 +2792,9 @@
       updateExpandBtn(rows);
 
       if (view === 'metaworld') {
-        note.innerHTML = 'Shown: all 4 base-failing MetaWorld-10 tasks (49.0% &rarr; 23.0% failure rate, <strong>&minus;26.0</strong>). The remaining 6 MetaWorld-10 tasks start at 0.0% base failure (5 remain 0.0%, <code>drawer-open-v3</code> is 2.0%), giving an overall MetaWorld-10 failure drop of <strong>19.6% &rarr; 9.4% (&minus;10.2)</strong>.';
+        note.innerHTML = 'All four base-failing MetaWorld-10 tasks drop from <strong>49.0% to 23.0%</strong> failure rate (<strong>&minus;26.0</strong>), reducing the 10-task average failure rate from 19.6% to <strong>9.4% (&minus;10.2)</strong>.';
       } else if (view === 'all') {
-        note.innerHTML = 'Click any task row to inspect its diagnosed failure modes. Audited per-FM post-repair percentages are shown verbatim where individually re-classified (9/10 modes eliminated to 0.0%); all other tasks display exact per-FM baseline incidence and task-level post-repair failure rates.';
+        note.innerHTML = '';
       } else if (view === 'libero') {
         note.innerHTML = 'Across all 10 LIBERO-10 tasks (31 repaired failure modes), failure rate drops from <strong>20.6% to 12.2% (&minus;8.4)</strong>, led by <code>two-moka-stove</code> (76.0% &rarr; 22.0%, <strong>&minus;54.0</strong>).';
       } else {
@@ -3103,7 +3103,7 @@
           syncF7VidUI();
         }
         if (f7PhotoCap) f7PhotoCap.textContent = 'Pick and place · Repaired trajectory';
-        f7Cap.innerHTML = 'On LIBERO-Object pick-and-place, the motion sequence is straightforward and failures stem from fine gripper alignment—so both curves converge closely (<strong>84.8%</strong> with vs. <strong>82.6%</strong> without reference). Click the video to watch the repaired trajectory.';
+        f7Cap.innerHTML = 'On LIBERO-Object pick-and-place, Agentic-Teacher autonomously reaches <strong>82.6%</strong> repair coverage even without references—closely matching the <strong>84.8%</strong> with-reference trajectory. Click the video to watch the repaired rollout.';
         buildInteractiveLineChart(f7Host, {
           xMax: 360, yMax: 108,
           xTicks: [0, 90, 180, 270, 360],
