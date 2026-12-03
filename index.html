@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=28" />
+  <link rel="stylesheet" href="assets/css/style.css?v=29" />
 </head>
 <body>
 
@@ -32,7 +32,7 @@
       </a>
       <ul class="nav-links" id="navLinks">
         <li><a href="#overview">Overview</a></li>
-        <li><a href="#glance">Failure Repair</a></li>
+        <li><a href="#glance">Repair Cases</a></li>
         <li><a href="#method">Method</a></li>
         <li><a href="#results">Simulation</a></li>
         <li><a href="#curation">Ablation</a></li>
@@ -57,7 +57,7 @@
       </li>
 
       <li class="toc-group" data-group-sec="glance">
-        <a class="side-toc-link" href="#glance" data-sec="glance"><span class="toc-dot"></span>Failure Intervention</a>
+        <a class="side-toc-link" href="#glance" data-sec="glance"><span class="toc-dot"></span>Repair Cases</a>
       </li>
 
       <li class="toc-group" data-group-sec="method">
@@ -121,15 +121,15 @@
     <div class="hero-media" id="heroMedia">
       <!-- Slide 0: Real-world water pouring (AI-enhanced full-view HD frame) -->
       <div class="hero-slide active" data-title="Real-World · Water pouring">
-        <img class="hero-poster" src="assets/images/hero_rw_pouring_enhanced.jpg?v=28" alt="Franka arm pouring water from a gooseneck kettle into a glass mug" />
+        <img class="hero-poster" src="assets/images/hero_rw_pouring_enhanced.jpg?v=29" alt="Franka arm pouring water from a gooseneck kettle into a glass mug" />
       </div>
       <!-- Slide 1: Real-world corn roasting (AI-enhanced full-view HD frame) -->
       <div class="hero-slide" data-title="Real-World · Corn roasting">
-        <img class="hero-poster" src="assets/images/hero_rw_corn_enhanced.jpg?v=28" alt="Franka arm placing corn cob into an air fryer" />
+        <img class="hero-poster" src="assets/images/hero_rw_corn_enhanced.jpg?v=29" alt="Franka arm placing corn cob into an air fryer" />
       </div>
       <!-- Slide 2: Real-world tabletop tidying (AI-enhanced full-view HD frame) -->
       <div class="hero-slide" data-title="Real-World · Tabletop tidying">
-        <img class="hero-poster" src="assets/images/hero_rw_tidying_enhanced.jpg?v=28" alt="Franka arm tidying tabletop objects into a storage bin" />
+        <img class="hero-poster" src="assets/images/hero_rw_tidying_enhanced.jpg?v=29" alt="Franka arm tidying tabletop objects into a storage bin" />
       </div>
     </div>
 
@@ -225,7 +225,7 @@
       </p>
 
       <div class="overview-stage has-video" id="overviewStage">
-        <video controls playsinline preload="metadata" src="assets/videos/overview.mp4?v=28"></video>
+        <video controls playsinline preload="metadata" src="assets/videos/overview.mp4?v=29"></video>
       </div>
 
       <div class="overview-strip">
@@ -249,10 +249,10 @@
     </div>
   </section>
 
-  <!-- ==================== FAILURE-DRIVEN INTERVENTION ==================== -->
+  <!-- ==================== REPAIR CASES ==================== -->
   <section class="section" id="glance">
     <div class="wrap">
-      <p class="eyebrow">Failure-Driven Intervention</p>
+      <p class="eyebrow">Repair Cases</p>
       <h2 class="section-title">Local code-policy interventions from <span class="hl">causal failure states</span>.</h2>
       <p class="lede">
         Pretrained VLAs already complete portions of a task successfully. By reusing the valid execution prefix and intervening from the causal failure state <em>t</em><sup>*</sup>, coding agents repair failed rollouts across LIBERO-10, MetaWorld-10, RoboCasa, and real-world Franka manipulation—and synthesize full-task demonstrations from initialization when the base policy starts at 0% success.
@@ -264,7 +264,7 @@
             <button class="tab-pill active" data-domain="libero">LIBERO-10 (10 tasks)</button>
             <button class="tab-pill" data-domain="metaworld">MetaWorld-10 (4 tasks)</button>
             <button class="tab-pill" data-domain="robocasa">RoboCasa (3 tasks)</button>
-            <button class="tab-pill" data-domain="realworld">Real World (3 tasks)</button>
+            <button class="tab-pill" data-domain="realworld">Real World (6 cases)</button>
           </div>
           <span class="mono-tag" id="glanceDomainTag">Base &pi;₀ 24% &rarr; Agentic-Teacher 78%</span>
         </div>
@@ -331,39 +331,42 @@
           </div>
         </div>
 
-        <!-- Real-World 3-Task Repair Stage (Paired Before/After Videos + Annotated Fig. 2) -->
+        <!-- Real-World 6-Case Repair Stage (Paired Before/After Videos from Realworld Demo + qh01) -->
         <div id="glanceRealStage" style="display: none;">
           <div class="pill-tabs" id="glanceRealTaskTabs" role="tablist" style="margin-bottom: 14px;">
-            <button class="tab-pill active" data-rwtask="corn">Corn roasting (30% &rarr; 100%)</button>
-            <button class="tab-pill" data-rwtask="tidying">Tabletop tidying (50% &rarr; 100%)</button>
-            <button class="tab-pill" data-rwtask="pouring">Water pouring (10% &rarr; 90%)</button>
+            <button class="tab-pill active" data-rwtask="pouring_align">Pouring &middot; Spout alignment</button>
+            <button class="tab-pill" data-rwtask="pouring_grasp">Pouring &middot; Missed handle</button>
+            <button class="tab-pill" data-rwtask="corn_door">Corn &middot; Handle collision</button>
+            <button class="tab-pill" data-rwtask="corn_grasp">Corn &middot; Corn grasp</button>
+            <button class="tab-pill" data-rwtask="tidying_scrubber">Tidying &middot; Scrubber left behind</button>
+            <button class="tab-pill" data-rwtask="tidying_pepper">Tidying &middot; Pepper grasp</button>
           </div>
           <div class="repair-pair-grid" style="margin-bottom: 12px;">
             <div>
               <div class="compare-col-head">
-                <span class="m-name" id="gRwFailTitle">Before Repair · Base &pi;<sub>0</sub> (Corn grasp failure)</span>
-                <span class="badge fail" id="gRwFailBadge">FAIL · 30% Base SR</span>
+                <span class="m-name" id="gRwFailTitle">Before Repair &middot; Base &pi;<sub>0</sub> (Spout off-center: 53.64 mm)</span>
+                <span class="badge fail" id="gRwFailBadge">FAIL &middot; 10% Base SR</span>
               </div>
               <div class="real-video-frame wide-rect" id="gRwFailFrame">
-                <span class="cam-tag" id="gRwFailCam">RealSense D435i · Base &pi;<sub>0</sub></span>
-                <span class="frame-status-pill fail" id="gRwFailPill">Missed corn grasp</span>
-                <video id="gRwFailVideo" src="assets/videos/rw_corn_base.mp4" controls muted loop playsinline preload="metadata"></video>
+                <span class="cam-tag" id="gRwFailCam">RealSense D435i &middot; Base &pi;<sub>0</sub></span>
+                <span class="frame-status-pill fail" id="gRwFailPill">Spout off-center</span>
+                <video id="gRwFailVideo" src="assets/videos/rw_pouring_align_base.mp4" controls muted loop playsinline preload="metadata"></video>
               </div>
             </div>
             <div>
               <div class="compare-col-head">
-                <span class="m-name ours" id="gRwRepTitle">After Repair · Code Policy (Grasp, place &amp; close)</span>
-                <span class="badge success" id="gRwRepBadge">REPAIRED · 100% SR</span>
+                <span class="m-name ours" id="gRwRepTitle">After Repair &middot; Code Policy (Align 2.91 mm &amp; pour)</span>
+                <span class="badge success" id="gRwRepBadge">REPAIRED &middot; 90% SR</span>
               </div>
               <div class="real-video-frame wide-rect ours" id="gRwRepFrame">
-                <span class="cam-tag" id="gRwRepCam">Franka + Robotiq · Code Policy</span>
+                <span class="cam-tag" id="gRwRepCam">Franka + Robotiq &middot; Code Policy</span>
                 <span class="frame-status-pill success" id="gRwRepPill">Verified repair &checkmark;</span>
-                <video id="gRwRepVideo" src="assets/videos/rw_corn_ours.mp4" controls muted loop playsinline preload="metadata"></video>
+                <video id="gRwRepVideo" src="assets/videos/rw_pouring_align_repair.mp4" controls muted loop playsinline preload="metadata"></video>
               </div>
             </div>
           </div>
-          <div class="figure-frame" id="glanceRealFig2Wrap">
-            <img src="assets/images/fig2_repair.png" alt="Real-world failure localization and code-policy repair for corn roasting (Figure 2)." class="zoomable" />
+          <div class="figure-frame" id="glanceRealFig2Wrap" style="display: none;">
+            <img src="assets/images/fig2_repair.png" alt="Real-world failure localization and code-policy repair for corn roasting." class="zoomable" />
           </div>
         </div>
 
@@ -1269,16 +1272,16 @@
           <div class="video-slot video-slot-host" id="rwCmpBaseSlot">
             <span class="cam-tag">Base &pi;<sub>0</sub></span>
             <img class="video-poster" id="rwCmpBasePoster" src="assets/images/rw_task1_frame2.png" alt="Base pi0 rollout" />
-            <video class="auto-video" id="rwCmpBaseVideo" controls muted loop playsinline preload="metadata" data-src="assets/videos/rw_corn_base.mp4"></video>
+            <video class="auto-video" id="rwCmpBaseVideo" controls muted loop playsinline preload="metadata" data-src="assets/videos/rw_corn_door_base.mp4"></video>
             <div class="video-slot-overlay">
               <span class="slot-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5L12.5 8L5 12.5V3.5Z"/></svg></span>
               <span class="slot-caption" id="rwCmpBaseCaption">Corn roasting · Base &pi;<sub>0</sub></span>
-              <span class="slot-file" id="rwCmpBaseFile">assets/videos/rw_corn_base.mp4</span>
+              <span class="slot-file" id="rwCmpBaseFile">assets/videos/rw_corn_door_base.mp4</span>
             </div>
           </div>
           <div class="outcome-row">
             <span class="badge fail">BASE &pi;<sub>0</sub></span>
-            <span id="rwCmpBaseNote">Prone to grasp-height misalignment when approaching the corn; 30% success rate before corrective post-training.</span>
+            <span id="rwCmpBaseNote">Base &pi;<sub>0</sub> collides with the air-fryer handle while descending to close the drawer (30% base SR).</span>
           </div>
         </div>
 
@@ -1290,16 +1293,16 @@
           <div class="video-slot ours video-slot-host" id="rwCmpOursSlot">
             <span class="cam-tag">Agentic-Teacher</span>
             <img class="video-poster" id="rwCmpOursPoster" src="assets/images/rw_task1_frame4.png" alt="Agentic-Teacher rollout" />
-            <video class="auto-video" id="rwCmpOursVideo" controls muted loop playsinline preload="metadata" data-src="assets/videos/rw_corn_ours.mp4"></video>
+            <video class="auto-video" id="rwCmpOursVideo" controls muted loop playsinline preload="metadata" data-src="assets/videos/rw_corn_door_repair.mp4"></video>
             <div class="video-slot-overlay">
               <span class="slot-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5L12.5 8L5 12.5V3.5Z"/></svg></span>
               <span class="slot-caption" id="rwCmpOursCaption">Corn roasting · Agentic-Teacher (ours)</span>
-              <span class="slot-file" id="rwCmpOursFile">assets/videos/rw_corn_ours.mp4</span>
+              <span class="slot-file" id="rwCmpOursFile">assets/videos/rw_corn_door_repair.mp4</span>
             </div>
           </div>
           <div class="outcome-row">
             <span class="badge success">SUCCESS</span>
-            <span id="rwCmpOursNote">Reliably opens the air-fryer drawer, grasps and places the corn, and closes the drawer without coding-agent assistance (100% SR).</span>
+            <span id="rwCmpOursNote">Code-policy repair moves outward 15 mm, lowers below the handle, and closes the drawer cleanly—yielding 100% standalone post-trained SR.</span>
           </div>
         </div>
       </div>
@@ -1493,10 +1496,10 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=28"></script>
-  <script src="assets/js/demo_data.js?v=28"></script>
-  <script src="assets/js/fm_catalog.js?v=28"></script>
-  <script src="assets/js/curation_dist.js?v=28"></script>
-  <script src="assets/js/main.js?v=28"></script>
+  <script src="assets/js/curves_data.js?v=29"></script>
+  <script src="assets/js/demo_data.js?v=29"></script>
+  <script src="assets/js/fm_catalog.js?v=29"></script>
+  <script src="assets/js/curation_dist.js?v=29"></script>
+  <script src="assets/js/main.js?v=29"></script>
 </body>
 </html>
