@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=27" />
+  <link rel="stylesheet" href="assets/css/style.css?v=28" />
 </head>
 <body>
 
@@ -34,9 +34,9 @@
         <li><a href="#overview">Overview</a></li>
         <li><a href="#glance">Failure Repair</a></li>
         <li><a href="#method">Method</a></li>
-        <li><a href="#real-world">Real World</a></li>
-        <li><a href="#curation">Adaptation</a></li>
         <li><a href="#results">Simulation</a></li>
+        <li><a href="#curation">Ablation</a></li>
+        <li><a href="#real-world">Real World</a></li>
         <li><a href="#analysis">Analysis</a></li>
         <li><a href="#conclusion">Conclusion</a></li>
         <li><a href="#bibtex">BibTeX</a></li>
@@ -70,17 +70,17 @@
         </ul>
       </li>
 
-      <li class="toc-group" data-group-sec="real-world">
-        <a class="side-toc-link" href="#real-world" data-sec="real-world"><span class="toc-dot"></span>Real-World Experiments</a>
+      <li class="toc-group" data-group-sec="results">
+        <a class="side-toc-link" href="#results" data-sec="results"><span class="toc-dot"></span>Simulation Experiments</a>
         <ul class="side-toc-sublist">
-          <li><a class="side-toc-sublink" href="#rwAutoHeading" data-sec="real-world" data-sub-target="rwAutoHeading">VLA policy rollout after Agentic-Teacher repair</a></li>
-          <li><a class="side-toc-sublink" href="#rwCompareHeading" data-sec="real-world" data-sub-target="rwCompareHeading">Before &amp; Repair</a></li>
-          <li><a class="side-toc-sublink" href="#rwSrHeading" data-sec="real-world" data-sub-target="rwSrHeading">Results</a></li>
+          <li><a class="side-toc-sublink" href="#resultsBenchmarks" data-sec="results" data-sub-target="resultsBenchmarks">Downstream VLA Performance</a></li>
+          <li><a class="side-toc-sublink" href="#resultsPerTask" data-sec="results" data-sub-target="resultsPerTask" data-open-details="perTaskDetails">Per-Task Breakdown</a></li>
+          <li><a class="side-toc-sublink" href="#resultsFmReduction" data-sec="results" data-sub-target="resultsFmReduction" data-open-details="fmReductionDetails">Failure-Mode Analysis</a></li>
         </ul>
       </li>
 
       <li class="toc-group" data-group-sec="curation">
-        <a class="side-toc-link" href="#curation" data-sec="curation"><span class="toc-dot"></span>Trajectory Adaptation</a>
+        <a class="side-toc-link" href="#curation" data-sec="curation"><span class="toc-dot"></span>Ablation</a>
         <ul class="side-toc-sublist">
           <li><a class="side-toc-sublink" href="#curationAblation" data-sec="curation" data-sub-target="curationAblation" data-jump-step="1">Noise Injection</a></li>
           <li><a class="side-toc-sublink" href="#curationAblation" data-sec="curation" data-sub-target="curationAblation" data-jump-step="2">Idle-Frame Removal</a></li>
@@ -89,12 +89,12 @@
         </ul>
       </li>
 
-      <li class="toc-group" data-group-sec="results">
-        <a class="side-toc-link" href="#results" data-sec="results"><span class="toc-dot"></span>Simulation Experiments</a>
+      <li class="toc-group" data-group-sec="real-world">
+        <a class="side-toc-link" href="#real-world" data-sec="real-world"><span class="toc-dot"></span>Real-World Experiments</a>
         <ul class="side-toc-sublist">
-          <li><a class="side-toc-sublink" href="#resultsBenchmarks" data-sec="results" data-sub-target="resultsBenchmarks">Downstream VLA Performance</a></li>
-          <li><a class="side-toc-sublink" href="#resultsPerTask" data-sec="results" data-sub-target="resultsPerTask" data-open-details="perTaskDetails">Per-Task Breakdown</a></li>
-          <li><a class="side-toc-sublink" href="#resultsFmReduction" data-sec="results" data-sub-target="resultsFmReduction" data-open-details="fmReductionDetails">Failure-Mode Analysis</a></li>
+          <li><a class="side-toc-sublink" href="#rwAutoHeading" data-sec="real-world" data-sub-target="rwAutoHeading">VLA policy rollout after Agentic-Teacher repair</a></li>
+          <li><a class="side-toc-sublink" href="#rwCompareHeading" data-sec="real-world" data-sub-target="rwCompareHeading">Before &amp; Repair</a></li>
+          <li><a class="side-toc-sublink" href="#rwSrHeading" data-sec="real-world" data-sub-target="rwSrHeading">Results</a></li>
         </ul>
       </li>
 
@@ -119,17 +119,17 @@
   <!-- ==================== FULL-BLEED DARK HERO ==================== -->
   <section class="hero" id="top">
     <div class="hero-media" id="heroMedia">
-      <!-- Slide 0: Real-world corn roasting (AI-enhanced studio photograph) -->
-      <div class="hero-slide active" data-title="Real-World · Corn roasting">
-        <img class="hero-poster" src="assets/images/hero_rw_corn_enhanced.jpg?v=27" alt="Franka arm placing corn cob into an air fryer" />
+      <!-- Slide 0: Real-world water pouring (AI-enhanced full-view HD frame) -->
+      <div class="hero-slide active" data-title="Real-World · Water pouring">
+        <img class="hero-poster" src="assets/images/hero_rw_pouring_enhanced.jpg?v=28" alt="Franka arm pouring water from a gooseneck kettle into a glass mug" />
       </div>
-      <!-- Slide 1: Real-world tabletop tidying (AI-enhanced studio photograph) -->
+      <!-- Slide 1: Real-world corn roasting (AI-enhanced full-view HD frame) -->
+      <div class="hero-slide" data-title="Real-World · Corn roasting">
+        <img class="hero-poster" src="assets/images/hero_rw_corn_enhanced.jpg?v=28" alt="Franka arm placing corn cob into an air fryer" />
+      </div>
+      <!-- Slide 2: Real-world tabletop tidying (AI-enhanced full-view HD frame) -->
       <div class="hero-slide" data-title="Real-World · Tabletop tidying">
-        <img class="hero-poster" src="assets/images/hero_rw_tidying_enhanced.jpg?v=27" alt="Franka arm tidying tabletop objects into a storage bin" />
-      </div>
-      <!-- Slide 2: Real-world water pouring (AI-enhanced studio photograph) -->
-      <div class="hero-slide" data-title="Real-World · Water pouring">
-        <img class="hero-poster" src="assets/images/hero_rw_pouring_enhanced.jpg?v=27" alt="Franka arm pouring water from a gooseneck kettle into a glass mug" />
+        <img class="hero-poster" src="assets/images/hero_rw_tidying_enhanced.jpg?v=28" alt="Franka arm tidying tabletop objects into a storage bin" />
       </div>
     </div>
 
@@ -206,9 +206,9 @@
       <div class="wrap">
         <div class="hero-bar-inner">
           <div class="hero-dots" id="heroDots" role="tablist" aria-label="Real-world task gallery">
-            <button class="hero-dot" data-slide="0" aria-label="Corn roasting"><span class="hero-dot-fill"></span></button>
-            <button class="hero-dot" data-slide="1" aria-label="Tabletop tidying"><span class="hero-dot-fill"></span></button>
-            <button class="hero-dot" data-slide="2" aria-label="Water pouring"><span class="hero-dot-fill"></span></button>
+            <button class="hero-dot" data-slide="0" aria-label="Water pouring"><span class="hero-dot-fill"></span></button>
+            <button class="hero-dot" data-slide="1" aria-label="Corn roasting"><span class="hero-dot-fill"></span></button>
+            <button class="hero-dot" data-slide="2" aria-label="Tabletop tidying"><span class="hero-dot-fill"></span></button>
           </div>
         </div>
       </div>
@@ -225,7 +225,7 @@
       </p>
 
       <div class="overview-stage has-video" id="overviewStage">
-        <video controls playsinline preload="metadata" src="assets/videos/overview.mp4"></video>
+        <video controls playsinline preload="metadata" src="assets/videos/overview.mp4?v=28"></video>
       </div>
 
       <div class="overview-strip">
@@ -945,6 +945,257 @@
     </div>
   </section>
 
+  <!-- ==================== SIMULATION EXPERIMENTS ==================== -->
+  <section class="section" id="results">
+    <div class="wrap">
+      <p class="eyebrow">Simulation Experiments</p>
+      <h2 class="section-title">Stronger standalone VLA performance <span class="hl">beyond RFT and from 0% base</span>.</h2>
+      <p class="lede">
+        Across 50 unseen evaluation initializations per task on LIBERO-10, MetaWorld-10, and three RoboCasa tasks, augmenting successful rollouts with failure-driven corrective supervision consistently surpasses both the base &pi;<sub>0</sub> checkpoint and Rejected Fine Tune (RFT)—and unlocks RoboCasa tasks where RFT cannot start from 0.0% base success.
+      </p>
+
+      <!-- Benchmark Results Chart -->
+      <div class="chart-card" id="resultsBenchmarks" style="margin-bottom: 18px;">
+        <div class="chart-card-head">
+          <div>
+            <p class="chart-eyebrow">Downstream VLA Performance</p>
+            <h3 class="chart-title">Standalone VLA success rates: Base &pi;<sub>0</sub> vs. RFT vs. Agentic-Teacher</h3>
+          </div>
+          <div class="chart-legend-row" style="margin: 0;">
+            <span class="legend-item"><span class="dot-inline" style="background: var(--base-fill); width: 10px; height: 10px; border-radius: 3px;"></span><span>Base checkpoint (&pi;<sub>0</sub>)</span></span>
+            <span class="legend-item"><span class="dot-inline" style="background: var(--rft-fill); width: 10px; height: 10px; border-radius: 3px;"></span><span>RFT</span></span>
+            <span class="legend-item"><span class="dot-inline" style="background: var(--at-fill); width: 10px; height: 10px; border-radius: 3px;"></span><span><strong>Agentic-Teacher</strong></span></span>
+          </div>
+        </div>
+        <div class="svg-chart-box" id="benchmarkChartBox"></div>
+        <p style="font-size: 13px; color: var(--muted); margin: 12px 0 0;">
+          RFT cannot run on RoboCasa because the base checkpoint yields 0.0% successful trajectories; Agentic-Teacher repairs failed rollouts directly and reaches <strong>30.0%</strong>.
+        </p>
+      </div>
+
+      <!-- Collapsible Per-Task Breakdown (Default Collapsed) -->
+      <div id="resultsPerTask" style="margin-bottom: 16px;">
+        <details class="collapsible-card" id="perTaskDetails">
+          <summary class="collapsible-summary">
+            <div class="cs-left">
+              <span class="cs-chev" aria-hidden="true">&#9656;</span>
+              <div>
+                <p class="chart-eyebrow" style="margin-bottom: 2px;">Per-Task Breakdown &middot; 23 Tasks &middot; 50 Rollouts / Task</p>
+                <h3 class="chart-title" style="margin: 0;">Per-task success rates across LIBERO-10, MetaWorld-10, and RoboCasa</h3>
+              </div>
+            </div>
+            <span class="cs-pill">Click to expand</span>
+          </summary>
+
+          <div class="collapsible-body">
+            <div class="chart-card-head" style="margin-bottom: 12px;">
+              <div class="seg" id="perTaskTabs">
+                <button class="seg-btn active" data-bench="libero">LIBERO-10 (10 tasks)</button>
+                <button class="seg-btn" data-bench="metaworld">MetaWorld-10 (10 tasks)</button>
+                <button class="seg-btn" data-bench="robocasa">RoboCasa (3 tasks)</button>
+              </div>
+            </div>
+            <div class="svg-chart-box" id="perTaskChartBox"></div>
+            <p style="font-size: 13px; color: var(--muted); margin: 10px 0 0;" id="perTaskNote">
+              Improves 8 of 10 LIBERO-10 tasks—led by <code>two-moka-stove</code> (<strong>24% &rarr; 78%</strong>, +54)—raising the average from 79.4% to <strong>87.8%</strong> (with decreases on <code>book-caddy</code> and <code>mug-microwave</code>).
+            </p>
+          </div>
+        </details>
+      </div>
+
+      <!-- Collapsible Failure-Mode Analysis (Default Collapsed, No Summary Cards) -->
+      <div id="resultsFmReduction">
+        <details class="collapsible-card" id="fmReductionDetails">
+          <summary class="collapsible-summary">
+            <div class="cs-left">
+              <span class="cs-chev" aria-hidden="true">&#9656;</span>
+              <div>
+                <p class="chart-eyebrow" style="margin-bottom: 2px;">Failure-Mode Analysis &middot; 17 Failing Tasks &middot; 49 Repaired FMs</p>
+                <h3 class="chart-title" style="margin: 0;">Targeted reduction of stage-specific failure modes</h3>
+              </div>
+            </div>
+            <span class="cs-pill">Click to expand</span>
+          </summary>
+
+          <div class="collapsible-body">
+            <div class="chart-card-head" style="margin-bottom: 14px;">
+              <div>
+                <p class="chart-eyebrow" id="fmRedEyebrow">All 17 Base-Failing Simulation Tasks &middot; 49 Repaired Failure Modes</p>
+                <h3 class="chart-title" id="fmRedTitle">Failure rate before vs. after repair <span style="font-size:12.5px;font-weight:500;color:var(--muted);margin-left:6px;">(click any task to expand FMs)</span></h3>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div class="seg" id="fmRedTabs" role="tablist">
+                  <button class="seg-btn active" data-fmview="all">All (17)</button>
+                  <button class="seg-btn" data-fmview="libero">LIBERO-10 (10)</button>
+                  <button class="seg-btn" data-fmview="metaworld">MetaWorld-10 (4)</button>
+                  <button class="seg-btn" data-fmview="robocasa">RoboCasa (3)</button>
+                  <button class="seg-btn" data-fmview="audit">Mode-Level Audit (10 FMs)</button>
+                </div>
+                <button class="copy-btn" id="fmExpandAllBtn" style="padding:6px 10px;font-size:11.5px;">Expand all</button>
+              </div>
+            </div>
+
+            <div class="table-wrap" style="border: none; box-shadow: none;">
+              <table class="results-table" id="fmRedTable">
+                <thead id="fmRedThead"></thead>
+                <tbody id="fmRedTbody"></tbody>
+              </table>
+            </div>
+            <p class="fm-red-footnote" id="fmRedNote" style="font-size: 12.5px; color: var(--muted); margin: 12px 0 0;"></p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABLATION ==================== -->
+  <section class="section section-tint" id="curation">
+    <div class="wrap">
+      <p class="eyebrow">Ablation</p>
+      <h2 class="section-title">Successful execution alone does not ensure <span class="hl">effective VLA learning</span>.</h2>
+      <p class="lede">
+        Raw code-policy trajectories complete the task yet yield 0.0% standalone VLA success when used directly for post-training. Across 120 trajectories on LIBERO-Long task 0 and LIBERO-Object task 0 (evaluated at training step 4,000), each adaptation stage progressively aligns programmatic rollouts with the base policy's action distribution—raising standalone VLA success to 95.0%.
+      </p>
+
+      <div class="chart-card ablation-unified-card" id="curationAblation">
+        <div class="chart-card-head">
+          <div>
+            <p class="chart-eyebrow">Cumulative Ablation &middot; Step 4,000</p>
+            <h3 class="chart-title">Cumulative trajectory-adaptation ablation (0.0% &rarr; 81.0% &rarr; 89.0% &rarr; 95.0%)</h3>
+          </div>
+          <span class="mono-tag">Click any stage for protocol details</span>
+        </div>
+
+        <div class="ablation-unified-grid">
+          <div class="ablation-steps" id="ablationSteps">
+            <div class="ablation-step-card" data-step="0">
+              <div class="ablation-step-top">
+                <span class="ablation-step-name">Raw data</span>
+                <span class="ablation-step-sr">0.0% SR</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill base" style="width: 1.5%;"></div></div>
+              <div class="ablation-step-meta">
+                <span>120 trajectories</span>
+                <span>33,787 frames</span>
+              </div>
+            </div>
+
+            <div class="ablation-step-card" data-step="1">
+              <div class="ablation-step-top">
+                <span class="ablation-step-name">+ Noise injection</span>
+                <span class="ablation-step-sr">81.0% SR</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill base" style="width: 81%;"></div></div>
+              <div class="ablation-step-meta">
+                <span>120 trajectories</span>
+                <span>32,443 frames</span>
+              </div>
+            </div>
+
+            <div class="ablation-step-card" data-step="2">
+              <div class="ablation-step-top">
+                <span class="ablation-step-name">+ Idle-frame removal</span>
+                <span class="ablation-step-sr">89.0% SR</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill rft" style="width: 89%;"></div></div>
+              <div class="ablation-step-meta">
+                <span>120 trajectories</span>
+                <span>31,243 frames</span>
+              </div>
+            </div>
+
+            <div class="ablation-step-card active" data-step="3">
+              <div class="ablation-step-top">
+                <span class="ablation-step-name">+ Flow matching loss filter</span>
+                <span class="ablation-step-sr">95.0% SR</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill ours" style="width: 95%;"></div></div>
+              <div class="ablation-step-meta">
+                <span>110 trajectories retained</span>
+                <span>28,547 frames</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ablation-detail-box" id="ablationDetailBox" style="margin-top: 0; align-self: center; line-height: 1.75; padding: 22px 24px;">
+            <strong>+ Flow matching loss filter (95.0% SR &middot; 110 traj &middot; 28,547 frames):</strong> Evaluates each processed trajectory under the frozen base VLA across <code>K = 4</code> temporally binned chunks (horizon <code>H = 50</code>, <code>M_MC = 32</code> Monte Carlo draws, <code>z ~ Beta(1.5, 1)</code>) and excludes anomalous high-loss trajectories—retaining 110 of 120 trajectories while pushing VLA success to <strong>95.0%</strong>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Trajectory Distribution Analysis -->
+      <div class="fig3-web-card" id="fig3WebCard">
+        <div class="chart-card-head">
+          <div>
+            <p class="chart-eyebrow">Trajectory Distribution Analysis</p>
+            <h3 class="chart-title">Distribution alignment across action magnitudes, idle frames, and flow matching loss</h3>
+          </div>
+          <div class="fig3-legend-pills" id="fig3GroupFilter">
+            <button class="fig3-group-pill active" data-group="all">All groups</button>
+            <button class="fig3-group-pill" data-group="Initial"><span class="dot-inline" style="background: #8F7AB0; margin: 0;"></span>Initial</button>
+            <button class="fig3-group-pill" data-group="Processed"><span class="dot-inline" style="background: #5D7FB8; margin: 0;"></span>Processed</button>
+            <button class="fig3-group-pill" data-group="VLA"><span class="dot-inline" style="background: #7AA38D; margin: 0;"></span>VLA</button>
+          </div>
+        </div>
+
+        <!-- Panels (a)-(c): Cropped End-Effector Trajectory Overlays -->
+        <div class="fig3-paths-row">
+          <div class="fig3-path-card" data-group="Initial">
+            <div class="fig3-path-head"><span>(a) Initial</span><span>Raw code policies</span></div>
+            <img src="assets/images/fig3_path_initial.png" alt="Initial code-policy end-effector paths" class="zoomable" />
+          </div>
+          <div class="fig3-path-card" data-group="Processed">
+            <div class="fig3-path-head"><span>(b) Processed</span><span>Noise + idle pruned</span></div>
+            <img src="assets/images/fig3_path_processed.png" alt="Processed episode end-effector paths" class="zoomable" />
+          </div>
+          <div class="fig3-path-card" data-group="VLA">
+            <div class="fig3-path-head"><span>(c) VLA</span><span>Successful VLA rollouts</span></div>
+            <img src="assets/images/fig3_path_vla.png" alt="Successful VLA rollout end-effector paths" class="zoomable" />
+          </div>
+        </div>
+
+        <!-- Panels (d)-(g): Pure Native Interactive SVG Charts -->
+        <div class="fig3-charts-grid">
+          <div class="fig3-subchart">
+            <div class="fig3-subchart-head">
+              <h4 class="fig3-subchart-title">(d) Translation</h4>
+              <span class="fig3-subchart-unit">OSC units · boxplot + mean</span>
+            </div>
+            <div class="svg-chart-box" id="fig3ChartD"></div>
+          </div>
+
+          <div class="fig3-subchart">
+            <div class="fig3-subchart-head">
+              <h4 class="fig3-subchart-title">(e) Rotation</h4>
+              <span class="fig3-subchart-unit">OSC units · boxplot + mean</span>
+            </div>
+            <div class="svg-chart-box" id="fig3ChartE"></div>
+          </div>
+
+          <div class="fig3-subchart">
+            <div class="fig3-subchart-head">
+              <h4 class="fig3-subchart-title">(f) Near-zero (%)</h4>
+              <span class="fig3-subchart-unit">Idle transition fraction &darr;</span>
+            </div>
+            <div class="svg-chart-box" id="fig3ChartF"></div>
+          </div>
+
+          <div class="fig3-subchart">
+            <div class="fig3-subchart-head">
+              <h4 class="fig3-subchart-title">(g) Flow matching loss</h4>
+              <span class="fig3-subchart-unit">Frozen base &pi;<sub>0</sub> score &darr;</span>
+            </div>
+            <div class="svg-chart-box" id="fig3ChartG"></div>
+          </div>
+        </div>
+
+        <p style="font-size: 12.8px; color: var(--muted); margin: 14px 0 0;">
+          <strong>(a&ndash;c)</strong> End-effector paths from initial code policies, processed episodes, and successful VLA rollouts. <strong>(d&ndash;e)</strong> Translation and rotation action magnitudes in OSC units (boxes show IQR, bold lines medians, whiskers min&ndash;max span, labels show episode-weighted means). <strong>(f)</strong> Near-zero transition fractions (12.9% &rarr; 0.9% vs. 0.8% VLA). <strong>(g)</strong> Frozen base &pi;<sub>0</sub> flow matching loss (0.689 &rarr; 0.580 vs. 0.134 VLA; diamonds mark group means with 95% CI). Hover any bar or box for exact statistics.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== REAL-WORLD EXPERIMENTS ==================== -->
   <section class="section" id="real-world">
     <div class="wrap">
@@ -1110,257 +1361,6 @@
     </div>
   </section>
 
-  <!-- ==================== TRAJECTORY ADAPTATION ==================== -->
-  <section class="section section-tint" id="curation">
-    <div class="wrap">
-      <p class="eyebrow">Trajectory Adaptation &middot; Ablation</p>
-      <h2 class="section-title">Successful execution alone does not ensure <span class="hl">effective VLA learning</span>.</h2>
-      <p class="lede">
-        Raw code-policy trajectories complete the task yet yield 0.0% standalone VLA success when used directly for post-training. Across 120 trajectories on LIBERO-Long task 0 and LIBERO-Object task 0 (evaluated at training step 4,000), each adaptation stage progressively aligns programmatic rollouts with the base policy's action distribution—raising standalone VLA success to 95.0%.
-      </p>
-
-      <div class="chart-card ablation-unified-card" id="curationAblation">
-        <div class="chart-card-head">
-          <div>
-            <p class="chart-eyebrow">Cumulative Ablation &middot; Step 4,000</p>
-            <h3 class="chart-title">Cumulative trajectory-adaptation ablation (0.0% &rarr; 81.0% &rarr; 89.0% &rarr; 95.0%)</h3>
-          </div>
-          <span class="mono-tag">Click any stage for protocol details</span>
-        </div>
-
-        <div class="ablation-unified-grid">
-          <div class="ablation-steps" id="ablationSteps">
-            <div class="ablation-step-card" data-step="0">
-              <div class="ablation-step-top">
-                <span class="ablation-step-name">Raw data</span>
-                <span class="ablation-step-sr">0.0% SR</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill base" style="width: 1.5%;"></div></div>
-              <div class="ablation-step-meta">
-                <span>120 trajectories</span>
-                <span>33,787 frames</span>
-              </div>
-            </div>
-
-            <div class="ablation-step-card" data-step="1">
-              <div class="ablation-step-top">
-                <span class="ablation-step-name">+ Noise injection</span>
-                <span class="ablation-step-sr">81.0% SR</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill base" style="width: 81%;"></div></div>
-              <div class="ablation-step-meta">
-                <span>120 trajectories</span>
-                <span>32,443 frames</span>
-              </div>
-            </div>
-
-            <div class="ablation-step-card" data-step="2">
-              <div class="ablation-step-top">
-                <span class="ablation-step-name">+ Idle-frame removal</span>
-                <span class="ablation-step-sr">89.0% SR</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill rft" style="width: 89%;"></div></div>
-              <div class="ablation-step-meta">
-                <span>120 trajectories</span>
-                <span>31,243 frames</span>
-              </div>
-            </div>
-
-            <div class="ablation-step-card active" data-step="3">
-              <div class="ablation-step-top">
-                <span class="ablation-step-name">+ Flow matching loss filter</span>
-                <span class="ablation-step-sr">95.0% SR</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill ours" style="width: 95%;"></div></div>
-              <div class="ablation-step-meta">
-                <span>110 trajectories retained</span>
-                <span>28,547 frames</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="ablation-detail-box" id="ablationDetailBox" style="margin-top: 0; align-self: center; line-height: 1.75; padding: 22px 24px;">
-            <strong>+ Flow matching loss filter (95.0% SR &middot; 110 traj &middot; 28,547 frames):</strong> Evaluates each processed trajectory under the frozen base VLA across <code>K = 4</code> temporally binned chunks (horizon <code>H = 50</code>, <code>M_MC = 32</code> Monte Carlo draws, <code>z ~ Beta(1.5, 1)</code>) and excludes anomalous high-loss trajectories—retaining 110 of 120 trajectories while pushing VLA success to <strong>95.0%</strong>.
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Trajectory Distribution Analysis -->
-      <div class="fig3-web-card" id="fig3WebCard">
-        <div class="chart-card-head">
-          <div>
-            <p class="chart-eyebrow">Trajectory Distribution Analysis</p>
-            <h3 class="chart-title">Distribution alignment across action magnitudes, idle frames, and flow matching loss</h3>
-          </div>
-          <div class="fig3-legend-pills" id="fig3GroupFilter">
-            <button class="fig3-group-pill active" data-group="all">All groups</button>
-            <button class="fig3-group-pill" data-group="Initial"><span class="dot-inline" style="background: #8F7AB0; margin: 0;"></span>Initial</button>
-            <button class="fig3-group-pill" data-group="Processed"><span class="dot-inline" style="background: #5D7FB8; margin: 0;"></span>Processed</button>
-            <button class="fig3-group-pill" data-group="VLA"><span class="dot-inline" style="background: #7AA38D; margin: 0;"></span>VLA</button>
-          </div>
-        </div>
-
-        <!-- Panels (a)-(c): Cropped End-Effector Trajectory Overlays -->
-        <div class="fig3-paths-row">
-          <div class="fig3-path-card" data-group="Initial">
-            <div class="fig3-path-head"><span>(a) Initial</span><span>Raw code policies</span></div>
-            <img src="assets/images/fig3_path_initial.png" alt="Initial code-policy end-effector paths" class="zoomable" />
-          </div>
-          <div class="fig3-path-card" data-group="Processed">
-            <div class="fig3-path-head"><span>(b) Processed</span><span>Noise + idle pruned</span></div>
-            <img src="assets/images/fig3_path_processed.png" alt="Processed episode end-effector paths" class="zoomable" />
-          </div>
-          <div class="fig3-path-card" data-group="VLA">
-            <div class="fig3-path-head"><span>(c) VLA</span><span>Successful VLA rollouts</span></div>
-            <img src="assets/images/fig3_path_vla.png" alt="Successful VLA rollout end-effector paths" class="zoomable" />
-          </div>
-        </div>
-
-        <!-- Panels (d)-(g): Pure Native Interactive SVG Charts -->
-        <div class="fig3-charts-grid">
-          <div class="fig3-subchart">
-            <div class="fig3-subchart-head">
-              <h4 class="fig3-subchart-title">(d) Translation</h4>
-              <span class="fig3-subchart-unit">OSC units · boxplot + mean</span>
-            </div>
-            <div class="svg-chart-box" id="fig3ChartD"></div>
-          </div>
-
-          <div class="fig3-subchart">
-            <div class="fig3-subchart-head">
-              <h4 class="fig3-subchart-title">(e) Rotation</h4>
-              <span class="fig3-subchart-unit">OSC units · boxplot + mean</span>
-            </div>
-            <div class="svg-chart-box" id="fig3ChartE"></div>
-          </div>
-
-          <div class="fig3-subchart">
-            <div class="fig3-subchart-head">
-              <h4 class="fig3-subchart-title">(f) Near-zero (%)</h4>
-              <span class="fig3-subchart-unit">Idle transition fraction &darr;</span>
-            </div>
-            <div class="svg-chart-box" id="fig3ChartF"></div>
-          </div>
-
-          <div class="fig3-subchart">
-            <div class="fig3-subchart-head">
-              <h4 class="fig3-subchart-title">(g) Flow matching loss</h4>
-              <span class="fig3-subchart-unit">Frozen base &pi;<sub>0</sub> score &darr;</span>
-            </div>
-            <div class="svg-chart-box" id="fig3ChartG"></div>
-          </div>
-        </div>
-
-        <p style="font-size: 12.8px; color: var(--muted); margin: 14px 0 0;">
-          <strong>(a&ndash;c)</strong> End-effector paths from initial code policies, processed episodes, and successful VLA rollouts. <strong>(d&ndash;e)</strong> Translation and rotation action magnitudes in OSC units (boxes show IQR, bold lines medians, whiskers min&ndash;max span, labels show episode-weighted means). <strong>(f)</strong> Near-zero transition fractions (12.9% &rarr; 0.9% vs. 0.8% VLA). <strong>(g)</strong> Frozen base &pi;<sub>0</sub> flow matching loss (0.689 &rarr; 0.580 vs. 0.134 VLA; diamonds mark group means with 95% CI). Hover any bar or box for exact statistics.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== SIMULATION EXPERIMENTS ==================== -->
-  <section class="section" id="results">
-    <div class="wrap">
-      <p class="eyebrow">Simulation Experiments</p>
-      <h2 class="section-title">Stronger standalone VLA performance <span class="hl">beyond RFT and from 0% base</span>.</h2>
-      <p class="lede">
-        Across 50 unseen evaluation initializations per task on LIBERO-10, MetaWorld-10, and three RoboCasa tasks, augmenting successful rollouts with failure-driven corrective supervision consistently surpasses both the base &pi;<sub>0</sub> checkpoint and Rejected Fine Tune (RFT)—and unlocks RoboCasa tasks where RFT cannot start from 0.0% base success.
-      </p>
-
-      <!-- Benchmark Results Chart -->
-      <div class="chart-card" id="resultsBenchmarks" style="margin-bottom: 18px;">
-        <div class="chart-card-head">
-          <div>
-            <p class="chart-eyebrow">Downstream VLA Performance</p>
-            <h3 class="chart-title">Standalone VLA success rates: Base &pi;<sub>0</sub> vs. RFT vs. Agentic-Teacher</h3>
-          </div>
-          <div class="chart-legend-row" style="margin: 0;">
-            <span class="legend-item"><span class="dot-inline" style="background: var(--base-fill); width: 10px; height: 10px; border-radius: 3px;"></span><span>Base checkpoint (&pi;<sub>0</sub>)</span></span>
-            <span class="legend-item"><span class="dot-inline" style="background: var(--rft-fill); width: 10px; height: 10px; border-radius: 3px;"></span><span>RFT</span></span>
-            <span class="legend-item"><span class="dot-inline" style="background: var(--at-fill); width: 10px; height: 10px; border-radius: 3px;"></span><span><strong>Agentic-Teacher</strong></span></span>
-          </div>
-        </div>
-        <div class="svg-chart-box" id="benchmarkChartBox"></div>
-        <p style="font-size: 13px; color: var(--muted); margin: 12px 0 0;">
-          RFT cannot run on RoboCasa because the base checkpoint yields 0.0% successful trajectories; Agentic-Teacher repairs failed rollouts directly and reaches <strong>30.0%</strong>.
-        </p>
-      </div>
-
-      <!-- Collapsible Per-Task Breakdown (Default Collapsed) -->
-      <div id="resultsPerTask" style="margin-bottom: 16px;">
-        <details class="collapsible-card" id="perTaskDetails">
-          <summary class="collapsible-summary">
-            <div class="cs-left">
-              <span class="cs-chev" aria-hidden="true">&#9656;</span>
-              <div>
-                <p class="chart-eyebrow" style="margin-bottom: 2px;">Per-Task Breakdown &middot; 23 Tasks &middot; 50 Rollouts / Task</p>
-                <h3 class="chart-title" style="margin: 0;">Per-task success rates across LIBERO-10, MetaWorld-10, and RoboCasa</h3>
-              </div>
-            </div>
-            <span class="cs-pill">Click to expand</span>
-          </summary>
-
-          <div class="collapsible-body">
-            <div class="chart-card-head" style="margin-bottom: 12px;">
-              <div class="seg" id="perTaskTabs">
-                <button class="seg-btn active" data-bench="libero">LIBERO-10 (10 tasks)</button>
-                <button class="seg-btn" data-bench="metaworld">MetaWorld-10 (10 tasks)</button>
-                <button class="seg-btn" data-bench="robocasa">RoboCasa (3 tasks)</button>
-              </div>
-            </div>
-            <div class="svg-chart-box" id="perTaskChartBox"></div>
-            <p style="font-size: 13px; color: var(--muted); margin: 10px 0 0;" id="perTaskNote">
-              Improves 8 of 10 LIBERO-10 tasks—led by <code>two-moka-stove</code> (<strong>24% &rarr; 78%</strong>, +54)—raising the average from 79.4% to <strong>87.8%</strong> (with decreases on <code>book-caddy</code> and <code>mug-microwave</code>).
-            </p>
-          </div>
-        </details>
-      </div>
-
-      <!-- Collapsible Failure-Mode Analysis (Default Collapsed, No Summary Cards) -->
-      <div id="resultsFmReduction">
-        <details class="collapsible-card" id="fmReductionDetails">
-          <summary class="collapsible-summary">
-            <div class="cs-left">
-              <span class="cs-chev" aria-hidden="true">&#9656;</span>
-              <div>
-                <p class="chart-eyebrow" style="margin-bottom: 2px;">Failure-Mode Analysis &middot; 17 Failing Tasks &middot; 49 Repaired FMs</p>
-                <h3 class="chart-title" style="margin: 0;">Targeted reduction of stage-specific failure modes</h3>
-              </div>
-            </div>
-            <span class="cs-pill">Click to expand</span>
-          </summary>
-
-          <div class="collapsible-body">
-            <div class="chart-card-head" style="margin-bottom: 14px;">
-              <div>
-                <p class="chart-eyebrow" id="fmRedEyebrow">All 17 Base-Failing Simulation Tasks &middot; 49 Repaired Failure Modes</p>
-                <h3 class="chart-title" id="fmRedTitle">Failure rate before vs. after repair <span style="font-size:12.5px;font-weight:500;color:var(--muted);margin-left:6px;">(click any task to expand FMs)</span></h3>
-              </div>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <div class="seg" id="fmRedTabs" role="tablist">
-                  <button class="seg-btn active" data-fmview="all">All (17)</button>
-                  <button class="seg-btn" data-fmview="libero">LIBERO-10 (10)</button>
-                  <button class="seg-btn" data-fmview="metaworld">MetaWorld-10 (4)</button>
-                  <button class="seg-btn" data-fmview="robocasa">RoboCasa (3)</button>
-                  <button class="seg-btn" data-fmview="audit">Mode-Level Audit (10 FMs)</button>
-                </div>
-                <button class="copy-btn" id="fmExpandAllBtn" style="padding:6px 10px;font-size:11.5px;">Expand all</button>
-              </div>
-            </div>
-
-            <div class="table-wrap" style="border: none; box-shadow: none;">
-              <table class="results-table" id="fmRedTable">
-                <thead id="fmRedThead"></thead>
-                <tbody id="fmRedTbody"></tbody>
-              </table>
-            </div>
-            <p class="fm-red-footnote" id="fmRedNote" style="font-size: 12.5px; color: var(--muted); margin: 12px 0 0;"></p>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-
   <!-- ==================== EFFICIENCY & REFERENCE ANALYSIS ==================== -->
   <section class="section section-tint" id="analysis">
     <div class="wrap">
@@ -1493,10 +1493,10 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=27"></script>
-  <script src="assets/js/demo_data.js?v=27"></script>
-  <script src="assets/js/fm_catalog.js?v=27"></script>
-  <script src="assets/js/curation_dist.js?v=27"></script>
-  <script src="assets/js/main.js?v=27"></script>
+  <script src="assets/js/curves_data.js?v=28"></script>
+  <script src="assets/js/demo_data.js?v=28"></script>
+  <script src="assets/js/fm_catalog.js?v=28"></script>
+  <script src="assets/js/curation_dist.js?v=28"></script>
+  <script src="assets/js/main.js?v=28"></script>
 </body>
 </html>
