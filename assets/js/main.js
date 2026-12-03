@@ -627,7 +627,7 @@
       if (!fm) return;
 
       const deltaPp = task.oursSr - task.baseSr;
-      const deltaStr = deltaPp >= 0 ? `+${deltaPp} pp` : `${deltaPp} pp`;
+      const deltaStr = deltaPp >= 0 ? `+${deltaPp}` : `${deltaPp}`;
       domainTag.textContent = `${bench.name} · ${task.slug}: ${task.baseSr}% → ${task.oursSr}% (${deltaStr})`;
 
       const epTag = `ep${String(fm.repEpisode).padStart(2, '0')}`;
@@ -688,7 +688,7 @@
     // Real-World 3-task paired repair showcase inside At a Glance
     const RW_GLANCE_TASKS = {
       corn: {
-        domainTag: 'Real World · Corn roasting: 30% → 100% (+70 pp)',
+        domainTag: 'Real World · Corn roasting: 30% → 100% (+70)',
         failTitle: 'Before Repair · Base &pi;<sub>0</sub> (Corn grasp miss)',
         failBadge: 'FAIL · 30% Base SR',
         failCam: 'RealSense D435i · Base π₀',
@@ -703,7 +703,7 @@
         meta: '<span><strong>Real World · Corn roasting (Franka + Robotiq + 2&times; D435i):</strong> Base &pi;<sub>0</sub> closes above grasp height on the corn cob; synthesized code policy realigns, secures the corn, places it in the air fryer, and closes the drawer—lifting standalone post-trained &pi;<sub>0</sub> from 30% to <strong>100%</strong>.</span><a href="#real-world" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">Real-world section &darr;</a>'
       },
       tidying: {
-        domainTag: 'Real World · Tabletop tidying: 50% → 100% (+50 pp)',
+        domainTag: 'Real World · Tabletop tidying: 50% → 100% (+50)',
         failTitle: 'Before Repair · Base &pi;<sub>0</sub> (Off-center pepper grasp)',
         failBadge: 'FAIL · 50% Base SR',
         failCam: 'RealSense D435i · Base π₀',
@@ -718,7 +718,7 @@
         meta: '<span><strong>Real World · Tabletop tidying (Franka + Robotiq):</strong> Base &pi;<sub>0</sub> misses the red pepper during tabletop clearing; code-policy repair relocalizes the target, grasps cleanly, and places it into the bin—lifting standalone post-trained &pi;<sub>0</sub> from 50% to <strong>100%</strong>.</span><a href="#real-world" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">Real-world section &darr;</a>'
       },
       pouring: {
-        domainTag: 'Real World · Water pouring: 10% → 90% (+80 pp)',
+        domainTag: 'Real World · Water pouring: 10% → 90% (+80)',
         failTitle: 'Before Repair · Base &pi;<sub>0</sub> (Spout off-center by 54.8 mm)',
         failBadge: 'FAIL · 10% Base SR',
         failCam: 'RealSense D435i · Base π₀',
@@ -1872,7 +1872,7 @@
         name: 'Corn roasting',
         baseSr: '30%',
         oursSr: '100%',
-        delta: '+70 pp',
+        delta: '+70',
         wideVideo: 'assets/videos/rw_corn_ours_wide.mp4',
         wristVideo: 'assets/videos/rw_corn_ours_wrist.mp4',
         baseVideo: 'assets/videos/rw_corn_base.mp4',
@@ -1890,7 +1890,7 @@
         name: 'Tabletop tidying',
         baseSr: '50%',
         oursSr: '100%',
-        delta: '+50 pp',
+        delta: '+50',
         wideVideo: 'assets/videos/rw_tidying_ours_wide.mp4',
         wristVideo: 'assets/videos/rw_tidying_ours_wrist.mp4',
         baseVideo: 'assets/videos/rw_tidying_base.mp4',
@@ -1908,7 +1908,7 @@
         name: 'Water pouring',
         baseSr: '10%',
         oursSr: '90%',
-        delta: '+80 pp',
+        delta: '+80',
         wideVideo: 'assets/videos/rw_pouring_ours_wide.mp4',
         wristVideo: 'assets/videos/rw_pouring_ours_wrist.mp4',
         baseVideo: 'assets/videos/rw_pouring_base.mp4',
@@ -2392,7 +2392,7 @@
   function initPerTaskChart() {
     const DATA = {
       libero: {
-        note: 'Largest LIBERO-10 gain: <code>two-moka-stove</code> improves from <strong>24% to 78% (+54 pp)</strong>. All task outcomes—including decreases on <code>book-caddy</code> (96% &rarr; 88%) and <code>mug-microwave</code> (78% &rarr; 56%)—are retained in the equal-weighted average (79.4% &rarr; 87.8%).',
+        note: 'Largest LIBERO-10 gain: <code>two-moka-stove</code> improves from <strong>24% to 78% (+54)</strong>. All task outcomes—including decreases on <code>book-caddy</code> (96% &rarr; 88%) and <code>mug-microwave</code> (78% &rarr; 56%)—are retained in the equal-weighted average (79.4% &rarr; 87.8%).',
         rows: [
           ['soup-tomato', 88, 94],
           ['cheese-butter', 86, 98],
@@ -2408,7 +2408,7 @@
         avg: [79.4, 87.8]
       },
       metaworld: {
-        note: 'MetaWorld-10 improves on all four base-failing tasks—led by <code>reach-v3</code> (<strong>40% &rarr; 84%</strong>, +44 pp) and <code>push-v3</code> (<strong>58% &rarr; 84%</strong>, +26 pp)—while six tasks already start at <strong>100%</strong> Base &pi;<sub>0</sub> SR (five remain 100% after post-training; <code>drawer-open-v3</code> is 100% &rarr; 98%), raising the equal-weighted average from 80.4% to <strong>90.6%</strong>.',
+        note: 'MetaWorld-10 improves on all four base-failing tasks—led by <code>reach-v3</code> (<strong>40% &rarr; 84%</strong>, +44) and <code>push-v3</code> (<strong>58% &rarr; 84%</strong>, +26)—while six tasks already start at <strong>100%</strong> Base &pi;<sub>0</sub> SR (five remain 100% after post-training; <code>drawer-open-v3</code> is 100% &rarr; 98%), raising the equal-weighted average from 80.4% to <strong>90.6%</strong>.',
         rows: [
           ['reach-v3', 40, 84],
           ['push-v3', 58, 84],
@@ -2464,7 +2464,7 @@
         const y = padT + idx * rowH;
         const delta = ours - base;
         const pairStr = isAvg ? `${base.toFixed(1)}→${ours.toFixed(1)}` : `${base}→${ours}`;
-        const deltaStr = (delta > 0 ? '+' : '') + (isAvg ? delta.toFixed(1) : delta) + ' pp';
+        const deltaStr = (delta > 0 ? '+' : '') + (isAvg ? delta.toFixed(1) : delta);
         const deltaColor = delta > 0 ? '#368757' : delta < 0 ? '#B84A44' : '#7c778c';
 
         if (isAvg) {
@@ -2612,7 +2612,7 @@
           const wAfter = Math.min(100, m.afterPct * 2.5);
           const badge = m.afterPct === 0
             ? '<span class="badge success">ELIMINATED</span>'
-            : `<span class="badge success">&minus;${Math.abs(d).toFixed(1)} pp</span>`;
+            : `<span class="badge success">&minus;${Math.abs(d).toFixed(1)}</span>`;
           statusCell = `
             <td>
               <span class="fm-bar">
@@ -2623,7 +2623,7 @@
         } else {
           afterCell = `<td class="num" style="color:var(--muted);">Task: ${row.afterFail.toFixed(1)}%</td>`;
           const taskDelta = row.delta < 0
-            ? `<span class="badge success">Repaired &checkmark; (task &minus;${Math.abs(row.delta).toFixed(1)} pp)</span>`
+            ? `<span class="badge success">Repaired &checkmark; (task &minus;${Math.abs(row.delta).toFixed(1)})</span>`
             : `<span class="mono-tag">Code-policy repaired &checkmark;</span>`;
           statusCell = `<td>${taskDelta}</td>`;
         }
@@ -2686,7 +2686,7 @@
           const delta = +(r.after - r.before).toFixed(1);
           const badge = r.after === 0
             ? '<span class="badge success">ELIMINATED</span>'
-            : `<span class="badge success">&minus;${Math.abs(delta).toFixed(1)} pp</span>`;
+            : `<span class="badge success">&minus;${Math.abs(delta).toFixed(1)}</span>`;
           return `
             <tr>
               ${r.task ? `<td class="task-group" rowspan="${r.groupLen}">${esc(r.task)}</td>` : ''}
@@ -2733,9 +2733,9 @@
         if (r.afterFail === 0) {
           badgeHtml = '<span class="badge success">ELIMINATED</span>';
         } else if (r.delta < 0) {
-          badgeHtml = `<span class="badge success">&minus;${Math.abs(r.delta).toFixed(1)} pp</span>`;
+          badgeHtml = `<span class="badge success">&minus;${Math.abs(r.delta).toFixed(1)}</span>`;
         } else {
-          badgeHtml = `<span class="badge fail">+${r.delta.toFixed(1)} pp</span>`;
+          badgeHtml = `<span class="badge fail">+${r.delta.toFixed(1)}</span>`;
         }
         return `
           <tr class="fm-task-row ${isOpen ? 'expanded' : ''}" data-slug="${esc(r.slug)}">
@@ -2767,7 +2767,7 @@
           <td>${rows.length} failing tasks &middot; ${totalFms} repaired failure modes</td>
           <td class="num">${avgBefore.toFixed(1)}</td>
           <td class="num">${avgAfter.toFixed(1)}</td>
-          <td><span class="badge success">&minus;${Math.abs(avgDelta).toFixed(1)} pp avg</span></td>
+          <td><span class="badge success">&minus;${Math.abs(avgDelta).toFixed(1)} avg</span></td>
         </tr>`;
 
       tbody.innerHTML = bodyHtml + avgRowHtml;
@@ -2792,13 +2792,13 @@
       updateExpandBtn(rows);
 
       if (view === 'metaworld') {
-        note.innerHTML = 'Shown: all 4 base-failing MetaWorld-10 tasks (49.0% &rarr; 23.0% failure rate, <strong>&minus;26.0 pp</strong>). The remaining 6 MetaWorld-10 tasks start at 0.0% base failure (5 remain 0.0%, <code>drawer-open-v3</code> is 2.0%), giving an overall MetaWorld-10 failure drop of <strong>19.6% &rarr; 9.4% (&minus;10.2 pp)</strong>.';
+        note.innerHTML = 'Shown: all 4 base-failing MetaWorld-10 tasks (49.0% &rarr; 23.0% failure rate, <strong>&minus;26.0</strong>). The remaining 6 MetaWorld-10 tasks start at 0.0% base failure (5 remain 0.0%, <code>drawer-open-v3</code> is 2.0%), giving an overall MetaWorld-10 failure drop of <strong>19.6% &rarr; 9.4% (&minus;10.2)</strong>.';
       } else if (view === 'all') {
         note.innerHTML = 'Click any task row to inspect its diagnosed failure modes. Audited per-FM post-repair percentages are shown verbatim where individually re-classified (9/10 modes eliminated to 0.0%); all other tasks display exact per-FM baseline incidence and task-level post-repair failure rates.';
       } else if (view === 'libero') {
-        note.innerHTML = 'Across all 10 LIBERO-10 tasks (31 repaired failure modes), failure rate drops from <strong>20.6% to 12.2% (&minus;8.4 pp)</strong>, led by <code>two-moka-stove</code> (76.0% &rarr; 22.0%, <strong>&minus;54.0 pp</strong>).';
+        note.innerHTML = 'Across all 10 LIBERO-10 tasks (31 repaired failure modes), failure rate drops from <strong>20.6% to 12.2% (&minus;8.4)</strong>, led by <code>two-moka-stove</code> (76.0% &rarr; 22.0%, <strong>&minus;54.0</strong>).';
       } else {
-        note.innerHTML = 'All 3 RoboCasa tasks start at <strong>100.0%</strong> base failure (0% base &amp; RFT success); Agentic-Teacher cuts failure rate to <strong>70.0% (&minus;30.0 pp)</strong> directly from failed rollouts.';
+        note.innerHTML = 'All 3 RoboCasa tasks start at <strong>100.0%</strong> base failure (0% base &amp; RFT success); Agentic-Teacher cuts failure rate to <strong>70.0% (&minus;30.0)</strong> directly from failed rollouts.';
       }
     }
 
