@@ -54,6 +54,7 @@
       .filter(Boolean);
 
     let activeMethodMod = 1;
+    let activeAblationStep = 3;
 
     // Collect unique scroll targets for sub-links
     const subTargetIds = Array.from(new Set(sideSubLinks.map((a) => a.dataset.subTarget).filter(Boolean)));
@@ -118,13 +119,17 @@
         if (a.dataset.jumpMod) {
           const onDetail = currentSubId === 'methodDetailStage';
           a.classList.toggle('active', onDetail && Number(a.dataset.jumpMod) === activeMethodMod);
+        } else if (a.dataset.jumpStep) {
+          const onAbl = currentSubId === 'curationAblation';
+          a.classList.toggle('active', onAbl && Number(a.dataset.jumpStep) === activeAblationStep);
         } else {
           a.classList.toggle('active', a.dataset.subTarget === currentSubId);
         }
       });
     }
 
-    // Clicking M1/M2/M3 in the sidebar switches the Method module tab and scrolls cleanly
+    // Clicking Method sub-links switches the active Method module and scrolls cleanly
+    // Clicking Data Curation step links activates the matching curation step and scrolls cleanly
     sideSubLinks.forEach((a) => {
       if (a.dataset.jumpMod) {
         a.addEventListener('click', (e) => {
@@ -139,12 +144,32 @@
           }
           onScroll();
         });
+      } else if (a.dataset.jumpStep) {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          const stepNum = Number(a.dataset.jumpStep);
+          activeAblationStep = stepNum;
+          window.dispatchEvent(new CustomEvent('agentic:select-ablation-step', { detail: { step: stepNum } }));
+          const target = document.getElementById('curationAblation');
+          if (target) {
+            const top = getAbsTop(target) - 84;
+            window.scrollTo({ top, behavior: 'smooth' });
+          }
+          onScroll();
+        });
       }
     });
 
     window.addEventListener('agentic:method-module-changed', (e) => {
       if (e.detail && e.detail.module) {
         activeMethodMod = Number(e.detail.module);
+        onScroll();
+      }
+    });
+
+    window.addEventListener('agentic:ablation-step-changed', (e) => {
+      if (e.detail && e.detail.step !== undefined) {
+        activeAblationStep = Number(e.detail.step);
         onScroll();
       }
     });
@@ -1937,8 +1962,8 @@
       tabs.forEach((b) => b.classList.toggle('active', b.dataset.task === key));
 
       mainCaption.innerHTML = `${t.name} &middot; Autonomous Agentic-Teacher &pi;<sub>0</sub>`;
-      mainFile.textContent = t.wideVideo;
-      wristFile.textContent = t.wristVideo.split('/').pop();
+      mainFile.textContent = 'Wide camera';
+      wristFile.textContent = 'Preview frame';
       cardTask.textContent = t.name;
       cardDelta.textContent = t.delta;
       cardDetail.innerHTML = `&pi;<sub>0</sub> base <strong>${t.baseSr}</strong> &rarr; Agentic-Teacher <strong>${t.oursSr}</strong>`;
@@ -2073,12 +2098,20 @@
     const cards = Array.from(document.querySelectorAll('#ablationSteps .ablation-step-card'));
     const detailBox = document.getElementById('ablationDetailBox');
 
+    function selectStep(s) {
+      cards.forEach((x) => x.classList.toggle('active', Number(x.dataset.step) === s));
+      if (detailBox && DETAILS[s]) detailBox.innerHTML = DETAILS[s];
+      window.dispatchEvent(new CustomEvent('agentic:ablation-step-changed', { detail: { step: s } }));
+    }
+
     cards.forEach((c) => {
-      c.addEventListener('click', () => {
-        const s = Number(c.dataset.step);
-        cards.forEach((x) => x.classList.toggle('active', x === c));
-        if (detailBox) detailBox.innerHTML = DETAILS[s];
-      });
+      c.addEventListener('click', () => selectStep(Number(c.dataset.step)));
+    });
+
+    window.addEventListener('agentic:select-ablation-step', (e) => {
+      if (e.detail && e.detail.step !== undefined) {
+        selectStep(Number(e.detail.step));
+      }
     });
   }
 
@@ -2442,91 +2475,174 @@
     render('libero');
   }
 
-  /* ---------- 9. Simulation Rollout Video Switcher ---------- */
-  function initSimVideoGallery() {
-    const SIMS = {
-      libero: {
-        baseSr: 'SR: 24%',
-        oursSr: 'SR: 78%',
-        baseTag: 'LIBERO-10 · Base π₀',
-        oursTag: 'LIBERO-10 · Agentic-Teacher',
-        baseCap: 'two-moka-stove · Base π₀',
-        oursCap: 'two-moka-stove · Agentic-Teacher (ours)',
-        baseFile: 'assets/videos/sim_libero_base.mp4',
-        oursFile: 'assets/videos/sim_libero_ours.mp4',
-        basePoster: 'assets/images/ref_pick_and_place.png',
-        oursPoster: 'assets/images/ref_open_middle_drawer.png',
-        baseDesc: 'Base policy frequently suffers from handle misalignment (22.0%) and approach obstruction (12.0%).',
-        oursDesc: 'Targeted code-policy repairs eliminate all four tracked failure modes (0.0%) and raise task SR to 78%.'
-      },
-      metaworld: {
-        baseSr: 'SR: 40%',
-        oursSr: 'SR: 84%',
-        baseTag: 'MetaWorld-10 · Base π₀',
-        oursTag: 'MetaWorld-10 · Agentic-Teacher',
-        baseCap: 'reach-v3 · Base π₀',
-        oursCap: 'reach-v3 · Agentic-Teacher (ours)',
-        baseFile: 'assets/videos/sim_metaworld_base.mp4',
-        oursFile: 'assets/videos/sim_metaworld_ours.mp4',
-        basePoster: 'assets/images/ref_open_middle_drawer.png',
-        oursPoster: 'assets/images/ref_pick_and_place.png',
-        baseDesc: 'Base π₀ achieves 40% on reach-v3 (80.4% benchmark average across MetaWorld-10).',
-        oursDesc: 'Agentic-Teacher boosts reach-v3 to 84% (+44 pp) and raises MetaWorld-10 average to 90.6%.'
-      },
-      robocasa: {
-        baseSr: 'SR: 0%',
-        oursSr: 'SR: 48%',
-        baseTag: 'RoboCasa · Base π₀',
-        oursTag: 'RoboCasa · Agentic-Teacher',
-        baseCap: 'CloseToasterOvenDoor · Base π₀',
-        oursCap: 'CloseToasterOvenDoor · Agentic-Teacher (ours)',
-        baseFile: 'assets/videos/sim_robocasa_base.mp4',
-        oursFile: 'assets/videos/sim_robocasa_ours.mp4',
-        basePoster: 'assets/images/ref_pick_and_place.png',
-        oursPoster: 'assets/images/ref_open_middle_drawer.png',
-        baseDesc: 'Base π₀ fails all evaluation rollouts (0% SR); RFT cannot generate any successful training trajectories.',
-        oursDesc: 'Agentic-Teacher explores repairs directly from failed rollouts, lifting CloseToasterOvenDoor to 48% SR (30.0% across 3 RoboCasa tasks).'
-      }
-    };
+  /* ---------- 9. All-Simulation Failure-Mode Reduction Table ---------- */
+  function initFmReductionTable() {
+    const catalog = window.AGENTIC_FM_CATALOG;
+    const thead = document.getElementById('fmRedThead');
+    const tbody = document.getElementById('fmRedTbody');
+    const tabs = Array.from(document.querySelectorAll('#fmRedTabs .seg-btn'));
+    const eyebrow = document.getElementById('fmRedEyebrow');
+    const title = document.getElementById('fmRedTitle');
+    const note = document.getElementById('fmRedNote');
+    if (!thead || !tbody || !catalog) return;
 
-    const tabs = Array.from(document.querySelectorAll('#simVideoTabs .tab-pill'));
-    const els = {
-      baseSr: document.getElementById('simBaseSr'),
-      oursSr: document.getElementById('simOursSr'),
-      baseTag: document.getElementById('simBaseTag'),
-      oursTag: document.getElementById('simOursTag'),
-      baseCap: document.getElementById('simBaseCaption'),
-      oursCap: document.getElementById('simOursCaption'),
-      baseFile: document.getElementById('simBaseFile'),
-      oursFile: document.getElementById('simOursFile'),
-      basePoster: document.getElementById('simBasePoster'),
-      oursPoster: document.getElementById('simOursPoster'),
-      baseVid: document.getElementById('simBaseVideo'),
-      oursVid: document.getElementById('simOursVideo'),
-      baseDesc: document.getElementById('simBaseDesc'),
-      oursDesc: document.getElementById('simOursDesc')
-    };
+    const AUDIT_ROWS = [
+      { task: 'Put the cream cheese box and butter in the basket.', groupLen: 3, mode: 'Butter approach obstruction', before: 8.0, after: 2.0 },
+      { task: null, mode: 'Basket-rim collision', before: 4.0, after: 0.0 },
+      { task: null, mode: 'Cheese slippage', before: 2.0, after: 0.0 },
+      { task: 'Put both moka pots on the stove.', groupLen: 4, mode: 'First-pot setdown rotation', before: 8.0, after: 0.0 },
+      { task: null, mode: 'Handle misalignment', before: 22.0, after: 0.0 },
+      { task: null, mode: 'First-pot approach obstruction', before: 12.0, after: 0.0 },
+      { task: null, mode: 'Second-pot transport deviation', before: 12.0, after: 0.0 },
+      { task: 'Put the alphabet soup and cream cheese box in the basket.', groupLen: 3, mode: 'Incomplete soup-can release', before: 2.0, after: 0.0 },
+      { task: null, mode: 'Soup-can approach obstruction', before: 2.0, after: 0.0 },
+      { task: null, mode: 'Cheese approach obstruction', before: 2.0, after: 0.0 }
+    ];
 
-    function selectSim(key) {
-      const s = SIMS[key];
-      tabs.forEach((b) => b.classList.toggle('active', b.dataset.sim === key));
-      els.baseSr.textContent = s.baseSr;
-      els.oursSr.textContent = s.oursSr;
-      els.baseTag.textContent = s.baseTag;
-      els.oursTag.textContent = s.oursTag;
-      els.baseCap.textContent = s.baseCap;
-      els.oursCap.textContent = s.oursCap;
-      els.baseFile.textContent = s.baseFile;
-      els.oursFile.textContent = s.oursFile;
-      els.basePoster.src = s.basePoster;
-      els.oursPoster.src = s.oursPoster;
-      els.baseDesc.textContent = s.baseDesc;
-      els.oursDesc.textContent = s.oursDesc;
-      attachAutoVideo(els.baseVid, s.baseFile);
-      attachAutoVideo(els.oursVid, s.oursFile);
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    tabs.forEach((b) => b.addEventListener('click', () => selectSim(b.dataset.sim)));
+    function collectTasks(filterBench) {
+      const rows = [];
+      catalog.benchmarks.forEach((b) => {
+        if (filterBench !== 'all' && b.id !== filterBench) return;
+        b.tasks.forEach((t) => {
+          const beforeFail = +(100 - t.baseSr).toFixed(1);
+          const afterFail = +(100 - t.oursSr).toFixed(1);
+          const delta = +(afterFail - beforeFail).toFixed(1);
+          const fmNames = t.failureModes.map((fm) => fm.displayName || fm.label || fm.id);
+          rows.push({
+            benchId: b.id,
+            benchName: b.name,
+            slug: t.slug,
+            title: t.title,
+            fmCount: t.failureModes.length,
+            fmNames,
+            beforeFail,
+            afterFail,
+            delta
+          });
+        });
+      });
+      // Sort by largest failure reduction first
+      rows.sort((a, b) => a.delta - b.delta);
+      return rows;
+    }
+
+    function render(view) {
+      tabs.forEach((b) => b.classList.toggle('active', b.dataset.fmview === view));
+
+      if (view === 'audit') {
+        eyebrow.textContent = 'Fine-Grained Mode Audit · 3 LIBERO-10 Tasks · 50 Trials / Task';
+        title.textContent = 'Per-failure-mode incidence before vs. after repair';
+        thead.innerHTML = `
+          <tr>
+            <th>Task</th>
+            <th>Failure mode</th>
+            <th class="num">Before (%) &darr;</th>
+            <th class="num">After (%) &darr;</th>
+            <th>Reduction</th>
+          </tr>`;
+        tbody.innerHTML = AUDIT_ROWS.map((r) => {
+          const wPct = Math.max(6, Math.round((r.before / 22.0) * 100));
+          const delta = +(r.after - r.before).toFixed(1);
+          const badge = r.after === 0
+            ? '<span class="badge success">ELIMINATED</span>'
+            : `<span class="mono-tag">&minus;${Math.abs(delta).toFixed(1)} pp</span>`;
+          return `
+            <tr>
+              ${r.task ? `<td class="task-group" rowspan="${r.groupLen}">${esc(r.task)}</td>` : ''}
+              <td>${esc(r.mode)}</td>
+              <td class="num">${r.before.toFixed(1)}</td>
+              <td class="num b">${r.after.toFixed(1)}</td>
+              <td><span class="fm-bar"><span class="fm-track"><span class="fm-fill-before" style="width:${wPct}%;"></span></span>&rarr;${badge}</span></td>
+            </tr>`;
+        }).join('');
+        note.innerHTML = 'Nine of ten tracked failure modes drop to <strong>0.0%</strong> after Agentic-Teacher post-training, confirming targeted elimination of diagnosed failure mechanisms.';
+        return;
+      }
+
+      const rows = collectTasks(view);
+      const totalFms = rows.reduce((acc, r) => acc + r.fmCount, 0);
+      const avgBefore = rows.reduce((acc, r) => acc + r.beforeFail, 0) / Math.max(1, rows.length);
+      const avgAfter = rows.reduce((acc, r) => acc + r.afterFail, 0) / Math.max(1, rows.length);
+      const avgDelta = +(avgAfter - avgBefore).toFixed(1);
+
+      const labelMap = {
+        all: `All 17 Base-Failing Simulation Tasks · ${totalFms} Repaired Failure Modes`,
+        libero: `LIBERO-10 · 10 Tasks · ${totalFms} Repaired Failure Modes`,
+        metaworld: `MetaWorld-10 · 4 Base-Failing Tasks · ${totalFms} Repaired Failure Modes`,
+        robocasa: `RoboCasa · 3 Zero-Base Tasks · ${totalFms} Repaired Failure Modes`
+      };
+      eyebrow.textContent = labelMap[view] || labelMap.all;
+      title.textContent = 'Failure rate before vs. after repair (50 trials / task)';
+
+      thead.innerHTML = `
+        <tr>
+          <th>Benchmark</th>
+          <th>Task &amp; Diagnosed Failure Modes</th>
+          <th class="num">Before (%) &darr;</th>
+          <th class="num">After (%) &darr;</th>
+          <th>Failure Reduction</th>
+        </tr>`;
+
+      const bodyHtml = rows.map((r) => {
+        const previewModes = r.fmNames.slice(0, 2).join('; ') + (r.fmNames.length > 2 ? `; +${r.fmNames.length - 2} more` : '');
+        const afterCls = r.delta <= 0 ? 'b' : 'drop';
+        let badgeHtml = '';
+        if (r.afterFail === 0) {
+          badgeHtml = '<span class="badge success">ELIMINATED</span>';
+        } else if (r.delta < 0) {
+          badgeHtml = `<span class="badge success">&minus;${Math.abs(r.delta).toFixed(1)} pp</span>`;
+        } else {
+          badgeHtml = `<span class="badge fail">+${r.delta.toFixed(1)} pp</span>`;
+        }
+        return `
+          <tr>
+            <td><span class="fm-bench-pill ${r.benchId}">${esc(r.benchName)}</span></td>
+            <td>
+              <div style="font-weight: 600; color: var(--ink);">${esc(r.slug)}</div>
+              <div class="fm-mode-list"><span class="fm-mode-count">${r.fmCount} FM${r.fmCount > 1 ? 's' : ''}</span>${esc(previewModes)}</div>
+            </td>
+            <td class="num">${r.beforeFail.toFixed(1)}</td>
+            <td class="num ${afterCls}">${r.afterFail.toFixed(1)}</td>
+            <td>
+              <span class="fm-bar">
+                <span class="fm-track" title="Gray: before (${r.beforeFail.toFixed(1)}%), Violet: after (${r.afterFail.toFixed(1)}%)">
+                  <span class="fm-fill-before" style="width:${Math.min(100, r.beforeFail)}%;"></span>
+                  <span class="fm-fill-after" style="width:${Math.min(100, r.afterFail)}%;"></span>
+                </span>
+                ${badgeHtml}
+              </span>
+            </td>
+          </tr>`;
+      }).join('');
+
+      const avgRowHtml = `
+        <tr class="avg-row">
+          <td>Summary</td>
+          <td>${rows.length} failing tasks &middot; ${totalFms} repaired failure modes</td>
+          <td class="num">${avgBefore.toFixed(1)}</td>
+          <td class="num">${avgAfter.toFixed(1)}</td>
+          <td><span class="badge success">&minus;${Math.abs(avgDelta).toFixed(1)} pp avg</span></td>
+        </tr>`;
+
+      tbody.innerHTML = bodyHtml + avgRowHtml;
+
+      if (view === 'metaworld') {
+        note.innerHTML = 'Shown: all 4 base-failing MetaWorld-10 tasks (49.0% &rarr; 23.0% failure rate, <strong>&minus;26.0 pp</strong>). The remaining 6 MetaWorld-10 tasks already start at 0.0% base failure (5 remain 0.0%, <code>drawer-open-v3</code> is 2.0%), yielding an overall MetaWorld-10 failure drop of <strong>19.6% &rarr; 9.4% (&minus;10.2 pp)</strong>.';
+      } else if (view === 'all') {
+        note.innerHTML = 'Across all 17 base-failing simulation tasks, average failure rate drops from <strong>41.3% to 24.9% (&minus;16.4 pp)</strong>. Including the 6 MetaWorld-10 tasks already at 0% base failure, overall failure across all 23 tasks drops <strong>30.5% &rarr; 18.5% (&minus;12.0 pp)</strong>. All task outcomes—including the 2 LIBERO regressions—are retained verbatim.';
+      } else if (view === 'libero') {
+        note.innerHTML = 'Across all 10 LIBERO-10 tasks (31 repaired failure modes), failure rate drops from <strong>20.6% to 12.2% (&minus;8.4 pp)</strong>, led by <code>two-moka-stove</code> (76.0% &rarr; 22.0%, <strong>&minus;54.0 pp</strong>). Switch to <strong>Mode-Level Audit</strong> for the per-FM breakdown on 3 tasks.';
+      } else {
+        note.innerHTML = 'All 3 RoboCasa tasks start at <strong>100.0%</strong> base failure (0% base &amp; RFT success); Agentic-Teacher cuts failure rate to <strong>70.0% (&minus;30.0 pp)</strong> directly from failed rollouts.';
+      }
+    }
+
+    tabs.forEach((b) => b.addEventListener('click', () => render(b.dataset.fmview)));
+    render('all');
   }
 
   /* ---------- 10. Exact Interactive SVG Line Charts (Figures 6 & 7) ---------- */
@@ -2784,7 +2900,7 @@
     initFigure3Web();
     initBenchmarkChart();
     initPerTaskChart();
-    initSimVideoGallery();
+    initFmReductionTable();
     initAnalysisCharts();
     initUtilities();
   });

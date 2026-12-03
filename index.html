@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=14" />
+  <link rel="stylesheet" href="assets/css/style.css?v=16" />
 </head>
 <body>
 
@@ -67,44 +67,45 @@
       <li class="toc-group" data-group-sec="method">
         <a class="side-toc-link" href="#method" data-sec="method"><span class="toc-dot"></span>Method</a>
         <ul class="side-toc-sublist">
-          <li><a class="side-toc-sublink" href="#methodOverview" data-sec="method" data-sub-target="methodOverview">Overview (Fig. 1)</a></li>
-          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="1">M1 &middot; Diagnosis &amp; FMs</a></li>
-          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="2">M2 &middot; Code-Policy Repair</a></li>
-          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="3">M3 &middot; Data Curation</a></li>
+          <li><a class="side-toc-sublink" href="#methodOverview" data-sec="method" data-sub-target="methodOverview">System Overview</a></li>
+          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="1">Failure Diagnosis</a></li>
+          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="2">Code-Policy Repair</a></li>
+          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="3">Repair-Data Curation</a></li>
         </ul>
       </li>
 
       <li class="toc-group" data-group-sec="real-world">
-        <a class="side-toc-link" href="#real-world" data-sec="real-world"><span class="toc-dot"></span>Real-World</a>
+        <a class="side-toc-link" href="#real-world" data-sec="real-world"><span class="toc-dot"></span>Real World</a>
         <ul class="side-toc-sublist">
           <li><a class="side-toc-sublink" href="#rwAutoHeading" data-sec="real-world" data-sub-target="rwAutoHeading">Autonomous Rollouts</a></li>
-          <li><a class="side-toc-sublink" href="#rwCompareHeading" data-sec="real-world" data-sub-target="rwCompareHeading">Before vs. After Repair</a></li>
-          <li><a class="side-toc-sublink" href="#rwSrGrid" data-sec="real-world" data-sub-target="rwSrGrid">Success Rates (Fig. 5)</a></li>
+          <li><a class="side-toc-sublink" href="#rwCompareHeading" data-sec="real-world" data-sub-target="rwCompareHeading">Before vs. After</a></li>
+          <li><a class="side-toc-sublink" href="#rwSrGrid" data-sec="real-world" data-sub-target="rwSrGrid">Success Rates</a></li>
         </ul>
       </li>
 
       <li class="toc-group" data-group-sec="curation">
         <a class="side-toc-link" href="#curation" data-sec="curation"><span class="toc-dot"></span>Data Curation</a>
         <ul class="side-toc-sublist">
-          <li><a class="side-toc-sublink" href="#curationAblation" data-sec="curation" data-sub-target="curationAblation">Ablation (Table 2)</a></li>
-          <li><a class="side-toc-sublink" href="#fig3WebCard" data-sec="curation" data-sub-target="fig3WebCard">Diagnostics (Fig. 3)</a></li>
+          <li><a class="side-toc-sublink" href="#curationAblation" data-sec="curation" data-sub-target="curationAblation" data-jump-step="1">Noise Injection</a></li>
+          <li><a class="side-toc-sublink" href="#curationAblation" data-sec="curation" data-sub-target="curationAblation" data-jump-step="2">Idle-Frame Removal</a></li>
+          <li><a class="side-toc-sublink" href="#curationAblation" data-sec="curation" data-sub-target="curationAblation" data-jump-step="3">Flow Matching Filter</a></li>
+          <li><a class="side-toc-sublink" href="#fig3WebCard" data-sec="curation" data-sub-target="fig3WebCard">Trajectory Diagnostics</a></li>
         </ul>
       </li>
 
       <li class="toc-group" data-group-sec="results">
         <a class="side-toc-link" href="#results" data-sec="results"><span class="toc-dot"></span>Results</a>
         <ul class="side-toc-sublist">
-          <li><a class="side-toc-sublink" href="#resultsBenchmarks" data-sec="results" data-sub-target="resultsBenchmarks">Benchmarks (Fig. 4)</a></li>
+          <li><a class="side-toc-sublink" href="#resultsBenchmarks" data-sec="results" data-sub-target="resultsBenchmarks">Benchmark Gains</a></li>
           <li><a class="side-toc-sublink" href="#resultsPerTask" data-sec="results" data-sub-target="resultsPerTask">Per-Task Breakdown</a></li>
-          <li><a class="side-toc-sublink" href="#resultsTable1" data-sec="results" data-sub-target="resultsTable1">Failure Modes (Tab. 1)</a></li>
-          <li><a class="side-toc-sublink" href="#resultsSimGallery" data-sec="results" data-sub-target="resultsSimGallery">Sim Video Gallery</a></li>
+          <li><a class="side-toc-sublink" href="#resultsFmReduction" data-sec="results" data-sub-target="resultsFmReduction">Failure Reduction</a></li>
         </ul>
       </li>
 
       <li class="toc-group" data-group-sec="analysis">
         <a class="side-toc-link" href="#analysis" data-sec="analysis"><span class="toc-dot"></span>Analysis</a>
         <ul class="side-toc-sublist">
-          <li><a class="side-toc-sublink" href="#analysisCharts" data-sec="analysis" data-sub-target="analysisCharts">Efficiency (Fig. 6&ndash;7)</a></li>
+          <li><a class="side-toc-sublink" href="#analysisCharts" data-sec="analysis" data-sub-target="analysisCharts">Sample Efficiency</a></li>
           <li><a class="side-toc-sublink" href="#analysisDiscussion" data-sec="analysis" data-sub-target="analysisDiscussion">Discussion</a></li>
         </ul>
       </li>
@@ -256,11 +257,11 @@
           <div class="play-emblem" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5L19 12L8 18.5V5.5Z"/></svg>
           </div>
-          <h3 class="placeholder-title">Overview Video Showcase</h3>
+          <h3 class="placeholder-title">Overview Video</h3>
           <p class="placeholder-desc">
-            Full 16:9 project walkthrough covering failure diagnosis, agentic code-policy repair, trajectory curation, and real-world &amp; simulation rollouts.
+            Full walkthrough covering failure diagnosis, agentic code-policy repair, trajectory curation, and physical &amp; simulation rollouts.
           </p>
-          <span class="slot-path-pill">Drop-in slot · assets/videos/overview.mp4</span>
+          <span class="slot-path-pill">Full video coming soon</span>
         </div>
       </div>
 
@@ -448,10 +449,10 @@
       <div class="stage-card" id="methodOverview">
         <div class="stage-toolbar">
           <div>
-            <p class="chart-eyebrow">Figure 1 · System Overview</p>
+            <p class="chart-eyebrow">System Overview</p>
             <h3 class="chart-title">Three-stage autonomous data engine for VLA post-training</h3>
           </div>
-          <span class="mono-tag">Click figure to enlarge</span>
+          <span class="mono-tag">Click to enlarge</span>
         </div>
 
         <div class="figure-frame">
@@ -1083,28 +1084,28 @@
 
       <div class="cam-grid" id="rwAutoStage">
         <div class="video-slot tall video-slot-host" id="rwMainSlot">
-          <span class="cam-tag">Wide-view camera (Intel RealSense D435i)</span>
-          <img class="video-poster" id="rwMainPoster" src="assets/images/rw_task1_frame1.png" alt="Real-world wide-view camera" />
+          <span class="cam-tag">Wide camera</span>
+          <img class="video-poster" id="rwMainPoster" src="assets/images/rw_task1_frame1.png" alt="Real-world wide camera" />
           <video class="auto-video" id="rwMainVideo" muted playsinline preload="metadata" data-src="assets/videos/rw_corn_ours_wide.mp4"></video>
           <div class="video-slot-overlay">
             <span class="slot-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5L12.5 8L5 12.5V3.5Z"/></svg></span>
             <span class="slot-caption" id="rwMainCaption">Corn roasting · Autonomous Agentic-Teacher &pi;<sub>0</sub></span>
-            <span class="slot-file" id="rwMainFile">assets/videos/rw_corn_ours_wide.mp4</span>
+            <span class="slot-file" id="rwMainFile">Wide camera</span>
           </div>
         </div>
 
         <div class="side-cams">
           <div>
             <div class="video-slot side video-slot-host" id="rwWristSlot">
-              <span class="cam-tag">Wrist view</span>
+              <span class="cam-tag">Wrist camera</span>
               <img class="video-poster" id="rwWristPoster" src="assets/images/rw_task1_frame2.png" alt="Wrist camera view" />
               <video class="auto-video" id="rwWristVideo" muted playsinline preload="metadata" data-src="assets/videos/rw_corn_ours_wrist.mp4"></video>
               <div class="video-slot-overlay">
-                <span class="slot-caption" style="font-size: 11.5px;">Wrist D435i</span>
-                <span class="slot-file" id="rwWristFile">assets/videos/rw_corn_ours_wrist.mp4</span>
+                <span class="slot-caption" style="font-size: 11.5px;">Wrist camera</span>
+                <span class="slot-file" id="rwWristFile">Preview frame</span>
               </div>
             </div>
-            <div class="side-cam-label">Wrist-mounted Intel RealSense D435i</div>
+            <div class="side-cam-label">Wrist camera</div>
           </div>
 
           <div class="rw-sr-card" style="padding: 14px 16px;">
@@ -1256,7 +1257,7 @@
         <div class="chart-card">
           <div class="chart-card-head">
             <div>
-              <p class="chart-eyebrow">Table 2 · Cumulative Ablation (Step 4,000)</p>
+              <p class="chart-eyebrow">Cumulative Adaptation · Step 4,000</p>
               <h3 class="chart-title">Impact of each adaptation stage</h3>
             </div>
             <span class="mono-tag">Click stage for specs</span>
@@ -1318,7 +1319,7 @@
           <div>
             <div class="chart-card-head">
               <div>
-                <p class="chart-eyebrow">Table 2 · Retained Data &amp; Success Rate</p>
+                <p class="chart-eyebrow">Retained Data &amp; Success Rate</p>
                 <h3 class="chart-title">LIBERO-Long task 0 &amp; LIBERO-Object task 0</h3>
               </div>
             </div>
@@ -1343,11 +1344,11 @@
         </div>
       </div>
 
-      <!-- Web-Native Interactive Figure 3 Redesign -->
+      <!-- Interactive Trajectory Distribution Diagnostics -->
       <div class="fig3-web-card" id="fig3WebCard">
         <div class="chart-card-head">
           <div>
-            <p class="chart-eyebrow">Figure 3 · Trajectory Processing Comparison (Interactive Web Edition)</p>
+            <p class="chart-eyebrow">Trajectory Diagnostics</p>
             <h3 class="chart-title">Processed code-policy trajectories align closely with successful VLA rollouts</h3>
           </div>
           <div class="fig3-legend-pills" id="fig3GroupFilter">
@@ -1425,11 +1426,11 @@
         We evaluate standalone &pi;<sub>0</sub> policies across LIBERO-10, MetaWorld-10, and three RoboCasa tasks over 50 rollouts per task using evaluation seeds separate from repair collection, comparing Base checkpoint, Rejected Fine Tune (RFT), and Agentic-Teacher.
       </p>
 
-      <!-- Figure 4 Interactive SVG Grouped Bar Chart -->
+      <!-- Interactive Benchmark Summary Chart -->
       <div class="chart-card" id="resultsBenchmarks" style="margin-bottom: 24px;">
         <div class="chart-card-head">
           <div>
-            <p class="chart-eyebrow">Figure 4 · Downstream VLA Performance</p>
+            <p class="chart-eyebrow">Downstream VLA Performance</p>
             <h3 class="chart-title">Success rates across LIBERO-10, MetaWorld-10, and RoboCasa</h3>
           </div>
           <div class="chart-legend-row" style="margin: 0;">
@@ -1527,144 +1528,58 @@
         </details>
       </div>
 
-      <!-- Failure-Mode Incidence Table (Table 1) -->
-      <h3 class="sub-heading" id="resultsTable1">Failure-mode analysis on LIBERO-10 (Table 1)</h3>
-      <p class="sub-lede">
-        Incidence of selected failure modes before and after repair across three LIBERO-10 tasks (50 evaluation trials per task). Nine of ten analyzed failure modes drop to <strong>0.0%</strong>, confirming targeted improvements at specific manipulation stages.
-      </p>
+      <!-- Failure-Mode Reduction Across All Simulation Benchmarks -->
+      <div id="resultsFmReduction">
+        <h3 class="sub-heading">Failure reduction across all simulation benchmarks</h3>
+        <p class="sub-lede">
+          Across all 23 simulation tasks (1,150 evaluation rollouts; 50 trials per task), Agentic-Teacher diagnoses and repairs <strong>49 distinct failure modes</strong> across the 17 failing tasks—cutting overall failure incidence from <strong>30.5% to 18.5%</strong> (<strong>351 &rarr; 213</strong> failed rollouts, a <strong>39.3%</strong> relative failure reduction).
+        </p>
 
-      <div class="table-wrap">
-        <table class="results-table">
-          <thead>
-            <tr>
-              <th>Task</th>
-              <th>Failure mode</th>
-              <th class="num">Before repair (%) &darr;</th>
-              <th class="num">After repair (%) &darr;</th>
-              <th>Reduction</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="task-group" rowspan="3">Put the cream cheese box and butter in the basket.</td>
-              <td>Butter approach obstruction</td>
-              <td class="num">8.0</td>
-              <td class="num b">2.0</td>
-              <td><span class="fm-bar"><span class="fm-track"><span class="fm-fill-before" style="width:36%;"></span></span>&rarr;<span class="mono-tag">&minus;6.0 pp</span></span></td>
-            </tr>
-            <tr>
-              <td>Basket-rim collision</td>
-              <td class="num">4.0</td>
-              <td class="num b">0.0</td>
-              <td><span class="fm-bar"><span class="fm-track"><span class="fm-fill-before" style="width:18%;"></span></span>&rarr;<span class="badge success">ELIMINATED</span></span></td>
-            </tr>
-            <tr>
-              <td>Cheese slippage</td>
-              <td class="num">2.0</td>
-              <td class="num b">0.0</td>
-              <td><span class="fm-bar"><span class="fm-track"><span class="fm-fill-before" style="width:9%;"></span></span>&rarr;<span class="badge success">ELIMINATED</span></span></td>
-            </tr>
-            <tr>
-              <td class="task-group" rowspan="4">Put both moka pots on the stove.</td>
-              <td>First-pot setdown rotation</td>
-              <td class="num">8.0</td>
-              <td class="num b">0.0</td>
-              <td><span class="fm-bar"><span class="fm-track"><span class="fm-fill-before" style="width:36%;"></span></span>&rarr;<span class="badge success">ELIMINATED</span></span></td>
-            </tr>
-            <tr>
-              <td>Handle misalignment</td>
-              <td class="num">22.0</td>
-              <td class="num b">0.0</td>
-              <td><span class="fm-bar"><span class="fm-track"><span class="fm-fill-before" style="width:100%;"></span></span>&rarr;<span class="badge success">ELIMINATED</span></span></td>
-            </tr>
-            <tr>
-              <td>First-pot approach obstruction</td>
-              <td class="num">12.0</td>
-              <td class="num b">0.0</td>
-              <td><span class="fm-bar"><span class="fm-track"><span class="fm-fill-before" style="width:55%;"></span></span>&rarr;<span class="badge success">ELIMINATED</span></span></td>
-            </tr>
-            <tr>
-              <td>Second-pot transport deviation</td>
-              <td class="num">12.0</td>
-              <td class="num b">0.0</td>
-              <td><span class="fm-bar"><span class="fm-track"><span class="fm-fill-before" style="width:55%;"></span></span>&rarr;<span class="badge success">ELIMINATED</span></span></td>
-            </tr>
-            <tr>
-              <td class="task-group" rowspan="3">Put the alphabet soup and cream cheese box in the basket.</td>
-              <td>Incomplete soup-can release</td>
-              <td class="num">2.0</td>
-              <td class="num b">0.0</td>
-              <td><span class="fm-bar"><span class="fm-track"><span class="fm-fill-before" style="width:9%;"></span></span>&rarr;<span class="badge success">ELIMINATED</span></span></td>
-            </tr>
-            <tr>
-              <td>Soup-can approach obstruction</td>
-              <td class="num">2.0</td>
-              <td class="num b">0.0</td>
-              <td><span class="fm-bar"><span class="fm-track"><span class="fm-fill-before" style="width:9%;"></span></span>&rarr;<span class="badge success">ELIMINATED</span></span></td>
-            </tr>
-            <tr>
-              <td>Cheese approach obstruction</td>
-              <td class="num">2.0</td>
-              <td class="num b">0.0</td>
-              <td><span class="fm-bar"><span class="fm-track"><span class="fm-fill-before" style="width:9%;"></span></span>&rarr;<span class="badge success">ELIMINATED</span></span></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Simulation Rollout Video Slots -->
-      <h3 class="sub-heading" id="resultsSimGallery">Simulation rollout video gallery (drop-in slots)</h3>
-      <p class="sub-lede">
-        Switch across benchmarks to preview or populate Base &pi;<sub>0</sub> vs. Agentic-Teacher simulation rollouts.
-      </p>
-
-      <div class="pill-tabs" id="simVideoTabs" role="tablist">
-        <button class="tab-pill active" data-sim="libero">LIBERO-10 · two-moka-stove (24% &rarr; 78%)</button>
-        <button class="tab-pill" data-sim="metaworld">MetaWorld-10 · reach-v3 (40% &rarr; 84%)</button>
-        <button class="tab-pill" data-sim="robocasa">RoboCasa · CloseToasterOvenDoor (0% &rarr; 48%)</button>
-      </div>
-
-      <div class="compare-grid">
-        <div>
-          <div class="compare-col-head">
-            <span class="m-name">Base &pi;<sub>0</sub></span>
-            <span class="m-sr" id="simBaseSr">SR: 24%</span>
+        <div class="fm-summary-grid">
+          <div class="fm-sum-card accent">
+            <div class="fm-sum-top"><span>All Simulation (23 tasks)</span><span class="badge success">&minus;12.0 pp</span></div>
+            <div class="fm-sum-nums">30.5% &rarr; <strong>18.5%</strong></div>
+            <div class="fm-sum-sub">351 &rarr; 213 failed rollouts &middot; 49 repaired FMs</div>
           </div>
-          <div class="video-slot video-slot-host" id="simBaseSlot">
-            <span class="cam-tag" id="simBaseTag">LIBERO-10 · Base &pi;<sub>0</sub></span>
-            <img class="video-poster" id="simBasePoster" src="assets/images/ref_pick_and_place.png" alt="Simulation base rollout" />
-            <video class="auto-video" id="simBaseVideo" controls muted loop playsinline preload="metadata" data-src="assets/videos/sim_libero_base.mp4"></video>
-            <div class="video-slot-overlay">
-              <span class="slot-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5L12.5 8L5 12.5V3.5Z"/></svg></span>
-              <span class="slot-caption" id="simBaseCaption">two-moka-stove · Base &pi;<sub>0</sub></span>
-              <span class="slot-file" id="simBaseFile">assets/videos/sim_libero_base.mp4</span>
-            </div>
+          <div class="fm-sum-card">
+            <div class="fm-sum-top"><span>LIBERO-10 (10 tasks)</span><span class="badge success">&minus;8.4 pp</span></div>
+            <div class="fm-sum-nums">20.6% &rarr; <strong>12.2%</strong></div>
+            <div class="fm-sum-sub">103 &rarr; 61 failed rollouts &middot; 31 repaired FMs</div>
           </div>
-          <div class="outcome-row">
-            <span class="badge fail">FAIL</span>
-            <span id="simBaseDesc">Base policy frequently suffers from handle misalignment (22.0%) and approach obstruction (12.0%).</span>
+          <div class="fm-sum-card">
+            <div class="fm-sum-top"><span>MetaWorld-10 (10 tasks)</span><span class="badge success">&minus;10.2 pp</span></div>
+            <div class="fm-sum-nums">19.6% &rarr; <strong>9.4%</strong></div>
+            <div class="fm-sum-sub">49.0% &rarr; 23.0% on 4 failing tasks &middot; 12 FMs</div>
+          </div>
+          <div class="fm-sum-card">
+            <div class="fm-sum-top"><span>RoboCasa (3 tasks)</span><span class="badge success">&minus;30.0 pp</span></div>
+            <div class="fm-sum-nums">100.0% &rarr; <strong>70.0%</strong></div>
+            <div class="fm-sum-sub">150 &rarr; 105 failed rollouts &middot; 6 repaired FMs</div>
           </div>
         </div>
 
-        <div>
-          <div class="compare-col-head">
-            <span class="m-name ours">Agentic-Teacher (ours)</span>
-            <span class="m-sr ours" id="simOursSr">SR: 78%</span>
-          </div>
-          <div class="video-slot ours video-slot-host" id="simOursSlot">
-            <span class="cam-tag" id="simOursTag">LIBERO-10 · Agentic-Teacher</span>
-            <img class="video-poster" id="simOursPoster" src="assets/images/ref_open_middle_drawer.png" alt="Simulation Agentic-Teacher rollout" />
-            <video class="auto-video" id="simOursVideo" controls muted loop playsinline preload="metadata" data-src="assets/videos/sim_libero_ours.mp4"></video>
-            <div class="video-slot-overlay">
-              <span class="slot-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5L12.5 8L5 12.5V3.5Z"/></svg></span>
-              <span class="slot-caption" id="simOursCaption">two-moka-stove · Agentic-Teacher (ours)</span>
-              <span class="slot-file" id="simOursFile">assets/videos/sim_libero_ours.mp4</span>
+        <div class="chart-card" style="margin-top: 16px;">
+          <div class="chart-card-head" style="margin-bottom: 14px;">
+            <div>
+              <p class="chart-eyebrow" id="fmRedEyebrow">All 17 Base-Failing Simulation Tasks &middot; 49 Repaired Failure Modes</p>
+              <h3 class="chart-title" id="fmRedTitle">Failure rate before vs. after repair</h3>
+            </div>
+            <div class="seg" id="fmRedTabs" role="tablist">
+              <button class="seg-btn active" data-fmview="all">All (17)</button>
+              <button class="seg-btn" data-fmview="libero">LIBERO-10 (10)</button>
+              <button class="seg-btn" data-fmview="metaworld">MetaWorld-10 (4)</button>
+              <button class="seg-btn" data-fmview="robocasa">RoboCasa (3)</button>
+              <button class="seg-btn" data-fmview="audit">Mode-Level Audit (10 FMs)</button>
             </div>
           </div>
-          <div class="outcome-row">
-            <span class="badge success">SUCCESS</span>
-            <span id="simOursDesc">Targeted code-policy repairs eliminate all four tracked failure modes (0.0%) and raise task SR to 78%.</span>
+
+          <div class="table-wrap" style="border: none; box-shadow: none;">
+            <table class="results-table" id="fmRedTable">
+              <thead id="fmRedThead"></thead>
+              <tbody id="fmRedTbody"></tbody>
+            </table>
           </div>
+          <p class="fm-red-footnote" id="fmRedNote" style="font-size: 12.5px; color: var(--muted); margin: 12px 0 0;"></p>
         </div>
       </div>
     </div>
@@ -1680,16 +1595,16 @@
       </p>
 
       <div class="analysis-grid" id="analysisCharts">
-        <!-- Figure 6: Sample & Repair Efficiency -->
+        <!-- Sample & Repair Efficiency -->
         <div class="chart-card">
           <div class="chart-card-head">
             <div>
-              <p class="chart-eyebrow">Figure 6 · Collection Yield (400 Attempts)</p>
+              <p class="chart-eyebrow">Collection Yield · 400 Attempts</p>
               <h3 class="chart-title" id="fig6Title">Sample efficiency vs. PPO</h3>
             </div>
             <div class="seg" id="fig6Tabs">
-              <button class="seg-btn active" data-panel="a">(a) vs. PPO</button>
-              <button class="seg-btn" data-panel="b">(b) Per Task</button>
+              <button class="seg-btn active" data-panel="a">vs. PPO</button>
+              <button class="seg-btn" data-panel="b">Per Task</button>
             </div>
           </div>
           <div class="chart-legend-row" id="fig6Legend"></div>
@@ -1699,16 +1614,16 @@
           </p>
         </div>
 
-        <!-- Figure 7: Role of Successful References -->
+        <!-- Role of Successful References -->
         <div class="chart-card">
           <div class="chart-card-head">
             <div>
-              <p class="chart-eyebrow">Figure 7 · Reference Ablation</p>
+              <p class="chart-eyebrow">Reference Ablation</p>
               <h3 class="chart-title" id="fig7Title">Open middle drawer (LIBERO-Goal)</h3>
             </div>
             <div class="seg" id="fig7Tabs">
-              <button class="seg-btn active" data-panel="a">(a) Drawer</button>
-              <button class="seg-btn" data-panel="b">(b) Pick &amp; Place</button>
+              <button class="seg-btn active" data-panel="a">Drawer</button>
+              <button class="seg-btn" data-panel="b">Pick &amp; Place</button>
             </div>
           </div>
           <div class="chart-legend-row">
@@ -1810,7 +1725,7 @@
           <p class="footer-sub">An Agentic Data Engine for Failure-Driven VLA Post-Training.</p>
           <p class="footer-note">Tsinghua University &middot; Striding AI &middot; AGIBot</p>
         </div>
-        <p class="footer-note">Project website &middot; Video placeholders ready in <code>assets/videos/</code></p>
+        <p class="footer-note">Agentic-Teacher &middot; Project Website</p>
       </div>
     </div>
   </footer>
@@ -1820,10 +1735,10 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=14"></script>
-  <script src="assets/js/demo_data.js?v=14"></script>
-  <script src="assets/js/fm_catalog.js?v=14"></script>
-  <script src="assets/js/curation_dist.js?v=14"></script>
-  <script src="assets/js/main.js?v=14"></script>
+  <script src="assets/js/curves_data.js?v=15"></script>
+  <script src="assets/js/demo_data.js?v=15"></script>
+  <script src="assets/js/fm_catalog.js?v=15"></script>
+  <script src="assets/js/curation_dist.js?v=15"></script>
+  <script src="assets/js/main.js?v=15"></script>
 </body>
 </html>

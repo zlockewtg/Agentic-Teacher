@@ -3762,22 +3762,33 @@ button {
 }
 
 .fm-track {
-  width: 78px;
-  height: 7px;
+  position: relative;
+  display: inline-block;
+  width: 84px;
+  height: 8px;
   border-radius: 999px;
   background: var(--rule);
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .fm-fill-before {
-  height: 100%;
-  background: var(--fail);
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  display: block;
+  background: #d99b95;
   border-radius: 999px;
 }
 
 .fm-fill-after {
-  height: 100%;
-  background: var(--recover);
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  display: block;
+  background: var(--at);
   border-radius: 999px;
 }
 
@@ -4081,6 +4092,110 @@ button {
   border-radius: 12px;
   background: #ffffff;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- All-Benchmark Failure Reduction Summary Cards ---------- */
+.fm-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.fm-sum-card {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fm-sum-card.accent {
+  background: linear-gradient(135deg, #fbf9fe, #f4f0fa);
+  border-color: rgba(143, 122, 176, 0.42);
+}
+
+.fm-sum-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.fm-sum-nums {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: -0.02em;
+}
+
+.fm-sum-nums strong {
+  color: var(--at-dark);
+  font-weight: 700;
+}
+
+.fm-sum-sub {
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.fm-bench-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.fm-bench-pill.libero { background: #f2eef9; color: #5e4787; }
+.fm-bench-pill.metaworld { background: #edf3fb; color: #385c94; }
+.fm-bench-pill.robocasa { background: #edf6f1; color: #2f6c4f; }
+
+.fm-mode-list {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.fm-mode-count {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--at-dark);
+  background: var(--at-soft);
+  padding: 1px 6px;
+  border-radius: 5px;
+  margin-right: 6px;
+}
+
+.fm-fill-after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: var(--at);
+}
+
+@media (max-width: 980px) {
+  .fm-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .fm-summary-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ---------- Responsive Breakpoints ---------- */
