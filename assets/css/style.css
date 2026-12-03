@@ -278,7 +278,7 @@ button {
 /* ---------- Full-Bleed Dark Hero ---------- */
 .hero {
   position: relative;
-  min-height: min(100svh, 900px);
+  min-height: clamp(660px, 56.25vw, 840px);
   background: var(--hero-bg);
   color: #ffffff;
   display: flex;
@@ -290,10 +290,8 @@ button {
 
 .hero-media {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 68%;
+  inset: 0;
+  width: 100%;
   overflow: hidden;
   z-index: 1;
 }
@@ -316,16 +314,16 @@ button {
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  filter: brightness(0.90) saturate(1.04);
+  filter: brightness(0.92) saturate(1.04);
 }
 
 .hero-slide .hero-poster {
-  transform: scale(1.02);
-  transition: transform 6.8s ease-out;
+  transform: scale(1.0);
+  transition: transform 7.0s ease-out;
 }
 
 .hero-slide.active .hero-poster {
-  transform: scale(1.08);
+  transform: scale(1.035);
 }
 
 .hero-shade {
@@ -333,8 +331,8 @@ button {
   inset: 0;
   z-index: 2;
   background:
-    linear-gradient(90deg, #131119 0%, #131119 30%, rgba(19, 17, 25, 0.90) 43%, rgba(19, 17, 25, 0.44) 60%, rgba(19, 17, 25, 0.14) 82%, rgba(19, 17, 25, 0.22) 100%),
-    linear-gradient(180deg, rgba(19, 17, 25, 0.72) 0%, rgba(19, 17, 25, 0.06) 20%, rgba(19, 17, 25, 0.12) 78%, rgba(19, 17, 25, 0.88) 100%);
+    linear-gradient(90deg, rgba(16, 14, 22, 0.78) 0%, rgba(16, 14, 22, 0.62) 34%, rgba(16, 14, 22, 0.24) 58%, rgba(16, 14, 22, 0.06) 82%, rgba(16, 14, 22, 0.14) 100%),
+    linear-gradient(180deg, rgba(16, 14, 22, 0.62) 0%, rgba(16, 14, 22, 0.05) 18%, rgba(16, 14, 22, 0.08) 80%, rgba(16, 14, 22, 0.76) 100%);
   pointer-events: none;
 }
 
@@ -378,6 +376,7 @@ button {
   margin: 0;
   color: #ffffff;
   white-space: nowrap;
+  text-shadow: 0 2px 18px rgba(10, 8, 16, 0.52);
 }
 
 .hero-sub {
@@ -388,6 +387,7 @@ button {
   letter-spacing: -0.01em;
   color: var(--hero-accent);
   margin: 0 0 22px;
+  text-shadow: 0 2px 14px rgba(10, 8, 16, 0.48);
 }
 
 .insight {
