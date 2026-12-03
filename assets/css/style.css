@@ -4437,6 +4437,114 @@ button {
   text-align: center;
 }
 
+/* ---------- Unified Single-Card Ablation Layout ---------- */
+.ablation-unified-card {
+  margin-bottom: 24px;
+}
+
+.ablation-unified-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+@media (max-width: 860px) {
+  .ablation-unified-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Collapsible Result Cards (Default Collapsed) ---------- */
+.collapsible-card {
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 2px 10px rgba(20, 16, 36, 0.03);
+  overflow: hidden;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.collapsible-card:hover {
+  border-color: rgba(143, 122, 176, 0.45);
+}
+
+.collapsible-card[open] {
+  border-color: rgba(143, 122, 176, 0.38);
+  box-shadow: 0 8px 24px rgba(20, 16, 36, 0.05);
+}
+
+.collapsible-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  user-select: none;
+  background: #ffffff;
+  transition: background 0.15s ease;
+}
+
+.collapsible-summary::-webkit-details-marker {
+  display: none;
+}
+
+.collapsible-summary:hover {
+  background: #faf8fd;
+}
+
+.collapsible-summary .cs-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.collapsible-summary .cs-chev {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--at-soft);
+  color: var(--at-dark);
+  font-size: 13px;
+  flex-shrink: 0;
+  transition: transform 0.18s ease, background 0.15s ease;
+}
+
+.collapsible-card[open] > .collapsible-summary .cs-chev {
+  transform: rotate(90deg);
+  background: var(--at);
+  color: #ffffff;
+}
+
+.collapsible-summary .cs-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--bg-tint);
+  border: 1px solid var(--rule);
+  color: var(--at-dark);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.collapsible-card[open] > .collapsible-summary .cs-pill {
+  background: var(--at-soft);
+  border-color: rgba(143, 122, 176, 0.35);
+}
+
+.collapsible-body {
+  padding: 4px 22px 22px;
+  border-top: 1px solid var(--rule);
+  background: #ffffff;
+}
+
 @media (max-width: 860px) {
   .ref-layout-video {
     grid-template-columns: 1fr;

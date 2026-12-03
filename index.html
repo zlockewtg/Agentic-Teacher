@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=18" />
+  <link rel="stylesheet" href="assets/css/style.css?v=19" />
 </head>
 <body>
 
@@ -35,8 +35,8 @@
         <li><a href="#glance">At a Glance</a></li>
         <li><a href="#method">Method</a></li>
         <li><a href="#real-world">Real World</a></li>
-        <li><a href="#curation">Data Curation</a></li>
-        <li><a href="#results">Results</a></li>
+        <li><a href="#curation">Ablation</a></li>
+        <li><a href="#results">Experiments</a></li>
         <li><a href="#analysis">Analysis</a></li>
         <li><a href="#conclusion">Conclusion</a></li>
         <li><a href="#bibtex">BibTeX</a></li>
@@ -58,24 +58,20 @@
 
       <li class="toc-group" data-group-sec="glance">
         <a class="side-toc-link" href="#glance" data-sec="glance"><span class="toc-dot"></span>At a Glance</a>
-        <ul class="side-toc-sublist">
-          <li><a class="side-toc-sublink" href="#glanceStageCard" data-sec="glance" data-sub-target="glanceStageCard">Multi-Domain Repair Showcase</a></li>
-          <li><a class="side-toc-sublink" href="#glanceContribs" data-sec="glance" data-sub-target="glanceContribs">Core Contributions</a></li>
-        </ul>
       </li>
 
       <li class="toc-group" data-group-sec="method">
         <a class="side-toc-link" href="#method" data-sec="method"><span class="toc-dot"></span>Method</a>
         <ul class="side-toc-sublist">
           <li><a class="side-toc-sublink" href="#methodOverview" data-sec="method" data-sub-target="methodOverview">Framework Overview</a></li>
-          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="1">Failure Diagnosis &amp; Clustering</a></li>
-          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="2">Closed-Loop Code-Policy Repair</a></li>
-          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="3">Repair-Data Curation</a></li>
+          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="1">Rollout &amp; Failure Diagnosis</a></li>
+          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="2">Code-Policy Synthesis</a></li>
+          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="3">Trajectory Adaptation</a></li>
         </ul>
       </li>
 
       <li class="toc-group" data-group-sec="real-world">
-        <a class="side-toc-link" href="#real-world" data-sec="real-world"><span class="toc-dot"></span>Real World</a>
+        <a class="side-toc-link" href="#real-world" data-sec="real-world"><span class="toc-dot"></span>Real-World Experiments</a>
         <ul class="side-toc-sublist">
           <li><a class="side-toc-sublink" href="#rwAutoHeading" data-sec="real-world" data-sub-target="rwAutoHeading">VLA policy rollout after Agentic-Teacher repair</a></li>
           <li><a class="side-toc-sublink" href="#rwCompareHeading" data-sec="real-world" data-sub-target="rwCompareHeading">Before &amp; Repair</a></li>
@@ -84,30 +80,30 @@
       </li>
 
       <li class="toc-group" data-group-sec="curation">
-        <a class="side-toc-link" href="#curation" data-sec="curation"><span class="toc-dot"></span>Data Curation</a>
+        <a class="side-toc-link" href="#curation" data-sec="curation"><span class="toc-dot"></span>Ablation</a>
         <ul class="side-toc-sublist">
           <li><a class="side-toc-sublink" href="#curationAblation" data-sec="curation" data-sub-target="curationAblation" data-jump-step="1">Noise Injection</a></li>
           <li><a class="side-toc-sublink" href="#curationAblation" data-sec="curation" data-sub-target="curationAblation" data-jump-step="2">Idle-Frame Removal</a></li>
-          <li><a class="side-toc-sublink" href="#curationAblation" data-sec="curation" data-sub-target="curationAblation" data-jump-step="3">Flow-Matching Filtering</a></li>
-          <li><a class="side-toc-sublink" href="#fig3WebCard" data-sec="curation" data-sub-target="fig3WebCard">Distribution Alignment</a></li>
+          <li><a class="side-toc-sublink" href="#curationAblation" data-sec="curation" data-sub-target="curationAblation" data-jump-step="3">Flow Matching Loss Filter</a></li>
+          <li><a class="side-toc-sublink" href="#fig3WebCard" data-sec="curation" data-sub-target="fig3WebCard">Trajectory Distribution Analysis</a></li>
         </ul>
       </li>
 
       <li class="toc-group" data-group-sec="results">
-        <a class="side-toc-link" href="#results" data-sec="results"><span class="toc-dot"></span>Results</a>
+        <a class="side-toc-link" href="#results" data-sec="results"><span class="toc-dot"></span>Simulation Experiments</a>
         <ul class="side-toc-sublist">
-          <li><a class="side-toc-sublink" href="#resultsBenchmarks" data-sec="results" data-sub-target="resultsBenchmarks">Benchmark Performance</a></li>
-          <li><a class="side-toc-sublink" href="#resultsPerTask" data-sec="results" data-sub-target="resultsPerTask">Per-Task Success Rates</a></li>
-          <li><a class="side-toc-sublink" href="#resultsFmReduction" data-sec="results" data-sub-target="resultsFmReduction">Failure-Mode Reduction</a></li>
+          <li><a class="side-toc-sublink" href="#resultsBenchmarks" data-sec="results" data-sub-target="resultsBenchmarks">Benchmark Results</a></li>
+          <li><a class="side-toc-sublink" href="#resultsPerTask" data-sec="results" data-sub-target="resultsPerTask" data-open-details="perTaskDetails">Per-Task Breakdown</a></li>
+          <li><a class="side-toc-sublink" href="#resultsFmReduction" data-sec="results" data-sub-target="resultsFmReduction" data-open-details="fmReductionDetails">Failure-Mode Analysis</a></li>
         </ul>
       </li>
 
       <li class="toc-group" data-group-sec="analysis">
         <a class="side-toc-link" href="#analysis" data-sec="analysis"><span class="toc-dot"></span>Analysis</a>
         <ul class="side-toc-sublist">
-          <li><a class="side-toc-sublink" href="#analysisEffCard" data-sec="analysis" data-sub-target="analysisEffCard">Collection Efficiency</a></li>
+          <li><a class="side-toc-sublink" href="#analysisEffCard" data-sec="analysis" data-sub-target="analysisEffCard">Sample &amp; Repair Efficiency</a></li>
           <li><a class="side-toc-sublink" href="#analysisRefCard" data-sec="analysis" data-sub-target="analysisRefCard">Role of References</a></li>
-          <li><a class="side-toc-sublink" href="#analysisDiscussion" data-sec="analysis" data-sub-target="analysisDiscussion">Limitations &amp; Discussion</a></li>
+          <li><a class="side-toc-sublink" href="#analysisDiscussion" data-sec="analysis" data-sub-target="analysisDiscussion">Limitations</a></li>
         </ul>
       </li>
 
@@ -407,31 +403,7 @@
 
         <div class="gallery-meta-bar" id="glanceMetaBar">
           <span><strong>LIBERO-10 · put both moka pots on the stove:</strong> Restores causal state <code>f=155</code> (<code>open_alignment_lost</code>); synthesized code policy places both pots onto the stove and eliminates handle misalignment (22.0% &rarr; 0.0%).</span>
-          <a href="#method" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">See pipeline details &darr;</a>
-        </div>
-      </div>
-
-      <div class="contrib-grid" id="glanceContribs">
-        <div class="contrib-card">
-          <p class="c-eyebrow">Autonomous Experts</p>
-          <h3>Failure-driven code policies</h3>
-          <p>
-            Coding agents (GPT-5.6 Sol, reasoning effort <code>high</code>) diagnose failed rollouts, select recoverable intervention states, cluster failure modes (FM), and synthesize reusable closed-loop code policies—without per-failure human diagnosis, repair programming, or corrective teleoperation.
-          </p>
-        </div>
-        <div class="contrib-card">
-          <p class="c-eyebrow">Trajectory Adaptation</p>
-          <h3>Bridging code execution to VLAs</h3>
-          <p>
-            Raw code-policy trajectories achieve <strong>0.0%</strong> transfer SR. Combining temporally correlated action noise (<strong>81.0%</strong>), gripper-preserving idle-frame removal (<strong>89.0%</strong>), and frozen-base flow matching loss filtering lifts transfer success to <strong>95.0%</strong>.
-          </p>
-        </div>
-        <div class="contrib-card">
-          <p class="c-kpi">96.7%</p>
-          <h3>Real-world post-training</h3>
-          <p>
-            Average success across three physical manipulation tasks with a standalone post-trained &pi;<sub>0</sub>: <strong>100%</strong> on corn roasting (from 30%), <strong>100%</strong> on tabletop tidying (from 50%), and <strong>90%</strong> on water pouring (from 10%)—trained from ~15 corrective segments per task.
-          </p>
+          <a href="#method" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">See method details &darr;</a>
         </div>
       </div>
     </div>
@@ -1033,9 +1005,9 @@
       </p>
 
       <div class="pill-tabs" id="rwAutoTabs" role="tablist">
-        <button class="tab-pill active" data-task="corn">Corn roasting (30% &rarr; 100%)</button>
-        <button class="tab-pill" data-task="tidying">Tabletop tidying (50% &rarr; 100%)</button>
-        <button class="tab-pill" data-task="pouring">Water pouring (10% &rarr; 90%)</button>
+        <button class="tab-pill active" data-task="corn">Corn roasting</button>
+        <button class="tab-pill" data-task="tidying">Tabletop tidying</button>
+        <button class="tab-pill" data-task="pouring">Water pouring</button>
       </div>
 
       <div class="cam-grid" id="rwAutoStage">
@@ -1200,26 +1172,25 @@
     </div>
   </section>
 
-  <!-- ==================== TRAJECTORY ADAPTATION & DATA CURATION ==================== -->
+  <!-- ==================== ABLATION ==================== -->
   <section class="section section-tint" id="curation">
     <div class="wrap">
-      <p class="eyebrow">Trajectory Adaptation</p>
-      <h2 class="section-title">Successful code execution alone yields <span class="hl">0.0% transfer</span>.</h2>
+      <p class="eyebrow">Ablation</p>
+      <h2 class="section-title">Trajectory adaptation ablation: <span class="hl">0.0% &rarr; 95.0%</span>.</h2>
       <p class="lede">
-        Programmatic trajectories are narrow, contain idle pauses, and can lie far from the base policy's learned action distribution. Evaluated on task 0 of LIBERO-Long and task 0 of LIBERO-Object at training step 4,000 (120 code-policy trajectories before filtering), our three-stage adaptation pipeline lifts VLA success from 0.0% to 95.0%.
+        Evaluated on LIBERO-Long task 0 and LIBERO-Object task 0 at training step 4,000 (120 code-policy trajectories before filtering), each adaptation stage progressively closes the gap between programmatic execution and VLA learning.
       </p>
 
-      <div class="ablation-grid" id="curationAblation">
-        <!-- Interactive Cumulative Ablation Stepper -->
-        <div class="chart-card">
-          <div class="chart-card-head">
-            <div>
-              <p class="chart-eyebrow">Cumulative Adaptation · Step 4,000</p>
-              <h3 class="chart-title">Impact of each adaptation stage</h3>
-            </div>
-            <span class="mono-tag">Click stage for specs</span>
+      <div class="chart-card ablation-unified-card" id="curationAblation">
+        <div class="chart-card-head">
+          <div>
+            <p class="chart-eyebrow">Cumulative Ablation &middot; Step 4,000</p>
+            <h3 class="chart-title">Impact of each trajectory adaptation stage</h3>
           </div>
+          <span class="mono-tag">Click any stage for protocol details</span>
+        </div>
 
+        <div class="ablation-unified-grid">
           <div class="ablation-steps" id="ablationSteps">
             <div class="ablation-step-card" data-step="0">
               <div class="ablation-step-top">
@@ -1229,7 +1200,7 @@
               <div class="bar-track"><div class="bar-fill base" style="width: 1.5%;"></div></div>
               <div class="ablation-step-meta">
                 <span>120 trajectories</span>
-                <span>33,787 frames retained</span>
+                <span>33,787 frames</span>
               </div>
             </div>
 
@@ -1241,7 +1212,7 @@
               <div class="bar-track"><div class="bar-fill base" style="width: 81%;"></div></div>
               <div class="ablation-step-meta">
                 <span>120 trajectories</span>
-                <span>32,443 frames retained</span>
+                <span>32,443 frames</span>
               </div>
             </div>
 
@@ -1253,7 +1224,7 @@
               <div class="bar-track"><div class="bar-fill rft" style="width: 89%;"></div></div>
               <div class="ablation-step-meta">
                 <span>120 trajectories</span>
-                <span>31,243 frames retained</span>
+                <span>31,243 frames</span>
               </div>
             </div>
 
@@ -1265,47 +1236,22 @@
               <div class="bar-track"><div class="bar-fill ours" style="width: 95%;"></div></div>
               <div class="ablation-step-meta">
                 <span>110 trajectories retained</span>
-                <span>28,547 frames retained</span>
+                <span>28,547 frames</span>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Exact Table 2 Summary & Technical Spec Card -->
-        <div class="chart-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px;">
-          <div>
-            <div class="chart-card-head">
-              <div>
-                <p class="chart-eyebrow">Retained Data &amp; Success Rate</p>
-                <h3 class="chart-title">LIBERO-Long task 0 &amp; LIBERO-Object task 0</h3>
-              </div>
-            </div>
-            <div class="table-wrap">
-              <table class="results-table">
-                <thead>
-                  <tr><th>Cumulative variant</th><th class="num">Traj.</th><th class="num">Frames</th><th class="num">SR (%)</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Raw data</td><td class="num">120</td><td class="num">33,787</td><td class="num">0.0</td></tr>
-                  <tr><td>+ Noise injection</td><td class="num">120</td><td class="num">32,443</td><td class="num">81.0</td></tr>
-                  <tr><td>+ Idle-frame removal</td><td class="num">120</td><td class="num">31,243</td><td class="num">89.0</td></tr>
-                  <tr class="avg-row"><td>+ Flow matching loss filter</td><td class="num">110</td><td class="num">28,547</td><td class="num">95.0</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="ablation-detail-box" id="ablationDetailBox" style="margin-top: 0;">
-            <strong>Flow matching loss filter (95.0% SR):</strong> Evaluates each processed trajectory under the frozen base VLA across <code>K = 4</code> temporally binned chunks (horizon <code>H = 50</code>, <code>M_MC = 32</code> Monte Carlo draws, <code>z ~ Beta(1.5, 1)</code>) and excludes anomalous high-loss trajectories—retaining 110 of 120 trajectories while pushing VLA success to <strong>95.0%</strong>.
+          <div class="ablation-detail-box" id="ablationDetailBox" style="margin-top: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center;">
+            <strong>+ Flow matching loss filter (95.0% SR &middot; 110 traj &middot; 28,547 frames):</strong> Evaluates each processed trajectory under the frozen base VLA across <code>K = 4</code> temporally binned chunks (horizon <code>H = 50</code>, <code>M_MC = 32</code> Monte Carlo draws, <code>z ~ Beta(1.5, 1)</code>) and excludes anomalous high-loss trajectories—retaining 110 of 120 trajectories while pushing VLA success to <strong>95.0%</strong>.
           </div>
         </div>
       </div>
 
-      <!-- Interactive Trajectory Distribution Diagnostics -->
+      <!-- Interactive Trajectory Distribution Analysis -->
       <div class="fig3-web-card" id="fig3WebCard">
         <div class="chart-card-head">
           <div>
-            <p class="chart-eyebrow">Trajectory Diagnostics</p>
+            <p class="chart-eyebrow">Trajectory Distribution Analysis</p>
             <h3 class="chart-title">Processed code-policy trajectories align closely with successful VLA rollouts</h3>
           </div>
           <div class="fig3-legend-pills" id="fig3GroupFilter">
@@ -1374,20 +1320,20 @@
     </div>
   </section>
 
-  <!-- ==================== SIMULATION RESULTS ==================== -->
+  <!-- ==================== SIMULATION EXPERIMENTS ==================== -->
   <section class="section" id="results">
     <div class="wrap">
-      <p class="eyebrow">Experimental Results</p>
-      <h2 class="section-title">Benchmark gains and <span class="hl">failure-mode elimination</span>.</h2>
+      <p class="eyebrow">Simulation Experiments</p>
+      <h2 class="section-title">Benchmark gains and <span class="hl">failure-mode analysis</span>.</h2>
       <p class="lede">
-        We evaluate standalone &pi;<sub>0</sub> policies across LIBERO-10, MetaWorld-10, and three RoboCasa tasks over 50 rollouts per task using evaluation seeds separate from repair collection, comparing Base checkpoint, Rejected Fine Tune (RFT), and Agentic-Teacher.
+        Standalone &pi;<sub>0</sub> evaluation across LIBERO-10, MetaWorld-10, and three RoboCasa tasks (50 unseen evaluation seeds per task), comparing Base checkpoint, Rejected Fine Tune (RFT), and Agentic-Teacher.
       </p>
 
-      <!-- Interactive Benchmark Summary Chart -->
-      <div class="chart-card" id="resultsBenchmarks" style="margin-bottom: 24px;">
+      <!-- Benchmark Results Chart -->
+      <div class="chart-card" id="resultsBenchmarks" style="margin-bottom: 18px;">
         <div class="chart-card-head">
           <div>
-            <p class="chart-eyebrow">Downstream VLA Performance</p>
+            <p class="chart-eyebrow">Benchmark Results</p>
             <h3 class="chart-title">Success rates across LIBERO-10, MetaWorld-10, and RoboCasa</h3>
           </div>
           <div class="chart-legend-row" style="margin: 0;">
@@ -1398,149 +1344,81 @@
         </div>
         <div class="svg-chart-box" id="benchmarkChartBox"></div>
         <p style="font-size: 13px; color: var(--muted); margin: 12px 0 0;">
-          Note: RFT cannot be applied to the RoboCasa tasks because the base checkpoint produces 0.0% successful trajectories for fine-tuning. Agentic-Teacher constructs repairs directly from failed rollouts and reaches <strong>30.0%</strong>.
+          RFT cannot run on RoboCasa because the base checkpoint yields 0.0% successful trajectories; Agentic-Teacher repairs failed rollouts directly and reaches <strong>30.0%</strong>.
         </p>
       </div>
 
-      <!-- Interactive Per-Task Breakdown + Collapsible Full Appendix Tables -->
-      <div class="chart-card" id="resultsPerTask" style="margin-bottom: 34px;">
-        <div class="chart-card-head">
-          <div>
-            <p class="chart-eyebrow">Per-Task Breakdown · 50 Rollouts / Task</p>
-            <h3 class="chart-title">Base &pi;<sub>0</sub> vs. Agentic-Teacher by individual task</h3>
-          </div>
-          <div class="seg" id="perTaskTabs">
-            <button class="seg-btn active" data-bench="libero">LIBERO-10 (10 tasks)</button>
-            <button class="seg-btn" data-bench="metaworld">MetaWorld-10 (10 tasks)</button>
-            <button class="seg-btn" data-bench="robocasa">RoboCasa (3 tasks)</button>
-          </div>
-        </div>
-        <div class="svg-chart-box" id="perTaskChartBox"></div>
-        <p style="font-size: 13px; color: var(--muted); margin: 10px 0 0;" id="perTaskNote">
-          Largest LIBERO-10 gain: <code>two-moka-stove</code> improves from <strong>24% to 78% (+54 pp)</strong>. All task outcomes—including decreases on <code>book-caddy</code> (96% &rarr; 88%) and <code>mug-microwave</code> (78% &rarr; 56%)—are retained in the equal-weighted average (79.4% &rarr; 87.8%).
-        </p>
-
-        <details class="full-tables">
-          <summary>&#9656; Full per-task tables (Appendix Tables 3, 4 &amp; 5)</summary>
-          <div class="full-tables-grid">
-            <!-- LIBERO-10 Table -->
-            <div class="table-wrap">
-              <table class="results-table">
-                <thead>
-                  <tr><th>LIBERO-10 Task</th><th class="num">Base &pi;<sub>0</sub></th><th class="num">Ours</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>0 · soup-tomato</td><td class="num">88</td><td class="num b">94</td></tr>
-                  <tr><td>1 · cheese-butter</td><td class="num">86</td><td class="num b">98</td></tr>
-                  <tr><td>2 · stove-moka</td><td class="num">86</td><td class="num b">96</td></tr>
-                  <tr><td>3 · bowl-drawer</td><td class="num">96</td><td class="num b">98</td></tr>
-                  <tr><td>4 · mugs-plates</td><td class="num">76</td><td class="num b">90</td></tr>
-                  <tr><td>5 · book-caddy</td><td class="num">96</td><td class="num drop">88</td></tr>
-                  <tr><td>6 · mug-pudding</td><td class="num">70</td><td class="num b">80</td></tr>
-                  <tr><td>7 · soup-cheese</td><td class="num">94</td><td class="num b">100</td></tr>
-                  <tr><td>8 · two-moka-stove</td><td class="num">24</td><td class="num b">78</td></tr>
-                  <tr><td>9 · mug-microwave</td><td class="num">78</td><td class="num drop">56</td></tr>
-                  <tr class="avg-row"><td>Average</td><td class="num">79.4</td><td class="num">87.8</td></tr>
-                </tbody>
-              </table>
+      <!-- Collapsible Per-Task Breakdown (Default Collapsed) -->
+      <div id="resultsPerTask" style="margin-bottom: 16px;">
+        <details class="collapsible-card" id="perTaskDetails">
+          <summary class="collapsible-summary">
+            <div class="cs-left">
+              <span class="cs-chev" aria-hidden="true">&#9656;</span>
+              <div>
+                <p class="chart-eyebrow" style="margin-bottom: 2px;">Per-Task Breakdown &middot; 23 Tasks &middot; 50 Rollouts / Task</p>
+                <h3 class="chart-title" style="margin: 0;">Base &pi;<sub>0</sub> vs. Agentic-Teacher by individual task</h3>
+              </div>
             </div>
+            <span class="cs-pill">Click to expand</span>
+          </summary>
 
-            <!-- MetaWorld-10 Table -->
-            <div class="table-wrap">
-              <table class="results-table">
-                <thead>
-                  <tr><th>MetaWorld-10 Task</th><th class="num">Base &pi;<sub>0</sub></th><th class="num">Ours</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>reach-v3</td><td class="num">40</td><td class="num b">84</td></tr>
-                  <tr><td>push-v3</td><td class="num">58</td><td class="num b">84</td></tr>
-                  <tr><td>pick-place-v3</td><td class="num">48</td><td class="num b">70</td></tr>
-                  <tr><td>door-open-v3</td><td class="num">100</td><td class="num s">100</td></tr>
-                  <tr><td>drawer-open-v3</td><td class="num">100</td><td class="num drop">98</td></tr>
-                  <tr><td>drawer-close-v3</td><td class="num">100</td><td class="num s">100</td></tr>
-                  <tr><td>button-press-topdown-v3</td><td class="num">100</td><td class="num s">100</td></tr>
-                  <tr><td>peg-insert-side-v3</td><td class="num">58</td><td class="num b">70</td></tr>
-                  <tr><td>window-open-v3</td><td class="num">100</td><td class="num s">100</td></tr>
-                  <tr><td>window-close-v3</td><td class="num">100</td><td class="num s">100</td></tr>
-                  <tr class="avg-row"><td>Average</td><td class="num">80.4</td><td class="num">90.6</td></tr>
-                </tbody>
-              </table>
+          <div class="collapsible-body">
+            <div class="chart-card-head" style="margin-bottom: 12px;">
+              <div class="seg" id="perTaskTabs">
+                <button class="seg-btn active" data-bench="libero">LIBERO-10 (10 tasks)</button>
+                <button class="seg-btn" data-bench="metaworld">MetaWorld-10 (10 tasks)</button>
+                <button class="seg-btn" data-bench="robocasa">RoboCasa (3 tasks)</button>
+              </div>
             </div>
-
-            <!-- RoboCasa Table -->
-            <div class="table-wrap">
-              <table class="results-table">
-                <thead>
-                  <tr><th>RoboCasa Task</th><th class="num">Base &pi;<sub>0</sub></th><th class="num">Ours</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>CloseToasterOvenDoor</td><td class="num">0</td><td class="num b">48</td></tr>
-                  <tr><td>VeggieDipPrep</td><td class="num">0</td><td class="num b">30</td></tr>
-                  <tr><td>ClearCuttingBoard</td><td class="num">0</td><td class="num b">12</td></tr>
-                  <tr class="avg-row"><td>Average</td><td class="num">0.0</td><td class="num">30.0</td></tr>
-                </tbody>
-              </table>
-            </div>
+            <div class="svg-chart-box" id="perTaskChartBox"></div>
+            <p style="font-size: 13px; color: var(--muted); margin: 10px 0 0;" id="perTaskNote">
+              Largest LIBERO-10 gain: <code>two-moka-stove</code> improves from <strong>24% to 78% (+54 pp)</strong>. All task outcomes—including decreases on <code>book-caddy</code> (96% &rarr; 88%) and <code>mug-microwave</code> (78% &rarr; 56%)—are retained in the equal-weighted average (79.4% &rarr; 87.8%).
+            </p>
           </div>
         </details>
       </div>
 
-      <!-- Failure-Mode Reduction Across All Simulation Benchmarks -->
+      <!-- Collapsible Failure-Mode Analysis (Default Collapsed, No Summary Cards) -->
       <div id="resultsFmReduction">
-        <h3 class="sub-heading">Failure reduction across all simulation benchmarks</h3>
-        <p class="sub-lede">
-          Across all 23 simulation tasks (1,150 evaluation rollouts; 50 trials per task), Agentic-Teacher diagnoses and repairs <strong>49 distinct failure modes</strong> across the 17 failing tasks—cutting overall failure incidence from <strong>30.5% to 18.5%</strong> (<strong>351 &rarr; 213</strong> failed rollouts, a <strong>39.3%</strong> relative failure reduction).
-        </p>
-
-        <div class="fm-summary-grid">
-          <div class="fm-sum-card accent">
-            <div class="fm-sum-top"><span>All Simulation (23 tasks)</span><span class="badge success">&minus;12.0 pp</span></div>
-            <div class="fm-sum-nums">30.5% &rarr; <strong>18.5%</strong></div>
-            <div class="fm-sum-sub">351 &rarr; 213 failed rollouts &middot; 49 repaired FMs</div>
-          </div>
-          <div class="fm-sum-card">
-            <div class="fm-sum-top"><span>LIBERO-10 (10 tasks)</span><span class="badge success">&minus;8.4 pp</span></div>
-            <div class="fm-sum-nums">20.6% &rarr; <strong>12.2%</strong></div>
-            <div class="fm-sum-sub">103 &rarr; 61 failed rollouts &middot; 31 repaired FMs</div>
-          </div>
-          <div class="fm-sum-card">
-            <div class="fm-sum-top"><span>MetaWorld-10 (10 tasks)</span><span class="badge success">&minus;10.2 pp</span></div>
-            <div class="fm-sum-nums">19.6% &rarr; <strong>9.4%</strong></div>
-            <div class="fm-sum-sub">49.0% &rarr; 23.0% on 4 failing tasks &middot; 12 FMs</div>
-          </div>
-          <div class="fm-sum-card">
-            <div class="fm-sum-top"><span>RoboCasa (3 tasks)</span><span class="badge success">&minus;30.0 pp</span></div>
-            <div class="fm-sum-nums">100.0% &rarr; <strong>70.0%</strong></div>
-            <div class="fm-sum-sub">150 &rarr; 105 failed rollouts &middot; 6 repaired FMs</div>
-          </div>
-        </div>
-
-        <div class="chart-card" style="margin-top: 16px;">
-          <div class="chart-card-head" style="margin-bottom: 14px;">
-            <div>
-              <p class="chart-eyebrow" id="fmRedEyebrow">All 17 Base-Failing Simulation Tasks &middot; 49 Repaired Failure Modes</p>
-              <h3 class="chart-title" id="fmRedTitle">Failure rate before vs. after repair <span style="font-size:12.5px;font-weight:500;color:var(--muted);margin-left:6px;">(click any task to expand FMs)</span></h3>
-            </div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <div class="seg" id="fmRedTabs" role="tablist">
-                <button class="seg-btn active" data-fmview="all">All (17)</button>
-                <button class="seg-btn" data-fmview="libero">LIBERO-10 (10)</button>
-                <button class="seg-btn" data-fmview="metaworld">MetaWorld-10 (4)</button>
-                <button class="seg-btn" data-fmview="robocasa">RoboCasa (3)</button>
-                <button class="seg-btn" data-fmview="audit">Mode-Level Audit (10 FMs)</button>
+        <details class="collapsible-card" id="fmReductionDetails">
+          <summary class="collapsible-summary">
+            <div class="cs-left">
+              <span class="cs-chev" aria-hidden="true">&#9656;</span>
+              <div>
+                <p class="chart-eyebrow" style="margin-bottom: 2px;">Failure-Mode Analysis &middot; 17 Failing Tasks &middot; 49 Repaired FMs</p>
+                <h3 class="chart-title" style="margin: 0;">Failure reduction across all simulation benchmarks</h3>
               </div>
-              <button class="copy-btn" id="fmExpandAllBtn" style="padding:6px 10px;font-size:11.5px;">Expand all</button>
             </div>
-          </div>
+            <span class="cs-pill">Click to expand</span>
+          </summary>
 
-          <div class="table-wrap" style="border: none; box-shadow: none;">
-            <table class="results-table" id="fmRedTable">
-              <thead id="fmRedThead"></thead>
-              <tbody id="fmRedTbody"></tbody>
-            </table>
+          <div class="collapsible-body">
+            <div class="chart-card-head" style="margin-bottom: 14px;">
+              <div>
+                <p class="chart-eyebrow" id="fmRedEyebrow">All 17 Base-Failing Simulation Tasks &middot; 49 Repaired Failure Modes</p>
+                <h3 class="chart-title" id="fmRedTitle">Failure rate before vs. after repair <span style="font-size:12.5px;font-weight:500;color:var(--muted);margin-left:6px;">(click any task to expand FMs)</span></h3>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div class="seg" id="fmRedTabs" role="tablist">
+                  <button class="seg-btn active" data-fmview="all">All (17)</button>
+                  <button class="seg-btn" data-fmview="libero">LIBERO-10 (10)</button>
+                  <button class="seg-btn" data-fmview="metaworld">MetaWorld-10 (4)</button>
+                  <button class="seg-btn" data-fmview="robocasa">RoboCasa (3)</button>
+                  <button class="seg-btn" data-fmview="audit">Mode-Level Audit (10 FMs)</button>
+                </div>
+                <button class="copy-btn" id="fmExpandAllBtn" style="padding:6px 10px;font-size:11.5px;">Expand all</button>
+              </div>
+            </div>
+
+            <div class="table-wrap" style="border: none; box-shadow: none;">
+              <table class="results-table" id="fmRedTable">
+                <thead id="fmRedThead"></thead>
+                <tbody id="fmRedTbody"></tbody>
+              </table>
+            </div>
+            <p class="fm-red-footnote" id="fmRedNote" style="font-size: 12.5px; color: var(--muted); margin: 12px 0 0;"></p>
           </div>
-          <p class="fm-red-footnote" id="fmRedNote" style="font-size: 12.5px; color: var(--muted); margin: 12px 0 0;"></p>
-        </div>
+        </details>
       </div>
     </div>
   </section>
@@ -1559,7 +1437,7 @@
         <div class="chart-card analysis-card-rich" id="analysisEffCard">
           <div class="chart-card-head">
             <div>
-              <p class="chart-eyebrow">Collection Efficiency &middot; 400 Attempts</p>
+              <p class="chart-eyebrow">Sample &amp; Repair Efficiency &middot; 400 Attempts</p>
               <h3 class="chart-title" id="fig6Title">Sample efficiency vs. PPO</h3>
             </div>
             <div class="seg" id="fig6Tabs">
@@ -1567,11 +1445,10 @@
               <button class="seg-btn" data-panel="b">Per Task</button>
             </div>
           </div>
-          <div class="analysis-kpi-strip" id="fig6Kpis"></div>
           <div class="chart-legend-row" id="fig6Legend"></div>
           <div class="svg-chart-box" id="fig6ChartBox"></div>
           <p style="font-size: 13px; color: var(--muted); margin: 12px 0 0;" id="fig6Caption">
-            Within 400 attempts per task, Agentic-Teacher produces an average of <strong>139 successful trajectories</strong> across RoboCasa collection tasks, whereas PPO produces <strong>0</strong>.
+            Within 400 attempts per task, Agentic-Teacher averages <strong>139 successful trajectories</strong> across RoboCasa tasks vs. <strong>0</strong> for PPO.
           </p>
         </div>
 
@@ -1587,7 +1464,6 @@
               <button class="seg-btn" data-panel="b">Pick &amp; Place</button>
             </div>
           </div>
-          <div class="analysis-kpi-strip" id="fig7Kpis"></div>
           <div class="chart-legend-row">
             <span class="legend-item"><span class="legend-swatch" style="background: var(--at);"></span>With reference</span>
             <span class="legend-item"><span class="legend-swatch dashed" style="color: var(--base);"></span>Without reference</span>
@@ -1605,7 +1481,7 @@
             <div class="svg-chart-box" id="fig7ChartBox"></div>
           </div>
           <p style="font-size: 13px; color: var(--muted); margin: 12px 0 0;" id="fig7Caption">
-            On LIBERO-Goal middle-drawer opening, successful references guide handle location and motion strategy, reaching <strong>100% coverage in ~49 min</strong> versus 40.0% at 240 min without references.
+            References reach <strong>100% coverage in ~49 min</strong> on LIBERO-Goal middle-drawer opening vs. <strong>40.0%</strong> at 240 min without references.
           </p>
         </div>
       </div>
@@ -1636,13 +1512,8 @@
       <p class="eyebrow">Conclusion</p>
       <h2 class="section-title">Closing the loop between <span class="hl">failure and supervision</span>.</h2>
       <p class="conclusion-text">
-        We presented <strong>Agentic-Teacher</strong>, an autonomous data engine that constructs code-policy experts to provide corrective supervision for VLA post-training. Building on intervention-based data aggregation, the framework connects failure diagnosis, program synthesis, and execution-based validation with trajectory adaptation. Experiments across three simulation benchmarks (LIBERO-10, MetaWorld-10, and RoboCasa) and three real-world manipulation tasks (corn roasting, tabletop tidying, and water pouring) demonstrate substantial improvements in standalone VLA performance. The trajectory-adaptation ablations further show how noise-augmented collection, gripper-preserving idle-frame removal, and frozen-model flow matching loss filtering enable effective transfer from code-policy executions to the learned policy.
+        We presented <strong>Agentic-Teacher</strong>, an autonomous failure-driven data engine that uses coding agents to diagnose VLA rollouts, synthesize closed-loop code-policy experts, and adapt corrective trajectories for standalone VLA post-training—delivering consistent gains across LIBERO-10, MetaWorld-10, RoboCasa, and three real-world manipulation tasks without per-intervention human actions.
       </p>
-      <div class="takeaway-pills">
-        <span class="takeaway-pill">Zero per-intervention human actions</span>
-        <span class="takeaway-pill">0.0% &rarr; 95.0% trajectory adaptation transfer</span>
-        <span class="takeaway-pill">Standalone post-trained &pi;<sub>0</sub></span>
-      </div>
     </div>
   </section>
 
@@ -1702,10 +1573,10 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=17"></script>
-  <script src="assets/js/demo_data.js?v=17"></script>
-  <script src="assets/js/fm_catalog.js?v=17"></script>
-  <script src="assets/js/curation_dist.js?v=17"></script>
-  <script src="assets/js/main.js?v=17"></script>
+  <script src="assets/js/curves_data.js?v=19"></script>
+  <script src="assets/js/demo_data.js?v=19"></script>
+  <script src="assets/js/fm_catalog.js?v=19"></script>
+  <script src="assets/js/curation_dist.js?v=19"></script>
+  <script src="assets/js/main.js?v=19"></script>
 </body>
 </html>

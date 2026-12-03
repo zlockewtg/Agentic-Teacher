@@ -157,7 +157,28 @@
           }
           onScroll();
         });
+      } else if (a.dataset.openDetails) {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          const det = document.getElementById(a.dataset.openDetails);
+          if (det) det.open = true;
+          const target = document.getElementById(a.dataset.subTarget);
+          if (target) {
+            const top = getAbsTop(target) - 80;
+            window.scrollTo({ top, behavior: 'smooth' });
+          }
+          onScroll();
+        });
       }
+    });
+
+    // Keep collapsible-card pill label in sync with open/closed state
+    document.querySelectorAll('.collapsible-card').forEach((det) => {
+      const pill = det.querySelector('.cs-pill');
+      if (!pill) return;
+      const syncPill = () => { pill.textContent = det.open ? 'Click to collapse' : 'Click to expand'; };
+      det.addEventListener('toggle', syncPill);
+      syncPill();
     });
 
     window.addEventListener('agentic:method-module-changed', (e) => {
@@ -2514,7 +2535,7 @@
     ];
 
     let currentView = 'all';
-    const expandedSlugs = new Set(['two-moka-stove']);
+    const expandedSlugs = new Set();
 
     function esc(s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
