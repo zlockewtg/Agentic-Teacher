@@ -1788,10 +1788,10 @@
       }
       // Module 1b paired branching videos
       if (activeMod === 1 && m1Sub === 'cluster') {
-        if (m1HeaderEyebrow) m1HeaderEyebrow.textContent = 'Module 1 Detailed Demo · All 3 Benchmarks · 17 Tasks · 49 Paired Failure Modes';
+        if (m1HeaderEyebrow) m1HeaderEyebrow.textContent = 'Rollout and Failure Diagnosis · All 3 Benchmarks · 17 Tasks · 49 Failure Modes';
         clSeq.resetAndPlay(true);
       } else {
-        if (m1HeaderEyebrow && activeMod === 1) m1HeaderEyebrow.textContent = 'Module 1 Detailed Demo · LIBERO-10 two-moka-stove';
+        if (m1HeaderEyebrow && activeMod === 1) m1HeaderEyebrow.textContent = 'Rollout and Failure Diagnosis · LIBERO-10 two-moka-stove';
         clSeq.pauseAll();
       }
       // Module 2a branching repair videos

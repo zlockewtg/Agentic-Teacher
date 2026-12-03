@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=22" />
+  <link rel="stylesheet" href="assets/css/style.css?v=24" />
 </head>
 <body>
 
@@ -32,11 +32,11 @@
       </a>
       <ul class="nav-links" id="navLinks">
         <li><a href="#overview">Overview</a></li>
-        <li><a href="#glance">At a Glance</a></li>
+        <li><a href="#glance">Failure Repair</a></li>
         <li><a href="#method">Method</a></li>
         <li><a href="#real-world">Real World</a></li>
-        <li><a href="#curation">Ablation</a></li>
-        <li><a href="#results">Experiments</a></li>
+        <li><a href="#curation">Adaptation</a></li>
+        <li><a href="#results">Simulation</a></li>
         <li><a href="#analysis">Analysis</a></li>
         <li><a href="#conclusion">Conclusion</a></li>
         <li><a href="#bibtex">BibTeX</a></li>
@@ -57,16 +57,16 @@
       </li>
 
       <li class="toc-group" data-group-sec="glance">
-        <a class="side-toc-link" href="#glance" data-sec="glance"><span class="toc-dot"></span>At a Glance</a>
+        <a class="side-toc-link" href="#glance" data-sec="glance"><span class="toc-dot"></span>Failure Intervention</a>
       </li>
 
       <li class="toc-group" data-group-sec="method">
         <a class="side-toc-link" href="#method" data-sec="method"><span class="toc-dot"></span>Method</a>
         <ul class="side-toc-sublist">
           <li><a class="side-toc-sublink" href="#methodOverview" data-sec="method" data-sub-target="methodOverview">Framework Overview</a></li>
-          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="1">Rollout &amp; Failure Diagnosis</a></li>
-          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="2">Code-Policy Synthesis</a></li>
-          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="3">Trajectory Adaptation</a></li>
+          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="1">Rollout and Failure Diagnosis</a></li>
+          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="2">Agentic Code-Policy Exploration</a></li>
+          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="3">Data Processing and VLA Post-Training</a></li>
         </ul>
       </li>
 
@@ -80,7 +80,7 @@
       </li>
 
       <li class="toc-group" data-group-sec="curation">
-        <a class="side-toc-link" href="#curation" data-sec="curation"><span class="toc-dot"></span>Ablation</a>
+        <a class="side-toc-link" href="#curation" data-sec="curation"><span class="toc-dot"></span>Trajectory Adaptation</a>
         <ul class="side-toc-sublist">
           <li><a class="side-toc-sublink" href="#curationAblation" data-sec="curation" data-sub-target="curationAblation" data-jump-step="1">Noise Injection</a></li>
           <li><a class="side-toc-sublink" href="#curationAblation" data-sec="curation" data-sub-target="curationAblation" data-jump-step="2">Idle-Frame Removal</a></li>
@@ -92,7 +92,7 @@
       <li class="toc-group" data-group-sec="results">
         <a class="side-toc-link" href="#results" data-sec="results"><span class="toc-dot"></span>Simulation Experiments</a>
         <ul class="side-toc-sublist">
-          <li><a class="side-toc-sublink" href="#resultsBenchmarks" data-sec="results" data-sub-target="resultsBenchmarks">Benchmark Results</a></li>
+          <li><a class="side-toc-sublink" href="#resultsBenchmarks" data-sec="results" data-sub-target="resultsBenchmarks">Downstream VLA Performance</a></li>
           <li><a class="side-toc-sublink" href="#resultsPerTask" data-sec="results" data-sub-target="resultsPerTask" data-open-details="perTaskDetails">Per-Task Breakdown</a></li>
           <li><a class="side-toc-sublink" href="#resultsFmReduction" data-sec="results" data-sub-target="resultsFmReduction" data-open-details="fmReductionDetails">Failure-Mode Analysis</a></li>
         </ul>
@@ -102,7 +102,7 @@
         <a class="side-toc-link" href="#analysis" data-sec="analysis"><span class="toc-dot"></span>Analysis</a>
         <ul class="side-toc-sublist">
           <li><a class="side-toc-sublink" href="#analysisEffCard" data-sec="analysis" data-sub-target="analysisEffCard">Sample &amp; Repair Efficiency</a></li>
-          <li><a class="side-toc-sublink" href="#analysisRefCard" data-sec="analysis" data-sub-target="analysisRefCard">Role of References</a></li>
+          <li><a class="side-toc-sublink" href="#analysisRefCard" data-sec="analysis" data-sub-target="analysisRefCard">Role of Successful References</a></li>
         </ul>
       </li>
 
@@ -121,15 +121,15 @@
     <div class="hero-media" id="heroMedia">
       <!-- Slide 0: Real-world corn roasting (AI-enhanced studio photograph) -->
       <div class="hero-slide active" data-title="Real-World · Corn roasting">
-        <img class="hero-poster" src="assets/images/hero_rw_corn_enhanced.jpg" alt="Franka arm placing corn cob into an air fryer" />
+        <img class="hero-poster" src="assets/images/hero_rw_corn_enhanced.jpg?v=24" alt="Franka arm placing corn cob into an air fryer" />
       </div>
       <!-- Slide 1: Real-world tabletop tidying (AI-enhanced studio photograph) -->
       <div class="hero-slide" data-title="Real-World · Tabletop tidying">
-        <img class="hero-poster" src="assets/images/hero_rw_tidying_enhanced.jpg" alt="Franka arm tidying tabletop objects into a storage bin" />
+        <img class="hero-poster" src="assets/images/hero_rw_tidying_enhanced.jpg?v=24" alt="Franka arm tidying tabletop objects into a storage bin" />
       </div>
       <!-- Slide 2: Real-world water pouring (AI-enhanced studio photograph) -->
       <div class="hero-slide" data-title="Real-World · Water pouring">
-        <img class="hero-poster" src="assets/images/hero_rw_pouring_enhanced.jpg" alt="Franka arm pouring water from a gooseneck kettle into a glass mug" />
+        <img class="hero-poster" src="assets/images/hero_rw_pouring_enhanced.jpg?v=24" alt="Franka arm pouring water from a gooseneck kettle into a glass mug" />
       </div>
     </div>
 
@@ -157,7 +157,7 @@
           <p class="hero-sub">An Agentic Data Engine for Failure-Driven VLA Post-Training</p>
 
           <p class="insight">
-            Coding agents autonomously diagnose VLA failures, synthesize <strong>closed-loop code-policy experts</strong>, and curate corrective demonstrations—improving standalone VLA policies without per-intervention human action input.
+            Improving pretrained VLAs requires corrective demonstrations at failure states, yet <strong>successful execution alone does not ensure effective learning</strong>. Agentic-Teacher uses coding agents to autonomously construct local code-policy experts and adapts their trajectories into supervision that improves standalone VLAs—without per-intervention human actions.
           </p>
 
           <details class="hero-abs">
@@ -219,9 +219,9 @@
   <section class="section section-tint" id="overview">
     <div class="wrap">
       <p class="eyebrow">Overview</p>
-      <h2 class="section-title">Autonomous failure-driven <span class="hl">VLA post-training</span>.</h2>
+      <h2 class="section-title">Turning VLA failures into <span class="hl">standalone policy improvements</span>.</h2>
       <p class="lede">
-        Agentic-Teacher connects the weaknesses of a target VLA to both the generation and curation of its corrective training data—then distills those repairs back into a standalone policy that executes with zero coding-agent assistance.
+        Building on intervention-based data aggregation (DAgger), Agentic-Teacher replaces per-intervention human experts with coding agents that diagnose failed VLA rollouts, synthesize and validate local code-policy experts from execution feedback, and adapt corrective trajectories for supervised post-training—yielding an updated VLA that executes independently at test time.
       </p>
 
       <div class="overview-stage has-video" id="overviewStage">
@@ -249,13 +249,13 @@
     </div>
   </section>
 
-  <!-- ==================== AT A GLANCE: MULTI-BENCHMARK REPAIR SHOWCASE ==================== -->
+  <!-- ==================== FAILURE-DRIVEN INTERVENTION ==================== -->
   <section class="section" id="glance">
     <div class="wrap">
-      <p class="eyebrow">At a Glance · Multi-Domain Repair Showcase</p>
-      <h2 class="section-title">From failed rollout to <span class="hl">verified code-policy repair</span>.</h2>
+      <p class="eyebrow">Failure-Driven Intervention</p>
+      <h2 class="section-title">Intervening on failed VLA rollouts with <span class="hl">local code-policy experts</span>.</h2>
       <p class="lede">
-        Across three simulation benchmarks (LIBERO-10, MetaWorld-10, RoboCasa) and physical manipulation on a Franka arm, Agentic-Teacher diagnoses each failed VLA rollout, restores the recoverable intervention state <em>t</em><sup>*</sup>, and synthesizes a closed-loop code policy that completes the remaining task—without per-intervention human actions.
+        Pretrained VLAs already complete portions of a task successfully. By reusing the valid execution prefix and intervening from the causal failure state <em>t</em><sup>*</sup>, coding agents repair failed rollouts across LIBERO-10, MetaWorld-10, RoboCasa, and real-world Franka manipulation—and synthesize full-task demonstrations from initialization when the base policy starts at 0% success.
       </p>
 
       <div class="glance-stage-card" id="glanceStageCard">
@@ -378,18 +378,18 @@
   <!-- ==================== METHOD: OVERVIEW -> 3 CLICKABLE MODULES -> DETAILED DEMOS ==================== -->
   <section class="section section-tint" id="method">
     <div class="wrap">
-      <p class="eyebrow">Method</p>
-      <h2 class="section-title">From failed rollouts to <span class="hl">curated corrective experts</span>.</h2>
+      <p class="eyebrow">Method &middot; Agentic-Teacher</p>
+      <h2 class="section-title">Autonomous expert construction and <span class="hl">trajectory adaptation</span>.</h2>
       <p class="lede">
-        Agentic-Teacher organizes failure-driven post-training into three tightly coupled modules. Start with the system overview below, then click any of the three modules to open its detailed interactive demonstration powered by real rollout videos, action traces, diagnosis logs, and code policies.
+        Given a base VLA checkpoint and configured perception and control tools, Agentic-Teacher connects failure diagnosis, closed-loop code-policy exploration, and distribution-aligned trajectory processing into a single post-training loop.
       </p>
 
       <!-- 1. Overview Diagram (Figure 1) -->
       <div class="stage-card" id="methodOverview">
         <div class="stage-toolbar">
           <div>
-            <p class="chart-eyebrow">System Overview</p>
-            <h3 class="chart-title">Three-stage autonomous data engine for VLA post-training</h3>
+            <p class="chart-eyebrow">Framework Overview</p>
+            <h3 class="chart-title">Three-stage pipeline: from failed rollouts to post-trained standalone VLA</h3>
           </div>
           <span class="mono-tag">Click to enlarge</span>
         </div>
@@ -404,16 +404,16 @@
         <div class="method-card active" data-module="1" role="tab" aria-selected="true">
           <div class="method-card-head">
             <span class="step-badge blue">1</span>
-            <h3>Rollout &amp; Failure Diagnosis</h3>
+            <h3>Rollout and Failure Diagnosis</h3>
           </div>
           <p>
-            Inspects failed videos, wrist cameras, and action traces to localize the <strong>causal frame</strong> <em>t</em><sup>*</sup>, verify state restoration, and cluster recurring failures into <strong>Failure Modes (FM)</strong>.
+            Traces failed rollouts back to the interaction responsible for failure, selects a verified <strong>causal frame</strong> <em>t</em><sup>*</sup> as the repair starting point, and clusters recurring failures into <strong>Failure Modes (FM)</strong>.
           </p>
           <div class="meta-tags">
             <span class="mono-tag">Causal frame t*</span>
-            <span class="mono-tag">FM Clustering</span>
+            <span class="mono-tag">Failure mode cluster</span>
           </div>
-          <span class="method-card-cta">Inspect video, logs &amp; clusters &darr;</span>
+          <span class="method-card-cta">Inspect diagnosis &amp; clusters &darr;</span>
         </div>
 
         <div class="method-card" data-module="2" role="tab" aria-selected="false">
@@ -422,28 +422,28 @@
             <h3>Agentic Code-Policy Exploration</h3>
           </div>
           <p>
-            Runs a <strong>study&ndash;propose&ndash;probe&ndash;commit</strong> loop from restored <em>t</em><sup>*</sup> through a shared parallel harness, writing closed-loop perception-and-control repair programs and accumulating reusable skills.
+            Iteratively develops and verifies closed-loop code policies from restored <em>t</em><sup>*</sup> through execution feedback, parallel worker pools, and an accumulating library of reusable skills.
           </p>
           <div class="meta-tags">
-            <span class="mono-tag">Closed-loop repair policy</span>
+            <span class="mono-tag">Closed-loop code policy</span>
             <span class="mono-tag">Execution feedback</span>
           </div>
-          <span class="method-card-cta">Watch code synthesis &amp; repair &darr;</span>
+          <span class="method-card-cta">Inspect repair exploration &darr;</span>
         </div>
 
         <div class="method-card" data-module="3" role="tab" aria-selected="false">
           <div class="method-card-head">
             <span class="step-badge purple">3</span>
-            <h3>Data Curation &amp; Policy Update</h3>
+            <h3>Data Processing and VLA Post-Training</h3>
           </div>
           <p>
-            Converts successful code-policy trajectories into learnable VLA supervision via <strong>temporally correlated noise</strong>, <strong>gripper-preserving idle-frame removal</strong>, and <strong>flow matching loss filtering</strong>.
+            Converts successful code-policy executions into effective VLA supervision via <strong>temporally correlated noise</strong>, <strong>gripper-preserving idle-frame removal</strong>, and <strong>flow matching loss filtering</strong>.
           </p>
           <div class="meta-tags">
             <span class="mono-tag">&rho; = 0.85 noise</span>
             <span class="mono-tag">0.0% &rarr; 95.0% SR</span>
           </div>
-          <span class="method-card-cta">Explore 3-step trajectory curation &darr;</span>
+          <span class="method-card-cta">Inspect trajectory processing &darr;</span>
         </div>
       </div>
 
@@ -454,12 +454,12 @@
         <div class="method-demo-pane active" id="methodDemo1">
           <div class="stage-toolbar">
             <div>
-              <p class="chart-eyebrow" id="m1HeaderEyebrow">Module 1 Detailed Demo · LIBERO-10 two-moka-stove</p>
-              <h3 class="chart-title">Multimodal failure inspection &amp; failure mode clustering</h3>
+              <p class="chart-eyebrow" id="m1HeaderEyebrow">Rollout and Failure Diagnosis · LIBERO-10 two-moka-stove</p>
+              <h3 class="chart-title">Causal frame localization and failure-mode clustering</h3>
             </div>
             <div class="seg" id="m1SubTabs">
-              <button class="seg-btn active" data-sub="inspect">1a · Video, Actions &amp; Logs</button>
-              <button class="seg-btn" data-sub="cluster">1b · Failure Mode Clustering (49 FMs)</button>
+              <button class="seg-btn active" data-sub="inspect">1a · Causal Frame Localization</button>
+              <button class="seg-btn" data-sub="cluster">1b · Failure-Mode Clustering (49 FMs)</button>
             </div>
           </div>
 
@@ -628,12 +628,12 @@
         <div class="method-demo-pane" id="methodDemo2">
           <div class="stage-toolbar">
             <div>
-              <p class="chart-eyebrow">Module 2 Detailed Demo · Closed-Loop Code-Policy Repair</p>
-              <h3 class="chart-title">Writing &amp; executing repair programs from restored causal states</h3>
+              <p class="chart-eyebrow">Agentic Code-Policy Exploration · Execution-Feedback Loop</p>
+              <h3 class="chart-title">Closed-loop repair synthesis via execution feedback and skill reuse</h3>
             </div>
             <div class="seg" id="m2SubTabs">
-              <button class="seg-btn active" data-sub="code">2a · LIBERO-10 Code &amp; Execution</button>
-              <button class="seg-btn" data-sub="fig2">2b · Real-World Corn Roasting (Fig. 2)</button>
+              <button class="seg-btn active" data-sub="code">2a · LIBERO-10 Repair Execution</button>
+              <button class="seg-btn" data-sub="fig2">2b · Real-World Corn Roasting Walkthrough</button>
             </div>
           </div>
 
@@ -724,8 +724,8 @@
         <div class="method-demo-pane" id="methodDemo3">
           <div class="stage-toolbar">
             <div>
-              <p class="chart-eyebrow">Module 3 Detailed Demo · 3-Step Repair-Data Curation</p>
-              <h3 class="chart-title">Curating real code-policy trajectories for VLA post-training</h3>
+              <p class="chart-eyebrow">Data Processing and VLA Post-Training · 3-Step Pipeline</p>
+              <h3 class="chart-title">Adapting code-policy trajectories for VLA flow-matching supervision</h3>
             </div>
             <div class="m3-step-pills" id="m3SubTabs" role="tablist">
               <button class="m3-step-pill active" data-cur="noise"><span class="m3-step-num">STEP 1</span> Noise injection</button>
@@ -952,9 +952,9 @@
   <section class="section" id="real-world">
     <div class="wrap">
       <p class="eyebrow">Real-World Experiments</p>
-      <h2 class="section-title">Standalone policy performance on <span class="hl">physical manipulation</span>.</h2>
+      <h2 class="section-title">From simulation skills to physical manipulation with <span class="hl">~15 repairs per task</span>.</h2>
       <p class="lede">
-        Starting from skills accumulated during simulation experiments, Agentic-Teacher builds executable code policies and stage-wise success checkers on physical hardware, autonomously restores failed VLA executions to recoverable intervention states, collects ~15 corrective segments per task, and post-trains &pi;<sub>0</sub> for 1,000 gradient steps. Evaluation runs purely standalone with no code-policy takeover.
+        Reusing skills accumulated in simulation, the agent constructs executable code policies and stage-wise success checkers (SAM3 visual segmentation or gripper force feedback) on a Franka arm. When a VLA failure is detected, the framework autonomously restores the robot to a recoverable intervention state and collects ~15 corrective segments per task to post-train &pi;<sub>0</sub> for 1,000 gradient steps—evaluated purely standalone.
       </p>
 
       <div class="hw-strip">
@@ -967,7 +967,7 @@
       <!-- Autonomous Runs Showcase -->
       <h3 class="sub-heading" id="rwAutoHeading">VLA policy rollout after Agentic-Teacher repair</h3>
       <p class="sub-lede">
-        Select a real-world task to watch the standalone post-trained &pi;<sub>0</sub> complete the physical task autonomously (wide camera, 7&times; playback) and inspect the four execution stages below.
+        Standalone post-trained &pi;<sub>0</sub> rollouts on physical hardware without coding-agent or code-policy takeover (wide camera, 7&times; playback).
       </p>
 
       <div class="pill-tabs" id="rwAutoTabs" role="tablist">
@@ -1009,7 +1009,7 @@
       <!-- Side-by-Side Real-World Comparison -->
       <h3 class="sub-heading" id="rwCompareHeading">Before &amp; Repair</h3>
       <p class="sub-lede">
-        Side-by-side physical footage on the same Franka setup comparing Base &pi;<sub>0</sub> failed rollouts (left) against Agentic-Teacher code-policy repairs (right) used to curate post-training data.
+        Base &pi;<sub>0</sub> stage-specific failures (left) paired with autonomous local code-policy repairs (right) used to collect corrective training segments on the same Franka platform.
       </p>
 
       <div class="compare-grid" id="rwCompareGrid">
@@ -1113,20 +1113,20 @@
     </div>
   </section>
 
-  <!-- ==================== ABLATION ==================== -->
+  <!-- ==================== TRAJECTORY ADAPTATION ==================== -->
   <section class="section section-tint" id="curation">
     <div class="wrap">
-      <p class="eyebrow">Ablation</p>
-      <h2 class="section-title">Trajectory adaptation ablation: <span class="hl">0.0% &rarr; 95.0%</span>.</h2>
+      <p class="eyebrow">Trajectory Adaptation &middot; Ablation</p>
+      <h2 class="section-title">Successful execution is not enough: <span class="hl">0.0% &rarr; 95.0%</span>.</h2>
       <p class="lede">
-        Evaluated on LIBERO-Long task 0 and LIBERO-Object task 0 at training step 4,000 (120 code-policy trajectories before filtering), each adaptation stage progressively closes the gap between programmatic execution and VLA learning.
+        Raw code-policy trajectories complete the task yet yield 0.0% standalone VLA success when used directly for post-training. Across 120 trajectories on LIBERO-Long task 0 and LIBERO-Object task 0 (evaluated at training step 4,000), each adaptation stage progressively aligns programmatic rollouts with the base policy's action distribution—raising standalone VLA success to 95.0%.
       </p>
 
       <div class="chart-card ablation-unified-card" id="curationAblation">
         <div class="chart-card-head">
           <div>
             <p class="chart-eyebrow">Cumulative Ablation &middot; Step 4,000</p>
-            <h3 class="chart-title">Impact of each trajectory adaptation stage</h3>
+            <h3 class="chart-title">Cumulative trajectory-adaptation ablation (0.0% &rarr; 81.0% &rarr; 89.0% &rarr; 95.0%)</h3>
           </div>
           <span class="mono-tag">Click any stage for protocol details</span>
         </div>
@@ -1182,7 +1182,7 @@
             </div>
           </div>
 
-          <div class="ablation-detail-box" id="ablationDetailBox" style="margin-top: 0; align-self: stretch; display: flex; flex-direction: column; justify-content: center;">
+          <div class="ablation-detail-box" id="ablationDetailBox" style="margin-top: 0; align-self: center; line-height: 1.75; padding: 22px 24px;">
             <strong>+ Flow matching loss filter (95.0% SR &middot; 110 traj &middot; 28,547 frames):</strong> Evaluates each processed trajectory under the frozen base VLA across <code>K = 4</code> temporally binned chunks (horizon <code>H = 50</code>, <code>M_MC = 32</code> Monte Carlo draws, <code>z ~ Beta(1.5, 1)</code>) and excludes anomalous high-loss trajectories—retaining 110 of 120 trajectories while pushing VLA success to <strong>95.0%</strong>.
           </div>
         </div>
@@ -1193,7 +1193,7 @@
         <div class="chart-card-head">
           <div>
             <p class="chart-eyebrow">Trajectory Distribution Analysis</p>
-            <h3 class="chart-title">Processed code-policy trajectories align closely with successful VLA rollouts</h3>
+            <h3 class="chart-title">Distribution alignment across action magnitudes, idle frames, and flow matching loss</h3>
           </div>
           <div class="fig3-legend-pills" id="fig3GroupFilter">
             <button class="fig3-group-pill active" data-group="all">All groups</button>
@@ -1265,17 +1265,17 @@
   <section class="section" id="results">
     <div class="wrap">
       <p class="eyebrow">Simulation Experiments</p>
-      <h2 class="section-title">Benchmark gains and <span class="hl">failure-mode analysis</span>.</h2>
+      <h2 class="section-title">Outperforming self-training (RFT) and <span class="hl">unlocking zero-base tasks</span>.</h2>
       <p class="lede">
-        Standalone &pi;<sub>0</sub> evaluation across LIBERO-10, MetaWorld-10, and three RoboCasa tasks (50 unseen evaluation seeds per task), comparing Base checkpoint, Rejected Fine Tune (RFT), and Agentic-Teacher.
+        Across 50 unseen evaluation initializations per task on LIBERO-10, MetaWorld-10, and three RoboCasa tasks, augmenting successful rollouts with failure-driven corrective supervision consistently surpasses both the base &pi;<sub>0</sub> checkpoint and Rejected Fine Tune (RFT)—and unlocks RoboCasa tasks where RFT cannot start from 0.0% base success.
       </p>
 
       <!-- Benchmark Results Chart -->
       <div class="chart-card" id="resultsBenchmarks" style="margin-bottom: 18px;">
         <div class="chart-card-head">
           <div>
-            <p class="chart-eyebrow">Benchmark Results</p>
-            <h3 class="chart-title">Success rates across LIBERO-10, MetaWorld-10, and RoboCasa</h3>
+            <p class="chart-eyebrow">Downstream VLA Performance</p>
+            <h3 class="chart-title">Standalone VLA success rates: Base &pi;<sub>0</sub> vs. RFT vs. Agentic-Teacher</h3>
           </div>
           <div class="chart-legend-row" style="margin: 0;">
             <span class="legend-item"><span class="dot-inline" style="background: var(--base-fill); width: 10px; height: 10px; border-radius: 3px;"></span><span>Base checkpoint (&pi;<sub>0</sub>)</span></span>
@@ -1297,7 +1297,7 @@
               <span class="cs-chev" aria-hidden="true">&#9656;</span>
               <div>
                 <p class="chart-eyebrow" style="margin-bottom: 2px;">Per-Task Breakdown &middot; 23 Tasks &middot; 50 Rollouts / Task</p>
-                <h3 class="chart-title" style="margin: 0;">Base &pi;<sub>0</sub> vs. Agentic-Teacher by individual task</h3>
+                <h3 class="chart-title" style="margin: 0;">Per-task success rates across LIBERO-10, MetaWorld-10, and RoboCasa</h3>
               </div>
             </div>
             <span class="cs-pill">Click to expand</span>
@@ -1327,7 +1327,7 @@
               <span class="cs-chev" aria-hidden="true">&#9656;</span>
               <div>
                 <p class="chart-eyebrow" style="margin-bottom: 2px;">Failure-Mode Analysis &middot; 17 Failing Tasks &middot; 49 Repaired FMs</p>
-                <h3 class="chart-title" style="margin: 0;">Failure reduction across all simulation benchmarks</h3>
+                <h3 class="chart-title" style="margin: 0;">Targeted reduction of stage-specific failure modes</h3>
               </div>
             </div>
             <span class="cs-pill">Click to expand</span>
@@ -1367,10 +1367,10 @@
   <!-- ==================== EFFICIENCY & REFERENCE ANALYSIS ==================== -->
   <section class="section section-tint" id="analysis">
     <div class="wrap">
-      <p class="eyebrow">Efficiency &amp; Analysis</p>
-      <h2 class="section-title">Collection efficiency and the <span class="hl">role of references</span>.</h2>
+      <p class="eyebrow">Analysis</p>
+      <h2 class="section-title">Collection efficiency and <span class="hl">when references matter</span>.</h2>
       <p class="lede">
-        Interactive web-native visualizations of corrective-data collection yield against online RL and the acceleration gained from successful reference trajectories—paired with clickable repaired rollouts.
+        Guided by failure diagnosis, reusable skills, and iterative program revision, Agentic-Teacher converts limited interaction budgets into usable demonstrations far more efficiently than sparse-reward RL—while revealing when successful reference trajectories accelerate exploration versus when fine-grained control requires environment interaction.
       </p>
 
       <div class="analysis-grid" id="analysisCharts">
@@ -1378,7 +1378,7 @@
         <div class="chart-card analysis-card-rich" id="analysisEffCard">
           <div class="chart-card-head">
             <div>
-              <p class="chart-eyebrow">Sample &amp; Repair Efficiency &middot; 400 Attempts</p>
+              <p class="chart-eyebrow">Successful-Sample Collection Efficiency &middot; 400 Attempts</p>
               <h3 class="chart-title" id="fig6Title">Sample efficiency vs. PPO</h3>
             </div>
             <div class="seg" id="fig6Tabs">
@@ -1397,7 +1397,7 @@
         <div class="chart-card analysis-card-rich" id="analysisRefCard">
           <div class="chart-card-head">
             <div>
-              <p class="chart-eyebrow">Role of References &middot; Repair Coverage</p>
+              <p class="chart-eyebrow">Role of Successful References &middot; Repair Coverage</p>
               <h3 class="chart-title" id="fig7Title">Open middle drawer (LIBERO-Goal)</h3>
             </div>
             <div class="seg" id="fig7Tabs">
@@ -1433,9 +1433,9 @@
   <section class="section" id="conclusion">
     <div class="wrap narrow">
       <p class="eyebrow">Conclusion</p>
-      <h2 class="section-title">Closing the loop between <span class="hl">failure and supervision</span>.</h2>
+      <h2 class="section-title">Autonomous corrective teachers for <span class="hl">continual VLA improvement</span>.</h2>
       <p class="conclusion-text">
-        We presented <strong>Agentic-Teacher</strong>, an autonomous failure-driven data engine that uses coding agents to diagnose VLA rollouts, synthesize closed-loop code-policy experts, and adapt corrective trajectories for standalone VLA post-training—delivering consistent gains across LIBERO-10, MetaWorld-10, RoboCasa, and three real-world manipulation tasks without per-intervention human actions.
+        We presented <strong>Agentic-Teacher</strong>, an autonomous data engine that turns coding agents into corrective teachers—connecting failure diagnosis, executable code-policy exploration, and distribution-aligned trajectory adaptation to improve standalone VLAs without per-intervention human actions. Across three simulation benchmarks and three real-world manipulation tasks, transferring local programmatic expertise back into the policy delivers consistent, verifiable gains.
       </p>
     </div>
   </section>
@@ -1496,10 +1496,10 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=22"></script>
-  <script src="assets/js/demo_data.js?v=22"></script>
-  <script src="assets/js/fm_catalog.js?v=22"></script>
-  <script src="assets/js/curation_dist.js?v=22"></script>
-  <script src="assets/js/main.js?v=22"></script>
+  <script src="assets/js/curves_data.js?v=24"></script>
+  <script src="assets/js/demo_data.js?v=24"></script>
+  <script src="assets/js/fm_catalog.js?v=24"></script>
+  <script src="assets/js/curation_dist.js?v=24"></script>
+  <script src="assets/js/main.js?v=24"></script>
 </body>
 </html>
