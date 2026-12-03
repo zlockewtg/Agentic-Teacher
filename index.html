@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=21" />
+  <link rel="stylesheet" href="assets/css/style.css?v=22" />
 </head>
 <body>
 
@@ -119,30 +119,17 @@
   <!-- ==================== FULL-BLEED DARK HERO ==================== -->
   <section class="hero" id="top">
     <div class="hero-media" id="heroMedia">
-      <!-- Slide 0: Real-world corn roasting -->
-      <div class="hero-slide active" data-title="Real-World · Corn roasting (30% → 100%)">
-        <img class="hero-poster" src="assets/images/rw_task1_frame3.png" alt="Real-world corn roasting" />
-        <video class="auto-video" muted loop playsinline preload="metadata" data-src="assets/videos/rw_corn_ours_wide.mp4"></video>
+      <!-- Slide 0: Real-world corn roasting (AI-enhanced studio photograph) -->
+      <div class="hero-slide active" data-title="Real-World · Corn roasting">
+        <img class="hero-poster" src="assets/images/hero_rw_corn_enhanced.jpg" alt="Franka arm placing corn cob into an air fryer" />
       </div>
-      <!-- Slide 1: Real-world tabletop tidying -->
-      <div class="hero-slide" data-title="Real-World · Tabletop tidying (50% → 100%)">
-        <img class="hero-poster" src="assets/images/rw_task2_frame3.png" alt="Real-world tabletop tidying" />
-        <video class="auto-video" muted loop playsinline preload="metadata" data-src="assets/videos/rw_tidying_ours_wide.mp4"></video>
+      <!-- Slide 1: Real-world tabletop tidying (AI-enhanced studio photograph) -->
+      <div class="hero-slide" data-title="Real-World · Tabletop tidying">
+        <img class="hero-poster" src="assets/images/hero_rw_tidying_enhanced.jpg" alt="Franka arm tidying tabletop objects into a storage bin" />
       </div>
-      <!-- Slide 2: Real-world water pouring -->
-      <div class="hero-slide" data-title="Real-World · Water pouring (10% → 90%)">
-        <img class="hero-poster" src="assets/images/rw_task3_frame3.png" alt="Real-world water pouring" />
-        <video class="auto-video" muted loop playsinline preload="metadata" data-src="assets/videos/rw_pouring_ours_wide.mp4"></video>
-      </div>
-      <!-- Slide 3: LIBERO-10 simulation -->
-      <div class="hero-slide" data-title="LIBERO-10 · Autonomous post-trained π₀ (87.8%)">
-        <img class="hero-poster" src="assets/images/ref_open_middle_drawer.png" alt="LIBERO simulation rollout" />
-        <video class="auto-video" muted loop playsinline preload="metadata" data-src="assets/videos/demo/moka_ep04_f155_repair_wide.mp4"></video>
-      </div>
-      <!-- Slide 4: RoboCasa simulation -->
-      <div class="hero-slide" data-title="RoboCasa · Zero-base recovery (0% → 30.0%)">
-        <img class="hero-poster" src="assets/images/ref_pick_and_place.png" alt="Simulation manipulation rollout" />
-        <video class="auto-video" muted loop playsinline preload="metadata" data-src="assets/videos/demo/robocasa_ep000_repair.mp4"></video>
+      <!-- Slide 2: Real-world water pouring (AI-enhanced studio photograph) -->
+      <div class="hero-slide" data-title="Real-World · Water pouring">
+        <img class="hero-poster" src="assets/images/hero_rw_pouring_enhanced.jpg" alt="Franka arm pouring water from a gooseneck kettle into a glass mug" />
       </div>
     </div>
 
@@ -198,9 +185,9 @@
           </p>
 
           <div class="hero-actions">
-            <a class="btn-hero primary" href="#glance">
+            <a class="btn-hero primary" href="#overview">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 3.2L12.8 8L4.5 12.8V3.2Z"/></svg>
-              <span>Demos</span>
+              <span>Video</span>
             </a>
             <a class="btn-hero" href="https://arxiv.org/abs/2611.17394" target="_blank" rel="noopener">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 2.5H9.5L12.5 5.5V13.5H4V2.5Z"/><path d="M9.5 2.5V5.5H12.5"/></svg>
@@ -218,12 +205,10 @@
     <div class="hero-bar">
       <div class="wrap">
         <div class="hero-bar-inner">
-          <div class="hero-dots" id="heroDots" role="tablist" aria-label="Hero showcase clips">
-            <button class="hero-dot" data-slide="0" aria-label="Clip 1"><span class="hero-dot-fill"></span></button>
-            <button class="hero-dot" data-slide="1" aria-label="Clip 2"><span class="hero-dot-fill"></span></button>
-            <button class="hero-dot" data-slide="2" aria-label="Clip 3"><span class="hero-dot-fill"></span></button>
-            <button class="hero-dot" data-slide="3" aria-label="Clip 4"><span class="hero-dot-fill"></span></button>
-            <button class="hero-dot" data-slide="4" aria-label="Clip 5"><span class="hero-dot-fill"></span></button>
+          <div class="hero-dots" id="heroDots" role="tablist" aria-label="Real-world task gallery">
+            <button class="hero-dot" data-slide="0" aria-label="Corn roasting"><span class="hero-dot-fill"></span></button>
+            <button class="hero-dot" data-slide="1" aria-label="Tabletop tidying"><span class="hero-dot-fill"></span></button>
+            <button class="hero-dot" data-slide="2" aria-label="Water pouring"><span class="hero-dot-fill"></span></button>
           </div>
         </div>
       </div>
@@ -239,7 +224,11 @@
         Agentic-Teacher connects the weaknesses of a target VLA to both the generation and curation of its corrective training data—then distills those repairs back into a standalone policy that executes with zero coding-agent assistance.
       </p>
 
-      <div class="overview-strip" style="margin-top: 8px;">
+      <div class="overview-stage has-video" id="overviewStage">
+        <video controls playsinline preload="metadata" src="assets/videos/overview.mp4"></video>
+      </div>
+
+      <div class="overview-strip">
         <div class="overview-metric">
           <div class="m-val">87.8%<span class="m-delta">+8.4</span></div>
           <div class="m-label">LIBERO-10 (&pi;<sub>0</sub> base 79.4% · RFT 81.4%)</div>
@@ -1507,10 +1496,10 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=21"></script>
-  <script src="assets/js/demo_data.js?v=21"></script>
-  <script src="assets/js/fm_catalog.js?v=21"></script>
-  <script src="assets/js/curation_dist.js?v=21"></script>
-  <script src="assets/js/main.js?v=21"></script>
+  <script src="assets/js/curves_data.js?v=22"></script>
+  <script src="assets/js/demo_data.js?v=22"></script>
+  <script src="assets/js/fm_catalog.js?v=22"></script>
+  <script src="assets/js/curation_dist.js?v=22"></script>
+  <script src="assets/js/main.js?v=22"></script>
 </body>
 </html>
