@@ -1544,7 +1544,7 @@
     function syncModule3Telemetry() {
       if (!m3Data || activeMod !== 3) return;
 
-      if (m3CurMode === 'noise' && m3s1VidClean && m3s1VidClean.duration) {
+      if (m3s1VidClean && m3s1VidClean.duration) {
         const dur = m3s1VidClean.duration || 24.2;
         const t = m3s1VidClean.currentTime || 0;
         const pct = Math.max(0, Math.min(1, t / dur));
@@ -1581,7 +1581,8 @@
           }
           if (valEl) valEl.textContent = fmtS(nv);
         }
-      } else if (m3CurMode === 'idle' && m3s2Vid && m3s2Vid.duration) {
+      }
+      if (m3s2Vid && m3s2Vid.duration) {
         const dur = m3s2Vid.duration || 24.2;
         const t = m3s2Vid.currentTime || 0;
         const pct = Math.max(0, Math.min(1, t / dur));
@@ -1617,7 +1618,8 @@
           const cellIdx = Math.min(23, Math.floor(pct * 24));
           m3s2Filmstrip.querySelectorAll('.m3-fcell').forEach((c, ci) => c.classList.toggle('now', ci === cellIdx));
         }
-      } else if (m3CurMode === 'filter' && m3s3VidWide && m3s3VidWide.duration) {
+      }
+      if (m3s3VidWide && m3s3VidWide.duration) {
         const dur = m3s3VidWide.duration || 25.8;
         const t = m3s3VidWide.currentTime || 0;
         const pct = Math.max(0, Math.min(1, t / dur));
@@ -1734,46 +1736,44 @@
 
     function syncModule3Videos() {
       const m3On = (activeMod === 3);
-      if (m3On && m3CurMode === 'noise') {
+      if (m3On) {
         if (m3s1VidClean) m3s1VidClean.play().catch(() => {});
         if (m3s1VidNoisy) m3s1VidNoisy.play().catch(() => {});
         if (m3s1PlayIcon) m3s1PlayIcon.innerHTML = ICON_PAUSE;
-      } else {
-        if (m3s1VidClean) m3s1VidClean.pause();
-        if (m3s1VidNoisy) m3s1VidNoisy.pause();
-      }
-      if (m3On && m3CurMode === 'idle') {
         if (m3s2Vid) m3s2Vid.play().catch(() => {});
         if (m3s2PlayIcon) m3s2PlayIcon.innerHTML = ICON_PAUSE;
-      } else {
-        if (m3s2Vid) m3s2Vid.pause();
-      }
-      if (m3On && m3CurMode === 'filter') {
         if (m3s3VidWide) m3s3VidWide.play().catch(() => {});
         if (m3s3VidWrist) m3s3VidWrist.play().catch(() => {});
         if (m3s3PlayIcon) m3s3PlayIcon.innerHTML = ICON_PAUSE;
       } else {
+        if (m3s1VidClean) m3s1VidClean.pause();
+        if (m3s1VidNoisy) m3s1VidNoisy.pause();
+        if (m3s2Vid) m3s2Vid.pause();
         if (m3s3VidWide) m3s3VidWide.pause();
         if (m3s3VidWrist) m3s3VidWrist.pause();
       }
     }
 
-    function renderModule3(mode) {
+    function renderModule3(mode, shouldScroll) {
       m3CurMode = mode || m3CurMode;
       m3Tabs.forEach((b) => b.classList.toggle('active', b.dataset.cur === m3CurMode));
       Object.keys(m3Panes).forEach((k) => {
-        if (m3Panes[k]) m3Panes[k].classList.toggle('active', k === m3CurMode);
+        if (m3Panes[k]) m3Panes[k].classList.add('active');
       });
       m3FunnelRows.forEach((r, idx) => {
         const on = (m3CurMode === 'noise' && idx === 1) || (m3CurMode === 'idle' && idx === 2) || (m3CurMode === 'filter' && idx === 3);
         r.classList.toggle('active', on);
       });
       syncModule3Videos();
+      if (shouldScroll && m3Panes[m3CurMode]) {
+        const top = m3Panes[m3CurMode].getBoundingClientRect().top + window.scrollY - 84;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
     }
 
-    m3Tabs.forEach((b) => b.addEventListener('click', () => renderModule3(b.dataset.cur)));
-    m3FunnelRows.forEach((r) => r.addEventListener('click', () => renderModule3(r.dataset.cur)));
-    renderModule3('noise');
+    m3Tabs.forEach((b) => b.addEventListener('click', () => renderModule3(b.dataset.cur, true)));
+    m3FunnelRows.forEach((r) => r.addEventListener('click', () => renderModule3(r.dataset.cur, true)));
+    renderModule3('noise', false);
 
     /* ===== Module & Sub-Tab Video Playback Coordination ===== */
     function syncPlaybackState() {

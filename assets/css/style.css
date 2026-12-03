@@ -1621,11 +1621,13 @@ button {
 }
 
 .m3-stage-pane {
-  display: none;
+  display: block;
 }
 
-.m3-stage-pane.active {
-  display: block;
+.m3-stage-pane + .m3-stage-pane {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
 }
 
 .m3-studio-grid {
