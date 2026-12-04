@@ -1368,13 +1368,16 @@
     const m3s2Vid = document.getElementById('m3s2Vid');
     const m3s2PlayBtn = document.getElementById('m3s2PlayBtn');
     const m3s2PlayIcon = document.getElementById('m3s2PlayIcon');
+    const m3s2SpeedBtn = document.getElementById('m3s2SpeedBtn');
     const m3s2Scrubber = document.getElementById('m3s2Scrubber');
     const m3s2StepLbl = document.getElementById('m3s2StepLbl');
     const m3s2Banner = document.getElementById('m3s2Banner');
     const m3s2TransVal = document.getElementById('m3s2TransVal');
     const m3s2RotVal = document.getElementById('m3s2RotVal');
+    const m3s2FingerVal = document.getElementById('m3s2FingerVal');
     const m3s2TransHost = document.getElementById('m3s2TransHost');
     const m3s2RotHost = document.getElementById('m3s2RotHost');
+    const m3s2FingerHost = document.getElementById('m3s2FingerHost');
     const m3s2FrameCount = document.getElementById('m3s2FrameCount');
     const m3s2Filmstrip = document.getElementById('m3s2Filmstrip');
 
@@ -1394,7 +1397,7 @@
 
     if (m3s1VidClean) m3s1VidClean.playbackRate = 2;
     if (m3s1VidNoisy) m3s1VidNoisy.playbackRate = 2;
-    if (m3s2Vid) m3s2Vid.playbackRate = 2;
+    if (m3s2Vid) m3s2Vid.playbackRate = 1;
     if (m3s3VidWide) m3s3VidWide.playbackRate = 2;
     if (m3s3VidWrist) m3s3VidWrist.playbackRate = 2;
 
@@ -1493,48 +1496,83 @@
           </svg>`;
       }
 
-      // Step 2: Translation & Rotation Threshold Waveforms + 24-cell Filmstrip
+      // Step 2: Translation, Rotation & Gripper Finger Threshold Waveforms + Frame-Accurate 484-frame Filmstrip
       if (m3s2TransHost && m3s2RotHost) {
         const s2 = m3Data.step2.series;
-        const W = 430, H = 74, pL = 26, pR = 8, pT = 8, pB = 10;
+        const W = 430, H = 58, pL = 26, pR = 8, pT = 6, pB = 8;
         const cw = W - pL - pR, ch = H - pT - pB;
 
-        const mkThreshSvg = (colIdx, yMax, thresh, cursorId) => {
+        const mkThreshSvg = (colIdx, yMax, thresh, cursorId, threshCol, bandFill) => {
           const sx = (i) => pL + (i / (s2.length - 1)) * cw;
           const sy = (v) => pT + (1 - Math.min(1, v / yMax)) * ch;
           const ty = sy(thresh).toFixed(1);
           let segs = '';
           for (let i = 1; i < s2.length; i++) {
-            const below = s2[i][2] === 0;
-            const grip = s2[i][2] === 2;
-            const stroke = grip ? '#4f70b8' : (below ? '#c4534d' : '#2d2b38');
-            segs += `<line x1="${sx(i - 1).toFixed(1)}" y1="${sy(s2[i - 1][colIdx]).toFixed(1)}" x2="${sx(i).toFixed(1)}" y2="${sy(s2[i][colIdx]).toFixed(1)}" stroke="${stroke}" stroke-width="1.65" />`;
+            const st = s2[i][2];
+            const stroke = st === 2 ? '#4f70b8' : (st === 0 ? '#c4534d' : '#2d2b38');
+            segs += `<line x1="${sx(i - 1).toFixed(1)}" y1="${sy(s2[i - 1][colIdx] || 0).toFixed(1)}" x2="${sx(i).toFixed(1)}" y2="${sy(s2[i][colIdx] || 0).toFixed(1)}" stroke="${stroke}" stroke-width="1.5" />`;
           }
           return `
             <svg viewBox="0 0 ${W} ${H}" role="img">
-              <rect x="${pL}" y="${ty}" width="${cw}" height="${(pT + ch - Number(ty)).toFixed(1)}" fill="#fdeceb" opacity="0.65" />
-              <line x1="${pL}" y1="${ty}" x2="${W - pR}" y2="${ty}" stroke="#c4534d" stroke-width="1.2" stroke-dasharray="4 3" />
+              <rect x="${pL}" y="${ty}" width="${cw}" height="${(pT + ch - Number(ty)).toFixed(1)}" fill="${bandFill}" opacity="0.6" />
+              <line x1="${pL}" y1="${ty}" x2="${W - pR}" y2="${ty}" stroke="${threshCol}" stroke-width="1.15" stroke-dasharray="4 3" />
               ${segs}
-              <line id="${cursorId}" x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + ch}" stroke="#17161d" stroke-width="1.7" />
-              <circle id="${cursorId}Dot" cx="${pL}" cy="${pT + ch}" r="3.4" fill="#17161d" />
+              <line id="${cursorId}" x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + ch}" stroke="#17161d" stroke-width="1.6" />
+              <circle id="${cursorId}Dot" cx="${pL}" cy="${pT + ch}" r="3.2" fill="#17161d" />
             </svg>`;
         };
-        m3s2TransHost.innerHTML = mkThreshSvg(0, 14.0, 1.0, 'm3s2TransCur');
-        m3s2RotHost.innerHTML = mkThreshSvg(1, 0.035, 0.003, 'm3s2RotCur');
+        m3s2TransHost.innerHTML = mkThreshSvg(0, 14.0, 1.0, 'm3s2TransCur', '#c4534d', '#fdeceb');
+        m3s2RotHost.innerHTML = mkThreshSvg(1, 0.035, 0.003, 'm3s2RotCur', '#c4534d', '#fdeceb');
+        if (m3s2FingerHost) {
+          m3s2FingerHost.innerHTML = mkThreshSvg(3, 6.0, 0.1, 'm3s2FingerCur', '#4f70b8', '#eef3fc');
+        }
 
         if (m3s2FrameCount) {
           m3s2FrameCount.textContent = `${m3Data.step2.totalFrames} → ${m3Data.step2.keptFrames} frames`;
         }
         if (m3s2Filmstrip) {
-          const cells = [];
-          for (let k = 0; k < 24; k++) {
-            const idx = Math.min(s2.length - 1, Math.floor((k / 24) * s2.length));
-            const st = s2[idx][2];
-            const cls = st === 2 ? 'gripper' : (st === 0 ? 'remove' : 'keep');
-            cells.push(`<div class="m3-fcell ${cls}" data-k="${k}" title="${st === 2 ? 'Gripper event · KEEP' : st === 0 ? 'Near-zero · REMOVE' : 'Motion · KEEP'}"></div>`);
+          // Exact 1:1 484-frame contiguous timeline SVG (zero point-sampling error)
+          const fW = 430, fH = 28, fpL = 26, fpR = 8;
+          const fcw = fW - fpL - fpR;
+          const rects = [];
+          let segStart = 0;
+          for (let i = 1; i <= s2.length; i++) {
+            if (i === s2.length || s2[i][2] !== s2[segStart][2]) {
+              const st = s2[segStart][2];
+              const x0 = fpL + (segStart / s2.length) * fcw;
+              const x1 = fpL + (i / s2.length) * fcw;
+              const rw = Math.max(0.8, x1 - x0);
+              const fill = st === 2 ? '#4f70b8' : (st === 0 ? 'rgba(196,83,77,0.45)' : 'rgba(54,135,87,0.72)');
+              const ry = st === 0 ? 11 : 4;
+              const rh = st === 0 ? 10 : 20;
+              rects.push(`<rect x="${x0.toFixed(2)}" y="${ry}" width="${rw.toFixed(2)}" height="${rh}" fill="${fill}" />`);
+              segStart = i;
+            }
           }
-          m3s2Filmstrip.innerHTML = cells.join('');
+          m3s2Filmstrip.innerHTML = `
+            <svg viewBox="0 0 ${fW} ${fH}" role="img" aria-label="Frame-accurate idle-frame removal timeline across all 484 frames">
+              <rect x="${fpL}" y="4" width="${fcw}" height="20" rx="3" fill="#f7f6fb" stroke="#e4e0ef" stroke-width="0.8" />
+              ${rects.join('')}
+              <line id="m3s2FilmCur" x1="${fpL}" y1="1" x2="${fpL}" y2="${fH - 1}" stroke="#17161d" stroke-width="2" />
+            </svg>`;
         }
+
+        // Click-to-seek on any Step 2 waveform or the frame-accurate timeline
+        const attachStep2Seek = (el) => {
+          if (!el || !m3s2Vid) return;
+          el.addEventListener('click', (e) => {
+            const rect = el.getBoundingClientRect();
+            const svgX = ((e.clientX - rect.left) / rect.width) * 430;
+            const p = Math.max(0, Math.min(1, (svgX - 26) / (430 - 26 - 8)));
+            const dur = m3s2Vid.duration || 24.2;
+            m3s2Vid.currentTime = p * dur;
+            syncModule3Telemetry(m3s2Vid.currentTime);
+          });
+        };
+        attachStep2Seek(m3s2TransHost);
+        attachStep2Seek(m3s2RotHost);
+        attachStep2Seek(m3s2FingerHost);
+        attachStep2Seek(m3s2Filmstrip);
       }
 
       // Step 3: Flow Matching Loss Timeline SVG with shaded anomaly regions + sliding Horizon-20 box
@@ -1610,7 +1648,8 @@
     renderRankBars('pruned');
 
     // Real-time 60fps synchronization of Module 3 live telemetry with its active video!
-    function syncModule3Telemetry() {
+    let m3s2LastMediaTime = null;
+    function syncModule3Telemetry(explicitStep2Time) {
       if (!m3Data || activeMod !== 3) return;
 
       if (m3s1VidClean && m3s1VidClean.duration) {
@@ -1653,39 +1692,54 @@
       }
       if (m3s2Vid && m3s2Vid.duration) {
         const dur = m3s2Vid.duration || 24.2;
-        const t = m3s2Vid.currentTime || 0;
-        const pct = Math.max(0, Math.min(1, t / dur));
-        if (m3s2Scrubber) m3s2Scrubber.value = (pct * 100).toFixed(1);
-        const step = Math.round(pct * m3Data.numSteps);
-        if (m3s2StepLbl) m3s2StepLbl.textContent = `Step ${step} / ${m3Data.numSteps}`;
-
         const s2 = m3Data.step2.series;
-        const idx = Math.min(s2.length - 1, Math.floor(pct * (s2.length - 1)));
-        const [trMm, rotRad, st] = s2[idx];
+        const fps = m3Data.step2.fps || 20;
+        const t = (typeof explicitStep2Time === 'number')
+          ? explicitStep2Time
+          : ((m3s2LastMediaTime !== null && !m3s2Vid.paused && Math.abs(m3s2LastMediaTime - m3s2Vid.currentTime) < 0.15)
+            ? m3s2LastMediaTime
+            : (m3s2Vid.currentTime || 0));
+        const frameIdx = Math.max(0, Math.min(s2.length - 1, Math.floor(t * fps + 1e-4)));
+        const exactPct = frameIdx / (s2.length - 1);
+        if (m3s2Scrubber) m3s2Scrubber.value = ((t / dur) * 100).toFixed(1);
+        if (m3s2StepLbl) m3s2StepLbl.textContent = `Step ${frameIdx} / ${s2.length}`;
+
+        const [trMm, rotRad, st, fingerMm = 0] = s2[frameIdx];
         if (m3s2TransVal) m3s2TransVal.textContent = `${trMm.toFixed(3)} mm`;
         if (m3s2RotVal) m3s2RotVal.textContent = `${rotRad.toFixed(5)} rad`;
+        if (m3s2FingerVal) m3s2FingerVal.textContent = `${fingerMm.toFixed(3)} mm`;
         if (m3s2Banner) {
           m3s2Banner.className = 'm3-status-banner ' + (st === 2 ? 'gripper' : (st === 0 ? 'remove' : 'motion'));
           m3s2Banner.textContent = st === 2 ? 'GRIPPER EVENT · KEEP' : (st === 0 ? 'NEAR ZERO · REMOVE' : 'MOTION · KEEP');
         }
-        const x = (26 + pct * (430 - 26 - 8)).toFixed(1);
+        const x = (26 + exactPct * (430 - 26 - 8)).toFixed(1);
+        const ch = 58 - 6 - 8;
         const tCur = document.getElementById('m3s2TransCur');
         const tDot = document.getElementById('m3s2TransCurDot');
         if (tCur) { tCur.setAttribute('x1', x); tCur.setAttribute('x2', x); }
         if (tDot) {
           tDot.setAttribute('cx', x);
-          tDot.setAttribute('cy', (8 + (1 - Math.min(1, trMm / 14.0)) * (74 - 18)).toFixed(1));
+          tDot.setAttribute('cy', (6 + (1 - Math.min(1, trMm / 14.0)) * ch).toFixed(1));
         }
         const rCur = document.getElementById('m3s2RotCur');
         const rDot = document.getElementById('m3s2RotCurDot');
         if (rCur) { rCur.setAttribute('x1', x); rCur.setAttribute('x2', x); }
         if (rDot) {
           rDot.setAttribute('cx', x);
-          rDot.setAttribute('cy', (8 + (1 - Math.min(1, rotRad / 0.035)) * (74 - 18)).toFixed(1));
+          rDot.setAttribute('cy', (6 + (1 - Math.min(1, rotRad / 0.035)) * ch).toFixed(1));
         }
-        if (m3s2Filmstrip) {
-          const cellIdx = Math.min(23, Math.floor(pct * 24));
-          m3s2Filmstrip.querySelectorAll('.m3-fcell').forEach((c, ci) => c.classList.toggle('now', ci === cellIdx));
+        const fCur = document.getElementById('m3s2FingerCur');
+        const fDot = document.getElementById('m3s2FingerCurDot');
+        if (fCur) { fCur.setAttribute('x1', x); fCur.setAttribute('x2', x); }
+        if (fDot) {
+          fDot.setAttribute('cx', x);
+          fDot.setAttribute('cy', (6 + (1 - Math.min(1, fingerMm / 6.0)) * ch).toFixed(1));
+        }
+        const filmCur = document.getElementById('m3s2FilmCur');
+        if (filmCur) {
+          const fx = (26 + ((frameIdx + 0.5) / s2.length) * (430 - 26 - 8)).toFixed(1);
+          filmCur.setAttribute('x1', fx);
+          filmCur.setAttribute('x2', fx);
         }
       }
       if (m3s3VidWide && m3s3VidWide.duration) {
@@ -1761,11 +1815,28 @@
         else { m3s2Vid.pause(); m3s2PlayIcon.innerHTML = ICON_PLAY; }
       });
     }
+    if (m3s2SpeedBtn && m3s2Vid) {
+      m3s2SpeedBtn.addEventListener('click', () => {
+        const nextRate = m3s2Vid.playbackRate >= 1.5 ? 1 : 2;
+        m3s2Vid.playbackRate = nextRate;
+        m3s2SpeedBtn.textContent = `${nextRate}×`;
+      });
+    }
+    if (m3s2Vid && typeof m3s2Vid.requestVideoFrameCallback === 'function') {
+      const onStep2VideoFrame = (_now, meta) => {
+        m3s2LastMediaTime = meta.mediaTime;
+        if (activeMod === 3) syncModule3Telemetry(meta.mediaTime);
+        m3s2Vid.requestVideoFrameCallback(onStep2VideoFrame);
+      };
+      m3s2Vid.requestVideoFrameCallback(onStep2VideoFrame);
+    }
     if (m3s2Scrubber) {
       m3s2Scrubber.addEventListener('input', () => {
         const p = parseFloat(m3s2Scrubber.value) / 100;
-        m3s2Vid.currentTime = p * (m3s2Vid.duration || 24.2);
-        syncModule3Telemetry();
+        const targetT = p * (m3s2Vid.duration || 24.2);
+        m3s2Vid.currentTime = targetT;
+        m3s2LastMediaTime = targetT;
+        syncModule3Telemetry(targetT);
       });
     }
     if (m3s3PlayBtn) {

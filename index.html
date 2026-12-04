@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=30" />
+  <link rel="stylesheet" href="assets/css/style.css?v=31" />
 </head>
 <body>
 
@@ -833,7 +833,8 @@
                 <div class="m3-status-banner motion" id="m3s2Banner">MOTION &middot; KEEP</div>
                 <div class="m3-mini-transport">
                   <button class="play-btn" id="m3s2PlayBtn" aria-label="Play or pause Step 2"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" id="m3s2PlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg></button>
-                  <input class="scrubber" type="range" id="m3s2Scrubber" min="0" max="100" step="0.3" value="0" aria-label="Step 2 playback scrubber" />
+                  <button class="m3-speed-btn" id="m3s2SpeedBtn" type="button" title="Toggle playback speed (1x / 2x)">1&times;</button>
+                  <input class="scrubber" type="range" id="m3s2Scrubber" min="0" max="100" step="0.2" value="0" aria-label="Step 2 playback scrubber" />
                   <span class="mono-tag">Near-zero: 12.9% &rarr; 0.9%</span>
                 </div>
               </div>
@@ -842,36 +843,44 @@
               <div class="m3-telemetry-card">
                 <div class="m3-sub-block">
                   <div class="m3-sub-head">
-                    <span>Motion vs. near-zero threshold <small style="color:var(--muted);font-weight:500;">(Max component &middot; adjacent transitions)</small></span>
+                    <span>Motion vs. near-zero threshold <small style="color:var(--muted);font-weight:500;">(Max component &middot; adjacent frames)</small></span>
                   </div>
                   <div class="m3-thresh-row">
                     <div class="m3-thresh-head">
                       <span class="m3-thresh-name">Translation</span>
                       <span class="m3-thresh-val" id="m3s2TransVal">0.000 mm</span>
-                      <span class="m3-thresh-lim">Near-zero: 1.000 mm</span>
+                      <span class="m3-thresh-lim">Threshold: 1.000 mm</span>
                     </div>
-                    <div class="m3-svg-box" id="m3s2TransHost"></div>
+                    <div class="m3-svg-box m3-seekable" id="m3s2TransHost" title="Click to seek frame"></div>
                   </div>
-                  <div class="m3-thresh-row" style="margin-top: 8px;">
+                  <div class="m3-thresh-row" style="margin-top: 6px;">
                     <div class="m3-thresh-head">
                       <span class="m3-thresh-name">Rotation</span>
                       <span class="m3-thresh-val" id="m3s2RotVal">0.00000 rad</span>
-                      <span class="m3-thresh-lim">Near-zero: 0.003 rad</span>
+                      <span class="m3-thresh-lim">Threshold: 0.003 rad</span>
                     </div>
-                    <div class="m3-svg-box" id="m3s2RotHost"></div>
+                    <div class="m3-svg-box m3-seekable" id="m3s2RotHost" title="Click to seek frame"></div>
+                  </div>
+                  <div class="m3-thresh-row" style="margin-top: 6px;">
+                    <div class="m3-thresh-head">
+                      <span class="m3-thresh-name">Gripper finger</span>
+                      <span class="m3-thresh-val" id="m3s2FingerVal">0.000 mm</span>
+                      <span class="m3-thresh-lim" style="color:#4f70b8;">Threshold: 0.100 mm</span>
+                    </div>
+                    <div class="m3-svg-box m3-seekable" id="m3s2FingerHost" title="Click to seek frame"></div>
                   </div>
                 </div>
 
-                <div class="m3-sub-block" style="margin-top: 10px;">
+                <div class="m3-sub-block" style="margin-top: 8px;">
                   <div class="m3-sub-head">
-                    <span><strong id="m3s2FrameCount">484 &rarr; 324 frames</strong> <small style="color:var(--muted);">(Table 2: 32,443 &rarr; 31,243 · SR 81.0% &rarr; 89.0%)</small></span>
+                    <span><strong id="m3s2FrameCount">484 &rarr; 349 frames</strong> <small style="color:var(--muted);">(Table 2: 32,443 &rarr; 31,243 · SR 81.0% &rarr; 89.0%)</small></span>
                     <span class="m3-legend-inline">
                       <span><i style="background:#368757;"></i>Keep</span>
                       <span><i style="background:#4f70b8;"></i>Gripper</span>
                       <span><i style="background:#c4534d;"></i>Removed</span>
                     </span>
                   </div>
-                  <div class="m3-filmstrip" id="m3s2Filmstrip"></div>
+                  <div class="m3-filmstrip m3-seekable" id="m3s2Filmstrip" title="Frame-accurate timeline (click to seek)"></div>
                 </div>
               </div>
             </div>
@@ -1498,10 +1507,10 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=30"></script>
-  <script src="assets/js/demo_data.js?v=30"></script>
-  <script src="assets/js/fm_catalog.js?v=30"></script>
-  <script src="assets/js/curation_dist.js?v=30"></script>
-  <script src="assets/js/main.js?v=30"></script>
+  <script src="assets/js/curves_data.js?v=31"></script>
+  <script src="assets/js/demo_data.js?v=31"></script>
+  <script src="assets/js/fm_catalog.js?v=31"></script>
+  <script src="assets/js/curation_dist.js?v=31"></script>
+  <script src="assets/js/main.js?v=31"></script>
 </body>
 </html>

@@ -2030,7 +2030,31 @@ button {
   letter-spacing: 0.07em;
   text-align: center;
   color: #ffffff;
-  transition: background 0.16s ease;
+  transition: background 0.05s linear;
+}
+
+.m3-speed-btn {
+  flex-shrink: 0;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.m3-speed-btn:hover {
+  background: var(--bg-tint);
+  border-color: var(--at);
+}
+
+.m3-seekable {
+  cursor: pointer;
 }
 
 .m3-status-banner.motion {
@@ -2075,13 +2099,17 @@ button {
 }
 
 .m3-filmstrip {
-  display: grid;
-  grid-template-columns: repeat(24, 1fr);
-  gap: 3px;
-  padding: 6px;
+  display: block;
+  padding: 5px 6px;
   background: #ffffff;
   border: 1px solid var(--rule);
   border-radius: 8px;
+}
+
+.m3-filmstrip svg {
+  display: block;
+  width: 100%;
+  height: 28px;
 }
 
 .m3-fcell {
