@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=35" />
+  <link rel="stylesheet" href="assets/css/style.css?v=36" />
 </head>
 <body>
 
@@ -157,7 +157,7 @@
           </div>
         </div>
 
-        <!-- Simulation Video Comparison Pair (LIBERO-10 / MetaWorld-10 / RoboCasa) -->
+        <!-- Simulation 3-Column Comparison (Base VLA | Code-Policy Repair | Post-Trained VLA) -->
         <div id="glanceSimStage">
           <div class="glance-picker-bar" id="glancePickerBar">
             <label class="picker-field">
@@ -169,24 +169,32 @@
               <select class="catalog-select" id="glanceFmSelect" aria-label="Select failure mode"></select>
             </label>
           </div>
-          <div class="repair-pair-grid" style="margin-bottom: 0;">
+          <div class="repair-triple-grid">
             <div>
               <div class="compare-col-head">
-                <span class="m-name" id="gFailTitle">Before Repair &middot; Base &pi;<sub>0</sub></span>
+                <span class="m-name" id="gFailTitle">Base VLA Rollout</span>
               </div>
-              <div class="real-video-frame wide-rect seq-active" id="gFailFrame">
-                <video id="gFailVideo" src="assets/videos/demo/moka_ep04_fail_wide.mp4" muted playsinline preload="auto"></video>
-                <div class="seq-overlay seq-done-overlay"><span>Base &pi;<sub>0</sub> failed</span></div>
+              <div class="real-video-frame wide-rect" id="gFailFrame">
+                <video id="gFailVideo" src="assets/videos/catalog/libero_two-moka-stove_open_alignment_lost_ep04_fail.mp4" muted playsinline preload="auto"></video>
               </div>
             </div>
 
             <div>
               <div class="compare-col-head">
-                <span class="m-name ours" id="gRepTitle">After Repair &middot; Code Policy</span>
+                <span class="m-name ours" id="gRepTitle">Code-Policy Repair</span>
               </div>
-              <div class="real-video-frame wide-rect ours seq-standby" id="gRepFrame">
-                <video id="gRepVideo" src="assets/videos/demo/moka_ep04_f155_repair_wide.mp4" muted playsinline preload="auto"></video>
-                <div class="seq-overlay seq-wait-overlay" id="gWaitOverlay"><span>Waiting for intervention frame t*</span></div>
+              <div class="real-video-frame wide-rect ours" id="gRepFrame">
+                <span class="repair-stage-pill" id="gRepStagePill">Base VLA prefix</span>
+                <video id="gRepVideo" src="assets/videos/catalog/libero_two-moka-stove_open_alignment_lost_ep04_fullrepair.mp4" muted playsinline preload="auto"></video>
+              </div>
+            </div>
+
+            <div>
+              <div class="compare-col-head">
+                <span class="m-name vla-post" id="gVlaTitle">Post-Trained VLA</span>
+              </div>
+              <div class="real-video-frame wide-rect vla-post" id="gVlaFrame">
+                <video id="gVlaVideo" src="assets/videos/catalog/libero_two-moka-stove_vla_success.mp4" muted playsinline preload="auto"></video>
               </div>
             </div>
           </div>
@@ -199,8 +207,9 @@
               <div class="scrubber-ticks">
                 <span class="scrubber-tick" id="gSplitTick" style="left: 30%; background: var(--causal);"></span>
               </div>
-              <input class="scrubber" type="range" id="gScrubber" min="0" max="100" step="0.2" value="0" aria-label="Branching failure and repair scrubber" />
+              <input class="scrubber" type="range" id="gScrubber" min="0" max="100" step="0.2" value="0" aria-label="Repair comparison scrubber" />
             </div>
+            <span class="transport-clock" id="gClock">0.0s / 26.0s</span>
             <div class="speed-group" id="gSpeedGroup">
               <button class="speed-btn" data-rate="1">1&times;</button>
               <button class="speed-btn active" data-rate="2">2&times;</button>
@@ -208,7 +217,7 @@
           </div>
         </div>
 
-        <!-- Real-World Task & Failure-Mode Repair Stage -->
+        <!-- Real-World 3-Column Repair Stage -->
         <div id="glanceRealStage" style="display: none;">
           <div class="glance-picker-bar" id="glanceRealPickerBar">
             <label class="picker-field">
@@ -220,10 +229,10 @@
               <select class="catalog-select" id="glanceRwFmSelect" aria-label="Select real-world failure mode"></select>
             </label>
           </div>
-          <div class="repair-pair-grid" style="margin-bottom: 0;">
+          <div class="repair-triple-grid">
             <div>
               <div class="compare-col-head">
-                <span class="m-name" id="gRwFailTitle">Before Repair &middot; Base &pi;<sub>0</sub></span>
+                <span class="m-name" id="gRwFailTitle">Base VLA Rollout</span>
               </div>
               <div class="real-video-frame wide-rect" id="gRwFailFrame">
                 <video id="gRwFailVideo" src="assets/videos/rw_pouring_align_base.mp4" muted loop playsinline preload="metadata"></video>
@@ -231,10 +240,18 @@
             </div>
             <div>
               <div class="compare-col-head">
-                <span class="m-name ours" id="gRwRepTitle">After Repair &middot; Code Policy</span>
+                <span class="m-name ours" id="gRwRepTitle">Code-Policy Repair</span>
               </div>
               <div class="real-video-frame wide-rect ours" id="gRwRepFrame">
                 <video id="gRwRepVideo" src="assets/videos/rw_pouring_align_repair.mp4" muted loop playsinline preload="metadata"></video>
+              </div>
+            </div>
+            <div>
+              <div class="compare-col-head">
+                <span class="m-name vla-post" id="gRwVlaTitle">Post-Trained VLA</span>
+              </div>
+              <div class="real-video-frame wide-rect vla-post" id="gRwVlaFrame">
+                <video id="gRwVlaVideo" src="assets/videos/rw_pouring_ours_wide.mp4" muted loop playsinline preload="metadata"></video>
               </div>
             </div>
           </div>
@@ -245,6 +262,7 @@
             <div class="scrubber-wrap">
               <input class="scrubber" type="range" id="gRwScrubber" min="0" max="100" step="0.2" value="0" aria-label="Real-world repair scrubber" />
             </div>
+            <span class="transport-clock" id="gRwClock">0.0s / 0.0s</span>
             <div class="speed-group" id="gRwSpeedGroup">
               <button class="speed-btn active" data-rate="1">1&times;</button>
               <button class="speed-btn" data-rate="2">2&times;</button>
@@ -254,8 +272,6 @@
             <img src="assets/images/fig2_repair.png" alt="Real-world failure localization and code-policy repair for corn roasting." class="zoomable" />
           </div>
         </div>
-
-        <div class="gallery-meta-bar" id="glanceMetaBar"></div>
       </div>
     </div>
   </section>
@@ -274,7 +290,6 @@
         <div class="stage-toolbar">
           <div>
             <p class="chart-eyebrow">Framework Overview</p>
-            <h3 class="chart-title">Three-stage pipeline: from failed rollouts to post-trained standalone VLA</h3>
           </div>
         </div>
 
@@ -308,7 +323,7 @@
         <div class="method-card" data-module="3" role="tab" aria-selected="false">
           <div class="method-card-head">
             <span class="step-badge purple">3</span>
-            <h3>Data Processing and VLA Post-Training</h3>
+            <h3>Data curation</h3>
           </div>
           <p>
             Adapts code-policy trajectories via correlated noise, idle-frame removal, and flow matching loss filtering.
@@ -333,24 +348,24 @@
             </div>
           </div>
 
-          <!-- Task selector + clickable Failure Mode pills -->
-          <div class="m1-selector-bar">
-            <label class="picker-field" style="max-width: 260px;">
+          <!-- Task selector + Failure Mode dropdown (matching Repair Cases) -->
+          <div class="glance-picker-bar" id="m1PickerBar">
+            <label class="picker-field">
               <span class="picker-label">Task</span>
               <select class="catalog-select" id="m1TaskSelect" aria-label="Select task"></select>
             </label>
-            <div class="m1-fm-field">
-              <span class="picker-label">Failure Modes</span>
-              <div class="m1-fm-pills" id="m1FmPills" role="tablist" aria-label="Select failure mode"></div>
-            </div>
+            <label class="picker-field picker-field-fm">
+              <span class="picker-label">Failure Mode</span>
+              <select class="catalog-select" id="m1FmSelect" aria-label="Select failure mode"></select>
+            </label>
           </div>
 
-          <!-- Unified Causal Frame Localization Stage: Single Wide Video + Single Segmented Timeline + Concise Core Diagnosis -->
+          <!-- Unified Causal Frame Localization Stage: Single Wide Video + Single Segmented Timeline + Agent Selection Rationale -->
           <div class="m1-loc-grid">
             <div class="m1-video-col">
               <div class="real-video-frame wide-rect m1-stage-frame phase-prefix" id="m1VideoFrame">
-                <span class="frame-status-pill" id="m1PhasePill">Nominal prefix</span>
-                <video id="m1FailVideo" src="assets/videos/demo/moka_ep04_fail_wide.mp4" muted loop playsinline preload="auto"></video>
+                <span class="frame-status-pill" id="m1PhasePill">Base VLA policy rollout</span>
+                <video id="m1FailVideo" src="assets/videos/catalog/libero_cheese-butter_fm01_ep22_fail.mp4" muted loop playsinline preload="auto"></video>
               </div>
 
               <!-- Single Unified Segmented Timeline -->
@@ -365,29 +380,30 @@
                   <div class="m1-tl-pin" id="m1PinCausal"><span>t*</span></div>
                   <div class="m1-tl-playhead" id="m1Playhead"></div>
                 </div>
+                <span class="transport-clock" id="m1Clock">0.0s / 26.0s</span>
                 <button class="m3-speed-btn" id="m1SpeedBtn" type="button" title="Toggle speed">2&times;</button>
               </div>
               <div class="m1-tl-legend">
-                <span><i class="tl-dot prefix"></i>Prefix</span>
-                <span><i class="tl-dot causal"></i>Causal state <em>t</em><sup>*</sup></span>
+                <span><i class="tl-dot prefix"></i>Base VLA policy rollout</span>
+                <span><i class="tl-dot causal"></i>Selected intervention state <em>t</em><sup>*</sup></span>
                 <span><i class="tl-dot fail"></i>Failure divergence</span>
               </div>
             </div>
 
             <div class="m1-analysis-col">
-              <h4 class="m1-fm-heading" id="m1FmHeading">Handle misalignment</h4>
+              <h4 class="m1-fm-heading" id="m1FmHeading">Butter approach obstruction</h4>
               <div class="m1-stage-cards" id="m1StageCards">
                 <button class="m1-stage-card active" data-stage="prefix" type="button">
-                  <span class="m1-st-tag prefix">Prefix</span>
-                  <span class="m1-st-text" id="m1PrefixText">Valid VLA execution reused before intervention.</span>
+                  <span class="m1-st-tag prefix">Base VLA Policy Rollout</span>
+                  <span class="m1-st-text" id="m1PrefixText"></span>
                 </button>
                 <button class="m1-stage-card" data-stage="causal" type="button">
-                  <span class="m1-st-tag causal">Causal State t*</span>
-                  <span class="m1-st-text" id="m1CausalText">Recoverable state selected as repair starting point.</span>
+                  <span class="m1-st-tag causal">Why t* Is Selected</span>
+                  <span class="m1-st-text" id="m1CausalText"></span>
                 </button>
                 <button class="m1-stage-card" data-stage="fail" type="button">
-                  <span class="m1-st-tag fail">Root Cause</span>
-                  <span class="m1-st-text" id="m1FailText">Open gripper pitches away from handle alignment before late closure.</span>
+                  <span class="m1-st-tag fail">Failure Divergence</span>
+                  <span class="m1-st-text" id="m1FailText"></span>
                 </button>
               </div>
             </div>
@@ -469,11 +485,11 @@
           </div>
         </div>
 
-        <!-- ===== MODULE 3 DETAILED DEMO: 3-STEP ANIMATED REPAIR-DATA CURATION STUDIO ===== -->
+        <!-- ===== MODULE 3 DETAILED DEMO: DATA CURATION STUDIO ===== -->
         <div class="method-demo-pane" id="methodDemo3">
           <div class="stage-toolbar">
             <div>
-              <p class="chart-eyebrow">Data Processing and VLA Post-Training · 3-Step Pipeline</p>
+              <p class="chart-eyebrow">Data curation</p>
               <h3 class="chart-title">Adapting code-policy trajectories for VLA flow-matching supervision</h3>
             </div>
             <div class="m3-step-pills" id="m3SubTabs" role="tablist">
@@ -491,18 +507,17 @@
                 <div class="m3-card-head">
                   <span class="m3-step-badge">STEP 1</span>
                   <strong>Noise injection &middot; Paired rollout comparison</strong>
-                  <span class="mono-tag" id="m3s1Clock">00.00s / 13.30s</span>
                 </div>
                 <div class="m3-dual-vid-row">
                   <div class="m3-mini-vid-box">
-                    <div class="m3-mini-vid-top"><span>Without noise</span><span class="mono-tag" id="m3s1TimeL">00.00s</span></div>
+                    <div class="m3-mini-vid-top"><span>Without noise</span></div>
                     <div class="m3-vid-frame">
                       <video id="m3s1VidClean" src="assets/videos/demo/soup_ep17_clean_wide.mp4" muted loop playsinline preload="metadata"></video>
                       <span class="m3-vid-pill ok" id="m3s1PillL" style="display:none;">SUCCESS</span>
                     </div>
                   </div>
                   <div class="m3-mini-vid-box ours">
-                    <div class="m3-mini-vid-top"><span style="color:var(--at-dark);font-weight:700;">With correlated noise</span><span class="mono-tag" id="m3s1TimeR">00.00s</span></div>
+                    <div class="m3-mini-vid-top"><span style="color:var(--at-dark);font-weight:700;">With correlated noise</span></div>
                     <div class="m3-vid-frame">
                       <video id="m3s1VidNoisy" src="assets/videos/demo/soup_ep17_noisy_wide.mp4" muted loop playsinline preload="metadata"></video>
                       <span class="m3-vid-pill ok" id="m3s1PillR" style="display:none;">SUCCESS</span>
@@ -512,6 +527,8 @@
                 <div class="m3-mini-transport">
                   <button class="play-btn" id="m3s1PlayBtn" aria-label="Play or pause Step 1"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" id="m3s1PlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg></button>
                   <input class="scrubber" type="range" id="m3s1Scrubber" min="0" max="100" step="0.3" value="0" aria-label="Step 1 playback scrubber" />
+                  <span class="transport-clock" id="m3s1Clock">0.0s / 13.3s</span>
+                  <button class="m3-speed-btn" id="m3s1SpeedBtn" type="button" title="Toggle playback speed">2&times;</button>
                 </div>
               </div>
 
@@ -559,8 +576,9 @@
                 <div class="m3-status-banner motion" id="m3s2Banner">ACTIVE MOTION &middot; KEEP</div>
                 <div class="m3-mini-transport">
                   <button class="play-btn" id="m3s2PlayBtn" aria-label="Play or pause Step 2"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" id="m3s2PlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg></button>
-                  <button class="m3-speed-btn" id="m3s2SpeedBtn" type="button" title="Toggle playback speed">1&times;</button>
                   <input class="scrubber" type="range" id="m3s2Scrubber" min="0" max="100" step="0.2" value="0" aria-label="Step 2 playback scrubber" />
+                  <span class="transport-clock" id="m3s2Clock">0.0s / 18.8s</span>
+                  <button class="m3-speed-btn" id="m3s2SpeedBtn" type="button" title="Toggle playback speed">1&times;</button>
                 </div>
               </div>
 
@@ -598,7 +616,7 @@
 
                 <div class="m3-sub-block" style="margin-top: 8px;">
                   <div class="m3-sub-head">
-                    <span><strong id="m3s2FrameCount">375 &rarr; 265 frames</strong> <small style="color:var(--muted);">retained (active motion &amp; gripper actions)</small></span>
+                    <span><strong id="m3s2FrameCount">375 &rarr; 265 frames</strong></span>
                     <span class="m3-legend-inline">
                       <span><i style="background:#368757;"></i>Motion</span>
                       <span><i style="background:#4f70b8;"></i>Gripper (kept)</span>
@@ -643,6 +661,8 @@
                 <div class="m3-mini-transport">
                   <button class="play-btn" id="m3s3PlayBtn" aria-label="Play or pause Step 3"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" id="m3s3PlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg></button>
                   <input class="scrubber" type="range" id="m3s3Scrubber" min="0" max="100" step="0.3" value="0" aria-label="Step 3 playback scrubber" />
+                  <span class="transport-clock" id="m3s3Clock">0.0s / 25.8s</span>
+                  <button class="m3-speed-btn" id="m3s3SpeedBtn" type="button" title="Toggle playback speed">2&times;</button>
                 </div>
               </div>
 
@@ -1161,9 +1181,9 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=35"></script>
-  <script src="assets/js/fm_catalog.js?v=35"></script>
-  <script src="assets/js/curation_dist.js?v=35"></script>
-  <script src="assets/js/main.js?v=35"></script>
+  <script src="assets/js/curves_data.js?v=36"></script>
+  <script src="assets/js/fm_catalog.js?v=36"></script>
+  <script src="assets/js/curation_dist.js?v=36"></script>
+  <script src="assets/js/main.js?v=36"></script>
 </body>
 </html>
