@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=43" />
+  <link rel="stylesheet" href="assets/css/style.css?v=44" />
 </head>
 <body>
 
@@ -229,7 +229,7 @@
                 <span class="m-name">Failure mode examples</span>
               </div>
               <div class="real-video-frame wide-rect m1-stage-frame phase-prefix" id="m1VideoFrame">
-                <span class="frame-status-pill" id="m1PhasePill">Base VLA policy rollout</span>
+                <span class="frame-status-pill" id="m1PhasePill">Base VLA rollout</span>
                 <video id="m1FailVideo" src="assets/videos/catalog/libero_cheese-butter_fm01_ep22_fail.mp4" muted loop playsinline preload="auto"></video>
               </div>
 
@@ -242,16 +242,17 @@
                   <div class="m1-tl-seg prefix" id="m1SegPrefix"></div>
                   <div class="m1-tl-seg causal" id="m1SegCausal"></div>
                   <div class="m1-tl-seg fail" id="m1SegFail"></div>
-                  <div class="m1-tl-pin" id="m1PinCausal"><span>t*</span></div>
+                  <div class="m1-tl-pin pin-intervention" id="m1PinCausal" title="Jump to intervention point t*"><span>Intervention t*</span></div>
+                  <div class="m1-tl-pin pin-causal" id="m1PinFailure" title="Jump to causal failure frame"><span>Causal frame</span></div>
                   <div class="m1-tl-playhead" id="m1Playhead"></div>
                 </div>
                 <span class="transport-clock" id="m1Clock">0.0s / 26.0s</span>
                 <button class="m3-speed-btn" id="m1SpeedBtn" type="button" title="Toggle speed">2&times;</button>
               </div>
               <div class="m1-tl-legend">
-                <span><i class="tl-dot prefix"></i>Base VLA policy rollout</span>
-                <span><i class="tl-dot causal"></i>Selected intervention state <em>t</em><sup>*</sup></span>
-                <span><i class="tl-dot fail"></i>Failure divergence</span>
+                <span><i class="tl-dot prefix"></i>Base VLA rollout</span>
+                <span><i class="tl-dot causal"></i>Intervention point <em>t</em><sup>*</sup></span>
+                <span><i class="tl-dot fail"></i>Causal frame &amp; failure</span>
               </div>
             </div>
 
@@ -259,15 +260,15 @@
               <h4 class="m1-fm-heading" id="m1FmHeading">Butter approach obstruction</h4>
               <div class="m1-stage-cards" id="m1StageCards">
                 <button class="m1-stage-card active" data-stage="prefix" type="button">
-                  <span class="m1-st-tag prefix">Base VLA Policy Rollout</span>
+                  <span class="m1-st-tag prefix">Base VLA Rollout</span>
                   <span class="m1-st-text" id="m1PrefixText"></span>
                 </button>
                 <button class="m1-stage-card" data-stage="causal" type="button">
-                  <span class="m1-st-tag causal">Agent analysis</span>
+                  <span class="m1-st-tag causal">Agent Analysis &middot; Intervention Point t*</span>
                   <span class="m1-st-text" id="m1CausalText"></span>
                 </button>
                 <button class="m1-stage-card" data-stage="fail" type="button">
-                  <span class="m1-st-tag fail">Failure Divergence</span>
+                  <span class="m1-st-tag fail">Causal Frame &amp; Failure Divergence</span>
                   <span class="m1-st-text" id="m1FailText"></span>
                 </button>
               </div>
@@ -1209,9 +1210,9 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=43"></script>
-  <script src="assets/js/fm_catalog.js?v=43"></script>
-  <script src="assets/js/curation_dist.js?v=43"></script>
-  <script src="assets/js/main.js?v=43"></script>
+  <script src="assets/js/curves_data.js?v=44"></script>
+  <script src="assets/js/fm_catalog.js?v=44"></script>
+  <script src="assets/js/curation_dist.js?v=44"></script>
+  <script src="assets/js/main.js?v=44"></script>
 </body>
 </html>

@@ -2986,7 +2986,7 @@ button {
   align-items: center;
   gap: 10px;
   margin-top: 12px;
-  padding: 8px 10px;
+  padding: 25px 12px 25px;
   background: #ffffff;
   border: 1px solid var(--rule);
   border-radius: 10px;
@@ -3038,13 +3038,14 @@ button {
   bottom: -6px;
   width: 2.5px;
   background: #b5651d;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
   z-index: 3;
 }
 
 .m1-tl-pin span {
   position: absolute;
-  top: -15px;
+  top: -18px;
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-mono);
@@ -3052,10 +3053,35 @@ button {
   font-weight: 700;
   color: #9a5314;
   background: #fff7ec;
-  padding: 0 4px;
+  padding: 1px 5px;
   border-radius: 4px;
-  border: 1px solid rgba(181, 101, 29, 0.35);
+  border: 1px solid rgba(181, 101, 29, 0.38);
   white-space: nowrap;
+  line-height: 1.25;
+}
+
+.m1-tl-pin.pin-causal {
+  background: #c4534d;
+  z-index: 3;
+}
+
+.m1-tl-pin.pin-causal span {
+  top: auto;
+  bottom: -18px;
+  color: #a93b35;
+  background: #fdf2f1;
+  border-color: rgba(196, 83, 77, 0.42);
+}
+
+.m1-tl-pin.align-left span {
+  left: 0;
+  transform: none;
+}
+
+.m1-tl-pin.align-right span {
+  left: auto;
+  right: 0;
+  transform: none;
 }
 
 .m1-tl-playhead {

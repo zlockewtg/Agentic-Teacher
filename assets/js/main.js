@@ -742,6 +742,7 @@
     const m1SegCausal = document.getElementById('m1SegCausal');
     const m1SegFail = document.getElementById('m1SegFail');
     const m1PinCausal = document.getElementById('m1PinCausal');
+    const m1PinFailure = document.getElementById('m1PinFailure');
     const m1Playhead = document.getElementById('m1Playhead');
     const m1PlayBtn = document.getElementById('m1PlayBtn');
     const m1PlayIcon = document.getElementById('m1PlayIcon');
@@ -783,21 +784,32 @@
     function layoutM1Timeline(fm) {
       const total = Math.max(1, Number(fm.failSteps) || 500);
       const sf = Math.max(0, Number(fm.startFrame) || 0);
-      const cf = (fm.causalFrame !== null && fm.causalFrame !== undefined && Number(fm.causalFrame) > sf)
+      const hasExplicitCausal = (fm.causalFrame !== null && fm.causalFrame !== undefined && Number(fm.causalFrame) > sf);
+      const cf = hasExplicitCausal
         ? Number(fm.causalFrame)
-        : Math.min(total, sf + Math.max(18, Math.round(total * 0.08)));
+        : Math.min(total, sf + Math.max(12, Math.round(total * 0.05)));
 
-      m1SplitStart = Math.max(0, Math.min(0.85, sf / total));
-      m1SplitFail = Math.max(m1SplitStart + 0.05, Math.min(0.95, cf / total));
+      m1SplitStart = Math.max(0, Math.min(0.88, sf / total));
+      m1SplitFail = Math.max(m1SplitStart + 0.015, Math.min(0.96, cf / total));
 
       const wPrefix = m1SplitStart * 100;
-      const wCausal = Math.max(4, (m1SplitFail - m1SplitStart) * 100);
+      const wCausal = Math.max(1.5, (m1SplitFail - m1SplitStart) * 100);
       const wFail = Math.max(0, 100 - wPrefix - wCausal);
+      const pinFailPct = Math.min(98.5, wPrefix + wCausal);
 
       if (m1SegPrefix) m1SegPrefix.style.width = `${wPrefix.toFixed(1)}%`;
       if (m1SegCausal) m1SegCausal.style.width = `${wCausal.toFixed(1)}%`;
       if (m1SegFail) m1SegFail.style.width = `${wFail.toFixed(1)}%`;
-      if (m1PinCausal) m1PinCausal.style.left = `${wPrefix.toFixed(1)}%`;
+      if (m1PinCausal) {
+        m1PinCausal.style.left = `${wPrefix.toFixed(1)}%`;
+        m1PinCausal.classList.toggle('align-left', wPrefix < 16);
+        m1PinCausal.classList.toggle('align-right', wPrefix > 84);
+      }
+      if (m1PinFailure) {
+        m1PinFailure.style.left = `${pinFailPct.toFixed(1)}%`;
+        m1PinFailure.classList.toggle('align-left', pinFailPct < 14);
+        m1PinFailure.classList.toggle('align-right', pinFailPct > 86);
+      }
     }
 
     function syncModule1UI() {
@@ -828,13 +840,13 @@
       if (m1PhasePill) {
         if (phase === 'prefix') {
           m1PhasePill.className = 'frame-status-pill';
-          m1PhasePill.textContent = 'Base VLA policy rollout';
+          m1PhasePill.textContent = 'Base VLA rollout';
         } else if (phase === 'causal') {
           m1PhasePill.className = 'frame-status-pill causal';
-          m1PhasePill.textContent = 'Selected state t*';
+          m1PhasePill.textContent = 'Intervention point t*';
         } else {
           m1PhasePill.className = 'frame-status-pill fail';
-          m1PhasePill.textContent = 'Failure divergence';
+          m1PhasePill.textContent = 'Causal frame → Failure';
         }
       }
       if (m1SegPrefix) m1SegPrefix.classList.toggle('lit', phase === 'prefix');
@@ -1038,12 +1050,24 @@
       m1Timeline.addEventListener('pointerup', () => { dragging = false; });
       m1Timeline.addEventListener('pointercancel', () => { dragging = false; });
     }
+    if (m1PinCausal) {
+      m1PinCausal.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        seekM1Pct(m1SplitStart + 0.002);
+      });
+    }
+    if (m1PinFailure) {
+      m1PinFailure.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        seekM1Pct(m1SplitFail + 0.002);
+      });
+    }
     m1StageCards.forEach((card) => {
       card.addEventListener('click', () => {
         const st = card.dataset.stage;
         if (st === 'prefix') seekM1Pct(Math.min(0.05, m1SplitStart * 0.3));
-        else if (st === 'causal') seekM1Pct(m1SplitStart + 0.005);
-        else seekM1Pct(m1SplitFail + 0.01);
+        else if (st === 'causal') seekM1Pct(m1SplitStart + 0.002);
+        else seekM1Pct(m1SplitFail + 0.002);
       });
     });
 
@@ -2203,7 +2227,7 @@
       },
       corn: {
         name: 'Corn roasting',
-        baseSpeed: 12.6,
+        baseSpeed: 7,
         poster: 'assets/images/rw_task1_frame1.png',
         wideVideo: 'assets/videos/rw_corn_ours_wide.mp4'
       },
