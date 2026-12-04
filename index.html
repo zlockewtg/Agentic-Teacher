@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=32" />
+  <link rel="stylesheet" href="assets/css/style.css?v=33" />
 </head>
 <body>
 
@@ -44,92 +44,11 @@
     </div>
   </header>
 
-  <!-- ==================== FLOATING LEFT PAGE GUIDE ==================== -->
-  <aside class="side-toc" id="sideToc" aria-label="Page section navigation">
-    <div class="side-toc-head">
-      <span class="side-toc-title">On this page</span>
-      <span class="side-toc-pct" id="sideTocPct">0%</span>
-    </div>
-    <div class="side-toc-progress"><span id="sideTocBar"></span></div>
-    <ul class="side-toc-list" id="sideTocList">
-      <li class="toc-group" data-group-sec="overview">
-        <a class="side-toc-link active" href="#overview" data-sec="overview"><span class="toc-dot"></span>Overview</a>
-      </li>
-
-      <li class="toc-group" data-group-sec="glance">
-        <a class="side-toc-link" href="#glance" data-sec="glance"><span class="toc-dot"></span>Repair Cases</a>
-      </li>
-
-      <li class="toc-group" data-group-sec="method">
-        <a class="side-toc-link" href="#method" data-sec="method"><span class="toc-dot"></span>Method</a>
-        <ul class="side-toc-sublist">
-          <li><a class="side-toc-sublink" href="#methodOverview" data-sec="method" data-sub-target="methodOverview">Framework Overview</a></li>
-          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="1">Rollout and Failure Diagnosis</a></li>
-          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="2">Agentic Code-Policy Exploration</a></li>
-          <li><a class="side-toc-sublink" href="#methodDetailStage" data-sec="method" data-sub-target="methodDetailStage" data-jump-mod="3">Data Processing and VLA Post-Training</a></li>
-        </ul>
-      </li>
-
-      <li class="toc-group" data-group-sec="results">
-        <a class="side-toc-link" href="#results" data-sec="results"><span class="toc-dot"></span>Simulation Experiments</a>
-        <ul class="side-toc-sublist">
-          <li><a class="side-toc-sublink" href="#resultsBenchmarks" data-sec="results" data-sub-target="resultsBenchmarks">Downstream VLA Performance</a></li>
-          <li><a class="side-toc-sublink" href="#resultsPerTask" data-sec="results" data-sub-target="resultsPerTask" data-open-details="perTaskDetails">Per-Task Breakdown</a></li>
-          <li><a class="side-toc-sublink" href="#resultsFmReduction" data-sec="results" data-sub-target="resultsFmReduction" data-open-details="fmReductionDetails">Failure-Mode Analysis</a></li>
-        </ul>
-      </li>
-
-      <li class="toc-group" data-group-sec="curation">
-        <a class="side-toc-link" href="#curation" data-sec="curation"><span class="toc-dot"></span>Ablation</a>
-        <ul class="side-toc-sublist">
-          <li><a class="side-toc-sublink" href="#curationAblation" data-sec="curation" data-sub-target="curationAblation" data-jump-step="1">Noise Injection</a></li>
-          <li><a class="side-toc-sublink" href="#curationAblation" data-sec="curation" data-sub-target="curationAblation" data-jump-step="2">Idle-Frame Removal</a></li>
-          <li><a class="side-toc-sublink" href="#curationAblation" data-sec="curation" data-sub-target="curationAblation" data-jump-step="3">Flow Matching Loss Filter</a></li>
-          <li><a class="side-toc-sublink" href="#fig3WebCard" data-sec="curation" data-sub-target="fig3WebCard">Trajectory Distribution Analysis</a></li>
-        </ul>
-      </li>
-
-      <li class="toc-group" data-group-sec="real-world">
-        <a class="side-toc-link" href="#real-world" data-sec="real-world"><span class="toc-dot"></span>Real-World Experiments</a>
-        <ul class="side-toc-sublist">
-          <li><a class="side-toc-sublink" href="#rwAutoHeading" data-sec="real-world" data-sub-target="rwAutoHeading">VLA policy rollout after Agentic-Teacher repair</a></li>
-          <li><a class="side-toc-sublink" href="#rwCompareHeading" data-sec="real-world" data-sub-target="rwCompareHeading">Before &amp; Repair</a></li>
-          <li><a class="side-toc-sublink" href="#rwSrHeading" data-sec="real-world" data-sub-target="rwSrHeading">Results</a></li>
-        </ul>
-      </li>
-
-      <li class="toc-group" data-group-sec="analysis">
-        <a class="side-toc-link" href="#analysis" data-sec="analysis"><span class="toc-dot"></span>Analysis</a>
-        <ul class="side-toc-sublist">
-          <li><a class="side-toc-sublink" href="#analysisEffCard" data-sec="analysis" data-sub-target="analysisEffCard">Sample &amp; Repair Efficiency</a></li>
-          <li><a class="side-toc-sublink" href="#analysisRefCard" data-sec="analysis" data-sub-target="analysisRefCard">Role of Successful References</a></li>
-        </ul>
-      </li>
-
-      <li class="toc-group" data-group-sec="conclusion">
-        <a class="side-toc-link" href="#conclusion" data-sec="conclusion"><span class="toc-dot"></span>Conclusion</a>
-      </li>
-
-      <li class="toc-group" data-group-sec="bibtex">
-        <a class="side-toc-link" href="#bibtex" data-sec="bibtex"><span class="toc-dot"></span>BibTeX</a>
-      </li>
-    </ul>
-  </aside>
-
   <!-- ==================== FULL-BLEED DARK HERO ==================== -->
   <section class="hero" id="top">
     <div class="hero-media" id="heroMedia">
-      <!-- Slide 0: Real-world water pouring (AI-enhanced full-view HD frame) -->
-      <div class="hero-slide active" data-title="Real-World · Water pouring">
+      <div class="hero-slide active">
         <img class="hero-poster" src="assets/images/hero_rw_pouring_enhanced.jpg?v=30" alt="Franka arm pouring water from a gooseneck kettle into a glass mug" />
-      </div>
-      <!-- Slide 1: Real-world corn roasting (AI-enhanced full-view HD frame) -->
-      <div class="hero-slide" data-title="Real-World · Corn roasting">
-        <img class="hero-poster" src="assets/images/hero_rw_corn_enhanced.jpg?v=30" alt="Franka arm placing corn cob into an air fryer" />
-      </div>
-      <!-- Slide 2: Real-world tabletop tidying (AI-enhanced full-view HD frame) -->
-      <div class="hero-slide" data-title="Real-World · Tabletop tidying">
-        <img class="hero-poster" src="assets/images/hero_rw_tidying_enhanced.jpg?v=30" alt="Franka arm tidying tabletop objects into a storage bin" />
       </div>
     </div>
 
@@ -174,13 +93,14 @@
 
           <p class="authors">
             Gongyue Teng<sup>1</sup>, Yuqing Xie<sup>1</sup>, Yixian Zhang<sup>1</sup>, Feng Gao<sup>2</sup>,
-            Shu'ang Yu<sup>2</sup>, Jiaji Rao<sup>2</sup>, Sukai Wang<sup>3</sup>, Guanghui Ren<sup>3</sup>,
+            Shu'ang Yu<sup>1,4</sup>, Jiaji Rao<sup>2</sup>, Sukai Wang<sup>3</sup>, Guanghui Ren<sup>3</sup>,
             Ya Zhang<sup>1</sup>, Maoqing Yao<sup>3</sup>, Yu Wang<sup>1</sup>, Chao Yu<sup>1*</sup>, Xinlei Chen<sup>1*</sup>
           </p>
           <p class="affiliations">
             <span><sup>1</sup>Tsinghua University</span>
             <span><sup>2</sup>Striding AI</span>
             <span><sup>3</sup>AGIBot</span>
+            <span><sup>4</sup>Shanghai AI Laboratory</span>
             <span><sup>*</sup>Corresponding authors</span>
           </p>
 
@@ -201,18 +121,6 @@
         </div>
       </div>
     </div>
-
-    <div class="hero-bar">
-      <div class="wrap">
-        <div class="hero-bar-inner">
-          <div class="hero-dots" id="heroDots" role="tablist" aria-label="Real-world task gallery">
-            <button class="hero-dot" data-slide="0" aria-label="Water pouring"><span class="hero-dot-fill"></span></button>
-            <button class="hero-dot" data-slide="1" aria-label="Corn roasting"><span class="hero-dot-fill"></span></button>
-            <button class="hero-dot" data-slide="2" aria-label="Tabletop tidying"><span class="hero-dot-fill"></span></button>
-          </div>
-        </div>
-      </div>
-    </div>
   </section>
 
   <!-- ==================== OVERVIEW ==================== -->
@@ -226,25 +134,6 @@
 
       <div class="overview-stage has-video" id="overviewStage">
         <video controls playsinline preload="metadata" src="assets/videos/overview.mp4?v=30"></video>
-      </div>
-
-      <div class="overview-strip">
-        <div class="overview-metric">
-          <div class="m-val">87.8%<span class="m-delta">+8.4</span></div>
-          <div class="m-label">LIBERO-10 (&pi;<sub>0</sub> base 79.4% · RFT 81.4%)</div>
-        </div>
-        <div class="overview-metric">
-          <div class="m-val">90.6%<span class="m-delta">+10.2</span></div>
-          <div class="m-label">MetaWorld-10 (&pi;<sub>0</sub> base 80.4% · RFT 85.2%)</div>
-        </div>
-        <div class="overview-metric">
-          <div class="m-val">30.0%<span class="m-delta">+30.0</span></div>
-          <div class="m-label">RoboCasa 3 tasks (from 0.0% base &amp; RFT)</div>
-        </div>
-        <div class="overview-metric">
-          <div class="m-val">100 / 100 / 90%</div>
-          <div class="m-label">Real-world corn, tidying &amp; pouring (from 30/50/10%)</div>
-        </div>
       </div>
     </div>
   </section>
@@ -266,7 +155,6 @@
             <button class="tab-pill" data-domain="robocasa">RoboCasa</button>
             <button class="tab-pill" data-domain="realworld">Real World</button>
           </div>
-          <span class="mono-tag" id="glanceDomainTag">Base &pi;₀ 24% &rarr; Agentic-Teacher 78%</span>
         </div>
 
         <!-- Simulation Video Comparison Pair (LIBERO-10 / MetaWorld-10 / RoboCasa) -->
@@ -284,31 +172,21 @@
           <div class="repair-pair-grid" style="margin-bottom: 0;">
             <div>
               <div class="compare-col-head">
-                <span class="m-name" id="gFailTitle">Before Repair · Base &pi;<sub>0</sub> (<code>ep04</code>)</span>
-                <span class="badge fail" id="gFailBadge">FAIL · 520 steps</span>
+                <span class="m-name" id="gFailTitle">Before Repair &middot; Base &pi;<sub>0</sub></span>
               </div>
               <div class="real-video-frame wide-rect seq-active" id="gFailFrame">
-                <span class="cam-tag" id="gFailCamTag">LIBERO-10 · Base &pi;₀</span>
-                <span class="frame-status-pill fail" id="gFailPill">Original VLA failure</span>
                 <video id="gFailVideo" src="assets/videos/demo/moka_ep04_fail_wide.mp4" muted playsinline preload="auto"></video>
-                <div class="seq-overlay seq-done-overlay"><span>Base &pi;₀ failed · waiting for repair to finish</span></div>
+                <div class="seq-overlay seq-done-overlay"><span>Base &pi;<sub>0</sub> failed</span></div>
               </div>
             </div>
 
             <div>
               <div class="compare-col-head">
-                <span class="m-name ours" id="gRepTitle">After Repair · Code Policy (<code>f = 155</code>)</span>
-                <span class="badge success" id="gRepBadge">SUCCESS · 484 steps</span>
+                <span class="m-name ours" id="gRepTitle">After Repair &middot; Code Policy</span>
               </div>
-              <div class="real-video-frame wide-rect ours seq-standby" id="gRepFrame" title="Click to jump straight to intervention frame t*">
-                <span class="cam-tag" id="gRepCamTag">LIBERO-10 · repaired suffix</span>
-                <span class="frame-status-pill success" id="gRepPill">Verified repair from t*</span>
+              <div class="real-video-frame wide-rect ours seq-standby" id="gRepFrame">
                 <video id="gRepVideo" src="assets/videos/demo/moka_ep04_f155_repair_wide.mp4" muted playsinline preload="auto"></video>
-                <div class="pip-wrist" id="gRepWristWrap">
-                  <span class="pip-label">wrist</span>
-                  <video id="gRepWristVideo" src="assets/videos/demo/moka_ep04_f155_repair_wrist.mp4" muted playsinline preload="auto"></video>
-                </div>
-                <div class="seq-overlay seq-wait-overlay" id="gWaitOverlay"><span>&#9203; Waiting for left rollout to reach t* · Click to branch now</span></div>
+                <div class="seq-overlay seq-wait-overlay" id="gWaitOverlay"><span>Waiting for intervention frame t*</span></div>
               </div>
             </div>
           </div>
@@ -319,7 +197,7 @@
             </button>
             <div class="scrubber-wrap">
               <div class="scrubber-ticks">
-                <span class="scrubber-tick" id="gSplitTick" style="left: 30%; background: var(--causal);" title="Intervention frame t*: repair branches in parallel with left rollout"></span>
+                <span class="scrubber-tick" id="gSplitTick" style="left: 30%; background: var(--causal);"></span>
               </div>
               <input class="scrubber" type="range" id="gScrubber" min="0" max="100" step="0.2" value="0" aria-label="Branching failure and repair scrubber" />
             </div>
@@ -346,23 +224,17 @@
           <div class="repair-pair-grid" style="margin-bottom: 12px;">
             <div>
               <div class="compare-col-head">
-                <span class="m-name" id="gRwFailTitle">Before Repair &middot; Base &pi;<sub>0</sub> (Spout off-center: 53.64 mm)</span>
-                <span class="badge fail" id="gRwFailBadge">FAIL &middot; 10% Base SR</span>
+                <span class="m-name" id="gRwFailTitle">Before Repair &middot; Base &pi;<sub>0</sub></span>
               </div>
               <div class="real-video-frame wide-rect" id="gRwFailFrame">
-                <span class="cam-tag" id="gRwFailCam">RealSense D435i &middot; Base &pi;<sub>0</sub></span>
-                <span class="frame-status-pill fail" id="gRwFailPill">Spout off-center</span>
                 <video id="gRwFailVideo" src="assets/videos/rw_pouring_align_base.mp4" controls muted loop playsinline preload="metadata"></video>
               </div>
             </div>
             <div>
               <div class="compare-col-head">
-                <span class="m-name ours" id="gRwRepTitle">After Repair &middot; Code Policy (Align 2.91 mm &amp; pour)</span>
-                <span class="badge success" id="gRwRepBadge">REPAIRED &middot; 90% SR</span>
+                <span class="m-name ours" id="gRwRepTitle">After Repair &middot; Code Policy</span>
               </div>
               <div class="real-video-frame wide-rect ours" id="gRwRepFrame">
-                <span class="cam-tag" id="gRwRepCam">Franka + Robotiq &middot; Code Policy</span>
-                <span class="frame-status-pill success" id="gRwRepPill">Verified repair &checkmark;</span>
                 <video id="gRwRepVideo" src="assets/videos/rw_pouring_align_repair.mp4" controls muted loop playsinline preload="metadata"></video>
               </div>
             </div>
@@ -372,10 +244,7 @@
           </div>
         </div>
 
-        <div class="gallery-meta-bar" id="glanceMetaBar">
-          <span><strong>LIBERO-10 · put both moka pots on the stove:</strong> Restores causal state <code>f=155</code> (<code>open_alignment_lost</code>); synthesized code policy places both pots onto the stove and eliminates handle misalignment (22.0% &rarr; 0.0%).</span>
-          <a href="#method" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">See method details &darr;</a>
-        </div>
+        <div class="gallery-meta-bar" id="glanceMetaBar"></div>
       </div>
     </div>
   </section>
@@ -396,7 +265,6 @@
             <p class="chart-eyebrow">Framework Overview</p>
             <h3 class="chart-title">Three-stage pipeline: from failed rollouts to post-trained standalone VLA</h3>
           </div>
-          <span class="mono-tag">Click to enlarge</span>
         </div>
 
         <div class="figure-frame">
@@ -412,13 +280,8 @@
             <h3>Rollout and Failure Diagnosis</h3>
           </div>
           <p>
-            Traces failed rollouts back to the interaction responsible for failure, selects a verified <strong>causal frame</strong> <em>t</em><sup>*</sup> as the repair starting point, and clusters recurring failures into <strong>Failure Modes (FM)</strong>.
+            Localizes the causal intervention frame <em>t</em><sup>*</sup> in failed rollouts and clusters recurring failures into failure modes.
           </p>
-          <div class="meta-tags">
-            <span class="mono-tag">Causal frame t*</span>
-            <span class="mono-tag">Failure mode cluster</span>
-          </div>
-          <span class="method-card-cta">Inspect diagnosis &amp; clusters &darr;</span>
         </div>
 
         <div class="method-card" data-module="2" role="tab" aria-selected="false">
@@ -427,13 +290,8 @@
             <h3>Agentic Code-Policy Exploration</h3>
           </div>
           <p>
-            Iteratively develops and verifies closed-loop code policies from restored <em>t</em><sup>*</sup> through execution feedback, parallel worker pools, and an accumulating library of reusable skills.
+            Iteratively synthesizes and verifies closed-loop code policies from <em>t</em><sup>*</sup> using execution feedback and reusable skills.
           </p>
-          <div class="meta-tags">
-            <span class="mono-tag">Closed-loop code policy</span>
-            <span class="mono-tag">Execution feedback</span>
-          </div>
-          <span class="method-card-cta">Inspect repair exploration &darr;</span>
         </div>
 
         <div class="method-card" data-module="3" role="tab" aria-selected="false">
@@ -442,188 +300,84 @@
             <h3>Data Processing and VLA Post-Training</h3>
           </div>
           <p>
-            Converts successful code-policy executions into effective VLA supervision via <strong>temporally correlated noise</strong>, <strong>gripper-preserving idle-frame removal</strong>, and <strong>flow matching loss filtering</strong>.
+            Adapts code-policy trajectories via correlated noise, idle-frame removal, and flow matching loss filtering.
           </p>
-          <div class="meta-tags">
-            <span class="mono-tag">&rho; = 0.85 noise</span>
-            <span class="mono-tag">0.0% &rarr; 95.0% SR</span>
-          </div>
-          <span class="method-card-cta">Inspect trajectory processing &darr;</span>
         </div>
       </div>
 
       <!-- 3. Detailed Interactive Demonstration Panel (Updates on Module Click) -->
       <div class="method-detail-stage" id="methodDetailStage">
 
-        <!-- ===== MODULE 1 DETAILED DEMO: FAILURE INSPECTION + CLUSTERING ===== -->
+        <!-- ===== MODULE 1: UNIFIED FAILURE-MODE CLUSTERING & CAUSAL FRAME LOCALIZATION ===== -->
         <div class="method-demo-pane active" id="methodDemo1">
           <div class="stage-toolbar">
             <div>
-              <p class="chart-eyebrow" id="m1HeaderEyebrow">Rollout and Failure Diagnosis · LIBERO-10 two-moka-stove</p>
-              <h3 class="chart-title">Causal frame localization and failure-mode clustering</h3>
+              <p class="chart-eyebrow">Rollout and Failure Diagnosis</p>
+              <h3 class="chart-title">Failure-mode clustering and causal frame localization</h3>
             </div>
-            <div class="seg" id="m1SubTabs">
-              <button class="seg-btn active" data-sub="inspect">1a · Causal Frame Localization</button>
-              <button class="seg-btn" data-sub="cluster">1b · Failure-Mode Clustering (49 FMs)</button>
-            </div>
-          </div>
-
-          <!-- 1a: Failure & Agent Inspection -->
-          <div class="sub-demo-pane active" id="m1PaneInspect">
-            <div class="inspect-grid">
-              <div class="video-deck">
-                <div class="real-video-frame" id="a1VideoFrame">
-                  <span class="cam-tag">episode_000004 · wide</span>
-                  <span class="frame-status-pill" id="a1StatusPill">f = 0 / 520 · Prefix</span>
-                  <video id="a1WideVideo" src="assets/videos/demo/moka_ep04_fail_wide.mp4" muted loop playsinline preload="auto"></video>
-                  <div class="pip-wrist">
-                    <span class="pip-label">wrist</span>
-                    <video id="a1WristVideo" src="assets/videos/demo/moka_ep04_fail_wrist.mp4" muted loop playsinline preload="auto"></video>
-                  </div>
-                </div>
-              </div>
-
-              <div class="inspect-panels">
-                <div class="inspect-box">
-                  <div class="inspect-box-head">
-                    <span class="inspect-box-title">Agent Reading Action &amp; State Trace (episode_000004.json · 20 Hz)</span>
-                    <span class="mono-tag" id="a1ReadoutChip">z = 1.176 · ||&Delta;r|| = 0.158 · grip = -1.00</span>
-                  </div>
-                  <div class="waveform-svg-wrap" id="a1WaveformHost"></div>
-                </div>
-
-                <div class="inspect-box">
-                  <div class="inspect-box-head">
-                    <span class="inspect-box-title">Agent Diagnosis Log Stream (diagnosis.json)</span>
-                    <span class="mono-tag">Click entry to seek</span>
-                  </div>
-                  <div class="log-feed" id="a1LogFeed">
-                    <div class="log-entry active" data-frame="20">
-                      <span class="log-ts">f = 0..154</span>
-                      <span><strong>Ingesting rollout:</strong> Reading <code>episode_000004_wide.mp4</code>, <code>wrist.mp4</code>, and 520-step OSC action trace; comparing against successful reference episodes <code>[2, 5]</code>.</span>
-                    </div>
-                    <div class="log-entry causal" data-frame="155">
-                      <span class="log-ts">f = 155 · t*</span>
-                      <span><strong>Intervention state localized (<code>first_handle_alignment</code>):</strong> Initial descent settles near <code>z = 1.018</code> at frame 155, leaving the open hand at the upright handle.</span>
-                    </div>
-                    <div class="log-entry fail" data-frame="185">
-                      <span class="log-ts">f = 185</span>
-                      <span><strong>Causal divergence:</strong> Still-open wrist pitches and turns away from handle alignment instead of closing; gap stays open while wrist rotation spikes.</span>
-                    </div>
-                    <div class="log-entry fail" data-frame="229">
-                      <span class="log-ts">f = 229</span>
-                      <span><strong>Outcome FAIL &rarr; <code>open_alignment_lost</code>:</strong> First moka pot is pushed/tipped before late gripper closure at frame 229; episode truncated at step 520.</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="transport-bar">
-              <button class="play-btn" id="a1PlayBtn" aria-label="Play or pause failure inspection">
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" id="a1PlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg>
-              </button>
-              <div class="scrubber-wrap">
-                <div class="scrubber-ticks">
-                  <span class="scrubber-tick" style="left: 29.8%; background: var(--causal);" title="Frame 155 · Intervention start t*"></span>
-                  <span class="scrubber-tick" style="left: 35.6%; background: var(--fail);" title="Frame 185 · Causal divergence"></span>
-                  <span class="scrubber-tick" style="left: 44.0%; background: var(--fail-slate);" title="Frame 229 · Late closure"></span>
-                </div>
-                <input class="scrubber" type="range" id="a1Scrubber" min="0" max="520" step="1" value="0" aria-label="Failed rollout frame scrubber" />
-              </div>
-              <span class="transport-clock" id="a1Clock">Frame 0 / 520</span>
-              <div class="speed-group" id="a1SpeedGroup">
-                <button class="speed-btn" data-rate="1">1&times;</button>
-                <button class="speed-btn active" data-rate="2">2&times;</button>
-              </div>
+            <div class="pill-tabs" id="m1BenchTabs" role="tablist" aria-label="Select benchmark">
+              <button class="tab-pill active" data-bench="libero">LIBERO-10</button>
+              <button class="tab-pill" data-bench="metaworld">MetaWorld-10</button>
+              <button class="tab-pill" data-bench="robocasa">RoboCasa</button>
             </div>
           </div>
 
-          <!-- 1b: Failure Mode Clustering & Paired Repair Explorer (All 3 Benchmarks) -->
-          <div class="sub-demo-pane" id="m1PaneCluster">
-            <!-- Environment & Task Selector -->
-            <div class="fm-browser-bar">
-              <div class="fm-env-row">
-                <div class="pill-tabs" id="clusterBenchTabs" role="tablist" aria-label="Select benchmark environment">
-                  <button class="tab-pill active" data-bench="libero">LIBERO-10 · 10 tasks (31 FMs)</button>
-                  <button class="tab-pill" data-bench="metaworld">MetaWorld-10 · 4 tasks (12 FMs)</button>
-                  <button class="tab-pill" data-bench="robocasa">RoboCasa · 3 tasks (6 FMs)</button>
-                </div>
-                <span class="mono-tag" id="clusterBenchStat">49 failure modes · 100% paired repairs</span>
-              </div>
-              <div class="fm-task-strip" id="clusterTaskStrip" role="tablist" aria-label="Select task within benchmark"></div>
+          <!-- Task selector + clickable Failure Mode pills -->
+          <div class="m1-selector-bar">
+            <label class="picker-field" style="max-width: 260px;">
+              <span class="picker-label">Task</span>
+              <select class="catalog-select" id="m1TaskSelect" aria-label="Select task"></select>
+            </label>
+            <div class="m1-fm-field">
+              <span class="picker-label">Failure Modes</span>
+              <div class="m1-fm-pills" id="m1FmPills" role="tablist" aria-label="Select failure mode"></div>
             </div>
+          </div>
 
-            <!-- Active Cluster Routing Status Bar -->
-            <div class="cluster-router-bar">
-              <div class="router-left">
-                <span class="router-pulse"></span>
-                <div class="router-text" id="a2RouterText">
-                  Select any environment, task, and failure mode cluster below to inspect its paired failed rollout and verified code-policy repair trajectory.
-                </div>
-              </div>
-              <div style="display: flex; gap: 8px; align-items: center;">
-                <button class="tab-pill" id="a2PlayToggle" style="padding: 6px 14px; font-size: 13px;">Auto-cycle FMs</button>
-                <button class="tab-pill" id="a2NextBtn" style="padding: 6px 14px; font-size: 13px;">Next FM &rarr;</button>
-              </div>
-            </div>
-
-            <!-- Failure Mode Cluster Cards for Selected Task -->
-            <div class="cluster-grid fm-cluster-grid" id="a2ClusterGrid"></div>
-
-            <!-- Paired Before-Repair / After-Repair Trajectory Player for Active Failure Mode -->
-            <div class="cluster-pair-stage" id="clusterPairStage">
-              <div class="cluster-mechanism-box">
-                <div class="cluster-mech-head">
-                  <span class="inspect-box-title" id="clMechanismHead">Selected Failure Mode · Paired Repair Trajectory</span>
-                  <span class="mono-tag" id="clMechanismBadge">ep04 · t* = f155 · candidate_0001</span>
-                </div>
-                <p class="cluster-mech-text" id="clMechanismText"></p>
+          <!-- Unified Causal Frame Localization Stage: Single Wide Video + Single Segmented Timeline + Concise Core Diagnosis -->
+          <div class="m1-loc-grid">
+            <div class="m1-video-col">
+              <div class="real-video-frame wide-rect m1-stage-frame phase-prefix" id="m1VideoFrame">
+                <span class="frame-status-pill" id="m1PhasePill">Nominal prefix</span>
+                <video id="m1FailVideo" src="assets/videos/demo/moka_ep04_fail_wide.mp4" muted loop playsinline preload="auto"></video>
               </div>
 
-              <div class="repair-pair-grid" style="margin-bottom: 0;">
-                <div>
-                  <div class="compare-col-head">
-                    <span class="m-name" id="clFailTitle">Before Repair · Failed Rollout</span>
-                    <span class="badge fail" id="clFailBadge">FAIL</span>
-                  </div>
-                  <div class="real-video-frame wide-rect seq-active" id="clFailFrame">
-                    <span class="cam-tag" id="clFailCamTag">Failed rollout</span>
-                    <span class="frame-status-pill fail" id="clFailPill">Original failure</span>
-                    <video id="clFailVideo" muted playsinline preload="metadata"></video>
-                    <div class="seq-overlay seq-done-overlay"><span>Base &pi;₀ failed · waiting for repair to finish</span></div>
-                  </div>
-                </div>
-
-                <div>
-                  <div class="compare-col-head">
-                    <span class="m-name ours" id="clRepTitle">After Repair · Repaired Trajectory</span>
-                    <span class="badge success" id="clRepBadge">REPAIRED ✓</span>
-                  </div>
-                  <div class="real-video-frame wide-rect ours seq-standby" id="clRepFrame" title="Click to jump straight to intervention frame t*">
-                    <span class="cam-tag" id="clRepCamTag">Code-policy repair</span>
-                    <span class="frame-status-pill success" id="clRepPill">Verified repair ✓</span>
-                    <video id="clRepVideo" muted playsinline preload="metadata"></video>
-                    <div class="seq-overlay seq-wait-overlay" id="clWaitOverlay"><span>&#9203; Waiting for left rollout to reach t* · Click to branch now</span></div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="transport-bar">
-                <button class="play-btn" id="clPlayBtn" aria-label="Play or pause paired failure and repair videos">
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" id="clPlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg>
+              <!-- Single Unified Segmented Timeline -->
+              <div class="m1-timeline-wrap">
+                <button class="play-btn" id="m1PlayBtn" aria-label="Play or pause rollout">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" id="m1PlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg>
                 </button>
-                <div class="scrubber-wrap">
-                  <div class="scrubber-ticks">
-                    <span class="scrubber-tick" id="clSplitTick" style="left: 30%; background: var(--causal);" title="Intervention frame t*: repair branches in parallel with left rollout"></span>
-                  </div>
-                  <input class="scrubber" type="range" id="clScrubber" min="0" max="100" step="0.2" value="0" aria-label="Branching failure and repair scrubber" />
+                <div class="m1-single-timeline" id="m1Timeline" role="slider" aria-label="Causal frame localization timeline" tabindex="0">
+                  <div class="m1-tl-seg prefix" id="m1SegPrefix"></div>
+                  <div class="m1-tl-seg causal" id="m1SegCausal"></div>
+                  <div class="m1-tl-seg fail" id="m1SegFail"></div>
+                  <div class="m1-tl-pin" id="m1PinCausal"><span>t*</span></div>
+                  <div class="m1-tl-playhead" id="m1Playhead"></div>
                 </div>
-                <span class="transport-clock" id="clClock">Prefix 0.0s</span>
-                <div class="speed-group" id="clSpeedGroup">
-                  <button class="speed-btn" data-rate="1">1&times;</button>
-                  <button class="speed-btn active" data-rate="2">2&times;</button>
-                </div>
+                <button class="m3-speed-btn" id="m1SpeedBtn" type="button" title="Toggle speed">2&times;</button>
+              </div>
+              <div class="m1-tl-legend">
+                <span><i class="tl-dot prefix"></i>Prefix</span>
+                <span><i class="tl-dot causal"></i>Causal state <em>t</em><sup>*</sup></span>
+                <span><i class="tl-dot fail"></i>Failure divergence</span>
+              </div>
+            </div>
+
+            <div class="m1-analysis-col">
+              <h4 class="m1-fm-heading" id="m1FmHeading">Handle misalignment</h4>
+              <div class="m1-stage-cards" id="m1StageCards">
+                <button class="m1-stage-card active" data-stage="prefix" type="button">
+                  <span class="m1-st-tag prefix">Prefix</span>
+                  <span class="m1-st-text" id="m1PrefixText">Valid VLA execution reused before intervention.</span>
+                </button>
+                <button class="m1-stage-card" data-stage="causal" type="button">
+                  <span class="m1-st-tag causal">Causal State t*</span>
+                  <span class="m1-st-text" id="m1CausalText">Recoverable state selected as repair starting point.</span>
+                </button>
+                <button class="m1-stage-card" data-stage="fail" type="button">
+                  <span class="m1-st-tag fail">Root Cause</span>
+                  <span class="m1-st-text" id="m1FailText">Open gripper pitches away from handle alignment before late closure.</span>
+                </button>
               </div>
             </div>
           </div>
@@ -633,25 +387,17 @@
         <div class="method-demo-pane" id="methodDemo2">
           <div class="stage-toolbar">
             <div>
-              <p class="chart-eyebrow">Agentic Code-Policy Exploration &middot; LIBERO-10 two-moka-stove (ep20 &middot; t* = f70)</p>
+              <p class="chart-eyebrow">Agentic Code-Policy Exploration</p>
               <h3 class="chart-title">Closed-loop repair synthesis via execution feedback and skill reuse</h3>
             </div>
-            <span class="mono-tag">Failure mode: open_alignment_lost &middot; 11 episodes</span>
           </div>
 
-          <p class="sub-lede" style="margin: 0 0 14px; max-width: none;">
-            Starting from the verified restored causal state (<code>ep20 · t* = f70</code>), the coding agent iteratively probes candidate code policies, inspects videos and structured execution feedback, revises grounding and target selection, and expands the verified repair across remaining failures in the cluster.
-          </p>
-
           <div class="m2-iter-grid" id="m2IterGrid">
-            <!-- Iteration 1: candidate_0005 -->
+            <!-- Iteration 1 -->
             <div class="m2-iter-card fail">
               <div class="m2-iter-head">
-                <div>
-                  <span class="m2-iter-step">ITERATION 1</span>
-                  <strong class="m2-iter-name">candidate_0005</strong>
-                </div>
-                <span class="badge fail">FAIL &middot; 201 steps</span>
+                <strong class="m2-iter-name">Iteration 1</strong>
+                <span class="badge fail">FAIL</span>
               </div>
               <div class="m2-iter-vid-wrap">
                 <video id="m2Iter1Vid" src="assets/videos/demo/moka_ep20_c0005_wide.mp4" controls muted loop playsinline preload="metadata"></video>
@@ -659,23 +405,20 @@
               <div class="m2-iter-log">
                 <div class="m2-log-row">
                   <span class="m2-log-k">Proposal</span>
-                  <span class="m2-log-v">Reused guarded lid-knob grasp and burner-support release policy from the skill library.</span>
+                  <span class="m2-log-v">Reuses guarded grasp and burner-release skills from the skill library.</span>
                 </div>
                 <div class="m2-log-row warn">
                   <span class="m2-log-k">Feedback</span>
-                  <span class="m2-log-v">Grounding matched <code>'coffee maker'</code> with an oversized footprint (<code>r = 0.096 m</code> vs. target <code>0.053 m</code>); release guard blocked (<code>target_scale_valid = False</code>) above the burner.</span>
+                  <span class="m2-log-v">Oversized object grounding triggers the release guard above the burner.</span>
                 </div>
               </div>
             </div>
 
-            <!-- Iteration 2: candidate_0009 -->
+            <!-- Iteration 2 -->
             <div class="m2-iter-card fail">
               <div class="m2-iter-head">
-                <div>
-                  <span class="m2-iter-step">ITERATION 2</span>
-                  <strong class="m2-iter-name">candidate_0009</strong>
-                </div>
-                <span class="badge fail">FAIL &middot; 454 steps</span>
+                <strong class="m2-iter-name">Iteration 2</strong>
+                <span class="badge fail">FAIL</span>
               </div>
               <div class="m2-iter-vid-wrap">
                 <video id="m2Iter2Vid" src="assets/videos/demo/moka_ep20_c0009_wide.mp4" controls muted loop playsinline preload="metadata"></video>
@@ -683,39 +426,32 @@
               <div class="m2-iter-log">
                 <div class="m2-log-row">
                   <span class="m2-log-k">Revision</span>
-                  <span class="m2-log-v">Tightened grounding to <code>'moka pot'</code> and full horizontal stove-top mask so pot #1 passes the release guard and lands cleanly.</span>
+                  <span class="m2-log-v">Tightens moka-pot and stove-top grounding so the first pot lands cleanly.</span>
                 </div>
                 <div class="m2-log-row warn">
                   <span class="m2-log-k">Feedback</span>
-                  <span class="m2-log-v">Pot #2 tipped off the burner edge (<code>task_completed = False</code>): target selection switched to the farther pot by text score instead of preserving hand intent.</span>
+                  <span class="m2-log-v">Second pot tips off the burner edge due to mismatched target selection.</span>
                 </div>
               </div>
             </div>
 
-            <!-- Iteration 3: candidate_0011 -->
+            <!-- Iteration 3 -->
             <div class="m2-iter-card success">
               <div class="m2-iter-head">
-                <div>
-                  <span class="m2-iter-step ok">ITERATION 3</span>
-                  <strong class="m2-iter-name">candidate_0011</strong>
-                </div>
-                <span class="badge success">SUCCESS &middot; 487 steps</span>
+                <strong class="m2-iter-name">Iteration 3</strong>
+                <span class="badge success">SUCCESS</span>
               </div>
               <div class="m2-iter-vid-wrap ours">
                 <video id="m2Iter3Vid" src="assets/videos/demo/moka_ep20_c0011_wide.mp4" controls muted loop playsinline preload="metadata"></video>
-                <div class="pip-wrist">
-                  <span class="pip-label">wrist</span>
-                  <video id="m2Iter3Wrist" src="assets/videos/demo/moka_ep20_c0011_wrist.mp4" muted loop playsinline preload="metadata"></video>
-                </div>
               </div>
               <div class="m2-iter-log">
                 <div class="m2-log-row">
                   <span class="m2-log-k">Revision</span>
-                  <span class="m2-log-v">Selects the reachable off-stove pot nearest the observed hand while reusing the verified half-support burner placement skill.</span>
+                  <span class="m2-log-v">Selects the reachable pot nearest the hand while reusing the burner placement skill.</span>
                 </div>
                 <div class="m2-log-row ok">
                   <span class="m2-log-k">Verified</span>
-                  <span class="m2-log-v">Both pots settle upright on the stove (<code>task_completed = True</code>); parallel expansion repairs <strong>4 episodes in one batch</strong> (<code>ep20, ep25, ep28, ep48</code>).</span>
+                  <span class="m2-log-v">Both pots settle upright on the stove and expand across remaining cluster failures.</span>
                 </div>
               </div>
             </div>
@@ -906,28 +642,21 @@
               </div>
             </div>
 
-            <!-- Live Horizon-20 Dual-View Video + Big Live FM Loss Readout + Sliding Window Curve -->
+            <!-- Live Horizon-20 Wide Video + Big Live FM Loss Readout + Sliding Window Curve -->
             <div class="m3-studio-grid m3-step3-grid" style="margin-top: 12px;">
               <div class="m3-video-card">
                 <div class="m3-card-head">
                   <span class="m3-step-badge">STEP 3</span>
-                  <strong>LIBERO-10 mugs-plates &middot; Detecting anomalous code-policy trajectories</strong>
+                  <strong>Flow matching loss filter &middot; Detecting anomalous trajectories</strong>
                   <span class="mono-tag" id="m3s3StepRange">Steps 001&ndash;020</span>
                 </div>
-                <div class="m3-dual-vid-row">
-                  <div class="m3-vid-frame">
-                    <span class="cam-tag">wide</span>
-                    <video id="m3s3VidWide" src="assets/videos/demo/mugs_ep41_wide.mp4" muted loop playsinline preload="metadata"></video>
-                  </div>
-                  <div class="m3-vid-frame">
-                    <span class="cam-tag">wrist</span>
-                    <video id="m3s3VidWrist" src="assets/videos/demo/mugs_ep41_wrist.mp4" muted loop playsinline preload="metadata"></video>
-                  </div>
+                <div class="m3-vid-frame m3-vid-tall">
+                  <video id="m3s3VidWide" src="assets/videos/demo/mugs_ep41_wide.mp4" muted loop playsinline preload="metadata"></video>
                 </div>
                 <div class="m3-mini-transport">
                   <button class="play-btn" id="m3s3PlayBtn" aria-label="Play or pause Step 3"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" id="m3s3PlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg></button>
                   <input class="scrubber" type="range" id="m3s3Scrubber" min="0" max="100" step="0.3" value="0" aria-label="Step 3 playback scrubber" />
-                  <span class="mono-tag">Mean loss: 0.689 &rarr; 0.580 (VLA 0.134)</span>
+                  <span class="mono-tag">Mean loss: 0.689 &rarr; 0.580</span>
                 </div>
               </div>
 
@@ -940,15 +669,15 @@
                   </div>
                   <div class="m3-loss-note">
                     <strong id="m3s3AnomalyTag">Higher loss &rarr; lower compatibility</strong>
-                    <span>Unnatural 180&deg; wrist flips &amp; redundant backtracks cause sharp FM loss spikes.</span>
+                    <span>Unnatural wrist flips and redundant detours produce sharp FM loss spikes.</span>
                   </div>
                 </div>
                 <div class="m3-svg-box" id="m3s3WaveHost" style="margin-top: 8px;"></div>
                 <div class="m3-spike-chips" id="m3s3SpikeChips">
-                  <span class="m3-spike-lbl">Jump to anomaly:</span>
-                  <button class="m3-spike-btn" data-step="22">180&deg; wrist spin (f22)</button>
-                  <button class="m3-spike-btn" data-step="290">Redundant re-orient (f290)</button>
-                  <button class="m3-spike-btn" data-step="372">Backtrack detour (f372)</button>
+                  <span class="m3-spike-lbl">Anomalies:</span>
+                  <button class="m3-spike-btn" data-step="22">180&deg; wrist spin</button>
+                  <button class="m3-spike-btn" data-step="290">Redundant re-orient</button>
+                  <button class="m3-spike-btn" data-step="372">Backtrack detour</button>
                 </div>
               </div>
             </div>
@@ -994,11 +723,10 @@
             <div class="cs-left">
               <span class="cs-chev" aria-hidden="true">&#9656;</span>
               <div>
-                <p class="chart-eyebrow" style="margin-bottom: 2px;">Per-Task Breakdown &middot; 23 Tasks &middot; 50 Rollouts / Task</p>
+                <p class="chart-eyebrow" style="margin-bottom: 2px;">Per-Task Breakdown</p>
                 <h3 class="chart-title" style="margin: 0;">Per-task success rates across LIBERO-10, MetaWorld-10, and RoboCasa</h3>
               </div>
             </div>
-            <span class="cs-pill">Click to expand</span>
           </summary>
 
           <div class="collapsible-body">
@@ -1010,40 +738,37 @@
               </div>
             </div>
             <div class="svg-chart-box" id="perTaskChartBox"></div>
-            <p style="font-size: 13px; color: var(--muted); margin: 10px 0 0;" id="perTaskNote">
-              Improves 8 of 10 LIBERO-10 tasks—led by <code>two-moka-stove</code> (<strong>24% &rarr; 78%</strong>, +54)—raising the average from 79.4% to <strong>87.8%</strong> (with decreases on <code>book-caddy</code> and <code>mug-microwave</code>).
-            </p>
+            <p style="font-size: 13px; color: var(--muted); margin: 10px 0 0;" id="perTaskNote"></p>
           </div>
         </details>
       </div>
 
-      <!-- Collapsible Failure-Mode Analysis (Default Collapsed, No Summary Cards) -->
+      <!-- Collapsible Failure-Mode Analysis (Default Collapsed) -->
       <div id="resultsFmReduction">
         <details class="collapsible-card" id="fmReductionDetails">
           <summary class="collapsible-summary">
             <div class="cs-left">
               <span class="cs-chev" aria-hidden="true">&#9656;</span>
               <div>
-                <p class="chart-eyebrow" style="margin-bottom: 2px;">Failure-Mode Analysis &middot; 17 Failing Tasks &middot; 49 Repaired FMs</p>
+                <p class="chart-eyebrow" style="margin-bottom: 2px;">Failure-Mode Analysis</p>
                 <h3 class="chart-title" style="margin: 0;">Targeted reduction of stage-specific failure modes</h3>
               </div>
             </div>
-            <span class="cs-pill">Click to expand</span>
           </summary>
 
           <div class="collapsible-body">
             <div class="chart-card-head" style="margin-bottom: 14px;">
               <div>
-                <p class="chart-eyebrow" id="fmRedEyebrow">All 17 Base-Failing Simulation Tasks &middot; 49 Repaired Failure Modes</p>
-                <h3 class="chart-title" id="fmRedTitle">Failure rate before vs. after repair <span style="font-size:12.5px;font-weight:500;color:var(--muted);margin-left:6px;">(click any task to expand FMs)</span></h3>
+                <p class="chart-eyebrow" id="fmRedEyebrow">Failure-Mode Analysis</p>
+                <h3 class="chart-title" id="fmRedTitle">Failure rate before vs. after repair</h3>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <div class="seg" id="fmRedTabs" role="tablist">
-                  <button class="seg-btn active" data-fmview="all">All (17)</button>
-                  <button class="seg-btn" data-fmview="libero">LIBERO-10 (10)</button>
-                  <button class="seg-btn" data-fmview="metaworld">MetaWorld-10 (4)</button>
-                  <button class="seg-btn" data-fmview="robocasa">RoboCasa (3)</button>
-                  <button class="seg-btn" data-fmview="audit">Mode-Level Audit (10 FMs)</button>
+                  <button class="seg-btn active" data-fmview="all">All</button>
+                  <button class="seg-btn" data-fmview="libero">LIBERO-10</button>
+                  <button class="seg-btn" data-fmview="metaworld">MetaWorld-10</button>
+                  <button class="seg-btn" data-fmview="robocasa">RoboCasa</button>
+                  <button class="seg-btn" data-fmview="audit">Mode-Level Audit</button>
                 </div>
                 <button class="copy-btn" id="fmExpandAllBtn" style="padding:6px 10px;font-size:11.5px;">Expand all</button>
               </div>
@@ -1074,10 +799,9 @@
       <div class="chart-card ablation-unified-card" id="curationAblation">
         <div class="chart-card-head">
           <div>
-            <p class="chart-eyebrow">Cumulative Ablation &middot; Step 4,000</p>
-            <h3 class="chart-title">Cumulative trajectory-adaptation ablation (0.0% &rarr; 81.0% &rarr; 89.0% &rarr; 95.0%)</h3>
+            <p class="chart-eyebrow">Cumulative Ablation</p>
+            <h3 class="chart-title">Cumulative trajectory-adaptation ablation</h3>
           </div>
-          <span class="mono-tag">Click any stage for protocol details</span>
         </div>
 
         <div class="ablation-unified-grid">
@@ -1229,7 +953,7 @@
       <!-- Autonomous Runs Showcase -->
       <h3 class="sub-heading" id="rwAutoHeading">VLA policy rollout after Agentic-Teacher repair</h3>
       <p class="sub-lede">
-        Standalone post-trained &pi;<sub>0</sub> rollouts on physical hardware without coding-agent or code-policy takeover (wide camera, 7&times; playback).
+        Standalone post-trained &pi;<sub>0</sub> rollouts on physical hardware without coding-agent or code-policy takeover.
       </p>
 
       <div class="pill-tabs" id="rwAutoTabs" role="tablist">
@@ -1240,13 +964,11 @@
 
       <div class="cam-grid single-cam" id="rwAutoStage">
         <div class="video-slot tall video-slot-host" id="rwMainSlot">
-          <span class="cam-tag">Wide camera</span>
           <img class="video-poster" id="rwMainPoster" src="assets/images/rw_task1_frame1.png" alt="Real-world wide camera" />
           <video class="auto-video" id="rwMainVideo" muted playsinline preload="metadata" data-src="assets/videos/rw_corn_ours_wide.mp4"></video>
           <div class="video-slot-overlay">
             <span class="slot-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5L12.5 8L5 12.5V3.5Z"/></svg></span>
-            <span class="slot-caption" id="rwMainCaption">Corn roasting · Autonomous Agentic-Teacher &pi;<sub>0</sub></span>
-            <span class="slot-file" id="rwMainFile">Wide camera</span>
+            <span class="slot-caption" id="rwMainCaption">Corn roasting</span>
           </div>
         </div>
       </div>
@@ -1271,7 +993,7 @@
       <!-- Side-by-Side Real-World Comparison -->
       <h3 class="sub-heading" id="rwCompareHeading">Before &amp; Repair</h3>
       <p class="sub-lede">
-        Base &pi;<sub>0</sub> stage-specific failures (left) paired with autonomous local code-policy repairs (right) used to collect corrective training segments on the same Franka platform.
+        Base &pi;<sub>0</sub> failures (left) paired with autonomous local code-policy repairs (right).
       </p>
 
       <div class="compare-grid" id="rwCompareGrid">
@@ -1281,39 +1003,33 @@
             <span class="m-sr" id="rwCmpBaseSr">SR: 30%</span>
           </div>
           <div class="video-slot video-slot-host" id="rwCmpBaseSlot">
-            <span class="cam-tag">Base &pi;<sub>0</sub></span>
             <img class="video-poster" id="rwCmpBasePoster" src="assets/images/rw_task1_frame2.png" alt="Base pi0 rollout" />
             <video class="auto-video" id="rwCmpBaseVideo" controls muted loop playsinline preload="metadata" data-src="assets/videos/rw_corn_door_base.mp4"></video>
             <div class="video-slot-overlay">
               <span class="slot-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5L12.5 8L5 12.5V3.5Z"/></svg></span>
-              <span class="slot-caption" id="rwCmpBaseCaption">Corn roasting · Base &pi;<sub>0</sub></span>
-              <span class="slot-file" id="rwCmpBaseFile">assets/videos/rw_corn_door_base.mp4</span>
+              <span class="slot-caption" id="rwCmpBaseCaption">Base &pi;<sub>0</sub></span>
             </div>
           </div>
           <div class="outcome-row">
-            <span class="badge fail">BASE &pi;<sub>0</sub></span>
-            <span id="rwCmpBaseNote">Base &pi;<sub>0</sub> collides with the air-fryer handle while descending to close the drawer (30% base SR).</span>
+            <span id="rwCmpBaseNote">Base &pi;<sub>0</sub> collides with the air-fryer handle while descending to close the drawer.</span>
           </div>
         </div>
 
         <div>
           <div class="compare-col-head">
-            <span class="m-name ours">Agentic-Teacher (ours)</span>
+            <span class="m-name ours">Agentic-Teacher</span>
             <span class="m-sr ours" id="rwCmpOursSr">SR: 100%</span>
           </div>
           <div class="video-slot ours video-slot-host" id="rwCmpOursSlot">
-            <span class="cam-tag">Agentic-Teacher</span>
             <img class="video-poster" id="rwCmpOursPoster" src="assets/images/rw_task1_frame4.png" alt="Agentic-Teacher rollout" />
             <video class="auto-video" id="rwCmpOursVideo" controls muted loop playsinline preload="metadata" data-src="assets/videos/rw_corn_door_repair.mp4"></video>
             <div class="video-slot-overlay">
               <span class="slot-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5L12.5 8L5 12.5V3.5Z"/></svg></span>
-              <span class="slot-caption" id="rwCmpOursCaption">Corn roasting · Agentic-Teacher (ours)</span>
-              <span class="slot-file" id="rwCmpOursFile">assets/videos/rw_corn_door_repair.mp4</span>
+              <span class="slot-caption" id="rwCmpOursCaption">Agentic-Teacher</span>
             </div>
           </div>
           <div class="outcome-row">
-            <span class="badge success">SUCCESS</span>
-            <span id="rwCmpOursNote">Code-policy repair moves outward 15 mm, lowers below the handle, and closes the drawer cleanly—yielding 100% standalone post-trained SR.</span>
+            <span id="rwCmpOursNote">Code-policy repair moves outward 15 mm, lowers below the handle, and closes the drawer cleanly.</span>
           </div>
         </div>
       </div>
@@ -1389,7 +1105,7 @@
         <div class="chart-card analysis-card-rich" id="analysisEffCard">
           <div class="chart-card-head">
             <div>
-              <p class="chart-eyebrow">Successful-Sample Collection Efficiency &middot; 400 Attempts</p>
+              <p class="chart-eyebrow">Collection Efficiency</p>
               <h3 class="chart-title" id="fig6Title">Sample efficiency vs. PPO</h3>
             </div>
             <div class="seg" id="fig6Tabs">
@@ -1408,8 +1124,8 @@
         <div class="chart-card analysis-card-rich" id="analysisRefCard">
           <div class="chart-card-head">
             <div>
-              <p class="chart-eyebrow">Role of Successful References &middot; Repair Coverage</p>
-              <h3 class="chart-title" id="fig7Title">Open middle drawer (LIBERO-Goal)</h3>
+              <p class="chart-eyebrow">Role of Successful References</p>
+              <h3 class="chart-title" id="fig7Title">Open middle drawer</h3>
             </div>
             <div class="seg" id="fig7Tabs">
               <button class="seg-btn active" data-panel="a">Drawer</button>
@@ -1421,14 +1137,13 @@
             <span class="legend-item"><span class="legend-swatch dashed" style="color: var(--base);"></span>Without reference</span>
           </div>
           <div class="ref-layout ref-layout-video">
-            <div class="ref-video-box" id="fig7VideoBox" title="Click to play or pause repaired trajectory">
+            <div class="ref-video-box" id="fig7VideoBox">
               <video id="fig7Video" src="assets/videos/demo/ref_open_middle_drawer.mp4" muted loop playsinline preload="metadata"></video>
-              <span class="ref-video-badge" id="fig7VideoBadge">Click to play</span>
               <button class="ref-video-playbtn" id="fig7VideoPlayBtn" type="button" aria-label="Play repaired rollout">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 3L13 8L4.5 13V3Z"/></svg>
               </button>
               <div class="ref-video-progress"><span id="fig7VideoBar"></span></div>
-              <div class="ref-photo-caption" id="fig7PhotoCap">Open middle drawer &middot; Repaired trajectory</div>
+              <div class="ref-photo-caption" id="fig7PhotoCap">Open middle drawer</div>
             </div>
             <div class="svg-chart-box" id="fig7ChartBox"></div>
           </div>
@@ -1495,7 +1210,7 @@
             <span>Agentic-Teacher</span>
           </div>
           <p class="footer-sub">An Agentic Data Engine for Failure-Driven VLA Post-Training.</p>
-          <p class="footer-note">Tsinghua University &middot; Striding AI &middot; AGIBot</p>
+          <p class="footer-note">Tsinghua University &middot; Striding AI &middot; AGIBot &middot; Shanghai AI Laboratory</p>
         </div>
         <p class="footer-note">Agentic-Teacher &middot; Project Website</p>
       </div>
@@ -1507,10 +1222,10 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=32"></script>
-  <script src="assets/js/demo_data.js?v=32"></script>
-  <script src="assets/js/fm_catalog.js?v=32"></script>
-  <script src="assets/js/curation_dist.js?v=32"></script>
-  <script src="assets/js/main.js?v=32"></script>
+  <script src="assets/js/curves_data.js?v=33"></script>
+  <script src="assets/js/demo_data.js?v=33"></script>
+  <script src="assets/js/fm_catalog.js?v=33"></script>
+  <script src="assets/js/curation_dist.js?v=33"></script>
+  <script src="assets/js/main.js?v=33"></script>
 </body>
 </html>

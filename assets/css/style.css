@@ -299,13 +299,8 @@ button {
 .hero-slide {
   position: absolute;
   inset: 0;
-  opacity: 0;
-  transition: opacity 0.85s ease;
-  pointer-events: none;
-}
-
-.hero-slide.active {
   opacity: 1;
+  pointer-events: none;
 }
 
 .hero-slide video,
@@ -315,15 +310,6 @@ button {
   object-fit: cover;
   object-position: center center;
   filter: brightness(0.92) saturate(1.04);
-}
-
-.hero-slide .hero-poster {
-  transform: scale(1.0);
-  transition: transform 7.0s ease-out;
-}
-
-.hero-slide.active .hero-poster {
-  transform: scale(1.035);
 }
 
 .hero-shade {
@@ -2539,20 +2525,283 @@ button {
   font-weight: 600;
 }
 
-/* Ensure generous gutter between left TOC and main sections on desktop */
-@media (min-width: 1280px) {
-  .section .wrap,
-  .footer .wrap {
-    max-width: 1120px;
-    margin-left: max(234px, calc(50% - 560px));
-    margin-right: auto;
+/* Centered page container without left sidebar */
+.section .wrap,
+.footer .wrap {
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Unified Module 1: Failure-Mode Selection + Single-Timeline Causal Frame Localization */
+.m1-selector-bar {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.m1-fm-field {
+  flex: 1;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.m1-fm-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.m1-fm-pill {
+  border: 1px solid var(--rule);
+  background: #ffffff;
+  color: var(--ink-soft);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  text-align: left;
+}
+
+.m1-fm-pill:hover {
+  border-color: var(--at);
+  color: var(--ink);
+}
+
+.m1-fm-pill.active {
+  background: var(--at);
+  border-color: var(--at);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.m1-loc-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .m1-loc-grid {
+    grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 1279px) {
-  .side-toc {
-    display: none;
-  }
+.m1-stage-frame {
+  border: 2.5px solid var(--rule);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.m1-stage-frame.phase-prefix {
+  border-color: rgba(93, 127, 184, 0.55);
+}
+
+.m1-stage-frame.phase-causal {
+  border-color: #d9822b;
+  box-shadow: 0 0 0 4px rgba(217, 130, 43, 0.20);
+}
+
+.m1-stage-frame.phase-fail {
+  border-color: #c4534d;
+  box-shadow: 0 0 0 4px rgba(196, 83, 77, 0.18);
+}
+
+.m1-timeline-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 8px 10px;
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+
+.m1-single-timeline {
+  position: relative;
+  flex: 1;
+  height: 18px;
+  border-radius: 999px;
+  background: #efedf6;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  overflow: visible;
+}
+
+.m1-tl-seg {
+  height: 100%;
+  transition: opacity 0.14s ease, filter 0.14s ease;
+}
+
+.m1-tl-seg.prefix {
+  background: rgba(93, 127, 184, 0.36);
+  border-radius: 999px 0 0 999px;
+}
+
+.m1-tl-seg.causal {
+  background: rgba(217, 130, 43, 0.62);
+}
+
+.m1-tl-seg.fail {
+  background: rgba(196, 83, 77, 0.45);
+  border-radius: 0 999px 999px 0;
+}
+
+.m1-tl-seg.lit {
+  filter: saturate(1.35) brightness(1.02);
+  opacity: 1;
+}
+
+.m1-tl-seg:not(.lit) {
+  opacity: 0.52;
+}
+
+.m1-tl-pin {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 2.5px;
+  background: #b5651d;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.m1-tl-pin span {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #9a5314;
+  background: #fff7ec;
+  padding: 0 4px;
+  border-radius: 4px;
+  border: 1px solid rgba(181, 101, 29, 0.35);
+  white-space: nowrap;
+}
+
+.m1-tl-playhead {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 3px;
+  background: #17161d;
+  border-radius: 2px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.m1-tl-legend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  padding-left: 2px;
+}
+
+.m1-tl-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tl-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.tl-dot.prefix { background: rgba(93, 127, 184, 0.65); }
+.tl-dot.causal { background: #d9822b; }
+.tl-dot.fail { background: #c4534d; }
+
+.m1-analysis-col {
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+}
+
+.m1-fm-heading {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.m1-stage-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.m1-stage-card {
+  width: 100%;
+  text-align: left;
+  border: 1.5px solid var(--rule);
+  background: #faf9fd;
+  border-radius: 10px;
+  padding: 11px 13px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+}
+
+.m1-stage-card:hover {
+  border-color: var(--at);
+}
+
+.m1-stage-card.active[data-stage="prefix"] {
+  border-color: rgba(93, 127, 184, 0.7);
+  background: #f2f6fc;
+}
+
+.m1-stage-card.active[data-stage="causal"] {
+  border-color: #d9822b;
+  background: #fff8ee;
+  box-shadow: 0 0 0 2px rgba(217, 130, 43, 0.14);
+}
+
+.m1-stage-card.active[data-stage="fail"] {
+  border-color: #c4534d;
+  background: #fdf3f2;
+  box-shadow: 0 0 0 2px rgba(196, 83, 77, 0.14);
+}
+
+.m1-st-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.m1-st-tag.prefix { color: #41649b; }
+.m1-st-tag.causal { color: #a65c14; }
+.m1-st-tag.fail { color: #b5453f; }
+
+.m1-st-text {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
 }
 
 /* Anim 3: Code-Policy Synthesis & Before/After Repair */

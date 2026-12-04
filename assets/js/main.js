@@ -39,51 +39,17 @@
     });
   }
 
-  /* ---------- 1. Sticky Frosted Topbar, Detailed Left Page Guide & Scrollspy ---------- */
+  /* ---------- 1. Sticky Frosted Topbar & Scrollspy ---------- */
   function initNavigation() {
     const topbar = document.getElementById('topbar');
     const navLinks = Array.from(document.querySelectorAll('#navLinks a'));
-    const sideToc = document.getElementById('sideToc');
-    const sideGroups = Array.from(document.querySelectorAll('#sideTocList .toc-group'));
-    const sideLinks = Array.from(document.querySelectorAll('#sideTocList .side-toc-link'));
-    const sideSubLinks = Array.from(document.querySelectorAll('#sideTocList .side-toc-sublink'));
-    const sideBar = document.getElementById('sideTocBar');
-    const sidePct = document.getElementById('sideTocPct');
     const sections = navLinks
       .map((a) => document.querySelector(a.getAttribute('href')))
       .filter(Boolean);
 
-    let activeMethodMod = 1;
-    let activeAblationStep = 3;
-
-    // Collect unique scroll targets for sub-links
-    const subTargetIds = Array.from(new Set(sideSubLinks.map((a) => a.dataset.subTarget).filter(Boolean)));
-    const subTargets = subTargetIds
-      .map((id) => ({ id, el: document.getElementById(id) }))
-      .filter((item) => item.el);
-
-    function getAbsTop(el) {
-      let top = 0;
-      let node = el;
-      while (node) {
-        top += node.offsetTop || 0;
-        node = node.offsetParent;
-      }
-      return top;
-    }
-
     function onScroll() {
       const y = window.scrollY;
-      topbar.classList.toggle('scrolled', y > 40);
-
-      // Show left page guide cleanly once past the full-bleed dark hero
-      if (sideToc) {
-        sideToc.classList.toggle('visible', y > 320);
-      }
-      const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const pct = Math.max(0, Math.min(100, Math.round((y / docH) * 100)));
-      if (sideBar) sideBar.style.width = `${pct}%`;
-      if (sidePct) sidePct.textContent = `${pct}%`;
+      if (topbar) topbar.classList.toggle('scrolled', y > 40);
 
       let currentId = sections[0] ? sections[0].id : '';
       for (const sec of sections) {
@@ -91,184 +57,13 @@
           currentId = sec.id;
         }
       }
-
-      // Determine active sub-module inside current section
-      let currentSubId = '';
-      for (const item of subTargets) {
-        if (getAbsTop(item.el) - 260 <= y) {
-          currentSubId = item.id;
-        }
-      }
-
       navLinks.forEach((a) => {
-        const active = a.getAttribute('href') === '#' + currentId;
-        a.classList.toggle('active', active);
-      });
-      sideGroups.forEach((g) => {
-        g.classList.toggle('is-active', g.dataset.groupSec === currentId);
-      });
-      sideLinks.forEach((a) => {
-        const active = a.dataset.sec === currentId;
-        a.classList.toggle('active', active);
-      });
-      sideSubLinks.forEach((a) => {
-        if (a.dataset.sec !== currentId) {
-          a.classList.remove('active');
-          return;
-        }
-        if (a.dataset.jumpMod) {
-          const onDetail = currentSubId === 'methodDetailStage';
-          a.classList.toggle('active', onDetail && Number(a.dataset.jumpMod) === activeMethodMod);
-        } else if (a.dataset.jumpStep) {
-          const onAbl = currentSubId === 'curationAblation';
-          a.classList.toggle('active', onAbl && Number(a.dataset.jumpStep) === activeAblationStep);
-        } else {
-          a.classList.toggle('active', a.dataset.subTarget === currentSubId);
-        }
+        a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
       });
     }
-
-    // Clicking Method sub-links switches the active Method module and scrolls cleanly
-    // Clicking Data Curation step links activates the matching curation step and scrolls cleanly
-    sideSubLinks.forEach((a) => {
-      if (a.dataset.jumpMod) {
-        a.addEventListener('click', (e) => {
-          e.preventDefault();
-          const modNum = Number(a.dataset.jumpMod);
-          activeMethodMod = modNum;
-          window.dispatchEvent(new CustomEvent('agentic:select-method-module', { detail: { module: modNum } }));
-          const target = document.getElementById('methodDetailStage');
-          if (target) {
-            const top = getAbsTop(target) - 76;
-            window.scrollTo({ top, behavior: 'smooth' });
-          }
-          onScroll();
-        });
-      } else if (a.dataset.jumpStep) {
-        a.addEventListener('click', (e) => {
-          e.preventDefault();
-          const stepNum = Number(a.dataset.jumpStep);
-          activeAblationStep = stepNum;
-          window.dispatchEvent(new CustomEvent('agentic:select-ablation-step', { detail: { step: stepNum } }));
-          const target = document.getElementById('curationAblation');
-          if (target) {
-            const top = getAbsTop(target) - 84;
-            window.scrollTo({ top, behavior: 'smooth' });
-          }
-          onScroll();
-        });
-      } else if (a.dataset.openDetails) {
-        a.addEventListener('click', (e) => {
-          e.preventDefault();
-          const det = document.getElementById(a.dataset.openDetails);
-          if (det) det.open = true;
-          const target = document.getElementById(a.dataset.subTarget);
-          if (target) {
-            const top = getAbsTop(target) - 80;
-            window.scrollTo({ top, behavior: 'smooth' });
-          }
-          onScroll();
-        });
-      }
-    });
-
-    // Keep collapsible-card pill label in sync with open/closed state
-    document.querySelectorAll('.collapsible-card').forEach((det) => {
-      const pill = det.querySelector('.cs-pill');
-      if (!pill) return;
-      const syncPill = () => { pill.textContent = det.open ? 'Click to collapse' : 'Click to expand'; };
-      det.addEventListener('toggle', syncPill);
-      syncPill();
-    });
-
-    window.addEventListener('agentic:method-module-changed', (e) => {
-      if (e.detail && e.detail.module) {
-        activeMethodMod = Number(e.detail.module);
-        onScroll();
-      }
-    });
-
-    window.addEventListener('agentic:ablation-step-changed', (e) => {
-      if (e.detail && e.detail.step !== undefined) {
-        activeAblationStep = Number(e.detail.step);
-        onScroll();
-      }
-    });
 
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-  }
-
-  /* ---------- 2. Hero Showcase Carousel ---------- */
-  function initHeroCarousel() {
-    const slides = Array.from(document.querySelectorAll('#heroMedia .hero-slide'));
-    const dots = Array.from(document.querySelectorAll('#heroDots .hero-dot'));
-    const titleEl = document.getElementById('heroSlideTitle');
-    const toggleBtn = document.getElementById('heroPlayToggle');
-    const iconEl = document.getElementById('heroPlayIcon');
-
-    const SLIDE_MS = 5500;
-    let idx = 0;
-    let playing = true;
-    let elapsed = 0;
-    let lastTs = performance.now();
-
-    function activateSlide(newIdx) {
-      idx = (newIdx + slides.length) % slides.length;
-      elapsed = 0;
-      slides.forEach((s, i) => {
-        const on = i === idx;
-        s.classList.toggle('active', on);
-        const vid = s.querySelector('video');
-        if (vid && s.classList.contains('has-video')) {
-          if (on) {
-            vid.currentTime = 0;
-            vid.play().catch(() => {});
-          } else {
-            vid.pause();
-          }
-        }
-      });
-      if (titleEl) {
-        titleEl.textContent = slides[idx].getAttribute('data-title') || '';
-      }
-      dots.forEach((d, i) => {
-        d.classList.toggle('done', i < idx);
-        const fill = d.querySelector('.hero-dot-fill');
-        if (fill) fill.style.width = i < idx ? '100%' : '0%';
-      });
-    }
-
-    dots.forEach((d) => {
-      d.addEventListener('click', () => activateSlide(Number(d.dataset.slide)));
-    });
-
-    if (toggleBtn) {
-      toggleBtn.addEventListener('click', () => {
-        playing = !playing;
-        iconEl.innerHTML = playing
-          ? '<rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/>'
-          : '<path d="M3 1.8L10.5 6L3 10.2V1.8Z"/>';
-      });
-    }
-
-    function tick(now) {
-      const dt = now - lastTs;
-      lastTs = now;
-      if (playing) {
-        elapsed += dt;
-        const pct = Math.min(100, (elapsed / SLIDE_MS) * 100);
-        const fill = dots[idx] && dots[idx].querySelector('.hero-dot-fill');
-        if (fill) fill.style.width = pct + '%';
-        if (elapsed >= SLIDE_MS) {
-          activateSlide(idx + 1);
-        }
-      }
-      requestAnimationFrame(tick);
-    }
-
-    activateSlide(0);
-    requestAnimationFrame(tick);
   }
 
   /* ---------- Shared Helper: t* Intervention-Frame Branching Pair Controller ---------- */
@@ -314,8 +109,8 @@
     function updateWaitText() {
       if (waitOverlay) {
         waitOverlay.innerHTML = startFrame > 0
-          ? `<span>&#9203; Waiting for left rollout to reach t* (f=${startFrame}) · Click to branch now</span>`
-          : `<span>&#9203; Branching from f=0</span>`;
+          ? `<span>Waiting for intervention state t*</span>`
+          : `<span>Repair starts from initialization</span>`;
       }
     }
 
@@ -547,33 +342,21 @@
     };
   }
 
-  /* ---------- 3. At a Glance: 4-Domain Multi-Benchmark Repair Showcase ---------- */
+  /* ---------- 3. Repair Cases: 4-Domain Multi-Benchmark Repair Showcase ---------- */
   function initAtAGlance() {
     const catalog = window.AGENTIC_FM_CATALOG;
 
     const tabs = Array.from(document.querySelectorAll('#glanceBenchTabs .tab-pill'));
-    const domainTag = document.getElementById('glanceDomainTag');
     const simStage = document.getElementById('glanceSimStage');
     const realStage = document.getElementById('glanceRealStage');
     const metaBar = document.getElementById('glanceMetaBar');
     const taskSelect = document.getElementById('glanceTaskSelect');
     const fmSelect = document.getElementById('glanceFmSelect');
 
-    const failTitle = document.getElementById('gFailTitle');
-    const failBadge = document.getElementById('gFailBadge');
-    const failCam = document.getElementById('gFailCamTag');
-    const failPill = document.getElementById('gFailPill');
     const failFrame = document.getElementById('gFailFrame');
     const failVid = document.getElementById('gFailVideo');
-
-    const repTitle = document.getElementById('gRepTitle');
-    const repBadge = document.getElementById('gRepBadge');
-    const repCam = document.getElementById('gRepCamTag');
-    const repPill = document.getElementById('gRepPill');
     const repFrame = document.getElementById('gRepFrame');
     const repVid = document.getElementById('gRepVideo');
-    const repWristWrap = document.getElementById('gRepWristWrap');
-    const repWristVid = document.getElementById('gRepWristVideo');
     const waitOverlay = document.getElementById('gWaitOverlay');
 
     const playBtn = document.getElementById('gPlayBtn');
@@ -591,13 +374,10 @@
     let activeDomain = 'libero';
     let activeTaskSlug = 'two-moka-stove';
     let activeFmIdx = 0;
-    let hasWrist = false;
 
     const gSeq = createSequentialPairController({
       failVideo: failVid,
       repVideo: repVid,
-      repWristVideo: repWristVid,
-      hasWristFn: () => hasWrist,
       failFrame,
       repFrame,
       waitOverlay,
@@ -626,46 +406,19 @@
       const fm = task.failureModes[activeFmIdx] || task.failureModes[0];
       if (!fm) return;
 
-      const deltaPp = task.oursSr - task.baseSr;
-      const deltaStr = deltaPp >= 0 ? `+${deltaPp}` : `${deltaPp}`;
-      domainTag.textContent = `${bench.name} · ${task.slug}: ${task.baseSr}% → ${task.oursSr}% (${deltaStr})`;
-
-      const epTag = `ep${String(fm.repEpisode).padStart(2, '0')}`;
-      const name = fmTitle(fm);
-      failTitle.innerHTML = `Before Repair · Base &pi;<sub>0</sub> (<code>${epTag}</code>)`;
-      failBadge.textContent = `FAIL · ${fm.frequency} ep${fm.frequency > 1 ? 's' : ''}`;
-      failCam.textContent = `${bench.name} · Base π₀`;
-      failPill.textContent = name.length > 34 ? name.slice(0, 33) + '…' : name;
       if (failVid.getAttribute('src') !== fm.failVideo) {
         failVid.src = fm.failVideo;
         failVid.load();
       }
-
-      repTitle.innerHTML = `After Repair · Code Policy (<code>t* = f${fm.startFrame}</code>)`;
-      repBadge.textContent = fm.repairSteps ? `SUCCESS · ${fm.repairSteps} steps` : `SUCCESS · ${fm.programId}`;
-      repCam.textContent = `${bench.name} · ${fm.programId}`;
-      repPill.textContent = `Branches at f=${fm.startFrame} ✓`;
       if (repVid.getAttribute('src') !== fm.repairVideo) {
         repVid.src = fm.repairVideo;
         repVid.load();
       }
 
-      hasWrist = (activeDomain === 'libero' && task.slug === 'two-moka-stove' && fm.id === 'open_alignment_lost');
-      if (hasWrist) {
-        const wSrc = 'assets/videos/demo/moka_ep04_f155_repair_wrist.mp4';
-        repWristWrap.style.display = 'block';
-        if (repWristVid.getAttribute('src') !== wSrc) {
-          repWristVid.src = wSrc;
-          repWristVid.load();
-        }
-      } else {
-        repWristWrap.style.display = 'none';
-        repWristVid.pause();
+      if (metaBar) {
+        metaBar.innerHTML = `<span>${escHtml(fm.mechanism || fmTitle(fm))}</span>`;
       }
 
-      metaBar.innerHTML = `<span><strong>${escHtml(bench.name)} · ${escHtml(task.slug)} — ${escHtml(name)}:</strong> ${escHtml(fm.mechanism)}</span><a href="#method" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">Explore all 49 FMs &darr;</a>`;
-
-      // Branching lockstep playback: left runs prefix [0..t*], then BOTH run side-by-side from t*!
       gSeq.setHandoff(fm.startFrame, fm.failSteps);
       gSeq.resetAndPlay(true);
     }
@@ -673,8 +426,8 @@
     function populateFmOptions(task, preferredFmId) {
       fmSelect.innerHTML = task.failureModes.map((fm, idx) => {
         const nm = fmTitle(fm);
-        const shortLbl = nm.length > 62 ? nm.slice(0, 61) + '…' : nm;
-        return `<option value="${idx}">${escHtml(shortLbl)} (t* = f${fm.startFrame})</option>`;
+        const shortLbl = nm.length > 68 ? nm.slice(0, 67) + '…' : nm;
+        return `<option value="${idx}">${escHtml(shortLbl)}</option>`;
       }).join('');
       let idx = 0;
       if (preferredFmId) {
@@ -689,118 +442,67 @@
     const RW_GLANCE_CATALOG = [
       {
         slug: 'water-pouring',
-        label: 'Water pouring (10% → 90% · 2 FMs)',
-        domainTag: 'Real World · Water pouring: 10% → 90% (+80)',
+        label: 'Water pouring',
         failureModes: [
           {
             id: 'spout_alignment',
-            label: 'Pouring alignment: spout off-center (53.64 → 2.91 mm)',
-            failTitle: 'Before Repair · Base &pi;<sub>0</sub> (Spout off-center: 53.64 mm)',
-            failBadge: 'FAIL · 10% Base SR',
-            failCam: 'RealSense D435i · Base π₀',
-            failPill: 'Spout off-center',
+            label: 'Pouring alignment: spout off-center',
             failVideo: 'assets/videos/rw_pouring_align_base.mp4',
-            repTitle: 'After Repair · Code Policy (Align 2.91 mm, pour &amp; level)',
-            repBadge: 'REPAIRED · 90% SR',
-            repCam: 'Franka + Robotiq · Code Policy',
-            repPill: 'Error 53.64 → 2.91 mm ✓',
             repVideo: 'assets/videos/rw_pouring_align_repair.mp4',
             showFig2: false,
-            meta: '<span><strong>Real World · Water pouring (Pouring alignment):</strong> Base &pi;<sub>0</sub> reaches the mug with a 53.64&nbsp;mm spout offset; Agentic-Teacher restores the pre-pour pose, centers the spout within <strong>2.91&nbsp;mm</strong>, completes the pour, and returns the kettle upright—lifting standalone &pi;<sub>0</sub> from 10% to <strong>90%</strong>.</span><a href="#real-world" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">Real-world section &darr;</a>'
+            meta: '<span>Base &pi;<sub>0</sub> reaches the mug with a 53.64&nbsp;mm spout offset; code-policy repair centers the spout within 2.91&nbsp;mm, completes the pour, and returns the kettle upright.</span>'
           },
           {
             id: 'handle_grasp',
             label: 'Handle grasp: missed kettle handle',
-            failTitle: 'Before Repair · Base &pi;<sub>0</sub> (Handle grasp: missed handle)',
-            failBadge: 'FAIL · 10% Base SR',
-            failCam: 'RealSense D435i · Base π₀',
-            failPill: 'Missed kettle handle',
             failVideo: 'assets/videos/rw_pouring_grasp_base.mp4',
-            repTitle: 'After Repair · Code Policy (Retract, align, close &amp; lift)',
-            repBadge: 'REPAIRED · 90% SR',
-            repCam: 'Franka + Robotiq · Code Policy',
-            repPill: 'Verified handle grasp ✓',
             repVideo: 'assets/videos/rw_pouring_grasp_repair.mp4',
             showFig2: false,
-            meta: '<span><strong>Real World · Water pouring (Handle grasp):</strong> Base &pi;<sub>0</sub> closes off the kettle handle; local code-policy repair retracts and opens the gripper, aligns with the handle, closes, verifies grip, and lifts cleanly.</span><a href="#real-world" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">Real-world section &darr;</a>'
+            meta: '<span>Base &pi;<sub>0</sub> closes off the kettle handle; code-policy repair retracts, aligns with the handle, closes, and lifts cleanly.</span>'
           }
         ]
       },
       {
         slug: 'corn-roasting',
-        label: 'Corn roasting (30% → 100% · 2 FMs)',
-        domainTag: 'Real World · Corn roasting: 30% → 100% (+70)',
+        label: 'Corn roasting',
         failureModes: [
           {
             id: 'handle_collision',
             label: 'Door closing: handle collision during descent',
-            failTitle: 'Before Repair · Base &pi;<sub>0</sub> (Door closing: handle collision)',
-            failBadge: 'FAIL · 30% Base SR',
-            failCam: 'RealSense D435i · Base π₀',
-            failPill: 'Handle collision',
             failVideo: 'assets/videos/rw_corn_door_base.mp4',
-            repTitle: 'After Repair · Code Policy (Move outward 15 mm &amp; close)',
-            repBadge: 'REPAIRED · 100% SR',
-            repCam: 'Franka + Robotiq · Code Policy',
-            repPill: 'Drawer closed cleanly ✓',
             repVideo: 'assets/videos/rw_corn_door_repair.mp4',
             showFig2: false,
-            meta: '<span><strong>Real World · Corn roasting (Door closing):</strong> While closing the air-fryer drawer, base &pi;<sub>0</sub> collides with the drawer handle during descent; Agentic-Teacher moves outward 15&nbsp;mm, descends below the handle, and closes the drawer—lifting standalone &pi;<sub>0</sub> from 30% to <strong>100%</strong>.</span><a href="#real-world" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">Real-world section &darr;</a>'
+            meta: '<span>Base &pi;<sub>0</sub> collides with the air-fryer handle during descent; code-policy repair moves outward 15&nbsp;mm, descends below the handle, and closes the drawer.</span>'
           },
           {
             id: 'corn_grasp',
             label: 'Corn grasp: object not secured',
-            failTitle: 'Before Repair · Base &pi;<sub>0</sub> (Corn grasp: object not secured)',
-            failBadge: 'FAIL · 30% Base SR',
-            failCam: 'RealSense D435i · Base π₀',
-            failPill: 'Empty corn grasp',
             failVideo: 'assets/videos/rw_corn_base.mp4',
-            repTitle: 'After Repair · Code Policy (Restore pose, align &amp; lift)',
-            repBadge: 'REPAIRED · 100% SR',
-            repCam: 'Franka + Robotiq · Code Policy',
-            repPill: 'Verified corn lift ✓',
             repVideo: 'assets/videos/rw_corn_ours.mp4',
             showFig2: true,
-            meta: '<span><strong>Real World · Corn roasting (Corn grasp):</strong> Base &pi;<sub>0</sub> closes above grasp height on the corn cob; synthesized code policy restores a safe intervention pose, aligns and secures the corn, and completes placement.</span><a href="#real-world" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">Real-world section &darr;</a>'
+            meta: '<span>Base &pi;<sub>0</sub> closes above grasp height on the corn cob; code-policy repair restores an intervention pose, aligns and secures the corn, and completes placement.</span>'
           }
         ]
       },
       {
         slug: 'tabletop-tidying',
-        label: 'Tabletop tidying (50% → 100% · 2 FMs)',
-        domainTag: 'Real World · Tabletop tidying: 50% → 100% (+50)',
+        label: 'Tabletop tidying',
         failureModes: [
           {
             id: 'scrubber_left_behind',
-            label: 'Object collection: scrubber left behind (ep12)',
-            failTitle: 'Before Repair · Base &pi;<sub>0</sub> (Scrubber left behind · ep12)',
-            failBadge: 'FAIL · 50% Base SR',
-            failCam: 'RealSense D435i · Base π₀',
-            failPill: 'Scrubber missed',
+            label: 'Object collection: scrubber left behind',
             failVideo: 'assets/videos/rw_tidying_scrubber_base.mp4',
-            repTitle: 'After Repair · Code Policy (Relocalize, re-grasp &amp; bin)',
-            repBadge: 'REPAIRED · 100% SR',
-            repCam: 'Franka + Robotiq · Code Policy',
-            repPill: 'Verified bin release ✓',
             repVideo: 'assets/videos/rw_tidying_scrubber_repair.mp4',
             showFig2: false,
-            meta: '<span><strong>Real World · Tabletop tidying (Scrubber recovery):</strong> After placing the pepper and snack, base &pi;<sub>0</sub> leaves the steel-wool scrubber behind; code-policy repair relocalizes the scrubber, re-grasps it cleanly, and releases it into the storage bin—lifting standalone &pi;<sub>0</sub> from 50% to <strong>100%</strong>.</span><a href="#real-world" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">Real-world section &darr;</a>'
+            meta: '<span>Base &pi;<sub>0</sub> leaves the steel-wool scrubber behind; code-policy repair relocalizes the scrubber, re-grasps it, and places it in the storage bin.</span>'
           },
           {
             id: 'pepper_grasp',
             label: 'Object grasp: gripper misaligned with pepper',
-            failTitle: 'Before Repair · Base &pi;<sub>0</sub> (Off-center pepper grasp)',
-            failBadge: 'FAIL · 50% Base SR',
-            failCam: 'RealSense D435i · Base π₀',
-            failPill: 'Pepper misaligned',
             failVideo: 'assets/videos/rw_tidying_base.mp4',
-            repTitle: 'After Repair · Code Policy (Relocalized grasp &amp; release)',
-            repBadge: 'REPAIRED · 100% SR',
-            repCam: 'Franka + Robotiq · Code Policy',
-            repPill: 'Verified repair ✓',
             repVideo: 'assets/videos/rw_tidying_ours.mp4',
             showFig2: false,
-            meta: '<span><strong>Real World · Tabletop tidying (Pepper grasp):</strong> Base &pi;<sub>0</sub> misaligns with the plush red pepper during tabletop clearing; code-policy repair resets, centers the grasp, and releases it into the white storage bin.</span><a href="#real-world" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">Real-world section &darr;</a>'
+            meta: '<span>Base &pi;<sub>0</sub> misaligns with the pepper during tabletop clearing; code-policy repair centers the grasp and releases it into the storage bin.</span>'
           }
         ]
       }
@@ -808,15 +510,7 @@
 
     const rwTaskSelect = document.getElementById('glanceRwTaskSelect');
     const rwFmSelect = document.getElementById('glanceRwFmSelect');
-    const gRwFailTitle = document.getElementById('gRwFailTitle');
-    const gRwFailBadge = document.getElementById('gRwFailBadge');
-    const gRwFailCam = document.getElementById('gRwFailCam');
-    const gRwFailPill = document.getElementById('gRwFailPill');
     const gRwFailVideo = document.getElementById('gRwFailVideo');
-    const gRwRepTitle = document.getElementById('gRwRepTitle');
-    const gRwRepBadge = document.getElementById('gRwRepBadge');
-    const gRwRepCam = document.getElementById('gRwRepCam');
-    const gRwRepPill = document.getElementById('gRwRepPill');
     const gRwRepVideo = document.getElementById('gRwRepVideo');
     const glanceRealFig2Wrap = document.getElementById('glanceRealFig2Wrap');
     let activeRwTaskIdx = 0;
@@ -844,18 +538,9 @@
       const cfg = task.failureModes[activeRwFmIdx] || task.failureModes[0];
       if (rwTaskSelect) rwTaskSelect.value = String(activeRwTaskIdx);
       if (rwFmSelect) rwFmSelect.value = String(activeRwFmIdx);
-      if (activeDomain === 'realworld') {
-        domainTag.textContent = task.domainTag;
+      if (activeDomain === 'realworld' && metaBar) {
         metaBar.innerHTML = cfg.meta;
       }
-      if (gRwFailTitle) gRwFailTitle.innerHTML = cfg.failTitle;
-      if (gRwFailBadge) gRwFailBadge.textContent = cfg.failBadge;
-      if (gRwFailCam) gRwFailCam.textContent = cfg.failCam;
-      if (gRwFailPill) gRwFailPill.textContent = cfg.failPill;
-      if (gRwRepTitle) gRwRepTitle.innerHTML = cfg.repTitle;
-      if (gRwRepBadge) gRwRepBadge.textContent = cfg.repBadge;
-      if (gRwRepCam) gRwRepCam.textContent = cfg.repCam;
-      if (gRwRepPill) gRwRepPill.textContent = cfg.repPill;
       if (glanceRealFig2Wrap) glanceRealFig2Wrap.style.display = cfg.showFig2 ? 'block' : 'none';
 
       if (gRwFailVideo) {
@@ -915,7 +600,7 @@
       const bench = benchMap[key];
       if (!bench) return;
       taskSelect.innerHTML = bench.tasks.map((t) =>
-        `<option value="${escHtml(t.slug)}">${escHtml(t.slug)} (${t.baseSr}% → ${t.oursSr}% · ${t.failureModes.length} FM${t.failureModes.length > 1 ? 's' : ''})</option>`
+        `<option value="${escHtml(t.slug)}">${escHtml(t.slug)}</option>`
       ).join('');
       const defTask = bench.tasks.find((t) => t.slug === bench.defaultTask) || bench.tasks[0];
       activeTaskSlug = defTask.slug;
@@ -953,8 +638,7 @@
 
   /* ---------- 4. Method Section: 3 Clickable Modules + Detailed Interactive Demos ---------- */
   function initMethodSection() {
-    const demo = window.AGENTIC_DEMO;
-    if (!demo) return;
+    const catalog = window.AGENTIC_FM_CATALOG;
 
     const ICON_PAUSE = '<rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/>';
     const ICON_PLAY = '<path d="M3 1.8L10.5 6L3 10.2V1.8Z"/>';
@@ -962,359 +646,275 @@
     const modCards = Array.from(document.querySelectorAll('#methodPoints .method-card'));
     const modPanes = [1, 2, 3].map((k) => document.getElementById('methodDemo' + k));
     let activeMod = 1;
-    let m1Sub = 'inspect';
-    let m2Sub = 'code';
 
-    /* ===== MODULE 1a: Failure & Agent Inspection ===== */
-    const a1Wide = document.getElementById('a1WideVideo');
-    const a1Wrist = document.getElementById('a1WristVideo');
-    const a1WaveHost = document.getElementById('a1WaveformHost');
-    const a1StatusPill = document.getElementById('a1StatusPill');
-    const a1Readout = document.getElementById('a1ReadoutChip');
-    const a1Scrubber = document.getElementById('a1Scrubber');
-    const a1Clock = document.getElementById('a1Clock');
-    const a1PlayBtn = document.getElementById('a1PlayBtn');
-    const a1PlayIcon = document.getElementById('a1PlayIcon');
-    const a1SpeedBtns = Array.from(document.querySelectorAll('#a1SpeedGroup .speed-btn'));
-    const a1LogEntries = Array.from(document.querySelectorAll('#a1LogFeed .log-entry'));
+    /* ===== MODULE 1: Unified Failure-Mode Clustering & Single-Timeline Causal Frame Localization ===== */
+    const m1BenchTabs = Array.from(document.querySelectorAll('#m1BenchTabs .tab-pill'));
+    const m1TaskSelect = document.getElementById('m1TaskSelect');
+    const m1FmPills = document.getElementById('m1FmPills');
+    const m1VideoFrame = document.getElementById('m1VideoFrame');
+    const m1PhasePill = document.getElementById('m1PhasePill');
+    const m1FailVideo = document.getElementById('m1FailVideo');
+    const m1Timeline = document.getElementById('m1Timeline');
+    const m1SegPrefix = document.getElementById('m1SegPrefix');
+    const m1SegCausal = document.getElementById('m1SegCausal');
+    const m1SegFail = document.getElementById('m1SegFail');
+    const m1PinCausal = document.getElementById('m1PinCausal');
+    const m1Playhead = document.getElementById('m1Playhead');
+    const m1PlayBtn = document.getElementById('m1PlayBtn');
+    const m1PlayIcon = document.getElementById('m1PlayIcon');
+    const m1SpeedBtn = document.getElementById('m1SpeedBtn');
+    const m1FmHeading = document.getElementById('m1FmHeading');
+    const m1PrefixText = document.getElementById('m1PrefixText');
+    const m1CausalText = document.getElementById('m1CausalText');
+    const m1FailText = document.getElementById('m1FailText');
+    const m1StageCards = Array.from(document.querySelectorAll('#m1StageCards .m1-stage-card'));
 
-    const ep4 = demo.ep4;
-    const W1 = 560, H1 = 152, pL1 = 36, pR1 = 12, pT1 = 14, pB1 = 22;
-    const cw1 = W1 - pL1 - pR1;
-    const ch1 = H1 - pT1 - pB1;
-
-    function buildWaveformSvg() {
-      const nPts = ep4.z.length;
-      const xAt = (i) => pL1 + (i / (nPts - 1)) * cw1;
-      const xFrame = (f) => pL1 + (f / ep4.numSteps) * cw1;
-      const zMin = 0.90, zMax = 1.25, rMax = 0.85;
-      const yZ = (v) => pT1 + (1 - Math.max(0, Math.min(1, (v - zMin) / (zMax - zMin)))) * (ch1 * 0.44);
-      const yR = (v) => pT1 + ch1 * 0.50 + (1 - Math.max(0, Math.min(1, v / rMax))) * (ch1 * 0.24);
-      const yG = (v) => pT1 + ch1 * 0.82 + (v > 0 ? ch1 * 0.14 : 0);
-
-      const dZ = ep4.z.map((v, i) => `${i === 0 ? 'M' : 'L'}${xAt(i).toFixed(1)},${yZ(v).toFixed(1)}`).join(' ');
-      const dR = ep4.rot.map((v, i) => `${i === 0 ? 'M' : 'L'}${xAt(i).toFixed(1)},${yR(v).toFixed(1)}`).join(' ');
-      const dG = ep4.grip.map((v, i) => `${i === 0 ? 'M' : 'L'}${xAt(i).toFixed(1)},${yG(v).toFixed(1)}`).join(' ');
-      const x155 = xFrame(155).toFixed(1);
-      const x185 = xFrame(185).toFixed(1);
-      const x229 = xFrame(229).toFixed(1);
-
-      a1WaveHost.innerHTML = `
-        <svg viewBox="0 0 ${W1} ${H1}" role="img" aria-label="Real 520-frame action and state traces for episode 4">
-          <rect x="${x155}" y="${pT1}" width="${(xFrame(185) - xFrame(155)).toFixed(1)}" height="${ch1}" fill="#FCF4E5" opacity="0.85" />
-          <rect x="${x185}" y="${pT1}" width="${(W1 - pR1 - xFrame(185)).toFixed(1)}" height="${ch1}" fill="#FEF2F0" opacity="0.65" />
-          <line x1="${pL1}" y1="${pT1 + ch1 * 0.47}" x2="${W1 - pR1}" y2="${pT1 + ch1 * 0.47}" stroke="#ece9f3" stroke-width="1" />
-          <line x1="${pL1}" y1="${pT1 + ch1 * 0.77}" x2="${W1 - pR1}" y2="${pT1 + ch1 * 0.77}" stroke="#ece9f3" stroke-width="1" />
-          <text x="4" y="${pT1 + 16}" font-family="Space Mono, monospace" font-size="9.5" font-weight="700" fill="#5D7FB8">z(t)</text>
-          <text x="4" y="${pT1 + ch1 * 0.65}" font-family="Space Mono, monospace" font-size="9.5" font-weight="700" fill="#7D63A8">||&Delta;r||</text>
-          <text x="4" y="${pT1 + ch1 * 0.92}" font-family="Space Mono, monospace" font-size="9.5" font-weight="700" fill="#368757">grip</text>
-          <path d="${dZ}" fill="none" stroke="#5D7FB8" stroke-width="1.8" />
-          <path d="${dR}" fill="none" stroke="#7D63A8" stroke-width="1.6" />
-          <path d="${dG}" fill="none" stroke="#368757" stroke-width="1.7" />
-          <line x1="${x155}" y1="${pT1}" x2="${x155}" y2="${H1 - pB1}" stroke="#9A6329" stroke-width="1.3" stroke-dasharray="3 2" />
-          <text x="${x155}" y="10" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" font-weight="700" fill="#9A6329">f=155 t*</text>
-          <line x1="${x185}" y1="${pT1}" x2="${x185}" y2="${H1 - pB1}" stroke="#B84A44" stroke-width="1.3" stroke-dasharray="3 2" />
-          <text x="${(Number(x185) + 18).toFixed(1)}" y="10" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" font-weight="700" fill="#B84A44">f=185</text>
-          <line x1="${x229}" y1="${pT1}" x2="${x229}" y2="${H1 - pB1}" stroke="#5f6f82" stroke-width="1.1" stroke-dasharray="2 3" />
-          ${[0, 100, 200, 300, 400, 520].map((f) => `<text x="${xFrame(f).toFixed(1)}" y="${H1 - 5}" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" fill="#7c778c">${f}</text>`).join('')}
-          <line id="a1Playhead" x1="${pL1}" y1="${pT1 - 2}" x2="${pL1}" y2="${H1 - pB1}" stroke="#17161d" stroke-width="2" />
-          <circle id="a1PlayheadDot" cx="${pL1}" cy="${pT1}" r="3.5" fill="#17161d" />
-        </svg>`;
-    }
-
-    buildWaveformSvg();
-
-    function syncAnim1UI() {
-      const dur = a1Wide.duration || 26.0;
-      const t = a1Wide.currentTime || 0;
-      const ratio = Math.max(0, Math.min(1, t / dur));
-      const frame = Math.min(ep4.numSteps - 1, Math.round(ratio * ep4.numSteps));
-      const idx = Math.min(ep4.z.length - 1, Math.floor(frame / 2));
-
-      const xPos = (pL1 + ratio * cw1).toFixed(1);
-      const ph = document.getElementById('a1Playhead');
-      const pd = document.getElementById('a1PlayheadDot');
-      if (ph) { ph.setAttribute('x1', xPos); ph.setAttribute('x2', xPos); }
-      if (pd) { pd.setAttribute('cx', xPos); }
-
-      a1Scrubber.value = String(frame);
-      a1Clock.textContent = `Frame ${frame} / ${ep4.numSteps}`;
-      a1Readout.textContent = `z = ${ep4.z[idx].toFixed(3)} · ||Δr|| = ${ep4.rot[idx].toFixed(3)} · grip = ${ep4.grip[idx].toFixed(2)}`;
-
-      if (frame < 155) {
-        a1StatusPill.className = 'frame-status-pill';
-        a1StatusPill.textContent = `f = ${frame} · VLA Prefix`;
-      } else if (frame < 185) {
-        a1StatusPill.className = 'frame-status-pill causal';
-        a1StatusPill.textContent = `f = ${frame} · Intervention window t*`;
-      } else if (frame < 229) {
-        a1StatusPill.className = 'frame-status-pill fail';
-        a1StatusPill.textContent = `f = ${frame} · Alignment lost`;
-      } else {
-        a1StatusPill.className = 'frame-status-pill fail';
-        a1StatusPill.textContent = `f = ${frame} · FAIL (pot tipped)`;
-      }
-
-      const activeLogIdx = frame < 155 ? 0 : frame < 185 ? 1 : frame < 229 ? 2 : 3;
-      a1LogEntries.forEach((el, i) => el.classList.toggle('active', i === activeLogIdx));
-      if (a1Wrist.readyState >= 2 && Math.abs(a1Wrist.currentTime - t) > 0.12) {
-        a1Wrist.currentTime = t;
-      }
-    }
-
-    function seekAnim1(frame) {
-      const dur = a1Wide.duration || 26.0;
-      const t = (frame / ep4.numSteps) * dur;
-      a1Wide.currentTime = t;
-      if (a1Wrist.readyState >= 1) a1Wrist.currentTime = t;
-      syncAnim1UI();
-    }
-
-    a1Wide.playbackRate = 2;
-    a1Wrist.playbackRate = 2;
-    a1Scrubber.addEventListener('input', () => seekAnim1(Number(a1Scrubber.value)));
-    a1LogEntries.forEach((el) => el.addEventListener('click', () => seekAnim1(Number(el.dataset.frame))));
-    a1PlayBtn.addEventListener('click', () => {
-      if (a1Wide.paused) {
-        a1Wide.play().catch(() => {});
-        a1Wrist.play().catch(() => {});
-        a1PlayIcon.innerHTML = ICON_PAUSE;
-      } else {
-        a1Wide.pause();
-        a1Wrist.pause();
-        a1PlayIcon.innerHTML = ICON_PLAY;
-      }
-    });
-    a1SpeedBtns.forEach((b) => {
-      b.addEventListener('click', () => {
-        const rate = parseFloat(b.dataset.rate);
-        a1SpeedBtns.forEach((x) => x.classList.toggle('active', x === b));
-        a1Wide.playbackRate = rate;
-        a1Wrist.playbackRate = rate;
-      });
-    });
-
-    /* ===== MODULE 1b: Failure Mode Clustering & Paired Repair Explorer (All 3 Benchmarks) ===== */
-    const catalog = window.AGENTIC_FM_CATALOG;
-    const clBenchTabs = Array.from(document.querySelectorAll('#clusterBenchTabs .tab-pill'));
-    const clBenchStat = document.getElementById('clusterBenchStat');
-    const clTaskStrip = document.getElementById('clusterTaskStrip');
-    const a2RouterText = document.getElementById('a2RouterText');
-    const a2ClusterGrid = document.getElementById('a2ClusterGrid');
-    const a2PlayToggle = document.getElementById('a2PlayToggle');
-    const a2NextBtn = document.getElementById('a2NextBtn');
-    const m1HeaderEyebrow = document.getElementById('m1HeaderEyebrow');
-
-    const clMechHead = document.getElementById('clMechanismHead');
-    const clMechBadge = document.getElementById('clMechanismBadge');
-    const clMechText = document.getElementById('clMechanismText');
-    const clFailTitle = document.getElementById('clFailTitle');
-    const clFailBadge = document.getElementById('clFailBadge');
-    const clFailCam = document.getElementById('clFailCamTag');
-    const clFailPill = document.getElementById('clFailPill');
-    const clFailFrame = document.getElementById('clFailFrame');
-    const clFailVid = document.getElementById('clFailVideo');
-    const clRepTitle = document.getElementById('clRepTitle');
-    const clRepBadge = document.getElementById('clRepBadge');
-    const clRepCam = document.getElementById('clRepCamTag');
-    const clRepPill = document.getElementById('clRepPill');
-    const clRepFrame = document.getElementById('clRepFrame');
-    const clRepVid = document.getElementById('clRepVideo');
-    const clWaitOverlay = document.getElementById('clWaitOverlay');
-    const clPlayBtn = document.getElementById('clPlayBtn');
-    const clPlayIcon = document.getElementById('clPlayIcon');
-    const clScrubber = document.getElementById('clScrubber');
-    const clSplitTick = document.getElementById('clSplitTick');
-    const clClock = document.getElementById('clClock');
-    const clSpeedBtns = Array.from(document.querySelectorAll('#clSpeedGroup .speed-btn'));
-
-    const clSeq = createSequentialPairController({
-      failVideo: clFailVid,
-      repVideo: clRepVid,
-      failFrame: clFailFrame,
-      repFrame: clRepFrame,
-      waitOverlay: clWaitOverlay,
-      playBtn: clPlayBtn,
-      playIcon: clPlayIcon,
-      scrubber: clScrubber,
-      splitTick: clSplitTick,
-      clockEl: clClock,
-      speedBtns: clSpeedBtns
-    });
-
-    const clBenchMap = {};
+    const m1BenchMap = {};
     if (catalog && catalog.benchmarks) {
-      catalog.benchmarks.forEach((b) => { clBenchMap[b.id] = b; });
+      catalog.benchmarks.forEach((b) => { m1BenchMap[b.id] = b; });
     }
 
-    let clActiveBenchId = 'libero';
-    let clActiveTaskSlug = 'two-moka-stove';
-    let clActiveFmIdx = 0;
-    let clAutoCycle = false;
+    let m1BenchId = 'libero';
+    let m1TaskSlug = 'two-moka-stove';
+    let m1FmIdx = 0;
+    let m1SplitStart = 0.30;   // normalized t* position in [0, 1]
+    let m1SplitFail = 0.38;    // normalized failure divergence position in [0, 1]
 
-    function clEsc(s) {
+    function m1Esc(s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    function clFmTitle(fm) {
+    function m1FmTitle(fm) {
       return fm.displayName || fm.label || fm.id;
     }
 
-    function getCurrentClTask() {
-      const b = clBenchMap[clActiveBenchId];
+    function getM1Task() {
+      const b = m1BenchMap[m1BenchId];
       if (!b) return null;
-      return b.tasks.find((t) => t.slug === clActiveTaskSlug) || b.tasks[0] || null;
+      return b.tasks.find((t) => t.slug === m1TaskSlug) || b.tasks[0] || null;
     }
 
-    function selectClusterFm(fmIdx, shouldPlay) {
-      const bench = clBenchMap[clActiveBenchId];
-      const task = getCurrentClTask();
-      if (!bench || !task || !task.failureModes.length) return;
-      clActiveFmIdx = ((fmIdx % task.failureModes.length) + task.failureModes.length) % task.failureModes.length;
-      const fm = task.failureModes[clActiveFmIdx];
-      const name = clFmTitle(fm);
+    function layoutM1Timeline(fm) {
+      const total = Math.max(1, Number(fm.failSteps) || 500);
+      const sf = Math.max(0, Number(fm.startFrame) || 0);
+      const cf = (fm.causalFrame !== null && fm.causalFrame !== undefined && Number(fm.causalFrame) > sf)
+        ? Number(fm.causalFrame)
+        : Math.min(total, sf + Math.max(18, Math.round(total * 0.08)));
 
-      a2ClusterGrid.querySelectorAll('.cluster-card').forEach((card, i) => {
-        card.classList.toggle('active', i === clActiveFmIdx);
+      m1SplitStart = Math.max(0, Math.min(0.85, sf / total));
+      m1SplitFail = Math.max(m1SplitStart + 0.05, Math.min(0.95, cf / total));
+
+      const wPrefix = m1SplitStart * 100;
+      const wCausal = Math.max(4, (m1SplitFail - m1SplitStart) * 100);
+      const wFail = Math.max(0, 100 - wPrefix - wCausal);
+
+      if (m1SegPrefix) m1SegPrefix.style.width = `${wPrefix.toFixed(1)}%`;
+      if (m1SegCausal) m1SegCausal.style.width = `${wCausal.toFixed(1)}%`;
+      if (m1SegFail) m1SegFail.style.width = `${wFail.toFixed(1)}%`;
+      if (m1PinCausal) m1PinCausal.style.left = `${wPrefix.toFixed(1)}%`;
+    }
+
+    function syncModule1UI() {
+      if (!m1FailVideo) return;
+      const dur = (Number.isFinite(m1FailVideo.duration) && m1FailVideo.duration > 0.05) ? m1FailVideo.duration : 16.0;
+      const t = m1FailVideo.currentTime || 0;
+      const pct = Math.max(0, Math.min(1, t / dur));
+
+      if (m1Playhead) m1Playhead.style.left = `${(pct * 100).toFixed(2)}%`;
+
+      let phase = 'prefix';
+      if (m1SplitStart <= 0.01) {
+        phase = pct < m1SplitFail ? 'causal' : 'fail';
+      } else if (pct < m1SplitStart) {
+        phase = 'prefix';
+      } else if (pct < m1SplitFail) {
+        phase = 'causal';
+      } else {
+        phase = 'fail';
+      }
+
+      if (m1VideoFrame) {
+        m1VideoFrame.classList.toggle('phase-prefix', phase === 'prefix');
+        m1VideoFrame.classList.toggle('phase-causal', phase === 'causal');
+        m1VideoFrame.classList.toggle('phase-fail', phase === 'fail');
+      }
+      if (m1PhasePill) {
+        if (phase === 'prefix') {
+          m1PhasePill.className = 'frame-status-pill';
+          m1PhasePill.textContent = 'Nominal prefix';
+        } else if (phase === 'causal') {
+          m1PhasePill.className = 'frame-status-pill causal';
+          m1PhasePill.textContent = 'Causal state t*';
+        } else {
+          m1PhasePill.className = 'frame-status-pill fail';
+          m1PhasePill.textContent = 'Failure divergence';
+        }
+      }
+      if (m1SegPrefix) m1SegPrefix.classList.toggle('lit', phase === 'prefix');
+      if (m1SegCausal) m1SegCausal.classList.toggle('lit', phase === 'causal');
+      if (m1SegFail) m1SegFail.classList.toggle('lit', phase === 'fail');
+
+      m1StageCards.forEach((card) => {
+        card.classList.toggle('active', card.dataset.stage === phase);
       });
-
-      const epStr = `ep${String(fm.repEpisode).padStart(2, '0')}`;
-      a2RouterText.innerHTML = `<strong>${clEsc(bench.name)} · ${clEsc(task.slug)}</strong> (${task.baseSr}% &rarr; ${task.oursSr}%): <code>${epStr}</code> routed to <strong>${clEsc(name)}</strong> &rarr; repair branches at <code>t* = f${fm.startFrame}</code> (${clEsc(fm.programId)}).`;
-
-      clMechHead.textContent = name;
-      clMechBadge.textContent = `${epStr} · t* = f${fm.startFrame}${fm.causalFrame ? ` · causal f${fm.causalFrame}` : ''} · ${fm.programId}`;
-      clMechText.textContent = fm.mechanism || fm.label;
-
-      clFailTitle.innerHTML = `Before Repair · Base &pi;<sub>0</sub> (<code>${epStr}</code>)`;
-      clFailBadge.textContent = `FAIL · ${fm.frequency} ep${fm.frequency > 1 ? 's' : ''}`;
-      clFailCam.textContent = `${bench.name} · Base π₀`;
-      clFailPill.textContent = name.length > 32 ? name.slice(0, 31) + '…' : name;
-
-      clRepTitle.innerHTML = `After Repair · Code Policy (<code>t* = f${fm.startFrame}</code>)`;
-      clRepBadge.textContent = fm.repairSteps ? `SUCCESS · ${fm.repairSteps} steps` : `SUCCESS · ${fm.programId}`;
-      clRepCam.textContent = `${bench.name} · ${fm.programId}`;
-      clRepPill.textContent = `Branches at f=${fm.startFrame} ✓`;
-
-      if (clFailVid.getAttribute('src') !== fm.failVideo) {
-        clFailVid.src = fm.failVideo;
-        clFailVid.load();
-      }
-      if (clRepVid.getAttribute('src') !== fm.repairVideo) {
-        clRepVid.src = fm.repairVideo;
-        clRepVid.load();
-      }
-
-      clSeq.setHandoff(fm.startFrame, fm.failSteps);
-      clSeq.resetAndPlay(Boolean(shouldPlay && activeMod === 1 && m1Sub === 'cluster'));
     }
 
-    function renderClusterCards(task) {
-      a2ClusterGrid.innerHTML = task.failureModes.map((fm, idx) => {
-        const eps = Array.isArray(fm.episodes) && fm.episodes.length ? fm.episodes : [fm.repEpisode];
-        const showEps = eps.slice(0, 4);
-        const name = clFmTitle(fm);
-        const showSubDesc = fm.label && fm.label.toLowerCase() !== name.toLowerCase();
-        return `
-          <div class="cluster-card ${idx === clActiveFmIdx ? 'active' : ''}" data-fmidx="${idx}">
-            <div class="cluster-head">
-              <span class="cluster-cat">${clEsc(fm.category)}</span>
-              <span class="cluster-repair-pill">Repaired ✓</span>
-            </div>
-            <h4>${clEsc(name)}</h4>
-            <div class="cluster-id-code">ep${String(fm.repEpisode).padStart(2, '0')} · t* = f${fm.startFrame} · ${fm.frequency} ep${fm.frequency > 1 ? 's' : ''} · ${clEsc(fm.programId)}</div>
-            ${showSubDesc ? `<p class="cluster-desc">${clEsc(fm.label)}</p>` : ''}
-            <div class="cluster-chips">
-              ${showEps.map((n) => `<span class="ep-chip ${Number(n) === Number(fm.repEpisode) ? 'matched' : ''}">ep${String(n).padStart(2, '0')}</span>`).join('')}
-              ${eps.length > 4 ? `<span class="ep-chip">+${eps.length - 4}</span>` : ''}
-            </div>
-          </div>`;
-      }).join('');
+    function seekM1Pct(pct) {
+      if (!m1FailVideo) return;
+      const dur = (Number.isFinite(m1FailVideo.duration) && m1FailVideo.duration > 0.05) ? m1FailVideo.duration : 16.0;
+      m1FailVideo.currentTime = Math.max(0, Math.min(dur - 0.04, pct * dur));
+      syncModule1UI();
+    }
 
-      a2ClusterGrid.querySelectorAll('.cluster-card').forEach((card) => {
-        card.addEventListener('click', () => {
-          selectClusterFm(Number(card.dataset.fmidx), true);
+    function selectM1Fm(idx, shouldPlay) {
+      const task = getM1Task();
+      if (!task || !task.failureModes.length) return;
+      m1FmIdx = Math.max(0, Math.min(task.failureModes.length - 1, idx));
+      const fm = task.failureModes[m1FmIdx];
+      const name = m1FmTitle(fm);
+
+      if (m1FmPills) {
+        m1FmPills.querySelectorAll('.m1-fm-pill').forEach((btn, i) => {
+          btn.classList.toggle('active', i === m1FmIdx);
+          btn.setAttribute('aria-selected', i === m1FmIdx ? 'true' : 'false');
         });
-      });
+      }
+
+      if (m1FmHeading) m1FmHeading.textContent = name;
+      const hasPrefix = (Number(fm.startFrame) || 0) > 0;
+      if (m1PrefixText) {
+        m1PrefixText.textContent = hasPrefix
+          ? 'Valid VLA execution reused prior to intervention.'
+          : 'Zero-base task: repair starts directly from task initialization.';
+      }
+      if (m1CausalText) {
+        m1CausalText.textContent = hasPrefix
+          ? 'Last recoverable state before divergence; code policy takes over here.'
+          : 'Initial scene state selected for full-task code-policy synthesis.';
+      }
+      if (m1FailText) {
+        const mech = (fm.mechanism || fm.label || name).trim();
+        m1FailText.textContent = mech.charAt(0).toUpperCase() + mech.slice(1);
+      }
+
+      layoutM1Timeline(fm);
+
+      if (m1FailVideo) {
+        if (m1FailVideo.getAttribute('src') !== fm.failVideo) {
+          m1FailVideo.src = fm.failVideo;
+          m1FailVideo.load();
+        }
+        m1FailVideo.currentTime = 0;
+        if (shouldPlay && activeMod === 1) {
+          m1FailVideo.play().catch(() => {});
+          if (m1PlayIcon) m1PlayIcon.innerHTML = ICON_PAUSE;
+        } else {
+          m1FailVideo.pause();
+          if (m1PlayIcon) m1PlayIcon.innerHTML = ICON_PLAY;
+        }
+      }
+      syncModule1UI();
     }
 
-    function selectClusterTask(taskSlug, shouldPlay) {
-      const bench = clBenchMap[clActiveBenchId];
+    function selectM1Task(slug, shouldPlay) {
+      const bench = m1BenchMap[m1BenchId];
       if (!bench) return;
-      const task = bench.tasks.find((t) => t.slug === taskSlug) || bench.tasks[0];
+      const task = bench.tasks.find((t) => t.slug === slug) || bench.tasks[0];
       if (!task) return;
-      clActiveTaskSlug = task.slug;
-      clTaskStrip.querySelectorAll('.fm-task-pill').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.task === clActiveTaskSlug);
-      });
-      const prefIdx = (clActiveBenchId === 'libero' && task.slug === 'two-moka-stove')
+      m1TaskSlug = task.slug;
+      if (m1TaskSelect) m1TaskSelect.value = m1TaskSlug;
+
+      const prefIdx = (m1BenchId === 'libero' && task.slug === 'two-moka-stove')
         ? Math.max(0, task.failureModes.findIndex((f) => f.id === 'open_alignment_lost'))
         : 0;
-      clActiveFmIdx = prefIdx;
-      renderClusterCards(task);
-      selectClusterFm(prefIdx, shouldPlay);
-    }
 
-    function selectClusterBench(benchId, shouldPlay) {
-      const bench = clBenchMap[benchId];
-      if (!bench) return;
-      clActiveBenchId = benchId;
-      clBenchTabs.forEach((b) => b.classList.toggle('active', b.dataset.bench === benchId));
-      const totalFms = bench.tasks.reduce((acc, t) => acc + t.failureModes.length, 0);
-      clBenchStat.textContent = `${bench.name} · ${bench.tasks.length} failing tasks · ${totalFms} paired FMs`;
-
-      let html = bench.tasks.map((t) => `
-        <button class="fm-task-pill" data-task="${clEsc(t.slug)}">
-          <span>${clEsc(t.slug)}</span>
-          <span class="t-sr">${t.baseSr}%&rarr;${t.oursSr}%</span>
-          <span class="t-cnt">${t.failureModes.length} FM${t.failureModes.length > 1 ? 's' : ''}</span>
-        </button>`).join('');
-
-      if (bench.perfectTasks && bench.perfectTasks.length) {
-        html += `<div class="fm-perfect-row"><span><strong>Already 100% Base &pi;<sub>0</sub> SR (0 failures to repair):</strong></span>${bench.perfectTasks.map((pt) => `<span class="fm-perfect-chip">${clEsc(pt.slug)} · 100%</span>`).join('')}</div>`;
+      if (m1FmPills) {
+        m1FmPills.innerHTML = task.failureModes.map((fm, i) => `
+          <button class="m1-fm-pill ${i === prefIdx ? 'active' : ''}" data-fmidx="${i}" role="tab" aria-selected="${i === prefIdx ? 'true' : 'false'}" type="button">${m1Esc(m1FmTitle(fm))}</button>
+        `).join('');
+        m1FmPills.querySelectorAll('.m1-fm-pill').forEach((btn) => {
+          btn.addEventListener('click', () => selectM1Fm(Number(btn.dataset.fmidx), true));
+        });
       }
-      clTaskStrip.innerHTML = html;
-
-      clTaskStrip.querySelectorAll('.fm-task-pill').forEach((btn) => {
-        btn.addEventListener('click', () => selectClusterTask(btn.dataset.task, true));
-      });
-
-      selectClusterTask(bench.defaultTask || bench.tasks[0].slug, shouldPlay);
+      selectM1Fm(prefIdx, shouldPlay);
     }
 
-    clBenchTabs.forEach((b) => {
-      b.addEventListener('click', () => selectClusterBench(b.dataset.bench, true));
+    function selectM1Bench(benchId, shouldPlay) {
+      const bench = m1BenchMap[benchId];
+      if (!bench) return;
+      m1BenchId = benchId;
+      m1BenchTabs.forEach((b) => b.classList.toggle('active', b.dataset.bench === benchId));
+      if (m1TaskSelect) {
+        m1TaskSelect.innerHTML = bench.tasks.map((t) =>
+          `<option value="${m1Esc(t.slug)}">${m1Esc(t.slug)}</option>`
+        ).join('');
+      }
+      selectM1Task(bench.defaultTask || bench.tasks[0].slug, shouldPlay);
+    }
+
+    m1BenchTabs.forEach((b) => b.addEventListener('click', () => selectM1Bench(b.dataset.bench, true)));
+    if (m1TaskSelect) {
+      m1TaskSelect.addEventListener('change', () => selectM1Task(m1TaskSelect.value, true));
+    }
+
+    if (m1FailVideo) m1FailVideo.playbackRate = 2;
+    if (m1PlayBtn && m1FailVideo) {
+      m1PlayBtn.addEventListener('click', () => {
+        if (m1FailVideo.paused) {
+          m1FailVideo.play().catch(() => {});
+          if (m1PlayIcon) m1PlayIcon.innerHTML = ICON_PAUSE;
+        } else {
+          m1FailVideo.pause();
+          if (m1PlayIcon) m1PlayIcon.innerHTML = ICON_PLAY;
+        }
+      });
+    }
+    if (m1SpeedBtn && m1FailVideo) {
+      m1SpeedBtn.addEventListener('click', () => {
+        const next = m1FailVideo.playbackRate >= 1.5 ? 1 : 2;
+        m1FailVideo.playbackRate = next;
+        m1SpeedBtn.textContent = `${next}×`;
+      });
+    }
+    if (m1Timeline) {
+      const seekFromEvent = (e) => {
+        const rect = m1Timeline.getBoundingClientRect();
+        const p = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        seekM1Pct(p);
+      };
+      let dragging = false;
+      m1Timeline.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        m1Timeline.setPointerCapture(e.pointerId);
+        seekFromEvent(e);
+      });
+      m1Timeline.addEventListener('pointermove', (e) => {
+        if (dragging) seekFromEvent(e);
+      });
+      m1Timeline.addEventListener('pointerup', () => { dragging = false; });
+      m1Timeline.addEventListener('pointercancel', () => { dragging = false; });
+    }
+    m1StageCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const st = card.dataset.stage;
+        if (st === 'prefix') seekM1Pct(Math.min(0.05, m1SplitStart * 0.3));
+        else if (st === 'causal') seekM1Pct(m1SplitStart + 0.005);
+        else seekM1Pct(m1SplitFail + 0.01);
+      });
     });
 
-    if (a2PlayToggle) {
-      a2PlayToggle.addEventListener('click', () => {
-        clAutoCycle = !clAutoCycle;
-        a2PlayToggle.classList.toggle('active', clAutoCycle);
-        a2PlayToggle.textContent = clAutoCycle ? 'Pause cycle' : 'Auto-cycle FMs';
-      });
-    }
-    if (a2NextBtn) {
-      a2NextBtn.addEventListener('click', () => selectClusterFm(clActiveFmIdx + 1, true));
+    if (m1BenchMap.libero) {
+      selectM1Bench('libero', false);
     }
 
-    setInterval(() => {
-      if (clAutoCycle && activeMod === 1 && m1Sub === 'cluster') {
-        selectClusterFm(clActiveFmIdx + 1, true);
-      }
-    }, 12000);
-
-    if (clBenchMap.libero) {
-      selectClusterBench('libero', false);
-    }
-
-    /* ===== MODULE 2: Real Simulation Iterative Exploration (LIBERO-10 two-moka-stove ep20) ===== */
+    /* ===== MODULE 2: Real Simulation Iterative Exploration (Wide View Only) ===== */
     const m2Iter1Vid = document.getElementById('m2Iter1Vid');
     const m2Iter2Vid = document.getElementById('m2Iter2Vid');
     const m2Iter3Vid = document.getElementById('m2Iter3Vid');
-    const m2Iter3Wrist = document.getElementById('m2Iter3Wrist');
 
     function syncModule2Videos() {
       const m2On = (activeMod === 2);
-      const vids = [m2Iter1Vid, m2Iter2Vid, m2Iter3Vid, m2Iter3Wrist];
+      const vids = [m2Iter1Vid, m2Iter2Vid, m2Iter3Vid];
       vids.forEach((v) => {
         if (!v) return;
         if (m2On) {
@@ -1324,15 +924,6 @@
           v.pause();
         }
       });
-    }
-
-    function syncModule2Wrist() {
-      if (activeMod !== 2 || !m2Iter3Vid || !m2Iter3Wrist) return;
-      if (m2Iter3Wrist.readyState >= 2 && Math.abs(m2Iter3Wrist.currentTime - m2Iter3Vid.currentTime) > 0.18) {
-        m2Iter3Wrist.currentTime = m2Iter3Vid.currentTime;
-      }
-      if (m2Iter3Vid.paused && !m2Iter3Wrist.paused) m2Iter3Wrist.pause();
-      else if (!m2Iter3Vid.paused && m2Iter3Wrist.paused) m2Iter3Wrist.play().catch(() => {});
     }
 
     /* ===== MODULE 3: Video-Inspired 3-Step Animated Repair-Data Curation Studio ===== */
@@ -1383,7 +974,6 @@
 
     // Step 3 refs
     const m3s3VidWide = document.getElementById('m3s3VidWide');
-    const m3s3VidWrist = document.getElementById('m3s3VidWrist');
     const m3s3PlayBtn = document.getElementById('m3s3PlayBtn');
     const m3s3PlayIcon = document.getElementById('m3s3PlayIcon');
     const m3s3Scrubber = document.getElementById('m3s3Scrubber');
@@ -1399,7 +989,6 @@
     if (m3s1VidNoisy) m3s1VidNoisy.playbackRate = 2;
     if (m3s2Vid) m3s2Vid.playbackRate = 1;
     if (m3s3VidWide) m3s3VidWide.playbackRate = 2;
-    if (m3s3VidWrist) m3s3VidWrist.playbackRate = 2;
 
     const DOF_NAMES = ['x', 'y', 'z', 'r_x', 'r_y', 'r_z'];
     if (m3s1DofBars) {
@@ -1752,9 +1341,6 @@
         const dur = m3s3VidWide.duration || 25.8;
         const t = m3s3VidWide.currentTime || 0;
         const pct = Math.max(0, Math.min(1, t / dur));
-        if (m3s3VidWrist && m3s3VidWrist.readyState >= 2 && Math.abs(m3s3VidWrist.currentTime - t) > 0.14) {
-          m3s3VidWrist.currentTime = t;
-        }
         if (m3s3Scrubber) m3s3Scrubber.value = (pct * 100).toFixed(1);
         const s3 = m3Data.step3.lossSeries;
         const nSteps3 = m3Data.step3.numSteps || m3Data.numSteps;
@@ -1845,36 +1431,34 @@
         syncModule3Telemetry(targetT);
       });
     }
-    if (m3s3PlayBtn) {
+    if (m3s3PlayBtn && m3s3VidWide) {
       m3s3PlayBtn.addEventListener('click', () => {
         if (m3s3VidWide.paused) {
-          m3s3VidWide.play().catch(() => {}); m3s3VidWrist.play().catch(() => {});
-          m3s3PlayIcon.innerHTML = ICON_PAUSE;
+          m3s3VidWide.play().catch(() => {});
+          if (m3s3PlayIcon) m3s3PlayIcon.innerHTML = ICON_PAUSE;
         } else {
-          m3s3VidWide.pause(); m3s3VidWrist.pause();
-          m3s3PlayIcon.innerHTML = ICON_PLAY;
+          m3s3VidWide.pause();
+          if (m3s3PlayIcon) m3s3PlayIcon.innerHTML = ICON_PLAY;
         }
       });
     }
-    if (m3s3Scrubber) {
+    if (m3s3Scrubber && m3s3VidWide) {
       m3s3Scrubber.addEventListener('input', () => {
         const p = parseFloat(m3s3Scrubber.value) / 100;
         const d = m3s3VidWide.duration || 25.8;
         m3s3VidWide.currentTime = p * d;
-        if (m3s3VidWrist.readyState >= 1) m3s3VidWrist.currentTime = p * d;
         syncModule3Telemetry();
       });
     }
     document.querySelectorAll('#m3s3SpikeChips .m3-spike-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
+        if (!m3s3VidWide) return;
         const targetStep = Number(btn.dataset.step) || 0;
         const nSteps3 = (m3Data && m3Data.step3 && m3Data.step3.numSteps) || 517;
         const d = m3s3VidWide.duration || 25.8;
         const t = Math.max(0, Math.min(d - 0.1, (targetStep / nSteps3) * d));
         m3s3VidWide.currentTime = t;
-        if (m3s3VidWrist.readyState >= 1) m3s3VidWrist.currentTime = t;
         m3s3VidWide.play().catch(() => {});
-        m3s3VidWrist.play().catch(() => {});
         if (m3s3PlayIcon) m3s3PlayIcon.innerHTML = ICON_PAUSE;
         syncModule3Telemetry();
       });
@@ -1889,14 +1473,12 @@
         if (m3s2Vid) m3s2Vid.play().catch(() => {});
         if (m3s2PlayIcon) m3s2PlayIcon.innerHTML = ICON_PAUSE;
         if (m3s3VidWide) m3s3VidWide.play().catch(() => {});
-        if (m3s3VidWrist) m3s3VidWrist.play().catch(() => {});
         if (m3s3PlayIcon) m3s3PlayIcon.innerHTML = ICON_PAUSE;
       } else {
         if (m3s1VidClean) m3s1VidClean.pause();
         if (m3s1VidNoisy) m3s1VidNoisy.pause();
         if (m3s2Vid) m3s2Vid.pause();
         if (m3s3VidWide) m3s3VidWide.pause();
-        if (m3s3VidWrist) m3s3VidWrist.pause();
       }
     }
 
@@ -1921,28 +1503,17 @@
     m3FunnelRows.forEach((r) => r.addEventListener('click', () => renderModule3(r.dataset.cur, true)));
     renderModule3('noise', false);
 
-    /* ===== Module & Sub-Tab Video Playback Coordination ===== */
+    /* ===== Module Video Playback Coordination ===== */
     function syncPlaybackState() {
-      // Module 1a videos
-      if (activeMod === 1 && m1Sub === 'inspect') {
-        a1Wide.play().catch(() => {});
-        a1Wrist.play().catch(() => {});
-        a1PlayIcon.innerHTML = ICON_PAUSE;
-      } else {
-        a1Wide.pause();
-        a1Wrist.pause();
+      if (m1FailVideo) {
+        if (activeMod === 1) {
+          m1FailVideo.play().catch(() => {});
+          if (m1PlayIcon) m1PlayIcon.innerHTML = ICON_PAUSE;
+        } else {
+          m1FailVideo.pause();
+        }
       }
-      // Module 1b paired branching videos
-      if (activeMod === 1 && m1Sub === 'cluster') {
-        if (m1HeaderEyebrow) m1HeaderEyebrow.textContent = 'Rollout and Failure Diagnosis · All 3 Benchmarks · 17 Tasks · 49 Failure Modes';
-        clSeq.resetAndPlay(true);
-      } else {
-        if (m1HeaderEyebrow && activeMod === 1) m1HeaderEyebrow.textContent = 'Rollout and Failure Diagnosis · LIBERO-10 two-moka-stove';
-        clSeq.pauseAll();
-      }
-      // Module 2 real simulation iterative exploration videos
       syncModule2Videos();
-      // Module 3 curation studio videos
       syncModule3Videos();
     }
 
@@ -1965,25 +1536,8 @@
       }
     });
 
-    // Module 1 sub-tabs
-    const m1SubBtns = Array.from(document.querySelectorAll('#m1SubTabs .seg-btn'));
-    const m1Panes = {
-      inspect: document.getElementById('m1PaneInspect'),
-      cluster: document.getElementById('m1PaneCluster')
-    };
-    m1SubBtns.forEach((b) => {
-      b.addEventListener('click', () => {
-        m1Sub = b.dataset.sub;
-        m1SubBtns.forEach((x) => x.classList.toggle('active', x === b));
-        Object.keys(m1Panes).forEach((k) => m1Panes[k].classList.toggle('active', k === m1Sub));
-        syncPlaybackState();
-      });
-    });
-
     function rafLoop() {
-      if (activeMod === 1 && m1Sub === 'inspect') syncAnim1UI();
-      if (activeMod === 1 && m1Sub === 'cluster') clSeq.syncUI();
-      if (activeMod === 2) syncModule2Wrist();
+      if (activeMod === 1) syncModule1UI();
       if (activeMod === 3) syncModule3Telemetry();
       requestAnimationFrame(rafLoop);
     }
@@ -2001,11 +1555,10 @@
         oursSr: '100%',
         delta: '+70',
         wideVideo: 'assets/videos/rw_corn_ours_wide.mp4',
-        wristVideo: 'assets/videos/rw_corn_ours_wrist.mp4',
         baseVideo: 'assets/videos/rw_corn_door_base.mp4',
         oursVideo: 'assets/videos/rw_corn_door_repair.mp4',
-        baseNote: 'Base π₀ collides with the air-fryer handle while descending to close the drawer (30% base SR).',
-        oursNote: 'Code-policy repair moves outward 15 mm, lowers below the handle, and closes the drawer cleanly—yielding 100% standalone post-trained SR.',
+        baseNote: 'Base π₀ collides with the air-fryer handle while descending to close the drawer.',
+        oursNote: 'Code-policy repair moves outward 15 mm, lowers below the handle, and closes the drawer cleanly.',
         frames: [
           { img: 'assets/images/rw_task1_frame1.png', label: '1. Open air-fryer drawer', step: 'Stage 1' },
           { img: 'assets/images/rw_task1_frame2.png', label: '2. Grasp & lift corn', step: 'Stage 2' },
@@ -2019,11 +1572,10 @@
         oursSr: '100%',
         delta: '+50',
         wideVideo: 'assets/videos/rw_tidying_ours_wide.mp4',
-        wristVideo: 'assets/videos/rw_tidying_ours_wrist.mp4',
         baseVideo: 'assets/videos/rw_tidying_scrubber_base.mp4',
         oursVideo: 'assets/videos/rw_tidying_scrubber_repair.mp4',
-        baseNote: 'Base π₀ fails to pick up the steel-wool scrubber and leaves it behind on the tabletop (50% base SR).',
-        oursNote: 'Code-policy repair (ep12 attempt 3) relocalizes the scrubber, re-grasps cleanly, and places it in the white bin—yielding 100% standalone SR.',
+        baseNote: 'Base π₀ fails to pick up the steel-wool scrubber and leaves it behind on the tabletop.',
+        oursNote: 'Code-policy repair relocalizes the scrubber, re-grasps cleanly, and places it in the storage bin.',
         frames: [
           { img: 'assets/images/rw_task2_frame1.png', label: '1. Approach first item', step: 'Stage 1' },
           { img: 'assets/images/rw_task2_frame2.png', label: '2. Grasp & transfer', step: 'Stage 2' },
@@ -2037,11 +1589,10 @@
         oursSr: '90%',
         delta: '+80',
         wideVideo: 'assets/videos/rw_pouring_ours_wide.mp4',
-        wristVideo: 'assets/videos/rw_pouring_ours_wrist.mp4',
         baseVideo: 'assets/videos/rw_pouring_align_base.mp4',
         oursVideo: 'assets/videos/rw_pouring_align_repair.mp4',
-        baseNote: 'Base π₀ reaches the glass mug off-center (53.64 mm spout offset; 10% base SR).',
-        oursNote: 'Code-policy repair restores pre-pour pose, centers the spout within 2.91 mm, pours cleanly, and returns level—yielding 90% standalone SR.',
+        baseNote: 'Base π₀ reaches the glass mug off-center with a 53.64 mm spout offset.',
+        oursNote: 'Code-policy repair restores pre-pour pose, centers the spout within 2.91 mm, and pours cleanly.',
         frames: [
           { img: 'assets/images/rw_task3_frame1.png', label: '1. Grasp kettle handle', step: 'Stage 1' },
           { img: 'assets/images/rw_task3_frame2.png', label: '2. Lift & approach mug', step: 'Stage 2' },
@@ -2054,15 +1605,8 @@
     const tabs = Array.from(document.querySelectorAll('#rwAutoTabs .tab-pill'));
     const phasesHost = document.getElementById('rwPhases');
     const mainPoster = document.getElementById('rwMainPoster');
-    const wristPoster = document.getElementById('rwWristPoster');
     const mainVideo = document.getElementById('rwMainVideo');
-    const wristVideo = document.getElementById('rwWristVideo');
     const mainCaption = document.getElementById('rwMainCaption');
-    const mainFile = document.getElementById('rwMainFile');
-    const wristFile = document.getElementById('rwWristFile');
-    const cardTask = document.getElementById('rwCardTask');
-    const cardDelta = document.getElementById('rwCardDelta');
-    const cardDetail = document.getElementById('rwCardDetail');
     const clockEl = document.getElementById('rwClock');
     const scrubber = document.getElementById('rwScrubber');
     const playBtn = document.getElementById('rwPlayBtn');
@@ -2077,8 +1621,6 @@
     const cmpOursVideo = document.getElementById('rwCmpOursVideo');
     const cmpBaseCap = document.getElementById('rwCmpBaseCaption');
     const cmpOursCap = document.getElementById('rwCmpOursCaption');
-    const cmpBaseFile = document.getElementById('rwCmpBaseFile');
-    const cmpOursFile = document.getElementById('rwCmpOursFile');
     const cmpBaseNote = document.getElementById('rwCmpBaseNote');
     const cmpOursNote = document.getElementById('rwCmpOursNote');
 
@@ -2089,7 +1631,6 @@
       const t = TASKS[currentTask];
       currentPhase = i;
       if (mainPoster) mainPoster.src = t.frames[i].img;
-      if (wristPoster) wristPoster.src = t.frames[(i + 1) % t.frames.length].img;
       clockEl.textContent = `Stage ${i + 1} / 4`;
       scrubber.value = String(Math.round((i / 3) * 100));
 
@@ -2098,9 +1639,7 @@
       });
 
       if (mainVideo.closest('.video-slot-host').classList.contains('has-video') && mainVideo.duration) {
-        const targetTime = (i / 4) * mainVideo.duration;
-        mainVideo.currentTime = targetTime;
-        if (wristVideo && wristVideo.duration) wristVideo.currentTime = Math.min(targetTime, wristVideo.duration);
+        mainVideo.currentTime = (i / 4) * mainVideo.duration;
       }
     }
 
@@ -2109,27 +1648,17 @@
       const t = TASKS[key];
       tabs.forEach((b) => b.classList.toggle('active', b.dataset.task === key));
 
-      if (mainCaption) mainCaption.innerHTML = `${t.name} &middot; Autonomous Agentic-Teacher &pi;<sub>0</sub>`;
-      if (mainFile) mainFile.textContent = 'Wide camera';
-      if (wristFile) wristFile.textContent = 'Preview frame';
-      if (cardTask) cardTask.textContent = t.name;
-      if (cardDelta) cardDelta.textContent = t.delta;
-      if (cardDetail) cardDetail.innerHTML = `&pi;<sub>0</sub> base <strong>${t.baseSr}</strong> &rarr; Agentic-Teacher <strong>${t.oursSr}</strong>`;
-
+      if (mainCaption) mainCaption.textContent = t.name;
       attachAutoVideo(mainVideo, t.wideVideo);
-      if (wristVideo) attachAutoVideo(wristVideo, t.wristVideo);
 
-      // Update side-by-side comparison cards
-      cmpBaseSr.textContent = `SR: ${t.baseSr}`;
-      cmpOursSr.textContent = `SR: ${t.oursSr}`;
-      cmpBasePoster.src = t.frames[1].img;
-      cmpOursPoster.src = t.frames[3].img;
-      cmpBaseCap.innerHTML = `${t.name} &middot; Base &pi;<sub>0</sub>`;
-      cmpOursCap.textContent = `${t.name} · Agentic-Teacher (ours)`;
-      cmpBaseFile.textContent = t.baseVideo;
-      cmpOursFile.textContent = t.oursVideo;
-      cmpBaseNote.textContent = t.baseNote;
-      cmpOursNote.textContent = t.oursNote;
+      if (cmpBaseSr) cmpBaseSr.textContent = `SR: ${t.baseSr}`;
+      if (cmpOursSr) cmpOursSr.textContent = `SR: ${t.oursSr}`;
+      if (cmpBasePoster) cmpBasePoster.src = t.frames[1].img;
+      if (cmpOursPoster) cmpOursPoster.src = t.frames[3].img;
+      if (cmpBaseCap) cmpBaseCap.innerHTML = 'Base &pi;<sub>0</sub>';
+      if (cmpOursCap) cmpOursCap.textContent = 'Agentic-Teacher';
+      if (cmpBaseNote) cmpBaseNote.textContent = t.baseNote;
+      if (cmpOursNote) cmpOursNote.textContent = t.oursNote;
       attachAutoVideo(cmpBaseVideo, t.baseVideo);
       attachAutoVideo(cmpOursVideo, t.oursVideo);
 
@@ -2195,9 +1724,7 @@
       const val = parseFloat(scrubber.value);
       const hasVid = mainVideo.closest('.video-slot-host').classList.contains('has-video');
       if (hasVid && mainVideo.duration) {
-        const tm = (val / 100) * mainVideo.duration;
-        mainVideo.currentTime = tm;
-        if (wristVideo && wristVideo.duration) wristVideo.currentTime = Math.min(tm, wristVideo.duration);
+        mainVideo.currentTime = (val / 100) * mainVideo.duration;
       } else {
         const idx = Math.min(3, Math.floor((val / 100) * 4));
         selectPhase(idx);
@@ -2207,15 +1734,8 @@
     playBtn.addEventListener('click', () => {
       const hasVid = mainVideo.closest('.video-slot-host').classList.contains('has-video');
       if (hasVid) {
-        if (mainVideo.paused) {
-          mainVideo.play().catch(() => {});
-          if (wristVideo && wristVideo.closest('.video-slot-host').classList.contains('has-video')) {
-            wristVideo.play().catch(() => {});
-          }
-        } else {
-          mainVideo.pause();
-          if (wristVideo) wristVideo.pause();
-        }
+        if (mainVideo.paused) mainVideo.play().catch(() => {});
+        else mainVideo.pause();
         updateRwPlayIcon();
       } else {
         selectPhase((currentPhase + 1) % 4);
@@ -2227,7 +1747,6 @@
         const rate = parseFloat(b.dataset.rate);
         speedBtns.forEach((x) => x.classList.toggle('active', x === b));
         mainVideo.playbackRate = rate;
-        if (wristVideo) wristVideo.playbackRate = rate;
       });
     });
 
@@ -2726,10 +2245,6 @@
 
     function buildSubTable(row) {
       const subRows = row.modes.map((m) => {
-        const metaParts = [m.category];
-        if (m.startFrame !== null && m.startFrame !== undefined) metaParts.push(`t* = f${m.startFrame}`);
-        if (m.frequency) metaParts.push(`${m.frequency}/50 base eps`);
-
         let afterCell = '';
         let statusCell = '';
         if (m.afterPct !== null) {
@@ -2750,8 +2265,8 @@
         } else {
           afterCell = `<td class="num" style="color:var(--muted);">Task: ${row.afterFail.toFixed(1)}%</td>`;
           const taskDelta = row.delta < 0
-            ? `<span class="badge success">Repaired &checkmark; (task &minus;${Math.abs(row.delta).toFixed(1)})</span>`
-            : `<span class="mono-tag">Code-policy repaired &checkmark;</span>`;
+            ? `<span class="badge success">Repaired</span>`
+            : `<span class="mono-tag">Repaired</span>`;
           statusCell = `<td>${taskDelta}</td>`;
         }
 
@@ -2759,7 +2274,6 @@
           <tr>
             <td>
               <div style="font-weight:600;color:var(--ink);">${esc(m.name)}</div>
-              <div class="fm-sub-meta">${esc(metaParts.join(' · '))}</div>
             </td>
             <td class="num">${m.beforePct.toFixed(1)}%</td>
             ${afterCell}
@@ -2835,18 +2349,18 @@
       const avgDelta = +(avgAfter - avgBefore).toFixed(1);
 
       const labelMap = {
-        all: `All 17 Base-Failing Simulation Tasks · ${totalFms} Repaired Failure Modes`,
-        libero: `LIBERO-10 · 10 Tasks · ${totalFms} Repaired Failure Modes`,
-        metaworld: `MetaWorld-10 · 4 Base-Failing Tasks · ${totalFms} Repaired Failure Modes`,
-        robocasa: `RoboCasa · 3 Zero-Base Tasks · ${totalFms} Repaired Failure Modes`
+        all: 'Failure-Mode Analysis',
+        libero: 'LIBERO-10',
+        metaworld: 'MetaWorld-10',
+        robocasa: 'RoboCasa'
       };
       eyebrow.textContent = labelMap[view] || labelMap.all;
-      title.innerHTML = 'Failure rate before vs. after repair <span style="font-size:12.5px;font-weight:500;color:var(--muted);margin-left:6px;">(click any task to expand FMs)</span>';
+      title.innerHTML = 'Failure rate before vs. after repair';
 
       thead.innerHTML = `
         <tr>
           <th>Benchmark</th>
-          <th>Task &amp; Diagnosed Failure Modes</th>
+          <th>Task</th>
           <th class="num">Before (%) &darr;</th>
           <th class="num">After (%) &darr;</th>
           <th>Failure Reduction</th>
@@ -2854,7 +2368,6 @@
 
       const bodyHtml = rows.map((r) => {
         const isOpen = expandedSlugs.has(r.slug);
-        const previewModes = r.modes.slice(0, 2).map((m) => m.name).join('; ') + (r.modes.length > 2 ? `; +${r.modes.length - 2} more` : '');
         const afterCls = r.delta <= 0 ? 'b' : 'drop';
         let badgeHtml = '';
         if (r.afterFail === 0) {
@@ -2869,7 +2382,6 @@
             <td><span class="fm-bench-pill ${r.benchId}">${esc(r.benchName)}</span></td>
             <td>
               <div style="font-weight: 600; color: var(--ink);"><span class="fm-chev">&#9656;</span>${esc(r.slug)}</div>
-              <div class="fm-mode-list" style="padding-left:25px;"><span class="fm-mode-count">${r.fmCount} FM${r.fmCount > 1 ? 's' : ''}</span>${esc(previewModes)}</div>
             </td>
             <td class="num">${r.beforeFail.toFixed(1)}</td>
             <td class="num ${afterCls}">${r.afterFail.toFixed(1)}</td>
@@ -3182,12 +2694,7 @@
     function renderFig7(panel) {
       f7Tabs.forEach((b) => b.classList.toggle('active', b.dataset.panel === panel));
       if (panel === 'a') {
-        f7Title.textContent = 'Open middle drawer (LIBERO-Goal)';
-        if (f7Kpis) {
-          f7Kpis.innerHTML = `
-            <div class="analysis-kpi-pill accent"><span class="ak-val">100% @ 49 min</span><span class="ak-lbl">With reference</span></div>
-            <div class="analysis-kpi-pill"><span class="ak-val">40.0% @ 240 min</span><span class="ak-lbl">Without reference</span></div>`;
-        }
+        f7Title.textContent = 'Open middle drawer';
         if (f7Vid) {
           const src = 'assets/videos/demo/ref_open_middle_drawer.mp4';
           if (f7Vid.getAttribute('src') !== src) {
@@ -3198,8 +2705,8 @@
           if (f7VidBar) f7VidBar.style.width = '0%';
           syncF7VidUI();
         }
-        if (f7PhotoCap) f7PhotoCap.textContent = 'Open middle drawer · Repaired trajectory';
-        f7Cap.innerHTML = 'On LIBERO-Goal middle-drawer opening, successful references guide handle location and motion strategy, reaching <strong>100% coverage in ~49 min</strong> versus <strong>40.0%</strong> at 240 min without references. Click the video to watch the repaired trajectory.';
+        if (f7PhotoCap) f7PhotoCap.textContent = 'Open middle drawer';
+        f7Cap.innerHTML = 'On LIBERO-Goal middle-drawer opening, references reach <strong>100% coverage in ~49 min</strong> versus <strong>40.0%</strong> at 240 min without references.';
         buildInteractiveLineChart(f7Host, {
           xMax: 240, yMax: 108,
           xTicks: [0, 60, 120, 180, 240],
@@ -3213,12 +2720,7 @@
           ]
         });
       } else {
-        f7Title.textContent = 'Pick and place (LIBERO-Object)';
-        if (f7Kpis) {
-          f7Kpis.innerHTML = `
-            <div class="analysis-kpi-pill accent"><span class="ak-val">84.8%</span><span class="ak-lbl">With reference (360 min)</span></div>
-            <div class="analysis-kpi-pill"><span class="ak-val">82.6%</span><span class="ak-lbl">Without reference (360 min)</span></div>`;
-        }
+        f7Title.textContent = 'Pick and place';
         if (f7Vid) {
           const src = 'assets/videos/demo/ref_pick_and_place.mp4';
           if (f7Vid.getAttribute('src') !== src) {
@@ -3229,8 +2731,8 @@
           if (f7VidBar) f7VidBar.style.width = '0%';
           syncF7VidUI();
         }
-        if (f7PhotoCap) f7PhotoCap.textContent = 'Pick and place · Repaired trajectory';
-        f7Cap.innerHTML = 'On LIBERO-Object pick-and-place, Agentic-Teacher autonomously reaches <strong>82.6%</strong> repair coverage even without references—closely matching the <strong>84.8%</strong> with-reference trajectory. Click the video to watch the repaired rollout.';
+        if (f7PhotoCap) f7PhotoCap.textContent = 'Pick and place';
+        f7Cap.innerHTML = 'On LIBERO-Object pick-and-place, Agentic-Teacher reaches <strong>82.6%</strong> coverage without references, closely matching <strong>84.8%</strong> with references.';
         buildInteractiveLineChart(f7Host, {
           xMax: 360, yMax: 108,
           xTicks: [0, 90, 180, 270, 360],
@@ -3287,7 +2789,6 @@
   document.addEventListener('DOMContentLoaded', () => {
     initAllAutoVideos();
     initNavigation();
-    initHeroCarousel();
     initAtAGlance();
     initMethodSection();
     initRealWorldShowcase();
