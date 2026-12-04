@@ -400,7 +400,7 @@
     };
   }
 
-  /* ---------- 3. Repair Cases: 4-Domain 3-Column Comparison Showcase ---------- */
+  /* ---------- 3. Repair Cases: Simulation 3-Column Comparison Showcase ---------- */
   function initAtAGlance() {
     const catalog = window.AGENTIC_FM_CATALOG;
 
@@ -409,11 +409,12 @@
 
     const stageCard = document.getElementById('glanceStageCard');
     const tabs = Array.from(document.querySelectorAll('#glanceBenchTabs .tab-pill'));
-    const simStage = document.getElementById('glanceSimStage');
-    const realStage = document.getElementById('glanceRealStage');
     const taskSelect = document.getElementById('glanceTaskSelect');
     const fmSelect = document.getElementById('glanceFmSelect');
 
+    const failFrame = document.getElementById('gFailFrame');
+    const repFrame = document.getElementById('gRepFrame');
+    const vlaFrame = document.getElementById('gVlaFrame');
     const failVid = document.getElementById('gFailVideo');
     const repVid = document.getElementById('gRepVideo');
     const vlaVid = document.getElementById('gVlaVideo');
@@ -440,8 +441,7 @@
     let simRate = 2;
     let simStartFrame = 0;
     let simFailSteps = 520;
-    let rwUserPaused = false;
-    let rwRate = 1;
+    let simAllDoneSince = 0;
 
     function escHtml(s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -455,8 +455,22 @@
       return (v && Number.isFinite(v.duration) && v.duration > 0.05) ? v.duration : fallback;
     }
 
+    function simPairs() {
+      return [
+        [failVid, failFrame],
+        [repVid, repFrame],
+        [vlaVid, vlaFrame]
+      ].filter(([v]) => Boolean(v));
+    }
+
     function simVids() {
-      return [failVid, repVid, vlaVid].filter(Boolean);
+      return simPairs().map(([v]) => v);
+    }
+
+    function isVidFinished(v) {
+      if (!v) return false;
+      const vd = v.duration;
+      return Boolean(v.ended || (Number.isFinite(vd) && vd > 0.12 && v.currentTime >= vd - 0.05));
     }
 
     function getSimTotalDur() {
@@ -485,12 +499,14 @@
     function seekSimAll(tSec, shouldPlay) {
       const durTot = getSimTotalDur();
       const t = Math.max(0, Math.min(durTot - 0.02, tSec));
+      simAllDoneSince = 0;
       applySimRate(simRate);
-      simVids().forEach((v) => {
+      simPairs().forEach(([v, frame]) => {
         const vd = safeDur(v, 12.0);
         const target = Math.min(Math.max(0, vd - 0.04), t);
         if (v.readyState >= 1 || target > 0) v.currentTime = target;
         const done = t >= vd - 0.05;
+        if (frame) frame.classList.toggle('vid-finished', done);
         if (shouldPlay && !done) v.play().catch(() => {});
         else v.pause();
       });
@@ -501,13 +517,15 @@
 
     function pauseSimAll() {
       simPlaying = false;
+      simAllDoneSince = 0;
       simVids().forEach((v) => v.pause());
       updateSimPlayIcon();
     }
 
     function resumeSimAll() {
       const cur = Math.max(...simVids().map((v) => (Number.isFinite(v.currentTime) ? v.currentTime : 0)));
-      seekSimAll(cur, true);
+      const durTot = getSimTotalDur();
+      seekSimAll(cur >= durTot - 0.08 ? 0 : cur, true);
     }
 
     function syncSimUI() {
@@ -529,6 +547,11 @@
       if (scrubber) scrubber.value = (durTot > 0 ? Math.max(0, Math.min(100, (curT / durTot) * 100)) : 0).toFixed(1);
       if (clockEl) clockEl.textContent = `${curT.toFixed(1)}s / ${durTot.toFixed(1)}s`;
 
+      // Dim any video column that has finished and reveal its ✓ / ✕ badge
+      simPairs().forEach(([v, frame]) => {
+        if (frame) frame.classList.toggle('vid-finished', isVidFinished(v));
+      });
+
       if (repStagePill) {
         const repT = (repVid && Number.isFinite(repVid.currentTime)) ? repVid.currentTime : curT;
         if (simStartFrame <= 0) {
@@ -543,20 +566,23 @@
         }
       }
 
-      // Loop seamlessly once all 3 videos finish
-      const allEnded = simVids().every((v) => {
-        const vd = v.duration;
-        return v.ended || (Number.isFinite(vd) && vd > 0.2 && v.currentTime >= vd - 0.05);
-      });
+      // Hold the completed state briefly (~950ms) so readers see all ✓ / ✕ icons, then loop cleanly to 0
+      const allEnded = simVids().every(isVidFinished);
       if (simPlaying && allEnded) {
-        seekSimAll(0, true);
+        const now = performance.now();
+        if (!simAllDoneSince) simAllDoneSince = now;
+        else if (now - simAllDoneSince >= 950) {
+          seekSimAll(0, true);
+        }
+      } else {
+        simAllDoneSince = 0;
       }
     }
 
     simVids().forEach((v) => {
       v.addEventListener('loadedmetadata', () => {
         v.playbackRate = simRate;
-        if (simPlaying && activeDomain !== 'realworld' && glanceInView) {
+        if (simPlaying && glanceInView) {
           v.play().catch(() => {});
         }
         syncSimUI();
@@ -601,7 +627,7 @@
       if (!fm) return;
 
       const fullRepSrc = fm.fullRepairVideo || fm.repairVideo;
-      const vlaSuccSrc = task.vlaSuccessVideo || fullRepSrc;
+      const vlaSuccSrc = fm.vlaSuccessVideo || task.vlaSuccessVideo || fullRepSrc;
 
       if (failVid && failVid.getAttribute('src') !== fm.failVideo) {
         failVid.src = fm.failVideo;
@@ -637,231 +663,9 @@
       fmSelect.value = String(idx);
     }
 
-    // Real-World 3-Column Task + Failure-Mode catalog inside Repair Cases
-    const RW_GLANCE_CATALOG = [
-      {
-        slug: 'water-pouring',
-        label: 'Water pouring',
-        vlaVideo: 'assets/videos/rw_pouring_ours_wide.mp4',
-        failureModes: [
-          {
-            id: 'spout_alignment',
-            label: 'Pouring alignment: spout off-center',
-            failVideo: 'assets/videos/rw_pouring_align_base.mp4',
-            repVideo: 'assets/videos/rw_pouring_align_repair.mp4',
-            showFig2: false
-          },
-          {
-            id: 'handle_grasp',
-            label: 'Handle grasp: missed kettle handle',
-            failVideo: 'assets/videos/rw_pouring_grasp_base.mp4',
-            repVideo: 'assets/videos/rw_pouring_grasp_repair.mp4',
-            showFig2: false
-          }
-        ]
-      },
-      {
-        slug: 'corn-roasting',
-        label: 'Corn roasting',
-        vlaVideo: 'assets/videos/rw_corn_ours_wide.mp4',
-        failureModes: [
-          {
-            id: 'handle_collision',
-            label: 'Door closing: handle collision during descent',
-            failVideo: 'assets/videos/rw_corn_door_base.mp4',
-            repVideo: 'assets/videos/rw_corn_door_repair.mp4',
-            showFig2: false
-          },
-          {
-            id: 'corn_grasp',
-            label: 'Corn grasp: object not secured',
-            failVideo: 'assets/videos/rw_corn_base.mp4',
-            repVideo: 'assets/videos/rw_corn_ours.mp4',
-            showFig2: true
-          }
-        ]
-      },
-      {
-        slug: 'tabletop-tidying',
-        label: 'Tabletop tidying',
-        vlaVideo: 'assets/videos/rw_tidying_ours_wide.mp4',
-        failureModes: [
-          {
-            id: 'scrubber_left_behind',
-            label: 'Object collection: scrubber left behind',
-            failVideo: 'assets/videos/rw_tidying_scrubber_base.mp4',
-            repVideo: 'assets/videos/rw_tidying_scrubber_repair.mp4',
-            showFig2: false
-          },
-          {
-            id: 'pepper_grasp',
-            label: 'Object grasp: gripper misaligned with pepper',
-            failVideo: 'assets/videos/rw_tidying_base.mp4',
-            repVideo: 'assets/videos/rw_tidying_ours.mp4',
-            showFig2: false
-          }
-        ]
-      }
-    ];
-
-    const rwTaskSelect = document.getElementById('glanceRwTaskSelect');
-    const rwFmSelect = document.getElementById('glanceRwFmSelect');
-    const gRwFailVideo = document.getElementById('gRwFailVideo');
-    const gRwRepVideo = document.getElementById('gRwRepVideo');
-    const gRwVlaVideo = document.getElementById('gRwVlaVideo');
-    const gRwPlayBtn = document.getElementById('gRwPlayBtn');
-    const gRwPlayIcon = document.getElementById('gRwPlayIcon');
-    const gRwScrubber = document.getElementById('gRwScrubber');
-    const gRwClock = document.getElementById('gRwClock');
-    const gRwSpeedBtns = Array.from(document.querySelectorAll('#gRwSpeedGroup .speed-btn'));
-    const glanceRealFig2Wrap = document.getElementById('glanceRealFig2Wrap');
-    let activeRwTaskIdx = 0;
-    let activeRwFmIdx = 0;
-
-    function rwVids() {
-      return [gRwFailVideo, gRwRepVideo, gRwVlaVideo].filter(Boolean);
-    }
-
-    function updateRwGlancePlayIcon() {
-      if (!gRwPlayIcon) return;
-      const isPlaying = rwVids().some((v) => !v.paused);
-      gRwPlayIcon.innerHTML = isPlaying ? ICON_PAUSE : ICON_PLAY;
-    }
-
-    function applyRwRate(r) {
-      rwRate = r;
-      rwVids().forEach((v) => { v.playbackRate = r; });
-    }
-
-    function playRwTriple() {
-      applyRwRate(rwRate);
-      rwVids().forEach((v) => v.play().catch(() => {}));
-      updateRwGlancePlayIcon();
-    }
-
-    function pauseRwTriple() {
-      rwVids().forEach((v) => v.pause());
-      updateRwGlancePlayIcon();
-    }
-
-    rwVids().forEach((v) => {
-      v.addEventListener('play', updateRwGlancePlayIcon);
-      v.addEventListener('pause', updateRwGlancePlayIcon);
-      v.addEventListener('loadedmetadata', () => {
-        v.playbackRate = rwRate;
-      });
-    });
-
-    if (gRwPlayBtn) {
-      gRwPlayBtn.addEventListener('click', () => {
-        const isPlaying = rwVids().some((v) => !v.paused);
-        if (isPlaying) {
-          rwUserPaused = true;
-          pauseRwTriple();
-        } else {
-          rwUserPaused = false;
-          playRwTriple();
-        }
-      });
-    }
-
-    if (gRwScrubber) {
-      gRwScrubber.addEventListener('input', () => {
-        const pct = Math.max(0, Math.min(1, parseFloat(gRwScrubber.value) / 100));
-        rwVids().forEach((v) => {
-          if (Number.isFinite(v.duration) && v.duration > 0.1) {
-            v.currentTime = pct * v.duration;
-          }
-        });
-      });
-    }
-
-    if (gRwSpeedBtns.length) {
-      gRwSpeedBtns.forEach((b) => {
-        b.addEventListener('click', () => {
-          gRwSpeedBtns.forEach((x) => x.classList.toggle('active', x === b));
-          applyRwRate(parseFloat(b.dataset.rate) || 1);
-        });
-      });
-    }
-
-    if (rwTaskSelect) {
-      rwTaskSelect.innerHTML = RW_GLANCE_CATALOG.map((t, i) =>
-        `<option value="${i}">${escHtml(t.label)}</option>`
-      ).join('');
-    }
-
-    function populateRwFmOptions(taskIdx, fmIdx) {
-      const task = RW_GLANCE_CATALOG[taskIdx] || RW_GLANCE_CATALOG[0];
-      if (rwFmSelect) {
-        rwFmSelect.innerHTML = task.failureModes.map((f, i) =>
-          `<option value="${i}">${escHtml(f.label)}</option>`
-        ).join('');
-        rwFmSelect.value = String(fmIdx || 0);
-      }
-      activeRwFmIdx = fmIdx || 0;
-    }
-
-    function renderRwGlanceTriple(shouldPlay) {
-      const task = RW_GLANCE_CATALOG[activeRwTaskIdx] || RW_GLANCE_CATALOG[0];
-      const cfg = task.failureModes[activeRwFmIdx] || task.failureModes[0];
-      if (rwTaskSelect) rwTaskSelect.value = String(activeRwTaskIdx);
-      if (rwFmSelect) rwFmSelect.value = String(activeRwFmIdx);
-      if (glanceRealFig2Wrap) glanceRealFig2Wrap.style.display = cfg.showFig2 ? 'block' : 'none';
-
-      const srcs = [
-        [gRwFailVideo, cfg.failVideo],
-        [gRwRepVideo, cfg.repVideo],
-        [gRwVlaVideo, task.vlaVideo]
-      ];
-      srcs.forEach(([v, src]) => {
-        if (!v || !src) return;
-        if (v.getAttribute('src') !== src) {
-          v.src = src;
-          v.load();
-        }
-        v.currentTime = 0;
-        v.playbackRate = rwRate;
-        if (shouldPlay && glanceInView) v.play().catch(() => {});
-        else v.pause();
-      });
-      if (gRwScrubber) gRwScrubber.value = '0';
-      rwUserPaused = !shouldPlay;
-      updateRwGlancePlayIcon();
-    }
-
-    populateRwFmOptions(0, 0);
-
-    if (rwTaskSelect) {
-      rwTaskSelect.addEventListener('change', () => {
-        activeRwTaskIdx = Number(rwTaskSelect.value) || 0;
-        populateRwFmOptions(activeRwTaskIdx, 0);
-        renderRwGlanceTriple(true);
-      });
-    }
-    if (rwFmSelect) {
-      rwFmSelect.addEventListener('change', () => {
-        activeRwFmIdx = Number(rwFmSelect.value) || 0;
-        renderRwGlanceTriple(true);
-      });
-    }
-
     function selectDomain(key) {
       activeDomain = key;
       tabs.forEach((b) => b.classList.toggle('active', b.dataset.domain === key));
-
-      if (key === 'realworld') {
-        simStage.style.display = 'none';
-        realStage.style.display = 'block';
-        pauseSimAll();
-        populateRwFmOptions(activeRwTaskIdx, activeRwFmIdx);
-        renderRwGlanceTriple(true);
-        return;
-      }
-
-      pauseRwTriple();
-      realStage.style.display = 'none';
-      simStage.style.display = 'block';
 
       const bench = benchMap[key];
       if (!bench) return;
@@ -897,26 +701,13 @@
       glanceInView = visible;
       if (!visible) {
         pauseSimAll();
-        pauseRwTriple();
-      } else if (activeDomain === 'realworld') {
-        if (!rwUserPaused) playRwTriple();
-      } else {
-        if (!simUserPaused) resumeSimAll();
+      } else if (!simUserPaused) {
+        resumeSimAll();
       }
     });
 
     function syncGlanceClock() {
-      if (activeDomain !== 'realworld') {
-        syncSimUI();
-      } else {
-        const master = (gRwVlaVideo && Number.isFinite(gRwVlaVideo.duration) && gRwVlaVideo.duration > 0.1)
-          ? gRwVlaVideo
-          : ((gRwRepVideo && Number.isFinite(gRwRepVideo.duration) && gRwRepVideo.duration > 0.1) ? gRwRepVideo : gRwFailVideo);
-        if (master && Number.isFinite(master.duration) && master.duration > 0.1) {
-          if (gRwScrubber) gRwScrubber.value = ((master.currentTime / master.duration) * 100).toFixed(1);
-          if (gRwClock) gRwClock.textContent = `${master.currentTime.toFixed(1)}s / ${master.duration.toFixed(1)}s`;
-        }
-      }
+      syncSimUI();
       requestAnimationFrame(syncGlanceClock);
     }
 
@@ -1779,19 +1570,279 @@
     requestAnimationFrame(rafLoop);
   }
 
-  /* ---------- 5. Real-World Task Switcher & Stage Strip ---------- */
+  /* ---------- 5. Real-World Showcase: Part 1 Aligned Repair Pairs + Part 2 Standalone Post-Trained VLA ---------- */
   function initRealWorldShowcase() {
+    const ICON_PAUSE = '<rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/>';
+    const ICON_PLAY = '<path d="M3 1.8L10.5 6L3 10.2V1.8Z"/>';
+
+    /* ----- Part 1: Strictly Aligned Failure -> Code-Policy Repair Pairs (from official real-world demo) ----- */
+    const RW_REPAIR_CATALOG = [
+      {
+        slug: 'water-pouring',
+        label: 'Water pouring',
+        aspect4x3: false,
+        failureModes: [
+          {
+            id: 'handle_grasp',
+            label: 'Handle grasp: missed kettle handle',
+            failVideo: 'assets/videos/rw_pouring_grasp_fail_aligned.mp4',
+            repVideo: 'assets/videos/rw_pouring_grasp_repair_aligned.mp4'
+          },
+          {
+            id: 'spout_alignment',
+            label: 'Pouring alignment: spout off-center',
+            failVideo: 'assets/videos/rw_pouring_align_fail_aligned.mp4',
+            repVideo: 'assets/videos/rw_pouring_align_repair_aligned.mp4'
+          }
+        ]
+      },
+      {
+        slug: 'corn-roasting',
+        label: 'Corn roasting',
+        aspect4x3: true,
+        failureModes: [
+          {
+            id: 'corn_grasp',
+            label: 'Corn grasp: object not secured',
+            failVideo: 'assets/videos/rw_corn_grasp_fail_aligned.mp4',
+            repVideo: 'assets/videos/rw_corn_grasp_repair_aligned.mp4'
+          },
+          {
+            id: 'handle_collision',
+            label: 'Door closing: handle collision during descent',
+            failVideo: 'assets/videos/rw_corn_door_fail_aligned.mp4',
+            repVideo: 'assets/videos/rw_corn_door_repair_aligned.mp4'
+          }
+        ]
+      },
+      {
+        slug: 'tabletop-tidying',
+        label: 'Tabletop tidying',
+        aspect4x3: true,
+        failureModes: [
+          {
+            id: 'scrubber_left_behind',
+            label: 'Object collection: scrubber left behind',
+            failVideo: 'assets/videos/rw_tidying_scrubber_fail_aligned.mp4',
+            repVideo: 'assets/videos/rw_tidying_scrubber_repair_aligned.mp4'
+          }
+        ]
+      }
+    ];
+
+    const repCard = document.getElementById('rwRepairStageCard');
+    const repPairGrid = document.getElementById('rwRepairPairGrid');
+    const repTaskSel = document.getElementById('rwRepTaskSelect');
+    const repFmSel = document.getElementById('rwRepFmSelect');
+    const repFailFrame = document.getElementById('rwRepFailFrame');
+    const repAfterFrame = document.getElementById('rwRepAfterFrame');
+    const repFailVid = document.getElementById('rwRepFailVideo');
+    const repAfterVid = document.getElementById('rwRepAfterVideo');
+    const repPlayBtn = document.getElementById('rwRepPlayBtn');
+    const repPlayIcon = document.getElementById('rwRepPlayIcon');
+    const repScrubber = document.getElementById('rwRepScrubber');
+    const repClock = document.getElementById('rwRepClock');
+    const repSpeedBtns = Array.from(document.querySelectorAll('#rwRepSpeedGroup .speed-btn'));
+
+    if (repCard && repTaskSel && repFmSel && repFailVid && repAfterVid) {
+      let repTaskIdx = 0;
+      let repFmIdx = 0;
+      let repInView = false;
+      let repPlaying = true;
+      let repUserPaused = false;
+      let repRate = 1;
+      let repAllDoneSince = 0;
+
+      const escH = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const repPairs = () => [[repFailVid, repFailFrame], [repAfterVid, repAfterFrame]];
+      const safeD = (v, fb) => (v && Number.isFinite(v.duration) && v.duration > 0.05) ? v.duration : fb;
+      const isDone = (v) => Boolean(v && (v.ended || (Number.isFinite(v.duration) && v.duration > 0.12 && v.currentTime >= v.duration - 0.05)));
+      const totDur = () => Math.max(safeD(repFailVid, 4.0), safeD(repAfterVid, 6.0));
+
+      function updateRepIcon() {
+        if (repPlayIcon) repPlayIcon.innerHTML = repPlaying ? ICON_PAUSE : ICON_PLAY;
+      }
+
+      function applyRepRate(r) {
+        repRate = r;
+        repFailVid.playbackRate = r;
+        repAfterVid.playbackRate = r;
+      }
+
+      function seekRepPair(tSec, shouldPlay) {
+        const dt = totDur();
+        const t = Math.max(0, Math.min(dt - 0.02, tSec));
+        repAllDoneSince = 0;
+        applyRepRate(repRate);
+        repPairs().forEach(([v, frame]) => {
+          const vd = safeD(v, 4.0);
+          const target = Math.min(Math.max(0, vd - 0.04), t);
+          if (v.readyState >= 1 || target > 0) v.currentTime = target;
+          const done = t >= vd - 0.05;
+          if (frame) frame.classList.toggle('vid-finished', done);
+          if (shouldPlay && !done) v.play().catch(() => {});
+          else v.pause();
+        });
+        repPlaying = Boolean(shouldPlay);
+        updateRepIcon();
+        syncRepUI();
+      }
+
+      function pauseRepPair() {
+        repPlaying = false;
+        repAllDoneSince = 0;
+        repFailVid.pause();
+        repAfterVid.pause();
+        updateRepIcon();
+      }
+
+      function resumeRepPair() {
+        const cur = Math.max(
+          Number.isFinite(repFailVid.currentTime) ? repFailVid.currentTime : 0,
+          Number.isFinite(repAfterVid.currentTime) ? repAfterVid.currentTime : 0
+        );
+        const dt = totDur();
+        seekRepPair(cur >= dt - 0.08 ? 0 : cur, true);
+      }
+
+      function syncRepUI() {
+        const dt = totDur();
+        const curT = Math.max(
+          Math.min(safeD(repFailVid, 4.0), Number.isFinite(repFailVid.currentTime) ? repFailVid.currentTime : 0),
+          Math.min(safeD(repAfterVid, 6.0), Number.isFinite(repAfterVid.currentTime) ? repAfterVid.currentTime : 0)
+        );
+        if (repScrubber) repScrubber.value = (dt > 0 ? Math.max(0, Math.min(100, (curT / dt) * 100)) : 0).toFixed(1);
+        if (repClock) repClock.textContent = `${curT.toFixed(1)}s / ${dt.toFixed(1)}s`;
+
+        repPairs().forEach(([v, frame]) => {
+          if (frame) frame.classList.toggle('vid-finished', isDone(v));
+        });
+
+        const allEnded = repPairs().every(([v]) => isDone(v));
+        if (repPlaying && allEnded) {
+          const now = performance.now();
+          if (!repAllDoneSince) repAllDoneSince = now;
+          else if (now - repAllDoneSince >= 950) {
+            seekRepPair(0, true);
+          }
+        } else {
+          repAllDoneSince = 0;
+        }
+      }
+
+      function populateRepFms(tIdx, fIdx) {
+        const task = RW_REPAIR_CATALOG[tIdx] || RW_REPAIR_CATALOG[0];
+        repFmSel.innerHTML = task.failureModes.map((f, i) => `<option value="${i}">${escH(f.label)}</option>`).join('');
+        repFmIdx = Math.max(0, Math.min(task.failureModes.length - 1, fIdx || 0));
+        repFmSel.value = String(repFmIdx);
+      }
+
+      function loadRepPair(shouldPlay) {
+        const task = RW_REPAIR_CATALOG[repTaskIdx] || RW_REPAIR_CATALOG[0];
+        const fm = task.failureModes[repFmIdx] || task.failureModes[0];
+        if (repPairGrid) repPairGrid.classList.toggle('aspect-4x3', Boolean(task.aspect4x3));
+
+        if (repFailVid.getAttribute('src') !== fm.failVideo) {
+          repFailVid.src = fm.failVideo;
+          repFailVid.load();
+        }
+        if (repAfterVid.getAttribute('src') !== fm.repVideo) {
+          repAfterVid.src = fm.repVideo;
+          repAfterVid.load();
+        }
+        repUserPaused = !shouldPlay;
+        seekRepPair(0, shouldPlay && repInView);
+      }
+
+      repTaskSel.innerHTML = RW_REPAIR_CATALOG.map((t, i) => `<option value="${i}">${escH(t.label)}</option>`).join('');
+      populateRepFms(0, 0);
+
+      repTaskSel.addEventListener('change', () => {
+        repTaskIdx = Number(repTaskSel.value) || 0;
+        populateRepFms(repTaskIdx, 0);
+        loadRepPair(true);
+      });
+
+      repFmSel.addEventListener('change', () => {
+        repFmIdx = Number(repFmSel.value) || 0;
+        loadRepPair(true);
+      });
+
+      [repFailVid, repAfterVid].forEach((v) => {
+        v.addEventListener('loadedmetadata', () => {
+          v.playbackRate = repRate;
+          if (repPlaying && repInView && !isDone(v)) v.play().catch(() => {});
+          syncRepUI();
+        });
+      });
+
+      if (repPlayBtn) {
+        repPlayBtn.addEventListener('click', () => {
+          if (repPlaying) {
+            repUserPaused = true;
+            pauseRepPair();
+          } else {
+            repUserPaused = false;
+            resumeRepPair();
+          }
+        });
+      }
+
+      if (repScrubber) {
+        repScrubber.addEventListener('input', () => {
+          const pct = Math.max(0, Math.min(1, parseFloat(repScrubber.value) / 100));
+          seekRepPair(pct * totDur(), repPlaying);
+        });
+      }
+
+      if (repSpeedBtns.length) {
+        repSpeedBtns.forEach((b) => {
+          b.addEventListener('click', () => {
+            repSpeedBtns.forEach((x) => x.classList.toggle('active', x === b));
+            applyRepRate(parseFloat(b.dataset.rate) || 1);
+          });
+        });
+      }
+
+      observeVisibility(repCard, (visible) => {
+        repInView = visible;
+        if (!visible) {
+          pauseRepPair();
+        } else if (!repUserPaused) {
+          resumeRepPair();
+        }
+      });
+
+      function tickRepPair() {
+        syncRepUI();
+        requestAnimationFrame(tickRepPair);
+      }
+
+      loadRepPair(true);
+      requestAnimationFrame(tickRepPair);
+    }
+
+    /* ----- Part 2: Standalone Post-Trained VLA Rollouts ----- */
     const TASKS = {
+      pouring: {
+        name: 'Water pouring',
+        baseSr: '10%',
+        oursSr: '90%',
+        delta: '+80',
+        wideVideo: 'assets/videos/rw_pouring_ours_wide.mp4',
+        frames: [
+          { img: 'assets/images/rw_task3_frame1.png', label: '1. Grasp kettle handle', step: 'Stage 1' },
+          { img: 'assets/images/rw_task3_frame2.png', label: '2. Lift & approach mug', step: 'Stage 2' },
+          { img: 'assets/images/rw_task3_frame3.png', label: '3. Tilt & pour water', step: 'Stage 3' },
+          { img: 'assets/images/rw_task3_frame4.png', label: '4. Return kettle safely', step: 'Stage 4' }
+        ]
+      },
       corn: {
         name: 'Corn roasting',
         baseSr: '30%',
         oursSr: '100%',
         delta: '+70',
         wideVideo: 'assets/videos/rw_corn_ours_wide.mp4',
-        baseVideo: 'assets/videos/rw_corn_door_base.mp4',
-        oursVideo: 'assets/videos/rw_corn_door_repair.mp4',
-        baseNote: 'Base π₀ collides with the air-fryer handle while descending to close the drawer.',
-        oursNote: 'Code-policy repair moves outward 15 mm, lowers below the handle, and closes the drawer cleanly.',
         frames: [
           { img: 'assets/images/rw_task1_frame1.png', label: '1. Open air-fryer drawer', step: 'Stage 1' },
           { img: 'assets/images/rw_task1_frame2.png', label: '2. Grasp & lift corn', step: 'Stage 2' },
@@ -1805,32 +1856,11 @@
         oursSr: '100%',
         delta: '+50',
         wideVideo: 'assets/videos/rw_tidying_ours_wide.mp4',
-        baseVideo: 'assets/videos/rw_tidying_scrubber_base.mp4',
-        oursVideo: 'assets/videos/rw_tidying_scrubber_repair.mp4',
-        baseNote: 'Base π₀ fails to pick up the steel-wool scrubber and leaves it behind on the tabletop.',
-        oursNote: 'Code-policy repair relocalizes the scrubber, re-grasps cleanly, and places it in the storage bin.',
         frames: [
           { img: 'assets/images/rw_task2_frame1.png', label: '1. Approach first item', step: 'Stage 1' },
           { img: 'assets/images/rw_task2_frame2.png', label: '2. Grasp & transfer', step: 'Stage 2' },
           { img: 'assets/images/rw_task2_frame3.png', label: '3. Pick remaining object', step: 'Stage 3' },
           { img: 'assets/images/rw_task2_frame4.png', label: '4. Tabletop fully cleared', step: 'Stage 4' }
-        ]
-      },
-      pouring: {
-        name: 'Water pouring',
-        baseSr: '10%',
-        oursSr: '90%',
-        delta: '+80',
-        wideVideo: 'assets/videos/rw_pouring_ours_wide.mp4',
-        baseVideo: 'assets/videos/rw_pouring_align_base.mp4',
-        oursVideo: 'assets/videos/rw_pouring_align_repair.mp4',
-        baseNote: 'Base π₀ reaches the glass mug off-center with a 53.64 mm spout offset.',
-        oursNote: 'Code-policy repair restores pre-pour pose, centers the spout within 2.91 mm, and pours cleanly.',
-        frames: [
-          { img: 'assets/images/rw_task3_frame1.png', label: '1. Grasp kettle handle', step: 'Stage 1' },
-          { img: 'assets/images/rw_task3_frame2.png', label: '2. Lift & approach mug', step: 'Stage 2' },
-          { img: 'assets/images/rw_task3_frame3.png', label: '3. Tilt & pour water', step: 'Stage 3' },
-          { img: 'assets/images/rw_task3_frame4.png', label: '4. Return kettle safely', step: 'Stage 4' }
         ]
       }
     };
@@ -1848,7 +1878,7 @@
 
     if (!mainVideo || !tabs.length) return;
 
-    let currentTask = 'corn';
+    let currentTask = 'pouring';
     let currentPhase = 0;
     let rwInView = false;
     let rwUserPaused = false;
@@ -1877,7 +1907,6 @@
       if (mainCaption) mainCaption.textContent = t.name;
       attachAutoVideo(mainVideo, t.wideVideo);
 
-      // Render 4 stage thumbnails
       phasesHost.innerHTML = t.frames
         .map(
           (f, i) => `
@@ -1973,7 +2002,7 @@
       }
     });
 
-    loadTask('corn');
+    loadTask('pouring');
   }
 
   /* ---------- 6. Trajectory Adaptation Interactive Stepper ---------- */

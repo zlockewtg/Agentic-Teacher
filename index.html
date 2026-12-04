@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=36" />
+  <link rel="stylesheet" href="assets/css/style.css?v=38" />
 </head>
 <body>
 
@@ -144,7 +144,7 @@
       <p class="eyebrow">Repair Cases</p>
       <h2 class="section-title">Local code-policy interventions from <span class="hl">causal failure states</span>.</h2>
       <p class="lede">
-        Pretrained VLAs already complete portions of a task successfully. By reusing the valid execution prefix and intervening from the causal failure state <em>t</em><sup>*</sup>, coding agents repair failed rollouts across LIBERO-10, MetaWorld-10, RoboCasa, and real-world Franka manipulation—and synthesize full-task demonstrations from initialization when the base policy starts at 0% success.
+        Pretrained VLAs already complete portions of a task successfully. By reusing the valid execution prefix and intervening from the causal failure state <em>t</em><sup>*</sup>, coding agents repair failed rollouts across LIBERO-10, MetaWorld-10, and RoboCasa—and synthesize full-task demonstrations from initialization when the base policy starts at 0% success.
       </p>
 
       <div class="glance-stage-card" id="glanceStageCard">
@@ -153,7 +153,6 @@
             <button class="tab-pill active" data-domain="libero">LIBERO-10</button>
             <button class="tab-pill" data-domain="metaworld">MetaWorld-10</button>
             <button class="tab-pill" data-domain="robocasa">RoboCasa</button>
-            <button class="tab-pill" data-domain="realworld">Real World</button>
           </div>
         </div>
 
@@ -176,6 +175,10 @@
               </div>
               <div class="real-video-frame wide-rect" id="gFailFrame">
                 <video id="gFailVideo" src="assets/videos/catalog/libero_two-moka-stove_open_alignment_lost_ep04_fail.mp4" muted playsinline preload="auto"></video>
+                <div class="vid-outcome-badge fail" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6L18 18M18 6L6 18"/></svg>
+                  <span>Failed</span>
+                </div>
               </div>
             </div>
 
@@ -186,6 +189,10 @@
               <div class="real-video-frame wide-rect ours" id="gRepFrame">
                 <span class="repair-stage-pill" id="gRepStagePill">Base VLA prefix</span>
                 <video id="gRepVideo" src="assets/videos/catalog/libero_two-moka-stove_open_alignment_lost_ep04_fullrepair.mp4" muted playsinline preload="auto"></video>
+                <div class="vid-outcome-badge ok" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13L10 18L19 7"/></svg>
+                  <span>Repaired</span>
+                </div>
               </div>
             </div>
 
@@ -195,6 +202,10 @@
               </div>
               <div class="real-video-frame wide-rect vla-post" id="gVlaFrame">
                 <video id="gVlaVideo" src="assets/videos/catalog/libero_two-moka-stove_vla_success.mp4" muted playsinline preload="auto"></video>
+                <div class="vid-outcome-badge ok" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13L10 18L19 7"/></svg>
+                  <span>Success</span>
+                </div>
               </div>
             </div>
           </div>
@@ -214,62 +225,6 @@
               <button class="speed-btn" data-rate="1">1&times;</button>
               <button class="speed-btn active" data-rate="2">2&times;</button>
             </div>
-          </div>
-        </div>
-
-        <!-- Real-World 3-Column Repair Stage -->
-        <div id="glanceRealStage" style="display: none;">
-          <div class="glance-picker-bar" id="glanceRealPickerBar">
-            <label class="picker-field">
-              <span class="picker-label">Task</span>
-              <select class="catalog-select" id="glanceRwTaskSelect" aria-label="Select real-world task"></select>
-            </label>
-            <label class="picker-field picker-field-fm">
-              <span class="picker-label">Failure Mode</span>
-              <select class="catalog-select" id="glanceRwFmSelect" aria-label="Select real-world failure mode"></select>
-            </label>
-          </div>
-          <div class="repair-triple-grid">
-            <div>
-              <div class="compare-col-head">
-                <span class="m-name" id="gRwFailTitle">Base VLA Rollout</span>
-              </div>
-              <div class="real-video-frame wide-rect" id="gRwFailFrame">
-                <video id="gRwFailVideo" src="assets/videos/rw_pouring_align_base.mp4" muted loop playsinline preload="metadata"></video>
-              </div>
-            </div>
-            <div>
-              <div class="compare-col-head">
-                <span class="m-name ours" id="gRwRepTitle">Code-Policy Repair</span>
-              </div>
-              <div class="real-video-frame wide-rect ours" id="gRwRepFrame">
-                <video id="gRwRepVideo" src="assets/videos/rw_pouring_align_repair.mp4" muted loop playsinline preload="metadata"></video>
-              </div>
-            </div>
-            <div>
-              <div class="compare-col-head">
-                <span class="m-name vla-post" id="gRwVlaTitle">Post-Trained VLA</span>
-              </div>
-              <div class="real-video-frame wide-rect vla-post" id="gRwVlaFrame">
-                <video id="gRwVlaVideo" src="assets/videos/rw_pouring_ours_wide.mp4" muted loop playsinline preload="metadata"></video>
-              </div>
-            </div>
-          </div>
-          <div class="transport-bar" id="gRwTransport">
-            <button class="play-btn" id="gRwPlayBtn" aria-label="Play or pause real-world repair showcase">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" id="gRwPlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg>
-            </button>
-            <div class="scrubber-wrap">
-              <input class="scrubber" type="range" id="gRwScrubber" min="0" max="100" step="0.2" value="0" aria-label="Real-world repair scrubber" />
-            </div>
-            <span class="transport-clock" id="gRwClock">0.0s / 0.0s</span>
-            <div class="speed-group" id="gRwSpeedGroup">
-              <button class="speed-btn active" data-rate="1">1&times;</button>
-              <button class="speed-btn" data-rate="2">2&times;</button>
-            </div>
-          </div>
-          <div class="figure-frame" id="glanceRealFig2Wrap" style="display: none; margin-top: 12px;">
-            <img src="assets/images/fig2_repair.png" alt="Real-world failure localization and code-policy repair for corn roasting." class="zoomable" />
           </div>
         </div>
       </div>
@@ -673,9 +628,8 @@
                     <div class="m3-big-loss" id="m3s3BigLoss">2.1448</div>
                     <div class="m3-big-sub" id="m3s3LossSub">Flow matching loss &middot; Action steps 001&ndash;020</div>
                   </div>
-                  <div class="m3-loss-note">
-                    <strong id="m3s3AnomalyTag">Higher loss &rarr; lower compatibility</strong>
-                    <span>Unnatural wrist flips and redundant detours produce sharp flow matching loss spikes.</span>
+                  <div class="m3-loss-status-wrap">
+                    <span class="m3-loss-status" id="m3s3AnomalyTag">Higher loss &rarr; lower compatibility</span>
                   </div>
                 </div>
                 <div class="m3-svg-box" id="m3s3WaveHost" style="margin-top: 8px;"></div>
@@ -687,6 +641,80 @@
                 </div>
               </div>
             </div>
+            <p class="m3-step-prose">
+              <strong>Why flow matching loss filtering works:</strong> Unnatural wrist flips and redundant detours produce sharp flow matching loss spikes under the frozen base VLA (&pi;<sub>0</sub>). Evaluating each candidate trajectory with the frozen base policy and filtering high-loss outliers removes off-manifold executions that would otherwise degrade downstream post-training.
+            </p>
+          </div>
+
+          <!-- Distribution Alignment Summary (Final Part of Data Curation) -->
+          <div class="fig3-web-card fig3-in-curation" id="fig3WebCard">
+            <div class="chart-card-head">
+              <div>
+                <p class="chart-eyebrow">Distribution Alignment</p>
+                <h3 class="chart-title">Distribution alignment across action magnitudes, idle frames, and flow matching loss</h3>
+              </div>
+              <div class="fig3-legend-pills" id="fig3GroupFilter">
+                <button class="fig3-group-pill active" data-group="all">All groups</button>
+                <button class="fig3-group-pill" data-group="Initial"><span class="dot-inline" style="background: #8F7AB0; margin: 0;"></span>Initial</button>
+                <button class="fig3-group-pill" data-group="Processed"><span class="dot-inline" style="background: #5D7FB8; margin: 0;"></span>Processed</button>
+                <button class="fig3-group-pill" data-group="VLA"><span class="dot-inline" style="background: #7AA38D; margin: 0;"></span>VLA</button>
+              </div>
+            </div>
+
+            <!-- Cropped End-Effector Trajectory Overlays -->
+            <div class="fig3-paths-row">
+              <div class="fig3-path-card" data-group="Initial">
+                <div class="fig3-path-head"><span>Initial</span><span>Raw code policies</span></div>
+                <img src="assets/images/fig3_path_initial.png" alt="Initial code-policy end-effector paths" class="zoomable" />
+              </div>
+              <div class="fig3-path-card" data-group="Processed">
+                <div class="fig3-path-head"><span>Processed</span><span>Noise + idle pruned</span></div>
+                <img src="assets/images/fig3_path_processed.png" alt="Processed episode end-effector paths" class="zoomable" />
+              </div>
+              <div class="fig3-path-card" data-group="VLA">
+                <div class="fig3-path-head"><span>VLA</span><span>Successful VLA rollouts</span></div>
+                <img src="assets/images/fig3_path_vla.png" alt="Successful VLA rollout end-effector paths" class="zoomable" />
+              </div>
+            </div>
+
+            <!-- Pure Native Interactive SVG Charts -->
+            <div class="fig3-charts-grid">
+              <div class="fig3-subchart">
+                <div class="fig3-subchart-head">
+                  <h4 class="fig3-subchart-title">Translation magnitude</h4>
+                  <span class="fig3-subchart-unit">Normalized action &middot; mean</span>
+                </div>
+                <div class="svg-chart-box" id="fig3ChartD"></div>
+              </div>
+
+              <div class="fig3-subchart">
+                <div class="fig3-subchart-head">
+                  <h4 class="fig3-subchart-title">Rotation magnitude</h4>
+                  <span class="fig3-subchart-unit">Normalized action &middot; mean</span>
+                </div>
+                <div class="svg-chart-box" id="fig3ChartE"></div>
+              </div>
+
+              <div class="fig3-subchart">
+                <div class="fig3-subchart-head">
+                  <h4 class="fig3-subchart-title">Idle transitions (%)</h4>
+                  <span class="fig3-subchart-unit">Near-zero fraction &darr;</span>
+                </div>
+                <div class="svg-chart-box" id="fig3ChartF"></div>
+              </div>
+
+              <div class="fig3-subchart">
+                <div class="fig3-subchart-head">
+                  <h4 class="fig3-subchart-title">Flow matching loss</h4>
+                  <span class="fig3-subchart-unit">Frozen base &pi;<sub>0</sub> score &darr;</span>
+                </div>
+                <div class="svg-chart-box" id="fig3ChartG"></div>
+              </div>
+            </div>
+
+            <p class="m3-step-prose" style="margin-top: 14px;">
+              Trajectory adaptation widens narrow code-policy paths, aligns translation and rotation action magnitudes with successful VLA rollouts, reduces idle transitions (12.9% &rarr; 0.9% vs. 0.8% VLA), and lowers flow matching loss (0.689 &rarr; 0.580).
+            </p>
           </div>
         </div>
 
@@ -864,76 +892,6 @@
           </div>
         </div>
       </div>
-
-      <!-- Interactive Trajectory Distribution Analysis -->
-      <div class="fig3-web-card" id="fig3WebCard">
-        <div class="chart-card-head">
-          <div>
-            <h3 class="chart-title">Distribution alignment across action magnitudes, idle frames, and flow matching loss</h3>
-          </div>
-          <div class="fig3-legend-pills" id="fig3GroupFilter">
-            <button class="fig3-group-pill active" data-group="all">All groups</button>
-            <button class="fig3-group-pill" data-group="Initial"><span class="dot-inline" style="background: #8F7AB0; margin: 0;"></span>Initial</button>
-            <button class="fig3-group-pill" data-group="Processed"><span class="dot-inline" style="background: #5D7FB8; margin: 0;"></span>Processed</button>
-            <button class="fig3-group-pill" data-group="VLA"><span class="dot-inline" style="background: #7AA38D; margin: 0;"></span>VLA</button>
-          </div>
-        </div>
-
-        <!-- Cropped End-Effector Trajectory Overlays -->
-        <div class="fig3-paths-row">
-          <div class="fig3-path-card" data-group="Initial">
-            <div class="fig3-path-head"><span>Initial</span><span>Raw code policies</span></div>
-            <img src="assets/images/fig3_path_initial.png" alt="Initial code-policy end-effector paths" class="zoomable" />
-          </div>
-          <div class="fig3-path-card" data-group="Processed">
-            <div class="fig3-path-head"><span>Processed</span><span>Noise + idle pruned</span></div>
-            <img src="assets/images/fig3_path_processed.png" alt="Processed episode end-effector paths" class="zoomable" />
-          </div>
-          <div class="fig3-path-card" data-group="VLA">
-            <div class="fig3-path-head"><span>VLA</span><span>Successful VLA rollouts</span></div>
-            <img src="assets/images/fig3_path_vla.png" alt="Successful VLA rollout end-effector paths" class="zoomable" />
-          </div>
-        </div>
-
-        <!-- Pure Native Interactive SVG Charts -->
-        <div class="fig3-charts-grid">
-          <div class="fig3-subchart">
-            <div class="fig3-subchart-head">
-              <h4 class="fig3-subchart-title">Translation magnitude</h4>
-              <span class="fig3-subchart-unit">Normalized action &middot; mean</span>
-            </div>
-            <div class="svg-chart-box" id="fig3ChartD"></div>
-          </div>
-
-          <div class="fig3-subchart">
-            <div class="fig3-subchart-head">
-              <h4 class="fig3-subchart-title">Rotation magnitude</h4>
-              <span class="fig3-subchart-unit">Normalized action &middot; mean</span>
-            </div>
-            <div class="svg-chart-box" id="fig3ChartE"></div>
-          </div>
-
-          <div class="fig3-subchart">
-            <div class="fig3-subchart-head">
-              <h4 class="fig3-subchart-title">Idle transitions (%)</h4>
-              <span class="fig3-subchart-unit">Near-zero fraction &darr;</span>
-            </div>
-            <div class="svg-chart-box" id="fig3ChartF"></div>
-          </div>
-
-          <div class="fig3-subchart">
-            <div class="fig3-subchart-head">
-              <h4 class="fig3-subchart-title">Flow matching loss</h4>
-              <span class="fig3-subchart-unit">Frozen base &pi;<sub>0</sub> score &darr;</span>
-            </div>
-            <div class="svg-chart-box" id="fig3ChartG"></div>
-          </div>
-        </div>
-
-        <p style="font-size: 12.8px; color: var(--muted); margin: 14px 0 0;">
-          Trajectory adaptation widens narrow code-policy paths, aligns translation and rotation action magnitudes with successful VLA rollouts, reduces idle transitions (12.9% &rarr; 0.9% vs. 0.8% VLA), and lowers flow matching loss (0.689 &rarr; 0.580).
-        </p>
-      </div>
     </div>
   </section>
 
@@ -953,25 +911,86 @@
         <span class="hw-chip"><strong>Post-Training:</strong> ~15 segments &middot; 1,000 steps</span>
       </div>
 
-      <!-- Autonomous Runs Showcase -->
-      <h3 class="sub-heading" id="rwAutoHeading">Standalone VLA rollouts after Agentic-Teacher post-training</h3>
+      <!-- Part 1: Before / After Failure & Code-Policy Repair -->
+      <h3 class="sub-heading" id="rwRepairHeading">1. Failure diagnosis and code-policy repair</h3>
       <p class="sub-lede">
-        Post-trained &pi;<sub>0</sub> executing autonomously on hardware without code-policy takeover.
+        Matched failure rollouts and code-policy interventions on the same physical setup and failure mode.
+      </p>
+
+      <div class="glance-stage-card rw-repair-card" id="rwRepairStageCard">
+        <div class="glance-picker-bar" id="rwRepairPickerBar">
+          <label class="picker-field">
+            <span class="picker-label">Task</span>
+            <select class="catalog-select" id="rwRepTaskSelect" aria-label="Select real-world task"></select>
+          </label>
+          <label class="picker-field picker-field-fm">
+            <span class="picker-label">Failure Mode</span>
+            <select class="catalog-select" id="rwRepFmSelect" aria-label="Select real-world failure mode"></select>
+          </label>
+        </div>
+
+        <div class="rw-repair-pair-grid" id="rwRepairPairGrid">
+          <div>
+            <div class="compare-col-head">
+              <span class="m-name">Base VLA Failure</span>
+            </div>
+            <div class="real-video-frame rw-pair-frame" id="rwRepFailFrame">
+              <video id="rwRepFailVideo" src="assets/videos/rw_pouring_grasp_fail_aligned.mp4" muted playsinline preload="metadata"></video>
+              <div class="vid-outcome-badge fail" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6L18 18M18 6L6 18"/></svg>
+                <span>Failed</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="compare-col-head">
+              <span class="m-name ours">Code-Policy Repair</span>
+            </div>
+            <div class="real-video-frame rw-pair-frame ours" id="rwRepAfterFrame">
+              <video id="rwRepAfterVideo" src="assets/videos/rw_pouring_grasp_repair_aligned.mp4" muted playsinline preload="metadata"></video>
+              <div class="vid-outcome-badge ok" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13L10 18L19 7"/></svg>
+                <span>Repaired</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="transport-bar" id="rwRepTransport">
+          <button class="play-btn" id="rwRepPlayBtn" aria-label="Play or pause real-world repair comparison">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" id="rwRepPlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg>
+          </button>
+          <div class="scrubber-wrap">
+            <input class="scrubber" type="range" id="rwRepScrubber" min="0" max="100" step="0.2" value="0" aria-label="Real-world repair comparison scrubber" />
+          </div>
+          <span class="transport-clock" id="rwRepClock">0.0s / 0.0s</span>
+          <div class="speed-group" id="rwRepSpeedGroup">
+            <button class="speed-btn active" data-rate="1">1&times;</button>
+            <button class="speed-btn" data-rate="2">2&times;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 2: Standalone Post-Trained VLA Rollouts -->
+      <h3 class="sub-heading" id="rwAutoHeading">2. Standalone VLA rollouts after Agentic-Teacher post-training</h3>
+      <p class="sub-lede">
+        Full autonomous execution of post-trained &pi;<sub>0</sub> on hardware without code-policy takeover.
       </p>
 
       <div class="pill-tabs" id="rwAutoTabs" role="tablist">
-        <button class="tab-pill active" data-task="corn">Corn roasting</button>
+        <button class="tab-pill active" data-task="pouring">Water pouring</button>
+        <button class="tab-pill" data-task="corn">Corn roasting</button>
         <button class="tab-pill" data-task="tidying">Tabletop tidying</button>
-        <button class="tab-pill" data-task="pouring">Water pouring</button>
       </div>
 
       <div class="cam-grid single-cam" id="rwAutoStage">
         <div class="video-slot tall video-slot-host" id="rwMainSlot">
-          <img class="video-poster" id="rwMainPoster" src="assets/images/rw_task1_frame1.png" alt="Real-world wide camera" />
-          <video class="auto-video" id="rwMainVideo" muted playsinline preload="metadata" data-src="assets/videos/rw_corn_ours_wide.mp4"></video>
+          <img class="video-poster" id="rwMainPoster" src="assets/images/rw_task3_frame1.png" alt="Real-world wide camera" />
+          <video class="auto-video" id="rwMainVideo" muted playsinline preload="metadata" data-src="assets/videos/rw_pouring_ours_wide.mp4"></video>
           <div class="video-slot-overlay">
             <span class="slot-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5L12.5 8L5 12.5V3.5Z"/></svg></span>
-            <span class="slot-caption" id="rwMainCaption">Corn roasting</span>
+            <span class="slot-caption" id="rwMainCaption">Water pouring</span>
           </div>
         </div>
       </div>
@@ -1181,9 +1200,9 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=36"></script>
-  <script src="assets/js/fm_catalog.js?v=36"></script>
-  <script src="assets/js/curation_dist.js?v=36"></script>
-  <script src="assets/js/main.js?v=36"></script>
+  <script src="assets/js/curves_data.js?v=38"></script>
+  <script src="assets/js/fm_catalog.js?v=38"></script>
+  <script src="assets/js/curation_dist.js?v=38"></script>
+  <script src="assets/js/main.js?v=38"></script>
 </body>
 </html>
