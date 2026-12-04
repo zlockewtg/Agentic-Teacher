@@ -2277,16 +2277,12 @@ button {
 }
 
 .fig3-web-card.fig3-in-curation {
-  margin-top: 24px;
-  padding-top: 22px;
+  margin-top: 0;
+  padding: 0;
   border: none;
-  border-top: 1px solid var(--rule);
   border-radius: 0;
   box-shadow: none;
   background: transparent;
-  padding-left: 0;
-  padding-right: 0;
-  padding-bottom: 0;
 }
 
 /* ---------- Comparison Video Completion Dimming & Outcome Badges ---------- */
@@ -4433,8 +4429,9 @@ button {
 /* ---------- Analysis 2-Col Interactive Curve Cards ---------- */
 .analysis-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: 20px;
+  align-items: stretch;
 }
 
 .ref-layout {
@@ -4931,8 +4928,8 @@ button {
 
 .ref-layout-video {
   display: grid;
-  grid-template-columns: 168px 1fr;
-  gap: 14px;
+  grid-template-columns: 152px 1fr;
+  gap: 16px;
   align-items: center;
 }
 

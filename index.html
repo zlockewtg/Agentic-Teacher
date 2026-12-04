@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=38" />
+  <link rel="stylesheet" href="assets/css/style.css?v=39" />
 </head>
 <body>
 
@@ -353,7 +353,7 @@
                   <span class="m1-st-text" id="m1PrefixText"></span>
                 </button>
                 <button class="m1-stage-card" data-stage="causal" type="button">
-                  <span class="m1-st-tag causal">Why t* Is Selected</span>
+                  <span class="m1-st-tag causal">Agent analysis</span>
                   <span class="m1-st-text" id="m1CausalText"></span>
                 </button>
                 <button class="m1-stage-card" data-stage="fail" type="button">
@@ -451,6 +451,7 @@
               <button class="m3-step-pill active" data-cur="noise"><span class="m3-step-num">STEP 1</span> Noise injection</button>
               <button class="m3-step-pill" data-cur="idle"><span class="m3-step-num">STEP 2</span> Idle-frame removal</button>
               <button class="m3-step-pill" data-cur="filter"><span class="m3-step-num">STEP 3</span> Flow matching loss filter</button>
+              <button class="m3-step-pill" data-cur="analysis">Analysis</button>
             </div>
           </div>
 
@@ -646,8 +647,9 @@
             </p>
           </div>
 
-          <!-- Distribution Alignment Summary (Final Part of Data Curation) -->
-          <div class="fig3-web-card fig3-in-curation" id="fig3WebCard">
+          <!-- ===== TAB 4: ANALYSIS (DISTRIBUTION ALIGNMENT) ===== -->
+          <div class="m3-stage-pane" id="m3PaneAnalysis">
+            <div class="fig3-web-card fig3-in-curation" id="fig3WebCard">
             <div class="chart-card-head">
               <div>
                 <p class="chart-eyebrow">Distribution Alignment</p>
@@ -715,6 +717,7 @@
             <p class="m3-step-prose" style="margin-top: 14px;">
               Trajectory adaptation widens narrow code-policy paths, aligns translation and rotation action magnitudes with successful VLA rollouts, reduces idle transitions (12.9% &rarr; 0.9% vs. 0.8% VLA), and lowers flow matching loss (0.689 &rarr; 0.580).
             </p>
+            </div>
           </div>
         </div>
 
@@ -1200,9 +1203,9 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=38"></script>
-  <script src="assets/js/fm_catalog.js?v=38"></script>
-  <script src="assets/js/curation_dist.js?v=38"></script>
-  <script src="assets/js/main.js?v=38"></script>
+  <script src="assets/js/curves_data.js?v=39"></script>
+  <script src="assets/js/fm_catalog.js?v=39"></script>
+  <script src="assets/js/curation_dist.js?v=39"></script>
+  <script src="assets/js/main.js?v=39"></script>
 </body>
 </html>

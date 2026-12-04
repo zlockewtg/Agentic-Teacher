@@ -555,14 +555,16 @@
       if (repStagePill) {
         const repT = (repVid && Number.isFinite(repVid.currentTime)) ? repVid.currentTime : curT;
         if (simStartFrame <= 0) {
-          repStagePill.textContent = 'Full code policy';
-          repStagePill.classList.add('code-active');
-        } else if (repT < handoff) {
-          repStagePill.textContent = 'Base VLA prefix';
-          repStagePill.classList.remove('code-active');
+          repStagePill.style.display = 'none';
         } else {
-          repStagePill.textContent = 'Code-policy takeover';
-          repStagePill.classList.add('code-active');
+          repStagePill.style.display = '';
+          if (repT < handoff) {
+            repStagePill.textContent = 'Base VLA prefix';
+            repStagePill.classList.remove('code-active');
+          } else {
+            repStagePill.textContent = 'Code-policy takeover';
+            repStagePill.classList.add('code-active');
+          }
         }
       }
 
@@ -1020,7 +1022,8 @@
     const m3Panes = {
       noise: document.getElementById('m3PaneNoise'),
       idle: document.getElementById('m3PaneIdle'),
-      filter: document.getElementById('m3PaneFilter')
+      filter: document.getElementById('m3PaneFilter'),
+      analysis: document.getElementById('m3PaneAnalysis')
     };
     let m3CurMode = 'noise';
 
@@ -1654,10 +1657,12 @@
       let repAllDoneSince = 0;
 
       const escH = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      const repPairs = () => [[repFailVid, repFailFrame], [repAfterVid, repAfterFrame]];
       const safeD = (v, fb) => (v && Number.isFinite(v.duration) && v.duration > 0.05) ? v.duration : fb;
-      const isDone = (v) => Boolean(v && (v.ended || (Number.isFinite(v.duration) && v.duration > 0.12 && v.currentTime >= v.duration - 0.05)));
-      const totDur = () => Math.max(safeD(repFailVid, 4.0), safeD(repAfterVid, 6.0));
+      const isVidEnd = (v) => Boolean(v && (v.ended || (Number.isFinite(v.duration) && v.duration > 0.12 && v.currentTime >= v.duration - 0.05)));
+      const durFail = () => safeD(repFailVid, 3.0);
+      const durAfter = () => safeD(repAfterVid, 6.0);
+      const totDur = () => durFail() + durAfter();
+      let repPhase = 'fail'; // 'fail' = playing left (right standby at 0), 'repair' = left failed+dimmed, playing right
 
       function updateRepIcon() {
         if (repPlayIcon) repPlayIcon.innerHTML = repPlaying ? ICON_PAUSE : ICON_PLAY;
@@ -1670,19 +1675,35 @@
       }
 
       function seekRepPair(tSec, shouldPlay) {
-        const dt = totDur();
+        const dF = durFail();
+        const dA = durAfter();
+        const dt = dF + dA;
         const t = Math.max(0, Math.min(dt - 0.02, tSec));
         repAllDoneSince = 0;
         applyRepRate(repRate);
-        repPairs().forEach(([v, frame]) => {
-          const vd = safeD(v, 4.0);
-          const target = Math.min(Math.max(0, vd - 0.04), t);
-          if (v.readyState >= 1 || target > 0) v.currentTime = target;
-          const done = t >= vd - 0.05;
-          if (frame) frame.classList.toggle('vid-finished', done);
-          if (shouldPlay && !done) v.play().catch(() => {});
-          else v.pause();
-        });
+
+        if (t < dF - 0.04) {
+          repPhase = 'fail';
+          if (repFailVid.readyState >= 1 || t > 0) repFailVid.currentTime = Math.max(0, t);
+          if (repAfterVid.readyState >= 1) repAfterVid.currentTime = 0;
+          repAfterVid.pause();
+          if (repFailFrame) repFailFrame.classList.remove('vid-finished');
+          if (repAfterFrame) repAfterFrame.classList.remove('vid-finished');
+          if (shouldPlay) repFailVid.play().catch(() => {});
+          else repFailVid.pause();
+        } else {
+          repPhase = 'repair';
+          const rT = Math.max(0, Math.min(dA - 0.04, t - dF));
+          const afterDone = rT >= dA - 0.05;
+          repFailVid.pause();
+          if (repFailVid.readyState >= 1) repFailVid.currentTime = Math.max(0, dF - 0.04);
+          if (repFailFrame) repFailFrame.classList.add('vid-finished');
+          if (repAfterVid.readyState >= 1 || rT > 0) repAfterVid.currentTime = rT;
+          if (repAfterFrame) repAfterFrame.classList.toggle('vid-finished', afterDone);
+          if (shouldPlay && !afterDone) repAfterVid.play().catch(() => {});
+          else repAfterVid.pause();
+        }
+
         repPlaying = Boolean(shouldPlay);
         updateRepIcon();
         syncRepUI();
@@ -1696,30 +1717,49 @@
         updateRepIcon();
       }
 
+      function currentGlobalTime() {
+        const dF = durFail();
+        const dA = durAfter();
+        if (repPhase === 'fail') {
+          return Math.min(dF, Number.isFinite(repFailVid.currentTime) ? repFailVid.currentTime : 0);
+        }
+        const rT = Math.min(dA, Number.isFinite(repAfterVid.currentTime) ? repAfterVid.currentTime : 0);
+        return dF + rT;
+      }
+
       function resumeRepPair() {
-        const cur = Math.max(
-          Number.isFinite(repFailVid.currentTime) ? repFailVid.currentTime : 0,
-          Number.isFinite(repAfterVid.currentTime) ? repAfterVid.currentTime : 0
-        );
+        const cur = currentGlobalTime();
         const dt = totDur();
         seekRepPair(cur >= dt - 0.08 ? 0 : cur, true);
       }
 
       function syncRepUI() {
-        const dt = totDur();
-        const curT = Math.max(
-          Math.min(safeD(repFailVid, 4.0), Number.isFinite(repFailVid.currentTime) ? repFailVid.currentTime : 0),
-          Math.min(safeD(repAfterVid, 6.0), Number.isFinite(repAfterVid.currentTime) ? repAfterVid.currentTime : 0)
-        );
+        const dF = durFail();
+        const dA = durAfter();
+        const dt = dF + dA;
+
+        // Sequential handoff: wait until Left finishes & shows Failed, then start Right!
+        if (repPhase === 'fail' && isVidEnd(repFailVid)) {
+          repPhase = 'repair';
+          repFailVid.pause();
+          if (repFailFrame) repFailFrame.classList.add('vid-finished');
+          if (repAfterVid.readyState >= 1) repAfterVid.currentTime = 0;
+          if (repPlaying) {
+            applyRepRate(repRate);
+            repAfterVid.play().catch(() => {});
+          }
+        }
+
+        const curT = currentGlobalTime();
         if (repScrubber) repScrubber.value = (dt > 0 ? Math.max(0, Math.min(100, (curT / dt) * 100)) : 0).toFixed(1);
         if (repClock) repClock.textContent = `${curT.toFixed(1)}s / ${dt.toFixed(1)}s`;
 
-        repPairs().forEach(([v, frame]) => {
-          if (frame) frame.classList.toggle('vid-finished', isDone(v));
-        });
+        const leftDone = repPhase === 'repair' || isVidEnd(repFailVid);
+        const rightDone = repPhase === 'repair' && isVidEnd(repAfterVid);
+        if (repFailFrame) repFailFrame.classList.toggle('vid-finished', leftDone);
+        if (repAfterFrame) repAfterFrame.classList.toggle('vid-finished', rightDone);
 
-        const allEnded = repPairs().every(([v]) => isDone(v));
-        if (repPlaying && allEnded) {
+        if (repPlaying && leftDone && rightDone) {
           const now = performance.now();
           if (!repAllDoneSince) repAllDoneSince = now;
           else if (now - repAllDoneSince >= 950) {
@@ -1771,7 +1811,16 @@
       [repFailVid, repAfterVid].forEach((v) => {
         v.addEventListener('loadedmetadata', () => {
           v.playbackRate = repRate;
-          if (repPlaying && repInView && !isDone(v)) v.play().catch(() => {});
+          if (v === repFailVid && repPhase === 'fail' && repPlaying && repInView && !isVidEnd(v)) {
+            v.play().catch(() => {});
+          } else if (v === repAfterVid) {
+            if (repPhase === 'repair' && repPlaying && repInView && !isVidEnd(v)) {
+              v.play().catch(() => {});
+            } else {
+              v.pause();
+              v.currentTime = 0;
+            }
+          }
           syncRepUI();
         });
       });
@@ -2713,7 +2762,7 @@
   /* ---------- 10. Redesigned Interactive Web-Native Analysis Charts & Rollout Videos ---------- */
   function buildInteractiveLineChart(host, opts) {
     const { series, xMax, yMax, xTicks, yTicks, xLabel, yLabel, xUnit, yUnit, callout } = opts;
-    const W = 460, H = 248;
+    const W = opts.width || 460, H = opts.height || 248;
     const padL = 50, padR = 34, padT = 18, padB = 42;
     const cw = W - padL - padR;
     const ch = H - padT - padB;
@@ -2736,12 +2785,12 @@
     for (const yv of yTicks) {
       const yy = yOf(yv);
       grid += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="${yv === 0 ? '#9da6b8' : '#ece8f4'}" stroke-width="${yv === 0 ? 1.2 : 1}" ${yv > 0 ? 'stroke-dasharray="3 3"' : ''} />`;
-      grid += `<text x="${padL - 8}" y="${yy + 3.5}" text-anchor="end" font-family="Space Mono, monospace" font-size="10.2" fill="#7c778c">${yv}</text>`;
+      grid += `<text x="${padL - 8}" y="${yy + 4}" text-anchor="end" font-family="Space Mono, monospace" font-size="11.2" fill="#6b667a">${yv}</text>`;
     }
     for (const xv of xTicks) {
       const xx = xOf(xv);
       grid += `<line x1="${xx}" y1="${yOf(0)}" x2="${xx}" y2="${yOf(0) + 4}" stroke="#9da6b8" stroke-width="1.2" />`;
-      grid += `<text x="${xx}" y="${yOf(0) + 17}" text-anchor="middle" font-family="Space Mono, monospace" font-size="10.2" fill="#7c778c">${xv}</text>`;
+      grid += `<text x="${xx}" y="${yOf(0) + 18}" text-anchor="middle" font-family="Space Mono, monospace" font-size="11.2" fill="#6b667a">${xv}</text>`;
     }
 
     let paths = '';
@@ -2753,14 +2802,14 @@
         const baseY = yOf(0).toFixed(1);
         paths += `<path d="${d} L${lastX},${baseY} L${firstX},${baseY} Z" fill="url(#${uid}_grad_${idx})" />`;
       }
-      paths += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.dash ? 2.1 : 2.8}" stroke-linecap="round" stroke-linejoin="round" ${s.dash ? `stroke-dasharray="${s.dash}"` : ''} />`;
+      paths += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.dash ? 2.2 : 3.0}" stroke-linecap="round" stroke-linejoin="round" ${s.dash ? `stroke-dasharray="${s.dash}"` : ''} />`;
       const last = s.points[s.points.length - 1];
       if (s.endLabel !== undefined) {
         const lx = xOf(last[0]);
         const ly = yOf(last[1]);
-        paths += `<circle cx="${lx}" cy="${ly}" r="4.2" fill="${s.color}" stroke="#ffffff" stroke-width="1.6" />`;
-        paths += `<rect x="${lx - 38}" y="${ly + (s.endDy || -18) - 11}" width="36" height="16" rx="5" fill="#ffffff" opacity="0.88" />`;
-        paths += `<text x="${lx - 5}" y="${ly + (s.endDy || -18)}" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="11.8" font-weight="700" fill="${s.color}">${s.endLabel}</text>`;
+        paths += `<circle cx="${lx}" cy="${ly}" r="4.4" fill="${s.color}" stroke="#ffffff" stroke-width="1.6" />`;
+        paths += `<rect x="${lx - 42}" y="${ly + (s.endDy || -18) - 12}" width="40" height="17" rx="5" fill="#ffffff" opacity="0.9" />`;
+        paths += `<text x="${lx - 5}" y="${ly + (s.endDy || -18)}" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="12.6" font-weight="700" fill="${s.color}">${s.endLabel}</text>`;
       }
     });
 
@@ -2769,10 +2818,10 @@
       const cx = xOf(callout.x);
       const cy = yOf(callout.y);
       calloutSvg = `
-        <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${yOf(0)}" stroke="${callout.color}" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.75" />
-        <circle cx="${cx}" cy="${cy}" r="4.5" fill="${callout.color}" stroke="#ffffff" stroke-width="1.8" />
-        <rect x="${cx + 7}" y="${cy - 4}" width="${callout.w || 108}" height="20" rx="6" fill="#ffffff" stroke="${callout.color}" stroke-width="1" opacity="0.95" />
-        <text x="${cx + 13}" y="${cy + 9.5}" font-family="Space Mono, monospace" font-size="9.5" font-weight="700" fill="${callout.color}">${callout.text}</text>`;
+        <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${yOf(0)}" stroke="${callout.color}" stroke-width="1.3" stroke-dasharray="4 3" opacity="0.75" />
+        <circle cx="${cx}" cy="${cy}" r="4.6" fill="${callout.color}" stroke="#ffffff" stroke-width="1.8" />
+        <rect x="${cx + 8}" y="${cy - 5}" width="${callout.w || 116}" height="22" rx="6" fill="#ffffff" stroke="${callout.color}" stroke-width="1.1" opacity="0.96" />
+        <text x="${cx + 14}" y="${cy + 10}" font-family="Space Mono, monospace" font-size="10.4" font-weight="700" fill="${callout.color}">${callout.text}</text>`;
     }
 
     host.innerHTML = `
@@ -2785,8 +2834,8 @@
         <line class="hover-guide" x1="0" y1="${padT}" x2="0" y2="${yOf(0)}" stroke="#7D63A8" stroke-width="1.2" stroke-dasharray="3 3" opacity="0" />
         <g class="hover-dots"></g>
         <rect class="hover-capture" x="${padL}" y="${padT}" width="${cw}" height="${ch}" fill="transparent" />
-        <text x="${padL + cw / 2}" y="${H - 5}" text-anchor="middle" font-family="Inter, sans-serif" font-size="11.2" font-weight="600" fill="#474454">${xLabel}</text>
-        <text x="14" y="${padT + ch / 2}" text-anchor="middle" transform="rotate(-90 14 ${padT + ch / 2})" font-family="Inter, sans-serif" font-size="11.2" font-weight="600" fill="#474454">${yLabel}</text>
+        <text x="${padL + cw / 2}" y="${H - 5}" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.2" font-weight="600" fill="#474454">${xLabel}</text>
+        <text x="14" y="${padT + ch / 2}" text-anchor="middle" transform="rotate(-90 14 ${padT + ch / 2})" font-family="Inter, sans-serif" font-size="12.2" font-weight="600" fill="#474454">${yLabel}</text>
       </svg>
       <div class="svg-tooltip"></div>`;
 
@@ -2859,7 +2908,7 @@
     function renderFig6(panel) {
       f6Tabs.forEach((b) => b.classList.toggle('active', b.dataset.panel === panel));
       if (panel === 'a') {
-        f6Title.textContent = 'Sample efficiency vs. PPO (RoboCasa avg.)';
+        f6Title.textContent = 'Sample efficiency vs. PPO';
         f6Legend.innerHTML = `
           <span class="legend-item"><span class="legend-swatch" style="background: #7D63A8;"></span>Agentic-Teacher (139)</span>
           <span class="legend-item"><span class="legend-swatch dashed" style="color: #5D7FB8;"></span>PPO (0)</span>`;
