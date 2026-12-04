@@ -1521,10 +1521,13 @@
               <circle id="${cursorId}Dot" cx="${pL}" cy="${pT + ch}" r="3.2" fill="#17161d" />
             </svg>`;
         };
-        m3s2TransHost.innerHTML = mkThreshSvg(0, 14.0, 1.0, 'm3s2TransCur', '#c4534d', '#fdeceb');
-        m3s2RotHost.innerHTML = mkThreshSvg(1, 0.035, 0.003, 'm3s2RotCur', '#c4534d', '#fdeceb');
+        const yMaxTrans = m3Data.step2.yMaxTrans || 14.0;
+        const yMaxRot = m3Data.step2.yMaxRot || 0.035;
+        const yMaxFinger = m3Data.step2.yMaxFinger || 6.0;
+        m3s2TransHost.innerHTML = mkThreshSvg(0, yMaxTrans, 1.0, 'm3s2TransCur', '#c4534d', '#fdeceb');
+        m3s2RotHost.innerHTML = mkThreshSvg(1, yMaxRot, 0.003, 'm3s2RotCur', '#c4534d', '#fdeceb');
         if (m3s2FingerHost) {
-          m3s2FingerHost.innerHTML = mkThreshSvg(3, 6.0, 0.1, 'm3s2FingerCur', '#4f70b8', '#eef3fc');
+          m3s2FingerHost.innerHTML = mkThreshSvg(3, yMaxFinger, 0.1, 'm3s2FingerCur', '#4f70b8', '#eef3fc');
         }
 
         if (m3s2FrameCount) {
@@ -1564,7 +1567,7 @@
             const rect = el.getBoundingClientRect();
             const svgX = ((e.clientX - rect.left) / rect.width) * 430;
             const p = Math.max(0, Math.min(1, (svgX - 26) / (430 - 26 - 8)));
-            const dur = m3s2Vid.duration || 24.2;
+            const dur = m3s2Vid.duration || (s2.length / (m3Data.step2.fps || 20));
             m3s2Vid.currentTime = p * dur;
             syncModule3Telemetry(m3s2Vid.currentTime);
           });
@@ -1691,9 +1694,12 @@
         }
       }
       if (m3s2Vid && m3s2Vid.duration) {
-        const dur = m3s2Vid.duration || 24.2;
         const s2 = m3Data.step2.series;
         const fps = m3Data.step2.fps || 20;
+        const dur = m3s2Vid.duration || (s2.length / fps);
+        const yMaxTrans = m3Data.step2.yMaxTrans || 14.0;
+        const yMaxRot = m3Data.step2.yMaxRot || 0.035;
+        const yMaxFinger = m3Data.step2.yMaxFinger || 6.0;
         const t = (typeof explicitStep2Time === 'number')
           ? explicitStep2Time
           : ((m3s2LastMediaTime !== null && !m3s2Vid.paused && Math.abs(m3s2LastMediaTime - m3s2Vid.currentTime) < 0.15)
@@ -1719,21 +1725,21 @@
         if (tCur) { tCur.setAttribute('x1', x); tCur.setAttribute('x2', x); }
         if (tDot) {
           tDot.setAttribute('cx', x);
-          tDot.setAttribute('cy', (6 + (1 - Math.min(1, trMm / 14.0)) * ch).toFixed(1));
+          tDot.setAttribute('cy', (6 + (1 - Math.min(1, trMm / yMaxTrans)) * ch).toFixed(1));
         }
         const rCur = document.getElementById('m3s2RotCur');
         const rDot = document.getElementById('m3s2RotCurDot');
         if (rCur) { rCur.setAttribute('x1', x); rCur.setAttribute('x2', x); }
         if (rDot) {
           rDot.setAttribute('cx', x);
-          rDot.setAttribute('cy', (6 + (1 - Math.min(1, rotRad / 0.035)) * ch).toFixed(1));
+          rDot.setAttribute('cy', (6 + (1 - Math.min(1, rotRad / yMaxRot)) * ch).toFixed(1));
         }
         const fCur = document.getElementById('m3s2FingerCur');
         const fDot = document.getElementById('m3s2FingerCurDot');
         if (fCur) { fCur.setAttribute('x1', x); fCur.setAttribute('x2', x); }
         if (fDot) {
           fDot.setAttribute('cx', x);
-          fDot.setAttribute('cy', (6 + (1 - Math.min(1, fingerMm / 6.0)) * ch).toFixed(1));
+          fDot.setAttribute('cy', (6 + (1 - Math.min(1, fingerMm / yMaxFinger)) * ch).toFixed(1));
         }
         const filmCur = document.getElementById('m3s2FilmCur');
         if (filmCur) {
@@ -1833,7 +1839,7 @@
     if (m3s2Scrubber) {
       m3s2Scrubber.addEventListener('input', () => {
         const p = parseFloat(m3s2Scrubber.value) / 100;
-        const targetT = p * (m3s2Vid.duration || 24.2);
+        const targetT = p * (m3s2Vid.duration || ((m3Data && m3Data.step2 ? m3Data.step2.series.length / (m3Data.step2.fps || 20) : 18.75)));
         m3s2Vid.currentTime = targetT;
         m3s2LastMediaTime = targetT;
         syncModule3Telemetry(targetT);
