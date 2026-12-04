@@ -1607,6 +1607,10 @@ button {
 }
 
 .m3-stage-pane {
+  display: none;
+}
+
+.m3-stage-pane.active {
   display: block;
 }
 
@@ -1738,9 +1742,19 @@ button {
 }
 
 .m3-stage-pane + .m3-stage-pane {
-  margin-top: 24px;
-  padding-top: 24px;
-  border-top: 1px solid var(--rule);
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+#glanceRealStage .real-video-frame {
+  aspect-ratio: 4 / 3;
+}
+
+#glanceRealStage .real-video-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .m3-studio-grid {
@@ -4816,11 +4830,8 @@ button {
 
 .ref-video-box.playing .ref-video-playbtn {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-}
-
-.ref-video-box.playing:hover .ref-video-playbtn {
-  opacity: 0.9;
 }
 
 .ref-video-progress {

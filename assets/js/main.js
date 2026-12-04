@@ -7,6 +7,64 @@
 (function () {
   'use strict';
 
+  /* ---------- Shared Helpers: Human-Readable Task Names & Clean Descriptions ---------- */
+  const TASK_DISPLAY_NAMES = {
+    'soup-tomato': 'Soup & tomato sauce in basket',
+    'cheese-butter': 'Cream cheese & butter in basket',
+    'stove-moka': 'Turn on stove & place moka pot',
+    'bowl-drawer': 'Black bowl in bottom drawer',
+    'mugs-plates': 'Two mugs on left & right plates',
+    'book-caddy': 'Book in back caddy',
+    'mug-pudding': 'White mug & chocolate pudding',
+    'soup-cheese': 'Soup & cream cheese in basket',
+    'two-moka-stove': 'Two moka pots on stove',
+    'mug-microwave': 'Mug in microwave & close',
+    'reach-v3': 'Reach',
+    'push-v3': 'Push',
+    'pick-place-v3': 'Pick and place',
+    'door-open-v3': 'Door open',
+    'drawer-open-v3': 'Drawer open',
+    'drawer-close-v3': 'Drawer close',
+    'button-press-topdown-v3': 'Button press',
+    'peg-insert-side-v3': 'Peg insert side',
+    'window-open-v3': 'Window open',
+    'window-close-v3': 'Window close',
+    'CloseToasterOvenDoor': 'Close toaster oven door',
+    'VeggieDipPrep': 'Veggie dip prep',
+    'ClearCuttingBoard': 'Clear cutting board',
+    'OpenMiddleDrawer': 'Open middle drawer'
+  };
+
+  function prettyTaskName(slug) {
+    return TASK_DISPLAY_NAMES[slug] || String(slug || '').replace(/[-_]+/g, ' ');
+  }
+
+  function cleanMechanism(text) {
+    let s = String(text || '').trim();
+    if (!s) return '';
+    // Remove internal frame/timestep annotations such as "from f=0", "at f975", "at f=1200", "(f=175)"
+    s = s
+      .replace(/\s*\(\s*f\s*=?\s*\d+\s*\)/gi, '')
+      .replace(/\s*\b(?:from|at|after|before|around|near)\s+f\s*=?\s*\d+\b/gi, '')
+      .replace(/\s*,\s*f\s*=?\s*\d+\b/gi, '')
+      .replace(/\s{2,}/g, ' ')
+      .replace(/\s+([.,;:])/g, '$1')
+      .trim();
+    if (!s) return '';
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+
+  function observeVisibility(el, onChange) {
+    if (!el || typeof IntersectionObserver !== 'function') {
+      onChange(true);
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => onChange(entry.isIntersecting));
+    }, { threshold: 0.15 });
+    io.observe(el);
+  }
+
   /* ---------- Helper: Probe drop-in videos gracefully ---------- */
   function attachAutoVideo(videoEl, src) {
     if (!videoEl) return;
@@ -346,6 +404,10 @@
   function initAtAGlance() {
     const catalog = window.AGENTIC_FM_CATALOG;
 
+    const ICON_PAUSE = '<rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/>';
+    const ICON_PLAY = '<path d="M3 1.8L10.5 6L3 10.2V1.8Z"/>';
+
+    const stageCard = document.getElementById('glanceStageCard');
     const tabs = Array.from(document.querySelectorAll('#glanceBenchTabs .tab-pill'));
     const simStage = document.getElementById('glanceSimStage');
     const realStage = document.getElementById('glanceRealStage');
@@ -363,7 +425,6 @@
     const playIcon = document.getElementById('gPlayIcon');
     const scrubber = document.getElementById('gScrubber');
     const splitTick = document.getElementById('gSplitTick');
-    const clockEl = document.getElementById('gClock');
     const speedBtns = Array.from(document.querySelectorAll('#gSpeedGroup .speed-btn'));
 
     if (!tabs.length || !catalog) return;
@@ -374,6 +435,10 @@
     let activeDomain = 'libero';
     let activeTaskSlug = 'two-moka-stove';
     let activeFmIdx = 0;
+    let glanceInView = true;
+    let simUserPaused = false;
+    let rwUserPaused = false;
+    let rwRate = 1;
 
     const gSeq = createSequentialPairController({
       failVideo: failVid,
@@ -385,9 +450,14 @@
       playIcon,
       scrubber,
       splitTick,
-      clockEl,
       speedBtns
     });
+
+    if (playBtn) {
+      playBtn.addEventListener('click', () => {
+        simUserPaused = !gSeq.isPlaying();
+      });
+    }
 
     function escHtml(s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -416,11 +486,12 @@
       }
 
       if (metaBar) {
-        metaBar.innerHTML = `<span>${escHtml(fm.mechanism || fmTitle(fm))}</span>`;
+        metaBar.innerHTML = `<span>${escHtml(cleanMechanism(fm.mechanism || fmTitle(fm)))}</span>`;
       }
 
       gSeq.setHandoff(fm.startFrame, fm.failSteps);
-      gSeq.resetAndPlay(true);
+      simUserPaused = false;
+      gSeq.resetAndPlay(glanceInView);
     }
 
     function populateFmOptions(task, preferredFmId) {
@@ -512,9 +583,81 @@
     const rwFmSelect = document.getElementById('glanceRwFmSelect');
     const gRwFailVideo = document.getElementById('gRwFailVideo');
     const gRwRepVideo = document.getElementById('gRwRepVideo');
+    const gRwPlayBtn = document.getElementById('gRwPlayBtn');
+    const gRwPlayIcon = document.getElementById('gRwPlayIcon');
+    const gRwScrubber = document.getElementById('gRwScrubber');
+    const gRwSpeedBtns = Array.from(document.querySelectorAll('#gRwSpeedGroup .speed-btn'));
     const glanceRealFig2Wrap = document.getElementById('glanceRealFig2Wrap');
     let activeRwTaskIdx = 0;
     let activeRwFmIdx = 0;
+
+    function updateRwGlancePlayIcon() {
+      if (!gRwPlayIcon) return;
+      const isPlaying = Boolean((gRwFailVideo && !gRwFailVideo.paused) || (gRwRepVideo && !gRwRepVideo.paused));
+      gRwPlayIcon.innerHTML = isPlaying ? ICON_PAUSE : ICON_PLAY;
+    }
+
+    function applyRwRate(r) {
+      rwRate = r;
+      if (gRwFailVideo) gRwFailVideo.playbackRate = r;
+      if (gRwRepVideo) gRwRepVideo.playbackRate = r;
+    }
+
+    function playRwPair() {
+      applyRwRate(rwRate);
+      if (gRwFailVideo) gRwFailVideo.play().catch(() => {});
+      if (gRwRepVideo) gRwRepVideo.play().catch(() => {});
+      updateRwGlancePlayIcon();
+    }
+
+    function pauseRwPair() {
+      if (gRwFailVideo) gRwFailVideo.pause();
+      if (gRwRepVideo) gRwRepVideo.pause();
+      updateRwGlancePlayIcon();
+    }
+
+    [gRwFailVideo, gRwRepVideo].forEach((v) => {
+      if (!v) return;
+      v.addEventListener('play', updateRwGlancePlayIcon);
+      v.addEventListener('pause', updateRwGlancePlayIcon);
+      v.addEventListener('loadedmetadata', () => {
+        v.playbackRate = rwRate;
+      });
+    });
+
+    if (gRwPlayBtn) {
+      gRwPlayBtn.addEventListener('click', () => {
+        const isPlaying = Boolean((gRwFailVideo && !gRwFailVideo.paused) || (gRwRepVideo && !gRwRepVideo.paused));
+        if (isPlaying) {
+          rwUserPaused = true;
+          pauseRwPair();
+        } else {
+          rwUserPaused = false;
+          playRwPair();
+        }
+      });
+    }
+
+    if (gRwScrubber) {
+      gRwScrubber.addEventListener('input', () => {
+        const pct = Math.max(0, Math.min(1, parseFloat(gRwScrubber.value) / 100));
+        if (gRwFailVideo && Number.isFinite(gRwFailVideo.duration) && gRwFailVideo.duration > 0.1) {
+          gRwFailVideo.currentTime = pct * gRwFailVideo.duration;
+        }
+        if (gRwRepVideo && Number.isFinite(gRwRepVideo.duration) && gRwRepVideo.duration > 0.1) {
+          gRwRepVideo.currentTime = pct * gRwRepVideo.duration;
+        }
+      });
+    }
+
+    if (gRwSpeedBtns.length) {
+      gRwSpeedBtns.forEach((b) => {
+        b.addEventListener('click', () => {
+          gRwSpeedBtns.forEach((x) => x.classList.toggle('active', x === b));
+          applyRwRate(parseFloat(b.dataset.rate) || 1);
+        });
+      });
+    }
 
     if (rwTaskSelect) {
       rwTaskSelect.innerHTML = RW_GLANCE_CATALOG.map((t, i) =>
@@ -549,7 +692,8 @@
           gRwFailVideo.load();
         }
         gRwFailVideo.currentTime = 0;
-        if (shouldPlay) gRwFailVideo.play().catch(() => {});
+        gRwFailVideo.playbackRate = rwRate;
+        if (shouldPlay && glanceInView) gRwFailVideo.play().catch(() => {});
         else gRwFailVideo.pause();
       }
       if (gRwRepVideo) {
@@ -558,9 +702,13 @@
           gRwRepVideo.load();
         }
         gRwRepVideo.currentTime = 0;
-        if (shouldPlay) gRwRepVideo.play().catch(() => {});
+        gRwRepVideo.playbackRate = rwRate;
+        if (shouldPlay && glanceInView) gRwRepVideo.play().catch(() => {});
         else gRwRepVideo.pause();
       }
+      if (gRwScrubber) gRwScrubber.value = '0';
+      rwUserPaused = !shouldPlay;
+      updateRwGlancePlayIcon();
     }
 
     populateRwFmOptions(0, 0);
@@ -592,15 +740,14 @@
         return;
       }
 
-      if (gRwFailVideo) gRwFailVideo.pause();
-      if (gRwRepVideo) gRwRepVideo.pause();
+      pauseRwPair();
       realStage.style.display = 'none';
       simStage.style.display = 'block';
 
       const bench = benchMap[key];
       if (!bench) return;
       taskSelect.innerHTML = bench.tasks.map((t) =>
-        `<option value="${escHtml(t.slug)}">${escHtml(t.slug)}</option>`
+        `<option value="${escHtml(t.slug)}">${escHtml(prettyTaskName(t.slug))}</option>`
       ).join('');
       const defTask = bench.tasks.find((t) => t.slug === bench.defaultTask) || bench.tasks[0];
       activeTaskSlug = defTask.slug;
@@ -627,8 +774,29 @@
       renderSimPair();
     });
 
+    observeVisibility(stageCard, (visible) => {
+      glanceInView = visible;
+      if (!visible) {
+        gSeq.pauseAll();
+        pauseRwPair();
+      } else if (activeDomain === 'realworld') {
+        if (!rwUserPaused) playRwPair();
+      } else {
+        if (!simUserPaused) gSeq.resumeCurrent();
+      }
+    });
+
     function syncGlanceClock() {
-      if (activeDomain !== 'realworld') gSeq.syncUI();
+      if (activeDomain !== 'realworld') {
+        gSeq.syncUI();
+      } else if (gRwScrubber) {
+        const master = (gRwRepVideo && Number.isFinite(gRwRepVideo.duration) && gRwRepVideo.duration > 0.1)
+          ? gRwRepVideo
+          : gRwFailVideo;
+        if (master && Number.isFinite(master.duration) && master.duration > 0.1) {
+          gRwScrubber.value = ((master.currentTime / master.duration) * 100).toFixed(1);
+        }
+      }
       requestAnimationFrame(syncGlanceClock);
     }
 
@@ -643,9 +811,11 @@
     const ICON_PAUSE = '<rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/>';
     const ICON_PLAY = '<path d="M3 1.8L10.5 6L3 10.2V1.8Z"/>';
 
+    const methodDetailStage = document.getElementById('methodDetailStage');
     const modCards = Array.from(document.querySelectorAll('#methodPoints .method-card'));
     const modPanes = [1, 2, 3].map((k) => document.getElementById('methodDemo' + k));
     let activeMod = 1;
+    let methodInView = true;
 
     /* ===== MODULE 1: Unified Failure-Mode Clustering & Single-Timeline Causal Frame Localization ===== */
     const m1BenchTabs = Array.from(document.querySelectorAll('#m1BenchTabs .tab-pill'));
@@ -675,7 +845,7 @@
     }
 
     let m1BenchId = 'libero';
-    let m1TaskSlug = 'two-moka-stove';
+    let m1TaskSlug = 'cheese-butter';
     let m1FmIdx = 0;
     let m1SplitStart = 0.30;   // normalized t* position in [0, 1]
     let m1SplitFail = 0.38;    // normalized failure divergence position in [0, 1]
@@ -793,8 +963,7 @@
           : 'Initial scene state selected for full-task code-policy synthesis.';
       }
       if (m1FailText) {
-        const mech = (fm.mechanism || fm.label || name).trim();
-        m1FailText.textContent = mech.charAt(0).toUpperCase() + mech.slice(1);
+        m1FailText.textContent = cleanMechanism(fm.mechanism || fm.label || name);
       }
 
       layoutM1Timeline(fm);
@@ -805,13 +974,12 @@
           m1FailVideo.load();
         }
         m1FailVideo.currentTime = 0;
-        if (shouldPlay && activeMod === 1) {
+        if (shouldPlay && activeMod === 1 && methodInView) {
           m1FailVideo.play().catch(() => {});
-          if (m1PlayIcon) m1PlayIcon.innerHTML = ICON_PAUSE;
         } else {
           m1FailVideo.pause();
-          if (m1PlayIcon) m1PlayIcon.innerHTML = ICON_PLAY;
         }
+        syncM1PlayIcon();
       }
       syncModule1UI();
     }
@@ -846,10 +1014,16 @@
       m1BenchTabs.forEach((b) => b.classList.toggle('active', b.dataset.bench === benchId));
       if (m1TaskSelect) {
         m1TaskSelect.innerHTML = bench.tasks.map((t) =>
-          `<option value="${m1Esc(t.slug)}">${m1Esc(t.slug)}</option>`
+          `<option value="${m1Esc(t.slug)}">${m1Esc(prettyTaskName(t.slug))}</option>`
         ).join('');
       }
-      selectM1Task(bench.defaultTask || bench.tasks[0].slug, shouldPlay);
+      const preferredDefault = benchId === 'libero' ? 'cheese-butter' : (bench.defaultTask || bench.tasks[0].slug);
+      selectM1Task(preferredDefault, shouldPlay);
+    }
+
+    function syncM1PlayIcon() {
+      if (!m1PlayIcon || !m1FailVideo) return;
+      m1PlayIcon.innerHTML = m1FailVideo.paused ? ICON_PLAY : ICON_PAUSE;
     }
 
     m1BenchTabs.forEach((b) => b.addEventListener('click', () => selectM1Bench(b.dataset.bench, true)));
@@ -857,16 +1031,19 @@
       m1TaskSelect.addEventListener('change', () => selectM1Task(m1TaskSelect.value, true));
     }
 
-    if (m1FailVideo) m1FailVideo.playbackRate = 2;
+    if (m1FailVideo) {
+      m1FailVideo.playbackRate = 2;
+      m1FailVideo.addEventListener('play', syncM1PlayIcon);
+      m1FailVideo.addEventListener('pause', syncM1PlayIcon);
+    }
     if (m1PlayBtn && m1FailVideo) {
       m1PlayBtn.addEventListener('click', () => {
         if (m1FailVideo.paused) {
           m1FailVideo.play().catch(() => {});
-          if (m1PlayIcon) m1PlayIcon.innerHTML = ICON_PAUSE;
         } else {
           m1FailVideo.pause();
-          if (m1PlayIcon) m1PlayIcon.innerHTML = ICON_PLAY;
         }
+        syncM1PlayIcon();
       });
     }
     if (m1SpeedBtn && m1FailVideo) {
@@ -913,7 +1090,7 @@
     const m2Iter3Vid = document.getElementById('m2Iter3Vid');
 
     function syncModule2Videos() {
-      const m2On = (activeMod === 2);
+      const m2On = (activeMod === 2 && methodInView);
       const vids = [m2Iter1Vid, m2Iter2Vid, m2Iter3Vid];
       vids.forEach((v) => {
         if (!v) return;
@@ -926,7 +1103,7 @@
       });
     }
 
-    /* ===== MODULE 3: Video-Inspired 3-Step Animated Repair-Data Curation Studio ===== */
+    /* ===== MODULE 3: 3-Step Tabbed Repair-Data Curation Studio ===== */
     const m3Data = window.AGENTIC_CURATION_DIST && window.AGENTIC_CURATION_DIST.module3;
     const m3Tabs = Array.from(document.querySelectorAll('#m3SubTabs .m3-step-pill'));
     const m3Panes = {
@@ -934,7 +1111,6 @@
       idle: document.getElementById('m3PaneIdle'),
       filter: document.getElementById('m3PaneFilter')
     };
-    const m3FunnelRows = Array.from(document.querySelectorAll('#m3FunnelList .m3-funnel-item'));
     let m3CurMode = 'noise';
 
     // Step 1 refs
@@ -952,8 +1128,6 @@
     const m3s1CodeVal = document.getElementById('m3s1CodeVal');
     const m3s1ExecVal = document.getElementById('m3s1ExecVal');
     const m3s1DofBars = document.getElementById('m3s1DofBars');
-    const m3s1ScatterHost = document.getElementById('m3s1ScatterHost');
-    const m3s1PdfHost = document.getElementById('m3s1PdfHost');
 
     // Step 2 refs
     const m3s2Vid = document.getElementById('m3s2Vid');
@@ -981,16 +1155,13 @@
     const m3s3BigLoss = document.getElementById('m3s3BigLoss');
     const m3s3LossSub = document.getElementById('m3s3LossSub');
     const m3s3WaveHost = document.getElementById('m3s3WaveHost');
-    const m3s3RankModes = Array.from(document.querySelectorAll('#m3s3RankModes .seg-btn'));
-    const m3s3RankBars = document.getElementById('m3s3RankBars');
-    const m3s3RetainTag = document.getElementById('m3s3RetainTag');
 
     if (m3s1VidClean) m3s1VidClean.playbackRate = 2;
     if (m3s1VidNoisy) m3s1VidNoisy.playbackRate = 2;
     if (m3s2Vid) m3s2Vid.playbackRate = 1;
     if (m3s3VidWide) m3s3VidWide.playbackRate = 2;
 
-    const DOF_NAMES = ['x', 'y', 'z', 'r_x', 'r_y', 'r_z'];
+    const DOF_NAMES = ['X', 'Y', 'Z', 'Roll', 'Pitch', 'Yaw'];
     if (m3s1DofBars) {
       m3s1DofBars.innerHTML = DOF_NAMES.map((lbl, i) => `
         <div class="m3-dof-row">
@@ -1003,89 +1174,36 @@
         </div>`).join('');
     }
 
-    // Build Step 1 static bottom charts (3 Rotational Scatters + Rotation Magnitude PDF) + base Wave SVG
+    // Build Step 1, Step 2, and Step 3 static SVG charts
     function initModule3StaticCharts() {
       if (!m3Data) return;
 
-      // 1A: Action comparison r_z SVG scaffold
+      // Step 1: Yaw action comparison SVG scaffold
       if (m3s1WaveHost) {
         const s1 = m3Data.step1.series;
-        const W = 380, H = 92, pL = 28, pR = 8, pT = 10, pB = 18;
+        const fps1 = m3Data.step1.fps || 20;
+        const dur1 = s1.length / fps1;
+        const W = 380, H = 92, pL = 32, pR = 8, pT = 10, pB = 18;
         const cw = W - pL - pR, ch = H - pT - pB;
-        const yLim = 0.28;
+        const yLim = 0.14;
         const sx = (i) => pL + (i / (s1.length - 1)) * cw;
         const sy = (v) => pT + (1 - (Math.max(-yLim, Math.min(yLim, v)) + yLim) / (2 * yLim)) * ch;
         const dClean = s1.map((row, i) => `${i === 0 ? 'M' : 'L'}${sx(i).toFixed(1)},${sy(row[0]).toFixed(1)}`).join(' ');
         const dNoisy = s1.map((row, i) => `${i === 0 ? 'M' : 'L'}${sx(i).toFixed(1)},${sy(row[1]).toFixed(1)}`).join(' ');
+        const tickSecs = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(f * dur1));
         m3s1WaveHost.innerHTML = `
-          <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Action comparison r_z with and without noise">
+          <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Action comparison yaw rotation with and without noise">
             <line x1="${pL}" y1="${sy(0).toFixed(1)}" x2="${W - pR}" y2="${sy(0).toFixed(1)}" stroke="#e3dff0" stroke-width="1" stroke-dasharray="3 2" />
-            <path d="${dClean}" fill="none" stroke="#9e99ad" stroke-width="1.35" opacity="0.75" />
+            <path d="${dClean}" fill="none" stroke="#9e99ad" stroke-width="1.35" opacity="0.8" />
             <path d="${dNoisy}" fill="none" stroke="#6d54a3" stroke-width="1.6" />
             <line id="m3s1Cursor" x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + ch}" stroke="#17161d" stroke-width="1.6" />
-            <text x="4" y="${pT + 9}" font-family="Space Mono, monospace" font-size="8.5" fill="#8b859a">+0.25</text>
-            <text x="4" y="${pT + ch}" font-family="Space Mono, monospace" font-size="8.5" fill="#8b859a">-0.25</text>
-            ${[0, 6, 12, 18, 24].map((sec, idx) => `<text x="${(pL + (idx / 4) * cw).toFixed(1)}" y="${H - 4}" text-anchor="middle" font-family="Space Mono, monospace" font-size="8.5" fill="#8b859a">${sec}s</text>`).join('')}
+            <text x="2" y="${pT + 9}" font-family="Space Mono, monospace" font-size="8.5" fill="#8b859a">+0.14</text>
+            <text x="2" y="${pT + ch}" font-family="Space Mono, monospace" font-size="8.5" fill="#8b859a">-0.14</text>
+            ${tickSecs.map((sec, idx) => `<text x="${(pL + (idx / 4) * cw).toFixed(1)}" y="${H - 4}" text-anchor="middle" font-family="Space Mono, monospace" font-size="8.5" fill="#8b859a">${sec}s</text>`).join('')}
           </svg>`;
       }
 
-      // 1B-Left: 3 Side-by-Side Rotational Action Scatter Plots (Without noise | With noise | Successful VLA)
-      if (m3s1ScatterHost) {
-        const W = 440, H = 158, panelW = 128, gap = 16, startX = 12, topY = 22, boxH = 116;
-        const lim = 0.16;
-        const panels = [
-          { title: 'Without noise', pts: m3Data.step1.scatterRaw, col: '#95a0b3' },
-          { title: 'With noise', pts: m3Data.step1.scatterNoisy, col: '#5D7FB8' },
-          { title: 'Successful VLA', pts: m3Data.step1.scatterVla, col: '#7D63A8' }
-        ];
-        const svgPanels = panels.map((p, idx) => {
-          const x0 = startX + idx * (panelW + gap);
-          const cx = x0 + panelW / 2, cy = topY + boxH / 2;
-          const dots = p.pts.map(([rx, rz]) => {
-            const dx = x0 + ((Math.max(-lim, Math.min(lim, rx)) + lim) / (2 * lim)) * panelW;
-            const dy = topY + (1 - (Math.max(-lim, Math.min(lim, rz)) + lim) / (2 * lim)) * boxH;
-            return `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="2.1" fill="${p.col}" opacity="0.62" />`;
-          }).join('');
-          return `
-            <text x="${cx}" y="13" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="600" fill="#17161d">${p.title}</text>
-            <rect x="${x0}" y="${topY}" width="${panelW}" height="${boxH}" rx="6" fill="#faf9fd" stroke="#e4e0ef" />
-            <line x1="${cx}" y1="${topY + 4}" x2="${cx}" y2="${topY + boxH - 4}" stroke="#ded9ec" stroke-width="1" />
-            <line x1="${x0 + 4}" y1="${cy}" x2="${x0 + panelW - 4}" y2="${cy}" stroke="#ded9ec" stroke-width="1" />
-            ${dots}
-            <text x="${x0 + panelW - 5}" y="${cy - 4}" text-anchor="end" font-family="Space Mono, monospace" font-size="8" fill="#8b859a">r_x</text>
-            <text x="${cx + 4}" y="${topY + 12}" font-family="Space Mono, monospace" font-size="8" fill="#8b859a">r_z</text>`;
-        }).join('');
-        m3s1ScatterHost.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Rotational action samples across without noise, with noise, and successful VLA">${svgPanels}</svg>`;
-      }
-
-      // 1B-Right: Rotation Magnitude Distribution PDF
-      if (m3s1PdfHost) {
-        const W = 440, H = 158, pL = 36, pR = 14, pT = 22, pB = 26;
-        const cw = W - pL - pR, ch = H - pT - pB;
-        const rRaw = m3Data.step1.rotHistRaw, rNoisy = m3Data.step1.rotHistNoisy, rVla = m3Data.step1.rotHistVla;
-        const yMax = Math.max(45, ...rRaw, ...rNoisy, ...rVla);
-        const mkLine = (arr) => arr.map((v, i) => {
-          const x = pL + ((i + 0.5) / arr.length) * cw;
-          const y = pT + (1 - Math.min(1, v / yMax)) * ch;
-          return `${i === 0 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`;
-        }).join(' ');
-        m3s1PdfHost.innerHTML = `
-          <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Rotation magnitude distribution">
-            <line x1="${pL}" y1="${pT + ch}" x2="${W - pR}" y2="${pT + ch}" stroke="#A4B0C2" stroke-width="1.1" />
-            <line x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + ch}" stroke="#A4B0C2" stroke-width="1.1" />
-            <path d="${mkLine(rRaw)}" fill="none" stroke="#9aa3b5" stroke-width="1.7" />
-            <path d="${mkLine(rNoisy)}" fill="none" stroke="#5D7FB8" stroke-width="2.1" stroke-dasharray="4 2" />
-            <path d="${mkLine(rVla)}" fill="none" stroke="#7D63A8" stroke-width="2.2" />
-            <g transform="translate(${pL + 10}, 6)">
-              <line x1="0" y1="5" x2="14" y2="5" stroke="#9aa3b5" stroke-width="2" /><text x="18" y="8" font-family="Inter, sans-serif" font-size="9.5" fill="#565166">Without noise</text>
-              <line x1="98" y1="5" x2="112" y2="5" stroke="#5D7FB8" stroke-width="2" stroke-dasharray="3 2" /><text x="116" y="8" font-family="Inter, sans-serif" font-size="9.5" fill="#41649B">With noise</text>
-              <line x1="184" y1="5" x2="198" y2="5" stroke="#7D63A8" stroke-width="2.2" /><text x="202" y="8" font-family="Inter, sans-serif" font-size="9.5" fill="#5E4787">Successful VLA</text>
-            </g>
-            ${[0.00, 0.05, 0.10, 0.15].map((v, i) => `<text x="${(pL + (i / 3) * cw).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-family="Space Mono, monospace" font-size="8.5" fill="#8b859a">${v.toFixed(2)}</text>`).join('')}
-          </svg>`;
-      }
-
-      // Step 2: Translation, Rotation & Gripper Finger Threshold Waveforms + Frame-Accurate 484-frame Filmstrip
+      // Step 2: Translation, Rotation & Gripper Finger Threshold Waveforms + Frame-Accurate Filmstrip
       if (m3s2TransHost && m3s2RotHost) {
         const s2 = m3Data.step2.series;
         const W = 430, H = 58, pL = 26, pR = 8, pT = 6, pB = 8;
@@ -1123,7 +1241,6 @@
           m3s2FrameCount.textContent = `${m3Data.step2.totalFrames} → ${m3Data.step2.keptFrames} frames`;
         }
         if (m3s2Filmstrip) {
-          // Exact 1:1 484-frame contiguous timeline SVG (zero point-sampling error)
           const fW = 430, fH = 28, fpL = 26, fpR = 8;
           const fcw = fW - fpL - fpR;
           const rects = [];
@@ -1142,7 +1259,7 @@
             }
           }
           m3s2Filmstrip.innerHTML = `
-            <svg viewBox="0 0 ${fW} ${fH}" role="img" aria-label="Frame-accurate idle-frame removal timeline across all 484 frames">
+            <svg viewBox="0 0 ${fW} ${fH}" role="img" aria-label="Frame-accurate idle-frame removal timeline across all ${s2.length} frames">
               <rect x="${fpL}" y="4" width="${fcw}" height="20" rx="3" fill="#f7f6fb" stroke="#e4e0ef" stroke-width="0.8" />
               ${rects.join('')}
               <line id="m3s2FilmCur" x1="${fpL}" y1="1" x2="${fpL}" y2="${fH - 1}" stroke="#17161d" stroke-width="2" />
@@ -1167,7 +1284,7 @@
         attachStep2Seek(m3s2Filmstrip);
       }
 
-      // Step 3: Flow Matching Loss Timeline SVG with shaded anomaly regions + sliding Horizon-20 box
+      // Step 3: Flow Matching Loss Timeline SVG with shaded anomaly regions + sliding local window
       if (m3s3WaveHost) {
         const s3 = m3Data.step3.lossSeries;
         const nSteps3 = m3Data.step3.numSteps || m3Data.numSteps;
@@ -1186,12 +1303,12 @@
           return `<rect x="${x0.toFixed(1)}" y="${pT}" width="${Math.max(4, x1 - x0).toFixed(1)}" height="${ch}" fill="#FDECEB" opacity="0.85" />`;
         }).join('');
         m3s3WaveHost.innerHTML = `
-          <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Flow matching loss across mugs-plates detour trajectory">
+          <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Flow matching loss across detour trajectory">
             ${spikeBands}
             <line x1="${pL}" y1="${sy(1.0).toFixed(1)}" x2="${W - pR}" y2="${sy(1.0).toFixed(1)}" stroke="#ece8f4" stroke-width="1" />
             <line x1="${pL}" y1="${sy(2.0).toFixed(1)}" x2="${W - pR}" y2="${sy(2.0).toFixed(1)}" stroke="#ece8f4" stroke-width="1" />
             <rect id="m3s3WinBox" x="${pL}" y="${pT}" width="${winW}" height="${ch}" rx="4" fill="rgba(93,127,184,0.18)" stroke="#5D7FB8" stroke-width="1.4" />
-            <text id="m3s3WinLbl" x="${pL}" y="11" font-family="Space Mono, monospace" font-size="8.5" font-weight="700" fill="#41649B">Horizon 20</text>
+            <text id="m3s3WinLbl" x="${pL}" y="11" font-family="Space Mono, monospace" font-size="8.5" font-weight="700" fill="#41649B">Window</text>
             <path d="${dPath}" fill="none" stroke="#4770b3" stroke-width="1.65" />
             <line x1="${pL}" y1="${pT + ch}" x2="${W - pR}" y2="${pT + ch}" stroke="#A4B0C2" stroke-width="1" />
             <text x="6" y="${sy(2.0).toFixed(1)}" font-family="Space Mono, monospace" font-size="8.5" fill="#8b859a">2</text>
@@ -1202,50 +1319,15 @@
       }
     }
 
-    // Step 3B: Interactive Trajectory Ranking & High-Loss Pruning Bars
-    let m3RankMode = 'pruned';
-    function renderRankBars(mode) {
-      if (!m3Data || !m3s3RankBars) return;
-      m3RankMode = mode;
-      m3s3RankModes.forEach((b) => b.classList.toggle('active', b.dataset.rmode === mode));
-      const sorted = m3Data.step3.trajLossesSorted;
-      const order = m3Data.step3.trajUnsortedOrder;
-      const kept = m3Data.step3.keptCount;
-      const vals = mode === 'unsorted' ? order.map((idx) => ({ val: sorted[idx], isHigh: idx >= kept })) : sorted.map((val, idx) => ({ val, isHigh: idx >= kept }));
-      const maxV = 1.35;
-      const cutoffPct = (kept / sorted.length) * 100;
-
-      const barsHtml = vals.map((item) => {
-        const hPct = Math.max(12, Math.round((item.val / maxV) * 100));
-        let cls = 'm3-rbar';
-        if (mode === 'ranked' && item.isHigh) cls += ' high';
-        if (mode === 'pruned' && item.isHigh) cls += ' pruned';
-        return `<div class="${cls}" style="height: ${hPct}%;" title="Mean block loss: ${item.val.toFixed(3)}"></div>`;
-      }).join('');
-
-      const cutHtml = mode !== 'unsorted'
-        ? `<div class="m3-cutoff-line" style="left: ${cutoffPct.toFixed(1)}%;"></div><span class="m3-cutoff-tag">${mode === 'pruned' ? '10 high-loss pruned' : 'Cutoff (top 10 high-loss)'}</span>`
-        : '';
-      m3s3RankBars.innerHTML = barsHtml + cutHtml;
-
-      if (m3s3RetainTag) {
-        if (mode === 'unsorted') m3s3RetainTag.textContent = '120 processed code-policy trajectories · 31,243 frames (mean loss 0.689)';
-        else if (mode === 'ranked') m3s3RetainTag.textContent = 'Ranked ascending by frozen π₀ flow matching loss';
-        else m3s3RetainTag.textContent = 'Retained low-loss → Training Data (110 / 120 · 28,547 frames · 95.0% SR)';
-      }
-    }
-
-    m3s3RankModes.forEach((b) => b.addEventListener('click', () => renderRankBars(b.dataset.rmode)));
     initModule3StaticCharts();
-    renderRankBars('pruned');
 
-    // Real-time 60fps synchronization of Module 3 live telemetry with its active video!
+    // Real-time 60fps synchronization of Module 3 live telemetry with its active step video!
     let m3s2LastMediaTime = null;
     function syncModule3Telemetry(explicitStep2Time) {
       if (!m3Data || activeMod !== 3) return;
 
-      if (m3s1VidClean && m3s1VidClean.duration) {
-        const dur = m3s1VidClean.duration || 24.2;
+      if (m3CurMode === 'noise' && m3s1VidClean && m3s1VidClean.duration) {
+        const dur = m3s1VidClean.duration || 13.3;
         const t = m3s1VidClean.currentTime || 0;
         const pct = Math.max(0, Math.min(1, t / dur));
         if (m3s1VidNoisy && m3s1VidNoisy.readyState >= 2 && Math.abs(m3s1VidNoisy.currentTime - t) > 0.14) {
@@ -1267,7 +1349,7 @@
         if (m3s1ExecVal) m3s1ExecVal.textContent = fmtS(row[1]);
         const cur = document.getElementById('m3s1Cursor');
         if (cur) {
-          const x = (28 + pct * (380 - 28 - 8)).toFixed(1);
+          const x = (32 + pct * (380 - 32 - 8)).toFixed(1);
           cur.setAttribute('x1', x); cur.setAttribute('x2', x);
         }
         for (let k = 0; k < 6; k++) {
@@ -1275,14 +1357,14 @@
           const fill = document.getElementById('m3DofFill' + k);
           const valEl = document.getElementById('m3DofVal' + k);
           if (fill) {
-            const w = Math.min(48, Math.abs(nv / 0.09) * 48);
+            const w = Math.min(48, Math.abs(nv / 0.06) * 48);
             fill.style.left = nv >= 0 ? '50%' : `${(50 - w).toFixed(1)}%`;
             fill.style.width = `${w.toFixed(1)}%`;
           }
           if (valEl) valEl.textContent = fmtS(nv);
         }
       }
-      if (m3s2Vid && m3s2Vid.duration) {
+      if (m3CurMode === 'idle' && m3s2Vid && m3s2Vid.duration) {
         const s2 = m3Data.step2.series;
         const fps = m3Data.step2.fps || 20;
         const dur = m3s2Vid.duration || (s2.length / fps);
@@ -1305,7 +1387,7 @@
         if (m3s2FingerVal) m3s2FingerVal.textContent = `${fingerMm.toFixed(3)} mm`;
         if (m3s2Banner) {
           m3s2Banner.className = 'm3-status-banner ' + (st === 2 ? 'gripper' : (st === 0 ? 'remove' : 'motion'));
-          m3s2Banner.textContent = st === 2 ? 'GRIPPER EVENT · KEEP' : (st === 0 ? 'NEAR ZERO · REMOVE' : 'MOTION · KEEP');
+          m3s2Banner.textContent = st === 2 ? 'GRIPPER ACTION · KEEP' : (st === 0 ? 'IDLE PAUSE · REMOVE' : 'ACTIVE MOTION · KEEP');
         }
         const x = (26 + exactPct * (430 - 26 - 8)).toFixed(1);
         const ch = 58 - 6 - 8;
@@ -1337,7 +1419,7 @@
           filmCur.setAttribute('x2', fx);
         }
       }
-      if (m3s3VidWide && m3s3VidWide.duration) {
+      if (m3CurMode === 'filter' && m3s3VidWide && m3s3VidWide.duration) {
         const dur = m3s3VidWide.duration || 25.8;
         const t = m3s3VidWide.currentTime || 0;
         const pct = Math.max(0, Math.min(1, t / dur));
@@ -1354,7 +1436,7 @@
           m3s3BigLoss.textContent = lossVal.toFixed(4);
           m3s3BigLoss.classList.toggle('spike', lossVal >= 1.25);
         }
-        if (m3s3LossSub) m3s3LossSub.textContent = `FM base loss · Action steps ${rngStr}`;
+        if (m3s3LossSub) m3s3LossSub.textContent = `Flow matching loss · Action steps ${rngStr}`;
         const anomalyTag = document.getElementById('m3s3AnomalyTag');
         const spikes = m3Data.step3.spikes || [];
         const activeSp = spikes.find((sp) => st0 <= sp.s1 && st1 >= sp.s0);
@@ -1375,36 +1457,48 @@
           winBox.setAttribute('x', wx.toFixed(1));
           winBox.setAttribute('stroke', lossVal >= 1.25 ? '#c4534d' : '#5D7FB8');
           winBox.setAttribute('fill', lossVal >= 1.25 ? 'rgba(196,83,77,0.22)' : 'rgba(93,127,184,0.18)');
-          if (winLbl) winLbl.setAttribute('x', Math.min(420 - 58, wx).toFixed(1));
+          if (winLbl) winLbl.setAttribute('x', Math.min(420 - 52, wx).toFixed(1));
         }
       }
     }
 
+    function syncM3PlayIcons() {
+      if (m3s1PlayIcon && m3s1VidClean) m3s1PlayIcon.innerHTML = m3s1VidClean.paused ? ICON_PLAY : ICON_PAUSE;
+      if (m3s2PlayIcon && m3s2Vid) m3s2PlayIcon.innerHTML = m3s2Vid.paused ? ICON_PLAY : ICON_PAUSE;
+      if (m3s3PlayIcon && m3s3VidWide) m3s3PlayIcon.innerHTML = m3s3VidWide.paused ? ICON_PLAY : ICON_PAUSE;
+    }
+
+    [m3s1VidClean, m3s2Vid, m3s3VidWide].forEach((v) => {
+      if (!v) return;
+      v.addEventListener('play', syncM3PlayIcons);
+      v.addEventListener('pause', syncM3PlayIcons);
+    });
+
     // Mini transport controls for Step 1, Step 2, Step 3
-    if (m3s1PlayBtn) {
+    if (m3s1PlayBtn && m3s1VidClean && m3s1VidNoisy) {
       m3s1PlayBtn.addEventListener('click', () => {
         if (m3s1VidClean.paused) {
           m3s1VidClean.play().catch(() => {}); m3s1VidNoisy.play().catch(() => {});
-          m3s1PlayIcon.innerHTML = ICON_PAUSE;
         } else {
           m3s1VidClean.pause(); m3s1VidNoisy.pause();
-          m3s1PlayIcon.innerHTML = ICON_PLAY;
         }
+        syncM3PlayIcons();
       });
     }
-    if (m3s1Scrubber) {
+    if (m3s1Scrubber && m3s1VidClean && m3s1VidNoisy) {
       m3s1Scrubber.addEventListener('input', () => {
         const p = parseFloat(m3s1Scrubber.value) / 100;
-        const d = m3s1VidClean.duration || 24.2;
+        const d = m3s1VidClean.duration || 13.3;
         m3s1VidClean.currentTime = p * d;
         if (m3s1VidNoisy.readyState >= 1) m3s1VidNoisy.currentTime = p * d;
         syncModule3Telemetry();
       });
     }
-    if (m3s2PlayBtn) {
+    if (m3s2PlayBtn && m3s2Vid) {
       m3s2PlayBtn.addEventListener('click', () => {
-        if (m3s2Vid.paused) { m3s2Vid.play().catch(() => {}); m3s2PlayIcon.innerHTML = ICON_PAUSE; }
-        else { m3s2Vid.pause(); m3s2PlayIcon.innerHTML = ICON_PLAY; }
+        if (m3s2Vid.paused) m3s2Vid.play().catch(() => {});
+        else m3s2Vid.pause();
+        syncM3PlayIcons();
       });
     }
     if (m3s2SpeedBtn && m3s2Vid) {
@@ -1417,12 +1511,12 @@
     if (m3s2Vid && typeof m3s2Vid.requestVideoFrameCallback === 'function') {
       const onStep2VideoFrame = (_now, meta) => {
         m3s2LastMediaTime = meta.mediaTime;
-        if (activeMod === 3) syncModule3Telemetry(meta.mediaTime);
+        if (activeMod === 3 && m3CurMode === 'idle') syncModule3Telemetry(meta.mediaTime);
         m3s2Vid.requestVideoFrameCallback(onStep2VideoFrame);
       };
       m3s2Vid.requestVideoFrameCallback(onStep2VideoFrame);
     }
-    if (m3s2Scrubber) {
+    if (m3s2Scrubber && m3s2Vid) {
       m3s2Scrubber.addEventListener('input', () => {
         const p = parseFloat(m3s2Scrubber.value) / 100;
         const targetT = p * (m3s2Vid.duration || ((m3Data && m3Data.step2 ? m3Data.step2.series.length / (m3Data.step2.fps || 20) : 18.75)));
@@ -1433,13 +1527,9 @@
     }
     if (m3s3PlayBtn && m3s3VidWide) {
       m3s3PlayBtn.addEventListener('click', () => {
-        if (m3s3VidWide.paused) {
-          m3s3VidWide.play().catch(() => {});
-          if (m3s3PlayIcon) m3s3PlayIcon.innerHTML = ICON_PAUSE;
-        } else {
-          m3s3VidWide.pause();
-          if (m3s3PlayIcon) m3s3PlayIcon.innerHTML = ICON_PLAY;
-        }
+        if (m3s3VidWide.paused) m3s3VidWide.play().catch(() => {});
+        else m3s3VidWide.pause();
+        syncM3PlayIcons();
       });
     }
     if (m3s3Scrubber && m3s3VidWide) {
@@ -1459,63 +1549,70 @@
         const t = Math.max(0, Math.min(d - 0.1, (targetStep / nSteps3) * d));
         m3s3VidWide.currentTime = t;
         m3s3VidWide.play().catch(() => {});
-        if (m3s3PlayIcon) m3s3PlayIcon.innerHTML = ICON_PAUSE;
+        syncM3PlayIcons();
         syncModule3Telemetry();
       });
     });
 
     function syncModule3Videos() {
-      const m3On = (activeMod === 3);
-      if (m3On) {
+      const m3On = (activeMod === 3 && methodInView);
+      const playNoise = m3On && m3CurMode === 'noise';
+      const playIdle = m3On && m3CurMode === 'idle';
+      const playFilter = m3On && m3CurMode === 'filter';
+
+      if (playNoise) {
         if (m3s1VidClean) m3s1VidClean.play().catch(() => {});
         if (m3s1VidNoisy) m3s1VidNoisy.play().catch(() => {});
-        if (m3s1PlayIcon) m3s1PlayIcon.innerHTML = ICON_PAUSE;
-        if (m3s2Vid) m3s2Vid.play().catch(() => {});
-        if (m3s2PlayIcon) m3s2PlayIcon.innerHTML = ICON_PAUSE;
-        if (m3s3VidWide) m3s3VidWide.play().catch(() => {});
-        if (m3s3PlayIcon) m3s3PlayIcon.innerHTML = ICON_PAUSE;
       } else {
         if (m3s1VidClean) m3s1VidClean.pause();
         if (m3s1VidNoisy) m3s1VidNoisy.pause();
+      }
+
+      if (playIdle) {
+        if (m3s2Vid) m3s2Vid.play().catch(() => {});
+      } else {
         if (m3s2Vid) m3s2Vid.pause();
+      }
+
+      if (playFilter) {
+        if (m3s3VidWide) m3s3VidWide.play().catch(() => {});
+      } else {
         if (m3s3VidWide) m3s3VidWide.pause();
       }
+      syncM3PlayIcons();
     }
 
-    function renderModule3(mode, shouldScroll) {
+    function renderModule3(mode) {
       m3CurMode = mode || m3CurMode;
       m3Tabs.forEach((b) => b.classList.toggle('active', b.dataset.cur === m3CurMode));
       Object.keys(m3Panes).forEach((k) => {
-        if (m3Panes[k]) m3Panes[k].classList.add('active');
-      });
-      m3FunnelRows.forEach((r, idx) => {
-        const on = (m3CurMode === 'noise' && idx === 1) || (m3CurMode === 'idle' && idx === 2) || (m3CurMode === 'filter' && idx === 3);
-        r.classList.toggle('active', on);
+        if (m3Panes[k]) m3Panes[k].classList.toggle('active', k === m3CurMode);
       });
       syncModule3Videos();
-      if (shouldScroll && m3Panes[m3CurMode]) {
-        const top = m3Panes[m3CurMode].getBoundingClientRect().top + window.scrollY - 84;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
+      syncModule3Telemetry();
     }
 
-    m3Tabs.forEach((b) => b.addEventListener('click', () => renderModule3(b.dataset.cur, true)));
-    m3FunnelRows.forEach((r) => r.addEventListener('click', () => renderModule3(r.dataset.cur, true)));
-    renderModule3('noise', false);
+    m3Tabs.forEach((b) => b.addEventListener('click', () => renderModule3(b.dataset.cur)));
+    renderModule3('noise');
 
     /* ===== Module Video Playback Coordination ===== */
     function syncPlaybackState() {
       if (m1FailVideo) {
-        if (activeMod === 1) {
+        if (activeMod === 1 && methodInView) {
           m1FailVideo.play().catch(() => {});
-          if (m1PlayIcon) m1PlayIcon.innerHTML = ICON_PAUSE;
         } else {
           m1FailVideo.pause();
         }
+        syncM1PlayIcon();
       }
       syncModule2Videos();
       syncModule3Videos();
     }
+
+    observeVisibility(methodDetailStage, (visible) => {
+      methodInView = visible;
+      syncPlaybackState();
+    });
 
     function selectModule(num) {
       activeMod = num;
@@ -1602,6 +1699,7 @@
       }
     };
 
+    const autoStage = document.getElementById('rwAutoStage');
     const tabs = Array.from(document.querySelectorAll('#rwAutoTabs .tab-pill'));
     const phasesHost = document.getElementById('rwPhases');
     const mainPoster = document.getElementById('rwMainPoster');
@@ -1612,20 +1710,12 @@
     const playBtn = document.getElementById('rwPlayBtn');
     const speedBtns = Array.from(document.querySelectorAll('#rwSpeedGroup .speed-btn'));
 
-    // Comparison elements
-    const cmpBaseSr = document.getElementById('rwCmpBaseSr');
-    const cmpOursSr = document.getElementById('rwCmpOursSr');
-    const cmpBasePoster = document.getElementById('rwCmpBasePoster');
-    const cmpOursPoster = document.getElementById('rwCmpOursPoster');
-    const cmpBaseVideo = document.getElementById('rwCmpBaseVideo');
-    const cmpOursVideo = document.getElementById('rwCmpOursVideo');
-    const cmpBaseCap = document.getElementById('rwCmpBaseCaption');
-    const cmpOursCap = document.getElementById('rwCmpOursCaption');
-    const cmpBaseNote = document.getElementById('rwCmpBaseNote');
-    const cmpOursNote = document.getElementById('rwCmpOursNote');
+    if (!mainVideo || !tabs.length) return;
 
     let currentTask = 'corn';
     let currentPhase = 0;
+    let rwInView = false;
+    let rwUserPaused = false;
 
     function selectPhase(i) {
       const t = TASKS[currentTask];
@@ -1651,17 +1741,6 @@
       if (mainCaption) mainCaption.textContent = t.name;
       attachAutoVideo(mainVideo, t.wideVideo);
 
-      if (cmpBaseSr) cmpBaseSr.textContent = `SR: ${t.baseSr}`;
-      if (cmpOursSr) cmpOursSr.textContent = `SR: ${t.oursSr}`;
-      if (cmpBasePoster) cmpBasePoster.src = t.frames[1].img;
-      if (cmpOursPoster) cmpOursPoster.src = t.frames[3].img;
-      if (cmpBaseCap) cmpBaseCap.innerHTML = 'Base &pi;<sub>0</sub>';
-      if (cmpOursCap) cmpOursCap.textContent = 'Agentic-Teacher';
-      if (cmpBaseNote) cmpBaseNote.textContent = t.baseNote;
-      if (cmpOursNote) cmpOursNote.textContent = t.oursNote;
-      attachAutoVideo(cmpBaseVideo, t.baseVideo);
-      attachAutoVideo(cmpOursVideo, t.oursVideo);
-
       // Render 4 stage thumbnails
       phasesHost.innerHTML = t.frames
         .map(
@@ -1678,6 +1757,7 @@
         btn.addEventListener('click', () => selectPhase(Number(btn.dataset.phase)));
       });
 
+      rwUserPaused = false;
       selectPhase(0);
     }
 
@@ -1697,7 +1777,7 @@
 
     mainVideo.loop = true;
     mainVideo.addEventListener('loadedmetadata', () => {
-      mainVideo.play().catch(() => {});
+      if (rwInView && !rwUserPaused) mainVideo.play().catch(() => {});
       updateRwPlayIcon();
     });
     mainVideo.addEventListener('play', updateRwPlayIcon);
@@ -1711,13 +1791,6 @@
       phasesHost.querySelectorAll('.phase-btn').forEach((btn, idx) => {
         btn.classList.toggle('active', idx === stIdx);
       });
-    });
-
-    cmpBaseVideo.addEventListener('loadedmetadata', () => {
-      cmpBaseVideo.play().catch(() => {});
-    });
-    cmpOursVideo.addEventListener('loadedmetadata', () => {
-      cmpOursVideo.play().catch(() => {});
     });
 
     scrubber.addEventListener('input', () => {
@@ -1734,8 +1807,13 @@
     playBtn.addEventListener('click', () => {
       const hasVid = mainVideo.closest('.video-slot-host').classList.contains('has-video');
       if (hasVid) {
-        if (mainVideo.paused) mainVideo.play().catch(() => {});
-        else mainVideo.pause();
+        if (mainVideo.paused) {
+          rwUserPaused = false;
+          mainVideo.play().catch(() => {});
+        } else {
+          rwUserPaused = true;
+          mainVideo.pause();
+        }
         updateRwPlayIcon();
       } else {
         selectPhase((currentPhase + 1) % 4);
@@ -1750,16 +1828,25 @@
       });
     });
 
+    observeVisibility(autoStage, (visible) => {
+      rwInView = visible;
+      if (!visible) {
+        mainVideo.pause();
+      } else if (!rwUserPaused && mainVideo.readyState >= 1) {
+        mainVideo.play().catch(() => {});
+      }
+    });
+
     loadTask('corn');
   }
 
   /* ---------- 6. Trajectory Adaptation Interactive Stepper ---------- */
   function initAblationStepper() {
     const DETAILS = [
-      '<strong>Raw code-policy data (0.0% SR · 120 traj · 33,787 frames):</strong> Deterministic programmatic demonstrations have narrow state-action coverage, long idle pauses (12.9% near-zero transitions), and high flow matching loss (0.689) under the base VLA, failing to transfer directly.',
-      '<strong>+ Noise injection (81.0% SR · 120 traj · 32,443 frames):</strong> Re-executes validated code policies with temporally correlated AR(1) arm-action noise (<code>&rho; = 0.85</code>, translation <code>&sigma; = 0.03</code>, rotation <code>&sigma; = 0.02</code>, componentwise bounds <code>c_max = 3&sigma;</code> in normalized OSC units) while keeping gripper commands unchanged.',
-      '<strong>+ Idle-frame removal (89.0% SR · 120 traj · 31,243 frames):</strong> Retains boundary frames <code>{0, T&minus;1}</code> and every frame satisfying <code>||&Delta;p_t||_&infin; &gt; 1 mm</code>, <code>||&Delta;r_t||_&infin; &gt; 3 mrad</code>, <code>||&Delta;g_t||_&infin; &gt; 0.1 mm</code>, or <code>&Delta;q_t &ne; 0</code>—cutting near-zero transitions from 12.9% down to 0.9% while preserving gripper transitions.',
-      '<strong>+ Flow matching loss filter (95.0% SR · 110 traj · 28,547 frames):</strong> Evaluates each processed trajectory under the frozen base VLA across <code>K = 4</code> temporally binned chunks (horizon <code>H = 50</code>, <code>M_MC = 32</code> Monte Carlo draws, <code>z ~ Beta(1.5, 1)</code>) and excludes anomalous high-loss trajectories—retaining 110 of 120 trajectories while pushing VLA success to <strong>95.0%</strong>.'
+      '<strong>Raw code-policy data (0.0% SR &middot; 120 trajectories &middot; 33,787 frames):</strong> Deterministic code rollouts follow overly narrow paths with frequent idle pauses (12.9%) and high base-model loss (0.689), preventing effective VLA transfer.',
+      '<strong>+ Noise injection (81.0% SR &middot; 120 trajectories &middot; 32,443 frames):</strong> Re-executes validated code policies with smooth, temporally correlated arm-action noise while keeping gripper commands unchanged—widening state-action coverage and jumping VLA success from 0.0% to <strong>81.0%</strong>.',
+      '<strong>+ Idle-frame removal (89.0% SR &middot; 120 trajectories &middot; 31,243 frames):</strong> Prunes near-stationary pauses while preserving active arm motion and all gripper transitions—cutting idle transitions from 12.9% to 0.9% and raising VLA success to <strong>89.0%</strong>.',
+      '<strong>+ Flow matching loss filter (95.0% SR &middot; 110 trajectories &middot; 28,547 frames):</strong> Scores each candidate trajectory under the frozen base VLA and removes high-loss outliers—retaining 110 of 120 trajectories and lifting standalone VLA success to <strong>95.0%</strong>.'
     ];
 
     const cards = Array.from(document.querySelectorAll('#ablationSteps .ablation-step-card'));
@@ -1819,8 +1906,8 @@
       VLA:       { mean: 0.134, ci_lo: 0.096, ci_hi: 0.159 }
     };
 
-    const W = 420, H = 200;
-    const pL = 44, pR = 16, pT = 26, pB = 30;
+    const W = 420, H = 204;
+    const pL = 50, pR = 16, pT = 30, pB = 30;
     const cw = W - pL - pR;
     const ch = H - pT - pB;
 
@@ -1850,7 +1937,7 @@
       }
 
       const colW = cw / 3;
-      const boxW = 54;
+      const boxW = 48;
       let body = '';
       ORDER.forEach((g, i) => {
         const s = data[g];
@@ -1858,7 +1945,7 @@
         const cx = pL + colW * (i + 0.5);
         const yWlo = yOf(s.wlo), yWhi = yOf(s.whi);
         const yQ1 = yOf(s.q1), yQ3 = yOf(s.q3), yMed = yOf(s.median);
-        const labelY = Math.max(14, yWhi - 9);
+        const labelY = Math.max(16, yWhi - 8);
         const tip = `<strong>${g}</strong><br/>Weighted mean: <strong>${fmt(s.mean)}</strong><br/>Median: ${fmt(s.median)} · IQR: [${fmt(s.q1)}, ${fmt(s.q3)}]<br/>Range: [${fmt(s.wlo)}, ${fmt(s.whi)}]`;
 
         body += `
@@ -1941,8 +2028,8 @@
       wireTooltips(host);
     }
 
-    renderBoxplot(hostD, DATA_D, 1.12, [0, 0.4, 0.8], (v) => v.toFixed(3));
-    renderBoxplot(hostE, DATA_E, 0.15, [0, 0.05, 0.10, 0.15], (v) => v.toFixed(3));
+    renderBoxplot(hostD, DATA_D, 1.18, [0, 0.4, 0.8], (v) => v.toFixed(3));
+    renderBoxplot(hostE, DATA_E, 0.155, [0, 0.05, 0.10, 0.15], (v) => v.toFixed(3));
     renderBarCI(hostF, DATA_F, 17.5, [0, 5, 10, 15], (v) => v.toFixed(1) + '%', false);
     renderBarCI(hostG, DATA_G, 0.90, [0, 0.2, 0.4, 0.6, 0.8], (v) => v.toFixed(3), true);
 
@@ -2038,7 +2125,7 @@
   function initPerTaskChart() {
     const DATA = {
       libero: {
-        note: 'Improves 8 of 10 LIBERO-10 tasks—led by <code>two-moka-stove</code> (<strong>24% &rarr; 78%</strong>, +54)—raising the benchmark average from 79.4% to <strong>87.8%</strong> (with decreases on <code>book-caddy</code> and <code>mug-microwave</code>).',
+        note: 'Improves 8 of 10 LIBERO-10 tasks—led by <strong>Two moka pots on stove</strong> (<strong>24% &rarr; 78%</strong>, +54)—raising the benchmark average from 79.4% to <strong>87.8%</strong> (with decreases on Book in back caddy and Mug in microwave &amp; close).',
         rows: [
           ['soup-tomato', 88, 94],
           ['cheese-butter', 86, 98],
@@ -2054,7 +2141,7 @@
         avg: [79.4, 87.8]
       },
       metaworld: {
-        note: 'Improves all four base-failing MetaWorld-10 tasks—led by <code>reach-v3</code> (<strong>40% &rarr; 84%</strong>, +44) and <code>push-v3</code> (<strong>58% &rarr; 84%</strong>, +26)—while the six 100%-base tasks remain near ceiling (98–100%), lifting the average from 80.4% to <strong>90.6%</strong>.',
+        note: 'Improves all four base-failing MetaWorld-10 tasks—led by <strong>Reach</strong> (<strong>40% &rarr; 84%</strong>, +44) and <strong>Push</strong> (<strong>58% &rarr; 84%</strong>, +26)—while the six 100%-base tasks remain near ceiling (98–100%), lifting the average from 80.4% to <strong>90.6%</strong>.',
         rows: [
           ['reach-v3', 40, 84],
           ['push-v3', 58, 84],
@@ -2070,7 +2157,7 @@
         avg: [80.4, 90.6]
       },
       robocasa: {
-        note: 'Across three challenging RoboCasa tasks where Base &pi;<sub>0</sub> scores <strong>0%</strong> (preventing RFT), Agentic-Teacher reaches <strong>48%</strong> on <code>CloseToasterOvenDoor</code>, <strong>30%</strong> on <code>VeggieDipPrep</code>, and <strong>12%</strong> on <code>ClearCuttingBoard</code> (average <strong>30.0%</strong>).',
+        note: 'Across three challenging RoboCasa tasks where Base &pi;<sub>0</sub> scores <strong>0%</strong> (preventing RFT), Agentic-Teacher reaches <strong>48%</strong> on <strong>Close toaster oven door</strong>, <strong>30%</strong> on <strong>Veggie dip prep</strong>, and <strong>12%</strong> on <strong>Clear cutting board</strong> (average <strong>30.0%</strong>).',
         rows: [
           ['CloseToasterOvenDoor', 0, 48],
           ['VeggieDipPrep', 0, 30],
@@ -2090,7 +2177,7 @@
       if (noteEl) noteEl.innerHTML = cfg.note;
 
       const rowH = 30;
-      const padL = 178, padR = 162, padT = 24, padB = 34;
+      const padL = 208, padR = 148, padT = 24, padB = 34;
       const W = 760;
       const H = padT + (cfg.rows.length + 1) * rowH + padB;
       const cw = W - padL - padR;
@@ -2107,6 +2194,7 @@
       let content = '';
       allRows.forEach(([name, base, ours], idx) => {
         const isAvg = idx === allRows.length - 1;
+        const displayLabel = isAvg ? 'Average' : prettyTaskName(name);
         const y = padT + idx * rowH;
         const delta = ours - base;
         const pairStr = isAvg ? `${base.toFixed(1)}→${ours.toFixed(1)}` : `${base}→${ours}`;
@@ -2117,7 +2205,7 @@
           content += `<rect x="4" y="${y - 2}" width="${W - 8}" height="${rowH - 2}" rx="6" fill="#f2eef9" />`;
         }
 
-        content += `<text x="${padL - 12}" y="${y + 17}" text-anchor="end" font-family="${isAvg ? 'Space Grotesk' : 'Space Mono'}, sans-serif" font-size="${isAvg ? 13 : 11.5}" font-weight="${isAvg ? 700 : 400}" fill="${isAvg ? '#5E4787' : '#32303c'}">${name}</text>`;
+        content += `<text x="${padL - 12}" y="${y + 17}" text-anchor="end" font-family="${isAvg ? 'Space Grotesk' : 'Inter'}, sans-serif" font-size="${isAvg ? 13 : 11.8}" font-weight="${isAvg ? 700 : 500}" fill="${isAvg ? '#5E4787' : '#32303c'}">${displayLabel}</text>`;
         // Base bar (top thin)
         content += `<rect x="${padL}" y="${y + 4}" width="${Math.max(2, (cw * base) / 100)}" height="8" rx="4" fill="#819CC8" />`;
         // Ours bar (bottom thicker)
@@ -2266,7 +2354,7 @@
           afterCell = `<td class="num" style="color:var(--muted);">Task: ${row.afterFail.toFixed(1)}%</td>`;
           const taskDelta = row.delta < 0
             ? `<span class="badge success">Repaired</span>`
-            : `<span class="mono-tag">Repaired</span>`;
+            : `<span class="mono-tag">Evaluated</span>`;
           statusCell = `<td>${taskDelta}</td>`;
         }
 
@@ -2311,8 +2399,8 @@
       tabs.forEach((b) => b.classList.toggle('active', b.dataset.fmview === view));
 
       if (view === 'audit') {
-        eyebrow.textContent = 'Fine-Grained Mode Audit · 3 LIBERO-10 Tasks · 50 Trials / Task';
-        title.innerHTML = 'Per-failure-mode incidence before vs. after repair';
+        if (eyebrow) eyebrow.textContent = 'Fine-Grained Mode Audit · 3 LIBERO-10 Tasks · 50 Trials / Task';
+        if (title) title.innerHTML = 'Per-failure-mode incidence before vs. after repair';
         thead.innerHTML = `
           <tr>
             <th>Task</th>
@@ -2337,7 +2425,7 @@
               <td><span class="fm-bar"><span class="fm-track"><span class="fm-fill-before" style="width:${wPct}%;"></span><span class="fm-fill-after" style="width:${wAfter}%;"></span></span>${badge}</span></td>
             </tr>`;
         }).join('');
-        note.innerHTML = 'Nine of ten audited failure modes drop to <strong>0.0%</strong> after Agentic-Teacher post-training, confirming targeted elimination of diagnosed failure mechanisms.';
+        if (note) note.innerHTML = 'Nine of ten audited failure modes drop to <strong>0.0%</strong> after Agentic-Teacher post-training, confirming targeted elimination of diagnosed failure mechanisms.';
         updateExpandBtn([]);
         return;
       }
@@ -2354,8 +2442,8 @@
         metaworld: 'MetaWorld-10',
         robocasa: 'RoboCasa'
       };
-      eyebrow.textContent = labelMap[view] || labelMap.all;
-      title.innerHTML = 'Failure rate before vs. after repair';
+      if (eyebrow) eyebrow.textContent = labelMap[view] || labelMap.all;
+      if (title) title.innerHTML = 'Failure rate before vs. after repair';
 
       thead.innerHTML = `
         <tr>
@@ -2381,7 +2469,7 @@
           <tr class="fm-task-row ${isOpen ? 'expanded' : ''}" data-slug="${esc(r.slug)}">
             <td><span class="fm-bench-pill ${r.benchId}">${esc(r.benchName)}</span></td>
             <td>
-              <div style="font-weight: 600; color: var(--ink);"><span class="fm-chev">&#9656;</span>${esc(r.slug)}</div>
+              <div style="font-weight: 600; color: var(--ink);"><span class="fm-chev">&#9656;</span>${esc(prettyTaskName(r.slug))}</div>
             </td>
             <td class="num">${r.beforeFail.toFixed(1)}</td>
             <td class="num ${afterCls}">${r.afterFail.toFixed(1)}</td>
@@ -2430,14 +2518,16 @@
 
       updateExpandBtn(rows);
 
-      if (view === 'metaworld') {
-        note.innerHTML = 'All four base-failing MetaWorld-10 tasks drop from <strong>49.0% to 23.0%</strong> failure rate (<strong>&minus;26.0</strong>), reducing the 10-task average failure rate from 19.6% to <strong>9.4% (&minus;10.2)</strong>.';
-      } else if (view === 'all') {
-        note.innerHTML = '';
-      } else if (view === 'libero') {
-        note.innerHTML = 'Across all 10 LIBERO-10 tasks (31 repaired failure modes), failure rate drops from <strong>20.6% to 12.2% (&minus;8.4)</strong>, led by <code>two-moka-stove</code> (76.0% &rarr; 22.0%, <strong>&minus;54.0</strong>).';
-      } else {
-        note.innerHTML = 'All 3 RoboCasa tasks start at <strong>100.0%</strong> base failure (0% base &amp; RFT success); Agentic-Teacher cuts failure rate to <strong>70.0% (&minus;30.0)</strong> directly from failed rollouts.';
+      if (note) {
+        if (view === 'metaworld') {
+          note.innerHTML = 'All four base-failing MetaWorld-10 tasks drop from <strong>49.0% to 23.0%</strong> failure rate (<strong>&minus;26.0</strong>), reducing the 10-task average failure rate from 19.6% to <strong>9.4% (&minus;10.2)</strong>.';
+        } else if (view === 'all') {
+          note.innerHTML = '';
+        } else if (view === 'libero') {
+          note.innerHTML = 'Across all 10 LIBERO-10 tasks (31 repaired failure modes), failure rate drops from <strong>20.6% to 12.2% (&minus;8.4)</strong>, led by <strong>Two moka pots on stove</strong> (76.0% &rarr; 22.0%, <strong>&minus;54.0</strong>).';
+        } else {
+          note.innerHTML = 'All 3 RoboCasa tasks start at <strong>100.0%</strong> base failure (0% base &amp; RFT success); Agentic-Teacher cuts failure rate to <strong>70.0% (&minus;30.0)</strong> directly from failed rollouts.';
+        }
       }
     }
 
@@ -2452,7 +2542,7 @@
     }
 
     tabs.forEach((b) => b.addEventListener('click', () => render(b.dataset.fmview)));
-    render('all');
+    render('audit');
   }
 
   /* ---------- 10. Redesigned Interactive Web-Native Analysis Charts & Rollout Videos ---------- */
@@ -2597,7 +2687,6 @@
     // Collection Efficiency Card
     const f6Host = document.getElementById('fig6ChartBox');
     const f6Title = document.getElementById('fig6Title');
-    const f6Kpis = document.getElementById('fig6Kpis');
     const f6Legend = document.getElementById('fig6Legend');
     const f6Cap = document.getElementById('fig6Caption');
     const f6Tabs = Array.from(document.querySelectorAll('#fig6Tabs .seg-btn'));
@@ -2606,15 +2695,10 @@
       f6Tabs.forEach((b) => b.classList.toggle('active', b.dataset.panel === panel));
       if (panel === 'a') {
         f6Title.textContent = 'Sample efficiency vs. PPO (RoboCasa avg.)';
-        if (f6Kpis) {
-          f6Kpis.innerHTML = `
-            <div class="analysis-kpi-pill accent"><span class="ak-val">139</span><span class="ak-lbl">Agentic-Teacher avg. successes</span></div>
-            <div class="analysis-kpi-pill"><span class="ak-val">0</span><span class="ak-lbl">PPO successes (400 attempts)</span></div>`;
-        }
         f6Legend.innerHTML = `
           <span class="legend-item"><span class="legend-swatch" style="background: #7D63A8;"></span>Agentic-Teacher (139)</span>
           <span class="legend-item"><span class="legend-swatch dashed" style="color: #5D7FB8;"></span>PPO (0)</span>`;
-        f6Cap.innerHTML = 'Within 400 attempts per task, Agentic-Teacher produces an average of <strong>139 successful trajectories</strong> across the RoboCasa collection tasks, whereas PPO produces <strong>0</strong>.';
+        f6Cap.innerHTML = 'Within 400 attempts per task, Agentic-Teacher produces an average of <strong>139 successful trajectories</strong> across the three RoboCasa tasks, whereas PPO produces <strong>0</strong>.';
         buildInteractiveLineChart(f6Host, {
           xMax: 400, yMax: 200,
           xTicks: [0, 100, 200, 300, 400],
@@ -2628,17 +2712,11 @@
         });
       } else {
         f6Title.textContent = 'Repair efficiency by individual task';
-        if (f6Kpis) {
-          f6Kpis.innerHTML = `
-            <div class="analysis-kpi-pill accent"><span class="ak-val">336</span><span class="ak-lbl">OpenMiddleDrawer</span></div>
-            <div class="analysis-kpi-pill"><span class="ak-val">178</span><span class="ak-lbl">ClearCuttingBoard</span></div>
-            <div class="analysis-kpi-pill"><span class="ak-val">100</span><span class="ak-lbl">VeggieDipPrep</span></div>`;
-        }
         f6Legend.innerHTML = `
-          <span class="legend-item"><span class="legend-swatch" style="background: #7D63A8;"></span>OpenMiddleDrawer (336)</span>
-          <span class="legend-item"><span class="legend-swatch" style="background: #5D7FB8;"></span>ClearCuttingBoard (178)</span>
-          <span class="legend-item"><span class="legend-swatch" style="background: #589474;"></span>VeggieDipPrep (100)</span>`;
-        f6Cap.innerHTML = 'Cumulative successful trajectories across 400 attempts: <code>OpenMiddleDrawer</code> yields <strong>336</strong>, <code>ClearCuttingBoard</code> yields <strong>178</strong>, and <code>VeggieDipPrep</code> yields <strong>100</strong>.';
+          <span class="legend-item"><span class="legend-swatch" style="background: #7D63A8;"></span>Open middle drawer (336)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: #5D7FB8;"></span>Clear cutting board (178)</span>
+          <span class="legend-item"><span class="legend-swatch" style="background: #589474;"></span>Veggie dip prep (100)</span>`;
+        f6Cap.innerHTML = 'Selected individual tasks over 400 attempts: <strong>Open middle drawer</strong> (LIBERO-Goal, <strong>336</strong>), <strong>Clear cutting board</strong> (RoboCasa, <strong>178</strong>), and <strong>Veggie dip prep</strong> (RoboCasa, <strong>100</strong>).';
         buildInteractiveLineChart(f6Host, {
           xMax: 400, yMax: 400,
           xTicks: [0, 100, 200, 300, 400],
@@ -2646,9 +2724,9 @@
           xLabel: 'Attempts', yLabel: 'Success samples',
           xUnit: 'attempts', yUnit: ' samples',
           series: [
-            { name: 'OpenMiddleDrawer', color: '#7D63A8', area: true, points: fig6.OpenMiddleDrawer, endLabel: '336', endDy: -10 },
-            { name: 'ClearCuttingBoard', color: '#5D7FB8', points: fig6.ClearCuttingBoard, endLabel: '178', endDy: -10 },
-            { name: 'VeggieDipPrep', color: '#589474', points: fig6.VeggieDipPrep, endLabel: '100', endDy: 16 }
+            { name: 'Open middle drawer', color: '#7D63A8', area: true, points: fig6.OpenMiddleDrawer, endLabel: '336', endDy: -10 },
+            { name: 'Clear cutting board', color: '#5D7FB8', points: fig6.ClearCuttingBoard, endLabel: '178', endDy: -10 },
+            { name: 'Veggie dip prep', color: '#589474', points: fig6.VeggieDipPrep, endLabel: '100', endDy: 16 }
           ]
         });
       }
@@ -2657,42 +2735,60 @@
     f6Tabs.forEach((b) => b.addEventListener('click', () => renderFig6(b.dataset.panel)));
     renderFig6('a');
 
-    // Role of References Card + Clickable Repaired Trajectory Player
+    // Role of References Card + Auto-Playing Repaired Trajectory Player
     const f7Host = document.getElementById('fig7ChartBox');
     const f7Title = document.getElementById('fig7Title');
-    const f7Kpis = document.getElementById('fig7Kpis');
     const f7VidBox = document.getElementById('fig7VideoBox');
     const f7Vid = document.getElementById('fig7Video');
-    const f7VidBadge = document.getElementById('fig7VideoBadge');
     const f7VidBar = document.getElementById('fig7VideoBar');
     const f7PhotoCap = document.getElementById('fig7PhotoCap');
     const f7Cap = document.getElementById('fig7Caption');
     const f7Tabs = Array.from(document.querySelectorAll('#fig7Tabs .seg-btn'));
+    let f7InView = false;
+    let f7UserPaused = false;
 
     function syncF7VidUI() {
       if (!f7Vid || !f7VidBox) return;
       const isPlaying = !f7Vid.paused && !f7Vid.ended;
       f7VidBox.classList.toggle('playing', isPlaying);
-      if (f7VidBadge) f7VidBadge.textContent = isPlaying ? 'Playing · click to pause' : 'Click to play';
     }
 
     if (f7VidBox && f7Vid) {
       f7VidBox.addEventListener('click', () => {
-        if (f7Vid.paused) f7Vid.play().catch(() => {});
-        else f7Vid.pause();
+        if (f7Vid.paused) {
+          f7UserPaused = false;
+          f7Vid.play().catch(() => {});
+        } else {
+          f7UserPaused = true;
+          f7Vid.pause();
+        }
         syncF7VidUI();
       });
       f7Vid.addEventListener('play', syncF7VidUI);
       f7Vid.addEventListener('pause', syncF7VidUI);
+      f7Vid.addEventListener('loadedmetadata', () => {
+        if (f7InView && !f7UserPaused) f7Vid.play().catch(() => {});
+        syncF7VidUI();
+      });
       f7Vid.addEventListener('timeupdate', () => {
         if (f7VidBar && f7Vid.duration) {
           f7VidBar.style.width = `${((f7Vid.currentTime / f7Vid.duration) * 100).toFixed(1)}%`;
         }
       });
+      observeVisibility(f7VidBox, (visible) => {
+        f7InView = visible;
+        if (!visible) {
+          f7Vid.pause();
+        } else if (!f7UserPaused) {
+          f7Vid.play().catch(() => {});
+        }
+        syncF7VidUI();
+      });
     }
 
     function renderFig7(panel) {
       f7Tabs.forEach((b) => b.classList.toggle('active', b.dataset.panel === panel));
+      f7UserPaused = false;
       if (panel === 'a') {
         f7Title.textContent = 'Open middle drawer';
         if (f7Vid) {
@@ -2702,6 +2798,7 @@
             f7Vid.src = src;
             f7Vid.load();
           }
+          if (f7InView) f7Vid.play().catch(() => {});
           if (f7VidBar) f7VidBar.style.width = '0%';
           syncF7VidUI();
         }
@@ -2711,7 +2808,7 @@
           xMax: 240, yMax: 108,
           xTicks: [0, 60, 120, 180, 240],
           yTicks: [0, 25, 50, 75, 100],
-          xLabel: 'Repair time (min)', yLabel: 'Coverage (%)',
+          xLabel: 'Repair time (min)', yLabel: 'Repair coverage (%)',
           xUnit: 'min', yUnit: '%',
           callout: { x: 49, y: 100, color: '#7D63A8', text: '100% in ~49 min', w: 102 },
           series: [
@@ -2728,6 +2825,7 @@
             f7Vid.src = src;
             f7Vid.load();
           }
+          if (f7InView) f7Vid.play().catch(() => {});
           if (f7VidBar) f7VidBar.style.width = '0%';
           syncF7VidUI();
         }
@@ -2737,7 +2835,7 @@
           xMax: 360, yMax: 108,
           xTicks: [0, 90, 180, 270, 360],
           yTicks: [0, 25, 50, 75, 100],
-          xLabel: 'Repair time (min)', yLabel: 'Coverage (%)',
+          xLabel: 'Repair time (min)', yLabel: 'Repair coverage (%)',
           xUnit: 'min', yUnit: '%',
           series: [
             { name: 'With reference', color: '#7D63A8', area: true, points: fig7.pick_with_ref, endLabel: '84.8%', endDy: -10 },

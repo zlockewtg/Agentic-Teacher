@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=33" />
+  <link rel="stylesheet" href="assets/css/style.css?v=35" />
 </head>
 <body>
 
@@ -133,7 +133,7 @@
       </p>
 
       <div class="overview-stage has-video" id="overviewStage">
-        <video controls playsinline preload="metadata" src="assets/videos/overview.mp4?v=30"></video>
+        <video controls playsinline preload="metadata" poster="assets/images/overview_poster.jpg?v=35" src="assets/videos/overview.mp4?v=30"></video>
       </div>
     </div>
   </section>
@@ -201,7 +201,6 @@
               </div>
               <input class="scrubber" type="range" id="gScrubber" min="0" max="100" step="0.2" value="0" aria-label="Branching failure and repair scrubber" />
             </div>
-            <span class="transport-clock" id="gClock">Prefix 0.0s</span>
             <div class="speed-group" id="gSpeedGroup">
               <button class="speed-btn" data-rate="1">1&times;</button>
               <button class="speed-btn active" data-rate="2">2&times;</button>
@@ -221,13 +220,13 @@
               <select class="catalog-select" id="glanceRwFmSelect" aria-label="Select real-world failure mode"></select>
             </label>
           </div>
-          <div class="repair-pair-grid" style="margin-bottom: 12px;">
+          <div class="repair-pair-grid" style="margin-bottom: 0;">
             <div>
               <div class="compare-col-head">
                 <span class="m-name" id="gRwFailTitle">Before Repair &middot; Base &pi;<sub>0</sub></span>
               </div>
               <div class="real-video-frame wide-rect" id="gRwFailFrame">
-                <video id="gRwFailVideo" src="assets/videos/rw_pouring_align_base.mp4" controls muted loop playsinline preload="metadata"></video>
+                <video id="gRwFailVideo" src="assets/videos/rw_pouring_align_base.mp4" muted loop playsinline preload="metadata"></video>
               </div>
             </div>
             <div>
@@ -235,11 +234,23 @@
                 <span class="m-name ours" id="gRwRepTitle">After Repair &middot; Code Policy</span>
               </div>
               <div class="real-video-frame wide-rect ours" id="gRwRepFrame">
-                <video id="gRwRepVideo" src="assets/videos/rw_pouring_align_repair.mp4" controls muted loop playsinline preload="metadata"></video>
+                <video id="gRwRepVideo" src="assets/videos/rw_pouring_align_repair.mp4" muted loop playsinline preload="metadata"></video>
               </div>
             </div>
           </div>
-          <div class="figure-frame" id="glanceRealFig2Wrap" style="display: none;">
+          <div class="transport-bar" id="gRwTransport">
+            <button class="play-btn" id="gRwPlayBtn" aria-label="Play or pause real-world repair showcase">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" id="gRwPlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg>
+            </button>
+            <div class="scrubber-wrap">
+              <input class="scrubber" type="range" id="gRwScrubber" min="0" max="100" step="0.2" value="0" aria-label="Real-world repair scrubber" />
+            </div>
+            <div class="speed-group" id="gRwSpeedGroup">
+              <button class="speed-btn active" data-rate="1">1&times;</button>
+              <button class="speed-btn" data-rate="2">2&times;</button>
+            </div>
+          </div>
+          <div class="figure-frame" id="glanceRealFig2Wrap" style="display: none; margin-top: 12px;">
             <img src="assets/images/fig2_repair.png" alt="Real-world failure localization and code-policy repair for corn roasting." class="zoomable" />
           </div>
         </div>
@@ -472,28 +483,28 @@
             </div>
           </div>
 
-          <!-- ===== STEP 1: NOISE INJECTION (Video-inspired 6-DoF Live Injection + Distribution Shift) ===== -->
+          <!-- ===== STEP 1: NOISE INJECTION ===== -->
           <div class="m3-stage-pane active" id="m3PaneNoise">
             <div class="m3-studio-grid">
-              <!-- Left: Without noise vs With noise videos -->
+              <!-- Left: Real Without-noise vs With-noise paired rollout videos -->
               <div class="m3-video-card">
                 <div class="m3-card-head">
                   <span class="m3-step-badge">STEP 1</span>
-                  <strong>Noise injection &middot; Live rollout comparison</strong>
-                  <span class="mono-tag" id="m3s1Clock">00.00s / 24.20s</span>
+                  <strong>Noise injection &middot; Paired rollout comparison</strong>
+                  <span class="mono-tag" id="m3s1Clock">00.00s / 13.30s</span>
                 </div>
                 <div class="m3-dual-vid-row">
                   <div class="m3-mini-vid-box">
                     <div class="m3-mini-vid-top"><span>Without noise</span><span class="mono-tag" id="m3s1TimeL">00.00s</span></div>
                     <div class="m3-vid-frame">
-                      <video id="m3s1VidClean" src="assets/videos/demo/moka_ep04_f155_repair_wide.mp4" muted loop playsinline preload="metadata"></video>
+                      <video id="m3s1VidClean" src="assets/videos/demo/soup_ep17_clean_wide.mp4" muted loop playsinline preload="metadata"></video>
                       <span class="m3-vid-pill ok" id="m3s1PillL" style="display:none;">SUCCESS</span>
                     </div>
                   </div>
                   <div class="m3-mini-vid-box ours">
-                    <div class="m3-mini-vid-top"><span style="color:var(--at-dark);font-weight:700;">With AR(1) noise (&rho;=0.85)</span><span class="mono-tag" id="m3s1TimeR">00.00s</span></div>
+                    <div class="m3-mini-vid-top"><span style="color:var(--at-dark);font-weight:700;">With correlated noise</span><span class="mono-tag" id="m3s1TimeR">00.00s</span></div>
                     <div class="m3-vid-frame">
-                      <video id="m3s1VidNoisy" src="assets/videos/demo/moka_ep04_f155_repair_wide.mp4" muted loop playsinline preload="metadata"></video>
+                      <video id="m3s1VidNoisy" src="assets/videos/demo/soup_ep17_noisy_wide.mp4" muted loop playsinline preload="metadata"></video>
                       <span class="m3-vid-pill ok" id="m3s1PillR" style="display:none;">SUCCESS</span>
                     </div>
                   </div>
@@ -501,17 +512,16 @@
                 <div class="m3-mini-transport">
                   <button class="play-btn" id="m3s1PlayBtn" aria-label="Play or pause Step 1"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" id="m3s1PlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg></button>
                   <input class="scrubber" type="range" id="m3s1Scrubber" min="0" max="100" step="0.3" value="0" aria-label="Step 1 playback scrubber" />
-                  <span class="mono-tag">&sigma;<sub>trans</sub>=0.03 &middot; &sigma;<sub>rot</sub>=0.02</span>
                 </div>
               </div>
 
-              <!-- Right: Action comparison r_z + Live 6-DoF Injected Noise Bars -->
+              <!-- Right: Action comparison Yaw + Live 6-DoF Injected Noise Bars -->
               <div class="m3-telemetry-card">
                 <div class="m3-sub-block">
                   <div class="m3-sub-head">
-                    <span>Action comparison &middot; <code>r_z</code></span>
+                    <span>Action comparison &middot; Yaw rotation</span>
                     <span class="m3-legend-inline">
-                      <span><i style="background:#9a95aa;"></i>Without noise</span>
+                      <span><i style="background:#9a95aa;"></i>Code policy</span>
                       <span><i style="background:#6d54a3;"></i>Executed</span>
                     </span>
                   </div>
@@ -524,36 +534,16 @@
 
                 <div class="m3-sub-block" style="margin-top: 10px;">
                   <div class="m3-sub-head">
-                    <span>Injected noise &middot; 6 action dimensions</span>
-                    <span class="mono-tag">-0.09 &larr; 0 &rarr; +0.09</span>
+                    <span>Injected arm-action noise</span>
+                    <span class="mono-tag">-0.06 &larr; 0 &rarr; +0.06</span>
                   </div>
                   <div class="m3-dof-bars" id="m3s1DofBars"></div>
                 </div>
               </div>
             </div>
-
-            <!-- Step 1 Bottom Row: Broaden Action Coverage (3 Rotational Scatters + Magnitude PDF) -->
-            <div class="m3-dist-grid" style="margin-top: 14px;">
-              <div class="inspect-box">
-                <div class="inspect-box-head">
-                  <span class="inspect-box-title">Rotational Action Samples (r_x vs r_z)</span>
-                  <span class="mono-tag">Action spread: 0.019 &rarr; 0.033 (VLA 0.043)</span>
-                </div>
-                <div class="waveform-svg-wrap" id="m3s1ScatterHost"></div>
-                <p class="m3-panel-caption">Correlated noise expands collapsed deterministic code actions into a continuous cloud overlapping successful VLA rollouts.</p>
-              </div>
-              <div class="inspect-box">
-                <div class="inspect-box-head">
-                  <span class="inspect-box-title">Rotation Magnitude Distribution &middot; max(|r_x|, |r_y|, |r_z|)</span>
-                  <span class="mono-tag">Tube width: 0.380 &rarr; 0.542 (VLA 0.479)</span>
-                </div>
-                <div class="waveform-svg-wrap" id="m3s1PdfHost"></div>
-                <p class="m3-panel-caption">Shifts the sharp near-zero rotation peak into a smooth density matching Base VLA (Table 2 transfer SR: <strong>0.0% &rarr; 81.0%</strong>).</p>
-              </div>
-            </div>
           </div>
 
-          <!-- ===== STEP 2: IDLE-FRAME REMOVAL (Live Video + Status Banner + Dual Thresholds + Filmstrip) ===== -->
+          <!-- ===== STEP 2: IDLE-FRAME REMOVAL ===== -->
           <div class="m3-stage-pane" id="m3PaneIdle">
             <div class="m3-studio-grid m3-step2-grid">
               <!-- Left: Live Video + Dynamic Color-Coded Status Banner -->
@@ -566,12 +556,11 @@
                 <div class="m3-vid-frame m3-vid-tall">
                   <video id="m3s2Vid" src="assets/videos/demo/pudding_ep14_f215_repair_wide.mp4" muted loop playsinline preload="metadata"></video>
                 </div>
-                <div class="m3-status-banner motion" id="m3s2Banner">MOTION &middot; KEEP</div>
+                <div class="m3-status-banner motion" id="m3s2Banner">ACTIVE MOTION &middot; KEEP</div>
                 <div class="m3-mini-transport">
                   <button class="play-btn" id="m3s2PlayBtn" aria-label="Play or pause Step 2"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" id="m3s2PlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg></button>
-                  <button class="m3-speed-btn" id="m3s2SpeedBtn" type="button" title="Toggle playback speed (1x / 2x)">1&times;</button>
+                  <button class="m3-speed-btn" id="m3s2SpeedBtn" type="button" title="Toggle playback speed">1&times;</button>
                   <input class="scrubber" type="range" id="m3s2Scrubber" min="0" max="100" step="0.2" value="0" aria-label="Step 2 playback scrubber" />
-                  <span class="mono-tag">Near-zero: 12.9% &rarr; 0.9%</span>
                 </div>
               </div>
 
@@ -579,7 +568,7 @@
               <div class="m3-telemetry-card">
                 <div class="m3-sub-block">
                   <div class="m3-sub-head">
-                    <span>Motion vs. near-zero threshold <small style="color:var(--muted);font-weight:500;">(Max component &middot; adjacent frames)</small></span>
+                    <span>Per-step change vs. retention threshold</span>
                   </div>
                   <div class="m3-thresh-row">
                     <div class="m3-thresh-head">
@@ -587,7 +576,7 @@
                       <span class="m3-thresh-val" id="m3s2TransVal">0.000 mm</span>
                       <span class="m3-thresh-lim">Threshold: 1.000 mm</span>
                     </div>
-                    <div class="m3-svg-box m3-seekable" id="m3s2TransHost" title="Click to seek frame"></div>
+                    <div class="m3-svg-box m3-seekable" id="m3s2TransHost"></div>
                   </div>
                   <div class="m3-thresh-row" style="margin-top: 6px;">
                     <div class="m3-thresh-head">
@@ -595,7 +584,7 @@
                       <span class="m3-thresh-val" id="m3s2RotVal">0.00000 rad</span>
                       <span class="m3-thresh-lim">Threshold: 0.003 rad</span>
                     </div>
-                    <div class="m3-svg-box m3-seekable" id="m3s2RotHost" title="Click to seek frame"></div>
+                    <div class="m3-svg-box m3-seekable" id="m3s2RotHost"></div>
                   </div>
                   <div class="m3-thresh-row" style="margin-top: 6px;">
                     <div class="m3-thresh-head">
@@ -603,46 +592,44 @@
                       <span class="m3-thresh-val" id="m3s2FingerVal">0.000 mm</span>
                       <span class="m3-thresh-lim" style="color:#4f70b8;">Threshold: 0.100 mm</span>
                     </div>
-                    <div class="m3-svg-box m3-seekable" id="m3s2FingerHost" title="Click to seek frame"></div>
+                    <div class="m3-svg-box m3-seekable" id="m3s2FingerHost"></div>
                   </div>
                 </div>
 
                 <div class="m3-sub-block" style="margin-top: 8px;">
                   <div class="m3-sub-head">
-                    <span><strong id="m3s2FrameCount">375 &rarr; 265 frames</strong> <small style="color:var(--muted);">(Table 2: 32,443 &rarr; 31,243 · SR 81.0% &rarr; 89.0%)</small></span>
+                    <span><strong id="m3s2FrameCount">375 &rarr; 265 frames</strong> <small style="color:var(--muted);">retained (active motion &amp; gripper actions)</small></span>
                     <span class="m3-legend-inline">
-                      <span><i style="background:#368757;"></i>Keep</span>
-                      <span><i style="background:#4f70b8;"></i>Gripper</span>
-                      <span><i style="background:#c4534d;"></i>Removed</span>
+                      <span><i style="background:#368757;"></i>Motion</span>
+                      <span><i style="background:#4f70b8;"></i>Gripper (kept)</span>
+                      <span><i style="background:#c4534d;"></i>Idle (removed)</span>
                     </span>
                   </div>
-                  <div class="m3-filmstrip m3-seekable" id="m3s2Filmstrip" title="Frame-accurate timeline (click to seek)"></div>
+                  <div class="m3-filmstrip m3-seekable" id="m3s2Filmstrip"></div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- ===== STEP 3: FLOW MATCHING LOSS FILTER (Live Horizon-20 Monitor + Interactive Ranking/Pruning) ===== -->
+          <!-- ===== STEP 3: FLOW MATCHING LOSS FILTER ===== -->
           <div class="m3-stage-pane" id="m3PaneFilter">
-            <!-- Mini Architecture Pipeline Bar (matching video 02:14) -->
             <div class="m3-fm-arch-bar">
               <div class="m3-arch-node">
-                <span class="m3-arch-k">Noisy action chunk</span>
-                <span class="m3-arch-v">H = 50 steps &middot; 7 action dims</span>
+                <span class="m3-arch-k">Candidate trajectory</span>
+                <span class="m3-arch-v">Action chunks along rollout</span>
               </div>
               <span class="m3-arch-arrow">&rarr;</span>
               <div class="m3-arch-node frozen">
                 <span class="m3-arch-k">&#128274; Frozen Base VLA (&pi;<sub>0</sub>)</span>
-                <span class="m3-arch-v">K = 4 &middot; M<sub>MC</sub> = 32 samples</span>
+                <span class="m3-arch-v">Scores action compatibility</span>
               </div>
               <span class="m3-arch-arrow">&rarr;</span>
               <div class="m3-arch-node">
                 <span class="m3-arch-k">Flow matching loss</span>
-                <span class="m3-arch-v">Lower loss &rarr; higher VLA compatibility</span>
+                <span class="m3-arch-v">Lower loss &rarr; higher compatibility</span>
               </div>
             </div>
 
-            <!-- Live Horizon-20 Wide Video + Big Live FM Loss Readout + Sliding Window Curve -->
             <div class="m3-studio-grid m3-step3-grid" style="margin-top: 12px;">
               <div class="m3-video-card">
                 <div class="m3-card-head">
@@ -656,20 +643,19 @@
                 <div class="m3-mini-transport">
                   <button class="play-btn" id="m3s3PlayBtn" aria-label="Play or pause Step 3"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" id="m3s3PlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg></button>
                   <input class="scrubber" type="range" id="m3s3Scrubber" min="0" max="100" step="0.3" value="0" aria-label="Step 3 playback scrubber" />
-                  <span class="mono-tag">Mean loss: 0.689 &rarr; 0.580</span>
                 </div>
               </div>
 
               <div class="m3-telemetry-card">
                 <div class="m3-fm-big-readout">
                   <div>
-                    <span class="m3-horizon-pill">HORIZON 20 &middot; FROZEN &pi;<sub>0</sub></span>
+                    <span class="m3-horizon-pill">LOCAL WINDOW &middot; FROZEN &pi;<sub>0</sub></span>
                     <div class="m3-big-loss" id="m3s3BigLoss">2.1448</div>
-                    <div class="m3-big-sub" id="m3s3LossSub">FM base loss &middot; Action steps 001&ndash;020</div>
+                    <div class="m3-big-sub" id="m3s3LossSub">Flow matching loss &middot; Action steps 001&ndash;020</div>
                   </div>
                   <div class="m3-loss-note">
                     <strong id="m3s3AnomalyTag">Higher loss &rarr; lower compatibility</strong>
-                    <span>Unnatural wrist flips and redundant detours produce sharp FM loss spikes.</span>
+                    <span>Unnatural wrist flips and redundant detours produce sharp flow matching loss spikes.</span>
                   </div>
                 </div>
                 <div class="m3-svg-box" id="m3s3WaveHost" style="margin-top: 8px;"></div>
@@ -694,7 +680,7 @@
       <p class="eyebrow">Simulation Experiments</p>
       <h2 class="section-title">Stronger standalone VLA performance <span class="hl">beyond RFT and from 0% base</span>.</h2>
       <p class="lede">
-        Across 50 unseen evaluation initializations per task on LIBERO-10, MetaWorld-10, and three RoboCasa tasks, augmenting successful rollouts with failure-driven corrective supervision consistently surpasses both the base &pi;<sub>0</sub> checkpoint and Rejected Fine Tune (RFT)—and unlocks RoboCasa tasks where RFT cannot start from 0.0% base success.
+        Across 50 unseen evaluation initializations per task on LIBERO-10, MetaWorld-10, and three RoboCasa tasks, augmenting successful rollouts with failure-driven corrective supervision consistently surpasses both the base &pi;<sub>0</sub> checkpoint and Rejection Fine-Tuning (RFT, fine-tuning on successful base rollouts only)—and unlocks RoboCasa tasks starting from 0.0% base success.
       </p>
 
       <!-- Benchmark Results Chart -->
@@ -759,18 +745,17 @@
           <div class="collapsible-body">
             <div class="chart-card-head" style="margin-bottom: 14px;">
               <div>
-                <p class="chart-eyebrow" id="fmRedEyebrow">Failure-Mode Analysis</p>
-                <h3 class="chart-title" id="fmRedTitle">Failure rate before vs. after repair</h3>
+                <h3 class="chart-title" id="fmRedTitle">Per-failure-mode incidence before vs. after repair</h3>
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <div class="seg" id="fmRedTabs" role="tablist">
-                  <button class="seg-btn active" data-fmview="all">All</button>
+                  <button class="seg-btn active" data-fmview="audit">Audited Modes</button>
+                  <button class="seg-btn" data-fmview="all">All Tasks</button>
                   <button class="seg-btn" data-fmview="libero">LIBERO-10</button>
                   <button class="seg-btn" data-fmview="metaworld">MetaWorld-10</button>
                   <button class="seg-btn" data-fmview="robocasa">RoboCasa</button>
-                  <button class="seg-btn" data-fmview="audit">Mode-Level Audit</button>
                 </div>
-                <button class="copy-btn" id="fmExpandAllBtn" style="padding:6px 10px;font-size:11.5px;">Expand all</button>
+                <button class="copy-btn" id="fmExpandAllBtn" style="padding:6px 10px;font-size:11.5px;display:none;">Expand all</button>
               </div>
             </div>
 
@@ -799,7 +784,6 @@
       <div class="chart-card ablation-unified-card" id="curationAblation">
         <div class="chart-card-head">
           <div>
-            <p class="chart-eyebrow">Cumulative Ablation</p>
             <h3 class="chart-title">Cumulative trajectory-adaptation ablation</h3>
           </div>
         </div>
@@ -809,7 +793,7 @@
             <div class="ablation-step-card" data-step="0">
               <div class="ablation-step-top">
                 <span class="ablation-step-name">Raw data</span>
-                <span class="ablation-step-sr">0.0% SR</span>
+                <span class="ablation-step-sr">0.0%</span>
               </div>
               <div class="bar-track"><div class="bar-fill base" style="width: 1.5%;"></div></div>
               <div class="ablation-step-meta">
@@ -821,7 +805,7 @@
             <div class="ablation-step-card" data-step="1">
               <div class="ablation-step-top">
                 <span class="ablation-step-name">+ Noise injection</span>
-                <span class="ablation-step-sr">81.0% SR</span>
+                <span class="ablation-step-sr">81.0%</span>
               </div>
               <div class="bar-track"><div class="bar-fill base" style="width: 81%;"></div></div>
               <div class="ablation-step-meta">
@@ -833,7 +817,7 @@
             <div class="ablation-step-card" data-step="2">
               <div class="ablation-step-top">
                 <span class="ablation-step-name">+ Idle-frame removal</span>
-                <span class="ablation-step-sr">89.0% SR</span>
+                <span class="ablation-step-sr">89.0%</span>
               </div>
               <div class="bar-track"><div class="bar-fill rft" style="width: 89%;"></div></div>
               <div class="ablation-step-meta">
@@ -845,7 +829,7 @@
             <div class="ablation-step-card active" data-step="3">
               <div class="ablation-step-top">
                 <span class="ablation-step-name">+ Flow matching loss filter</span>
-                <span class="ablation-step-sr">95.0% SR</span>
+                <span class="ablation-step-sr">95.0%</span>
               </div>
               <div class="bar-track"><div class="bar-fill ours" style="width: 95%;"></div></div>
               <div class="ablation-step-meta">
@@ -856,7 +840,7 @@
           </div>
 
           <div class="ablation-detail-box" id="ablationDetailBox" style="margin-top: 0; align-self: center; line-height: 1.75; padding: 22px 24px;">
-            <strong>+ Flow matching loss filter (95.0% SR &middot; 110 traj &middot; 28,547 frames):</strong> Evaluates each processed trajectory under the frozen base VLA across <code>K = 4</code> temporally binned chunks (horizon <code>H = 50</code>, <code>M_MC = 32</code> Monte Carlo draws, <code>z ~ Beta(1.5, 1)</code>) and excludes anomalous high-loss trajectories—retaining 110 of 120 trajectories while pushing VLA success to <strong>95.0%</strong>.
+            <strong>+ Flow matching loss filter:</strong> Scores each candidate trajectory under the frozen base VLA and removes high-loss outliers—retaining 110 of 120 trajectories and lifting standalone VLA success to <strong>95.0%</strong>.
           </div>
         </div>
       </div>
@@ -865,7 +849,6 @@
       <div class="fig3-web-card" id="fig3WebCard">
         <div class="chart-card-head">
           <div>
-            <p class="chart-eyebrow">Trajectory Distribution Analysis</p>
             <h3 class="chart-title">Distribution alignment across action magnitudes, idle frames, and flow matching loss</h3>
           </div>
           <div class="fig3-legend-pills" id="fig3GroupFilter">
@@ -876,51 +859,51 @@
           </div>
         </div>
 
-        <!-- Panels (a)-(c): Cropped End-Effector Trajectory Overlays -->
+        <!-- Cropped End-Effector Trajectory Overlays -->
         <div class="fig3-paths-row">
           <div class="fig3-path-card" data-group="Initial">
-            <div class="fig3-path-head"><span>(a) Initial</span><span>Raw code policies</span></div>
+            <div class="fig3-path-head"><span>Initial</span><span>Raw code policies</span></div>
             <img src="assets/images/fig3_path_initial.png" alt="Initial code-policy end-effector paths" class="zoomable" />
           </div>
           <div class="fig3-path-card" data-group="Processed">
-            <div class="fig3-path-head"><span>(b) Processed</span><span>Noise + idle pruned</span></div>
+            <div class="fig3-path-head"><span>Processed</span><span>Noise + idle pruned</span></div>
             <img src="assets/images/fig3_path_processed.png" alt="Processed episode end-effector paths" class="zoomable" />
           </div>
           <div class="fig3-path-card" data-group="VLA">
-            <div class="fig3-path-head"><span>(c) VLA</span><span>Successful VLA rollouts</span></div>
+            <div class="fig3-path-head"><span>VLA</span><span>Successful VLA rollouts</span></div>
             <img src="assets/images/fig3_path_vla.png" alt="Successful VLA rollout end-effector paths" class="zoomable" />
           </div>
         </div>
 
-        <!-- Panels (d)-(g): Pure Native Interactive SVG Charts -->
+        <!-- Pure Native Interactive SVG Charts -->
         <div class="fig3-charts-grid">
           <div class="fig3-subchart">
             <div class="fig3-subchart-head">
-              <h4 class="fig3-subchart-title">(d) Translation</h4>
-              <span class="fig3-subchart-unit">OSC units · boxplot + mean</span>
+              <h4 class="fig3-subchart-title">Translation magnitude</h4>
+              <span class="fig3-subchart-unit">Normalized action &middot; mean</span>
             </div>
             <div class="svg-chart-box" id="fig3ChartD"></div>
           </div>
 
           <div class="fig3-subchart">
             <div class="fig3-subchart-head">
-              <h4 class="fig3-subchart-title">(e) Rotation</h4>
-              <span class="fig3-subchart-unit">OSC units · boxplot + mean</span>
+              <h4 class="fig3-subchart-title">Rotation magnitude</h4>
+              <span class="fig3-subchart-unit">Normalized action &middot; mean</span>
             </div>
             <div class="svg-chart-box" id="fig3ChartE"></div>
           </div>
 
           <div class="fig3-subchart">
             <div class="fig3-subchart-head">
-              <h4 class="fig3-subchart-title">(f) Near-zero (%)</h4>
-              <span class="fig3-subchart-unit">Idle transition fraction &darr;</span>
+              <h4 class="fig3-subchart-title">Idle transitions (%)</h4>
+              <span class="fig3-subchart-unit">Near-zero fraction &darr;</span>
             </div>
             <div class="svg-chart-box" id="fig3ChartF"></div>
           </div>
 
           <div class="fig3-subchart">
             <div class="fig3-subchart-head">
-              <h4 class="fig3-subchart-title">(g) Flow matching loss</h4>
+              <h4 class="fig3-subchart-title">Flow matching loss</h4>
               <span class="fig3-subchart-unit">Frozen base &pi;<sub>0</sub> score &darr;</span>
             </div>
             <div class="svg-chart-box" id="fig3ChartG"></div>
@@ -928,7 +911,7 @@
         </div>
 
         <p style="font-size: 12.8px; color: var(--muted); margin: 14px 0 0;">
-          <strong>(a&ndash;c)</strong> End-effector paths from initial code policies, processed episodes, and successful VLA rollouts. <strong>(d&ndash;e)</strong> Translation and rotation action magnitudes in OSC units (boxes show IQR, bold lines medians, whiskers min&ndash;max span, labels show episode-weighted means). <strong>(f)</strong> Near-zero transition fractions (12.9% &rarr; 0.9% vs. 0.8% VLA). <strong>(g)</strong> Frozen base &pi;<sub>0</sub> flow matching loss (0.689 &rarr; 0.580 vs. 0.134 VLA; diamonds mark group means with 95% CI). Hover any bar or box for exact statistics.
+          Trajectory adaptation widens narrow code-policy paths, aligns translation and rotation action magnitudes with successful VLA rollouts, reduces idle transitions (12.9% &rarr; 0.9% vs. 0.8% VLA), and lowers flow matching loss (0.689 &rarr; 0.580).
         </p>
       </div>
     </div>
@@ -940,20 +923,20 @@
       <p class="eyebrow">Real-World Experiments</p>
       <h2 class="section-title">Autonomous recovery and corrective post-training on <span class="hl">physical manipulation</span>.</h2>
       <p class="lede">
-        Reusing skills accumulated in simulation, the agent constructs executable code policies and stage-wise success checkers (SAM3 visual segmentation or gripper force feedback) on a Franka arm. When a VLA failure is detected, the framework autonomously restores the robot to a recoverable intervention state and collects ~15 corrective segments per task to post-train &pi;<sub>0</sub> for 1,000 gradient steps—evaluated purely standalone.
+        Reusing skills learned in simulation, the agent monitors physical VLA rollouts, restores the robot to recoverable intervention states upon failure, and collects ~15 corrective segments per task for standalone &pi;<sub>0</sub> post-training.
       </p>
 
       <div class="hw-strip">
-        <span class="hw-chip"><strong>Robot:</strong> Franka robotic arm + Robotiq gripper</span>
-        <span class="hw-chip"><strong>Cameras:</strong> 2&times; Intel RealSense D435i (wrist + wide-view)</span>
-        <span class="hw-chip"><strong>Stage Monitors:</strong> SAM3 visual segmentation &amp; gripper force feedback</span>
-        <span class="hw-chip"><strong>Post-Training:</strong> ~15 segments &middot; 1,000 gradient steps</span>
+        <span class="hw-chip"><strong>Robot:</strong> Franka arm + Robotiq gripper</span>
+        <span class="hw-chip"><strong>Cameras:</strong> 2&times; Intel RealSense D435i</span>
+        <span class="hw-chip"><strong>Stage Monitors:</strong> SAM3 segmentation &amp; gripper force</span>
+        <span class="hw-chip"><strong>Post-Training:</strong> ~15 segments &middot; 1,000 steps</span>
       </div>
 
       <!-- Autonomous Runs Showcase -->
-      <h3 class="sub-heading" id="rwAutoHeading">VLA policy rollout after Agentic-Teacher repair</h3>
+      <h3 class="sub-heading" id="rwAutoHeading">Standalone VLA rollouts after Agentic-Teacher post-training</h3>
       <p class="sub-lede">
-        Standalone post-trained &pi;<sub>0</sub> rollouts on physical hardware without coding-agent or code-policy takeover.
+        Post-trained &pi;<sub>0</sub> executing autonomously on hardware without code-policy takeover.
       </p>
 
       <div class="pill-tabs" id="rwAutoTabs" role="tablist">
@@ -990,56 +973,12 @@
 
       <div class="phases" id="rwPhases"></div>
 
-      <!-- Side-by-Side Real-World Comparison -->
-      <h3 class="sub-heading" id="rwCompareHeading">Before &amp; Repair</h3>
-      <p class="sub-lede">
-        Base &pi;<sub>0</sub> failures (left) paired with autonomous local code-policy repairs (right).
-      </p>
-
-      <div class="compare-grid" id="rwCompareGrid">
-        <div>
-          <div class="compare-col-head">
-            <span class="m-name">Base &pi;<sub>0</sub></span>
-            <span class="m-sr" id="rwCmpBaseSr">SR: 30%</span>
-          </div>
-          <div class="video-slot video-slot-host" id="rwCmpBaseSlot">
-            <img class="video-poster" id="rwCmpBasePoster" src="assets/images/rw_task1_frame2.png" alt="Base pi0 rollout" />
-            <video class="auto-video" id="rwCmpBaseVideo" controls muted loop playsinline preload="metadata" data-src="assets/videos/rw_corn_door_base.mp4"></video>
-            <div class="video-slot-overlay">
-              <span class="slot-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5L12.5 8L5 12.5V3.5Z"/></svg></span>
-              <span class="slot-caption" id="rwCmpBaseCaption">Base &pi;<sub>0</sub></span>
-            </div>
-          </div>
-          <div class="outcome-row">
-            <span id="rwCmpBaseNote">Base &pi;<sub>0</sub> collides with the air-fryer handle while descending to close the drawer.</span>
-          </div>
-        </div>
-
-        <div>
-          <div class="compare-col-head">
-            <span class="m-name ours">Agentic-Teacher</span>
-            <span class="m-sr ours" id="rwCmpOursSr">SR: 100%</span>
-          </div>
-          <div class="video-slot ours video-slot-host" id="rwCmpOursSlot">
-            <img class="video-poster" id="rwCmpOursPoster" src="assets/images/rw_task1_frame4.png" alt="Agentic-Teacher rollout" />
-            <video class="auto-video" id="rwCmpOursVideo" controls muted loop playsinline preload="metadata" data-src="assets/videos/rw_corn_door_repair.mp4"></video>
-            <div class="video-slot-overlay">
-              <span class="slot-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.5L12.5 8L5 12.5V3.5Z"/></svg></span>
-              <span class="slot-caption" id="rwCmpOursCaption">Agentic-Teacher</span>
-            </div>
-          </div>
-          <div class="outcome-row">
-            <span id="rwCmpOursNote">Code-policy repair moves outward 15 mm, lowers below the handle, and closes the drawer cleanly.</span>
-          </div>
-        </div>
-      </div>
-
       <!-- Real-World Quantitative Summary Cards -->
-      <h3 class="sub-heading" id="rwSrHeading">Results</h3>
+      <h3 class="sub-heading" id="rwSrHeading">Success Rates</h3>
       <div class="rw-sr-grid" id="rwSrGrid">
         <div class="rw-sr-card">
           <div class="rw-sr-card-top">
-            <h4>(a) Corn roasting</h4>
+            <h4>Corn roasting</h4>
             <span class="delta-pill">+70</span>
           </div>
           <div class="bar-row">
@@ -1056,7 +995,7 @@
 
         <div class="rw-sr-card">
           <div class="rw-sr-card-top">
-            <h4>(b) Tabletop tidying</h4>
+            <h4>Tabletop tidying</h4>
             <span class="delta-pill">+50</span>
           </div>
           <div class="bar-row">
@@ -1073,7 +1012,7 @@
 
         <div class="rw-sr-card">
           <div class="rw-sr-card-top">
-            <h4>(c) Water pouring</h4>
+            <h4>Water pouring</h4>
             <span class="delta-pill">+80</span>
           </div>
           <div class="bar-row">
@@ -1222,10 +1161,9 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=33"></script>
-  <script src="assets/js/demo_data.js?v=33"></script>
-  <script src="assets/js/fm_catalog.js?v=33"></script>
-  <script src="assets/js/curation_dist.js?v=33"></script>
-  <script src="assets/js/main.js?v=33"></script>
+  <script src="assets/js/curves_data.js?v=35"></script>
+  <script src="assets/js/fm_catalog.js?v=35"></script>
+  <script src="assets/js/curation_dist.js?v=35"></script>
+  <script src="assets/js/main.js?v=35"></script>
 </body>
 </html>
