@@ -554,7 +554,7 @@
 
       if (repStagePill) {
         const repT = (repVid && Number.isFinite(repVid.currentTime)) ? repVid.currentTime : curT;
-        if (simStartFrame <= 0) {
+        if (activeDomain === 'robocasa' || simStartFrame <= 0) {
           repStagePill.style.display = 'none';
         } else {
           repStagePill.style.display = '';
@@ -904,20 +904,17 @@
       if (m1FmHeading) m1FmHeading.textContent = name;
       const hasPrefix = (Number(fm.startFrame) || 0) > 0;
       if (m1PrefixText) {
-        const rawP = fm.prefixReason || (hasPrefix
+        m1PrefixText.textContent = fm.prefixReason || (hasPrefix
           ? 'Base π₀ completes earlier task prerequisites cleanly with the scene intact.'
           : 'Zero-base task: no valid rollout prefix can be reused prior to intervention.');
-        m1PrefixText.textContent = conciseM1Text(rawP, 118);
       }
       if (m1CausalText) {
-        const rawC = fm.causalReason || (hasPrefix
-          ? 'Selected at the entry of the failing stage while the object and arm pose remain recoverable.'
-          : 'Selected task initialization so the code policy controls the full task from the start.');
-        m1CausalText.textContent = conciseM1Text(rawC, 128);
+        m1CausalText.textContent = fm.causalReason || (hasPrefix
+          ? 'Intervene at t* while the target object and arm pose remain cleanly recoverable.'
+          : 'Intervene at initialization so the code policy controls the full task from the start.');
       }
       if (m1FailText) {
-        const rawF = fm.failReason || cleanMechanism(fm.mechanism || fm.label || name);
-        m1FailText.textContent = conciseM1Text(rawF, 132);
+        m1FailText.textContent = fm.failReason || cleanMechanism(fm.mechanism || fm.label || name);
       }
 
       // Compute exact trajectory count & share of all failures in this task
@@ -1054,24 +1051,287 @@
       selectM1Bench('libero', false);
     }
 
-    /* ===== MODULE 2: Real Simulation Iterative Exploration (Wide View Only) ===== */
-    const m2Iter1Vid = document.getElementById('m2Iter1Vid');
-    const m2Iter2Vid = document.getElementById('m2Iter2Vid');
-    const m2Iter3Vid = document.getElementById('m2Iter3Vid');
+    /* ===== MODULE 2: Animated Closed-Loop Repair Synthesis (Video + Execution Log + Key Code Diff) ===== */
+    const M2_ITERS = [
+      {
+        idx: 0,
+        success: false,
+        video: 'assets/videos/demo/moka_ep20_c0005_wide.mp4',
+        phaseRun: 'Executing policy · Iter 1',
+        phaseEnd: 'Failure detected · Reading execution log',
+        logText: 'FAIL · Pot 1 release guard aborted 4.2 cm above stove burner (object bbox oversized).',
+        diagText: 'Coarse SAM mask overestimates pot width, triggering the clearance guard before burner contact.',
+        patchTag: 'Next Code Patch → Iter 2',
+        patchText: 'Add tight mask erosion on moka pot & stove burner before computing grasp and release targets.',
+        codeTitle: 'Key code policy · Iteration 1 (initial skill composition)',
+        lines: [
+          { cls: '', html: '<span class="ck-kw">def</span> <span class="ck-fn">repair_two_moka_pots</span>(env):' },
+          { cls: '', html: '    pots = <span class="ck-fn">detect_objects</span>(<span class="ck-str">"moka_pot"</span>)' },
+          { cls: '', html: '    burners = <span class="ck-fn">detect_objects</span>(<span class="ck-str">"stove_burner"</span>)' },
+          { cls: '', html: '    <span class="ck-kw">for</span> pot, burner <span class="ck-kw">in</span> <span class="ck-fn">zip</span>(pots, burners):' },
+          { cls: '', html: '        <span class="ck-fn">guarded_grasp_handle</span>(env, pot)        <span class="ck-cm"># skill library</span>' },
+          { cls: '', html: '        <span class="ck-fn">place_on_burner</span>(env, pot, burner)     <span class="ck-cm"># skill library</span>' }
+        ]
+      },
+      {
+        idx: 1,
+        success: false,
+        video: 'assets/videos/demo/moka_ep20_c0009_wide.mp4',
+        phaseRun: 'Executing patched policy · Iter 2',
+        phaseEnd: 'Pot 2 failed · Reading execution log',
+        logText: 'FAIL · Pot 1 settled upright, but Pot 2 tipped off burner edge (far pot chosen first).',
+        diagText: 'Tighter grounding fixes Pot 1, yet arbitrary pot ordering forces a cross-reach that clips the burner.',
+        patchTag: 'Next Code Patch → Iter 3',
+        patchText: 'Sort candidate pots by distance to end-effector and pick the nearest reachable pot first.',
+        codeTitle: 'Key code policy · Iteration 2 (+ tight mask grounding)',
+        lines: [
+          { cls: '', html: '<span class="ck-kw">def</span> <span class="ck-fn">repair_two_moka_pots</span>(env):' },
+          { cls: 'added', html: '<span class="ck-plus">+</span>   pots = <span class="ck-fn">detect_objects</span>(<span class="ck-str">"moka_pot"</span>, tight_mask=<span class="ck-kw">True</span>)' },
+          { cls: 'added', html: '<span class="ck-plus">+</span>   burners = <span class="ck-fn">detect_objects</span>(<span class="ck-str">"stove_burner"</span>, tight_mask=<span class="ck-kw">True</span>)' },
+          { cls: '', html: '    <span class="ck-kw">for</span> pot, burner <span class="ck-kw">in</span> <span class="ck-fn">zip</span>(pots, burners):' },
+          { cls: '', html: '        <span class="ck-fn">guarded_grasp_handle</span>(env, pot)' },
+          { cls: '', html: '        <span class="ck-fn">place_on_burner</span>(env, pot, burner)' }
+        ]
+      },
+      {
+        idx: 2,
+        success: true,
+        video: 'assets/videos/demo/moka_ep20_c0011_wide.mp4',
+        phaseRun: 'Executing patched policy · Iter 3',
+        phaseEnd: 'Verified · Both pots settled upright',
+        logText: 'SUCCESS · Both moka pots placed upright on stove burners (task predicate satisfied).',
+        diagText: 'Nearest-first target ordering eliminates cross-reach collisions while reusing both placement skills.',
+        patchTag: 'Verified Policy',
+        patchText: 'Accepted into the repair pool and expanded across remaining failure trajectories in this cluster.',
+        codeTitle: 'Key code policy · Iteration 3 (+ nearest reachable pot selection)',
+        lines: [
+          { cls: '', html: '<span class="ck-kw">def</span> <span class="ck-fn">repair_two_moka_pots</span>(env):' },
+          { cls: 'kept-added', html: '    pots = <span class="ck-fn">detect_objects</span>(<span class="ck-str">"moka_pot"</span>, tight_mask=<span class="ck-kw">True</span>)' },
+          { cls: 'kept-added', html: '    burners = <span class="ck-fn">detect_objects</span>(<span class="ck-str">"stove_burner"</span>, tight_mask=<span class="ck-kw">True</span>)' },
+          { cls: 'added', html: '<span class="ck-plus">+</span>   pots = <span class="ck-fn">sort_nearest_reachable</span>(pots, env.ee_pos)' },
+          { cls: '', html: '    <span class="ck-kw">for</span> pot, burner <span class="ck-kw">in</span> <span class="ck-fn">zip</span>(pots, burners):' },
+          { cls: '', html: '        <span class="ck-fn">guarded_grasp_handle</span>(env, pot)' },
+          { cls: '', html: '        <span class="ck-fn">place_on_burner</span>(env, pot, burner)' }
+        ]
+      }
+    ];
+
+    const m2IterTabs = Array.from(document.querySelectorAll('#m2IterTabs .m2-step-pill'));
+    const m2LoopFrame = document.getElementById('m2LoopFrame');
+    const m2LoopVid = document.getElementById('m2LoopVid');
+    const m2PhasePill = document.getElementById('m2PhasePill');
+    const m2OutcomeBadge = document.getElementById('m2OutcomeBadge');
+    const m2OutcomeSvg = document.getElementById('m2OutcomeSvg');
+    const m2OutcomeLbl = document.getElementById('m2OutcomeLbl');
+    const m2PlayBtn = document.getElementById('m2PlayBtn');
+    const m2PlayIcon = document.getElementById('m2PlayIcon');
+    const m2Scrubber = document.getElementById('m2Scrubber');
+    const m2Clock = document.getElementById('m2Clock');
+    const m2SpeedBtn = document.getElementById('m2SpeedBtn');
+    const m2FbLog = document.getElementById('m2FbLog');
+    const m2FbDiag = document.getElementById('m2FbDiag');
+    const m2FbPatch = document.getElementById('m2FbPatch');
+    const m2StatusBadge = document.getElementById('m2StatusBadge');
+    const m2LogText = document.getElementById('m2LogText');
+    const m2DiagText = document.getElementById('m2DiagText');
+    const m2PatchTag = document.getElementById('m2PatchTag');
+    const m2PatchText = document.getElementById('m2PatchText');
+    const m2CodeTitle = document.getElementById('m2CodeTitle');
+    const m2CodeBody = document.getElementById('m2CodeBody');
+
+    let m2IterIdx = 0;
+    let m2Playing = true;
+    let m2UserPaused = false;
+    let m2Rate = 2;
+    let m2HoldSince = 0;
+
+    function updateM2PlayIcon() {
+      if (m2PlayIcon) m2PlayIcon.innerHTML = m2Playing ? ICON_PAUSE : ICON_PLAY;
+    }
+
+    function setM2FeedbackState(stage) {
+      const it = M2_ITERS[m2IterIdx] || M2_ITERS[0];
+      if (!m2FbLog || !m2FbDiag || !m2FbPatch) return;
+      m2FbLog.className = 'm2-fb-step';
+      m2FbDiag.className = 'm2-fb-step';
+      m2FbPatch.className = 'm2-fb-step';
+      if (stage === 'running') {
+        m2FbLog.classList.add('lit');
+      } else if (stage === 'log') {
+        m2FbLog.classList.add(it.success ? 'lit-ok' : 'lit-fail');
+        m2FbDiag.classList.add('lit');
+      } else if (stage === 'patch') {
+        m2FbLog.classList.add(it.success ? 'lit-ok' : 'lit-fail');
+        m2FbDiag.classList.add('lit');
+        m2FbPatch.classList.add(it.success ? 'lit-ok' : 'lit');
+      }
+    }
+
+    function loadM2Iter(idx, shouldPlay) {
+      m2IterIdx = ((idx % M2_ITERS.length) + M2_ITERS.length) % M2_ITERS.length;
+      const it = M2_ITERS[m2IterIdx];
+      m2HoldSince = 0;
+
+      m2IterTabs.forEach((b) => b.classList.toggle('active', Number(b.dataset.iter) === m2IterIdx));
+      if (m2LoopFrame) m2LoopFrame.classList.remove('vid-finished');
+      if (m2PhasePill) {
+        m2PhasePill.className = 'm2-phase-pill';
+        m2PhasePill.textContent = it.phaseRun;
+      }
+      if (m2OutcomeBadge && m2OutcomeSvg && m2OutcomeLbl) {
+        m2OutcomeBadge.className = `vid-outcome-badge ${it.success ? 'ok' : 'fail'}`;
+        m2OutcomeSvg.innerHTML = it.success
+          ? '<path d="M5 13L10 18L19 7"/>'
+          : '<path d="M6 6L18 18M18 6L6 18"/>';
+        m2OutcomeLbl.textContent = it.success ? 'Success' : 'Failed';
+      }
+      if (m2StatusBadge) {
+        m2StatusBadge.className = `m2-fb-status ${it.success ? 'ok' : 'fail'}`;
+        m2StatusBadge.textContent = it.success ? 'SUCCESS' : 'FAIL';
+      }
+      if (m2LogText) m2LogText.textContent = it.logText;
+      if (m2DiagText) m2DiagText.textContent = it.diagText;
+      if (m2PatchTag) m2PatchTag.textContent = it.patchTag;
+      if (m2PatchText) m2PatchText.textContent = it.patchText;
+      if (m2CodeTitle) m2CodeTitle.textContent = it.codeTitle;
+      if (m2CodeBody) {
+        m2CodeBody.innerHTML = it.lines
+          .map((ln) => `<span class="m2-code-line ${ln.cls}">${ln.html}</span>`)
+          .join('');
+      }
+      setM2FeedbackState('running');
+
+      if (m2LoopVid) {
+        if (m2LoopVid.getAttribute('src') !== it.video) {
+          m2LoopVid.src = it.video;
+          m2LoopVid.load();
+        }
+        m2LoopVid.currentTime = 0;
+        m2LoopVid.playbackRate = m2Rate;
+        if (shouldPlay && activeMod === 2 && methodInView && !m2UserPaused) {
+          m2Playing = true;
+          m2LoopVid.play().catch(() => {});
+        } else {
+          m2Playing = false;
+          m2LoopVid.pause();
+        }
+      }
+      updateM2PlayIcon();
+    }
 
     function syncModule2Videos() {
       const m2On = (activeMod === 2 && methodInView);
-      const vids = [m2Iter1Vid, m2Iter2Vid, m2Iter3Vid];
-      vids.forEach((v) => {
-        if (!v) return;
-        if (m2On) {
-          v.playbackRate = 2.0;
-          v.play().catch(() => {});
+      if (!m2LoopVid) return;
+      if (m2On && !m2UserPaused) {
+        m2Playing = true;
+        m2LoopVid.playbackRate = m2Rate;
+        if (!m2HoldSince) m2LoopVid.play().catch(() => {});
+      } else {
+        m2Playing = false;
+        m2HoldSince = 0;
+        m2LoopVid.pause();
+      }
+      updateM2PlayIcon();
+    }
+
+    function syncModule2Loop() {
+      if (!m2LoopVid) return;
+      const it = M2_ITERS[m2IterIdx] || M2_ITERS[0];
+      const dur = (Number.isFinite(m2LoopVid.duration) && m2LoopVid.duration > 0.1) ? m2LoopVid.duration : 10.0;
+      const ct = Number.isFinite(m2LoopVid.currentTime) ? m2LoopVid.currentTime : 0;
+      const ended = Boolean(m2LoopVid.ended || (Number.isFinite(m2LoopVid.duration) && m2LoopVid.duration > 0.2 && ct >= m2LoopVid.duration - 0.05));
+
+      if (m2Scrubber) m2Scrubber.value = Math.max(0, Math.min(100, (ct / dur) * 100)).toFixed(1);
+      if (m2Clock) m2Clock.textContent = `${ct.toFixed(1)}s / ${dur.toFixed(1)}s`;
+      if (m2LoopFrame) m2LoopFrame.classList.toggle('vid-finished', ended);
+
+      if (ended) {
+        if (m2Playing && activeMod === 2 && methodInView) {
+          const now = performance.now();
+          if (!m2HoldSince) m2HoldSince = now;
+          const elapsed = now - m2HoldSince;
+          if (elapsed < 1050) {
+            setM2FeedbackState('log');
+            if (m2PhasePill) {
+              m2PhasePill.className = `m2-phase-pill ${it.success ? 'verified' : 'analyzing'}`;
+              m2PhasePill.textContent = it.phaseEnd;
+            }
+          } else if (elapsed < 2250) {
+            setM2FeedbackState('patch');
+            if (m2PhasePill) {
+              m2PhasePill.className = `m2-phase-pill ${it.success ? 'verified' : 'patching'}`;
+              m2PhasePill.textContent = it.success ? 'Verified · Policy saved' : `Applying patch → Iter ${m2IterIdx + 2}`;
+            }
+          } else {
+            loadM2Iter(m2IterIdx + 1, true);
+          }
         } else {
-          v.pause();
+          setM2FeedbackState('patch');
         }
+      } else {
+        m2HoldSince = 0;
+        setM2FeedbackState('running');
+        if (m2PhasePill) {
+          m2PhasePill.className = 'm2-phase-pill';
+          m2PhasePill.textContent = it.phaseRun;
+        }
+      }
+    }
+
+    m2IterTabs.forEach((b) => {
+      b.addEventListener('click', () => {
+        m2UserPaused = false;
+        loadM2Iter(Number(b.dataset.iter) || 0, true);
+      });
+    });
+
+    if (m2PlayBtn && m2LoopVid) {
+      m2PlayBtn.addEventListener('click', () => {
+        if (m2Playing) {
+          m2UserPaused = true;
+          m2Playing = false;
+          m2HoldSince = 0;
+          m2LoopVid.pause();
+        } else {
+          m2UserPaused = false;
+          m2Playing = true;
+          m2HoldSince = 0;
+          if (m2LoopVid.ended) m2LoopVid.currentTime = 0;
+          m2LoopVid.playbackRate = m2Rate;
+          m2LoopVid.play().catch(() => {});
+        }
+        updateM2PlayIcon();
       });
     }
+
+    if (m2Scrubber && m2LoopVid) {
+      m2Scrubber.addEventListener('input', () => {
+        const dur = (Number.isFinite(m2LoopVid.duration) && m2LoopVid.duration > 0.1) ? m2LoopVid.duration : 10.0;
+        m2HoldSince = 0;
+        m2LoopVid.currentTime = Math.max(0, Math.min(dur - 0.04, (parseFloat(m2Scrubber.value) / 100) * dur));
+        syncModule2Loop();
+      });
+    }
+
+    if (m2SpeedBtn && m2LoopVid) {
+      m2SpeedBtn.addEventListener('click', () => {
+        m2Rate = m2Rate >= 1.5 ? 1 : 2;
+        m2LoopVid.playbackRate = m2Rate;
+        m2SpeedBtn.textContent = `${m2Rate}×`;
+      });
+    }
+
+    if (m2LoopVid) {
+      m2LoopVid.addEventListener('loadedmetadata', () => {
+        m2LoopVid.playbackRate = m2Rate;
+        if (m2Playing && activeMod === 2 && methodInView && !m2UserPaused) {
+          m2LoopVid.play().catch(() => {});
+        }
+        syncModule2Loop();
+      });
+    }
+
+    loadM2Iter(0, false);
 
     /* ===== MODULE 3: 3-Step Tabbed Repair-Data Curation Studio ===== */
     const m3Data = window.AGENTIC_CURATION_DIST && window.AGENTIC_CURATION_DIST.module3;
@@ -1622,6 +1882,7 @@
 
     function rafLoop() {
       if (activeMod === 1) syncModule1UI();
+      if (activeMod === 2) syncModule2Loop();
       if (activeMod === 3) syncModule3Telemetry();
       requestAnimationFrame(rafLoop);
     }
@@ -1928,52 +2189,27 @@
       requestAnimationFrame(tickRepPair);
     }
 
-    /* ----- Part 2: Standalone Post-Trained VLA Rollouts ----- */
+    /* ----- Part 2: Post-Trained VLA Rollouts ----- */
     const TASKS = {
       pouring: {
         name: 'Water pouring',
-        baseSr: '10%',
-        oursSr: '90%',
-        delta: '+80',
-        wideVideo: 'assets/videos/rw_pouring_ours_wide.mp4',
-        frames: [
-          { img: 'assets/images/rw_task3_frame1.png', label: '1. Grasp kettle handle', step: 'Stage 1' },
-          { img: 'assets/images/rw_task3_frame2.png', label: '2. Lift & approach mug', step: 'Stage 2' },
-          { img: 'assets/images/rw_task3_frame3.png', label: '3. Tilt & pour water', step: 'Stage 3' },
-          { img: 'assets/images/rw_task3_frame4.png', label: '4. Return kettle safely', step: 'Stage 4' }
-        ]
+        poster: 'assets/images/rw_task3_frame1.png',
+        wideVideo: 'assets/videos/rw_pouring_ours_wide.mp4'
       },
       corn: {
         name: 'Corn roasting',
-        baseSr: '30%',
-        oursSr: '100%',
-        delta: '+70',
-        wideVideo: 'assets/videos/rw_corn_ours_wide.mp4',
-        frames: [
-          { img: 'assets/images/rw_task1_frame1.png', label: '1. Open air-fryer drawer', step: 'Stage 1' },
-          { img: 'assets/images/rw_task1_frame2.png', label: '2. Grasp & lift corn', step: 'Stage 2' },
-          { img: 'assets/images/rw_task1_frame3.png', label: '3. Place corn in basket', step: 'Stage 3' },
-          { img: 'assets/images/rw_task1_frame4.png', label: '4. Close drawer & finish', step: 'Stage 4' }
-        ]
+        poster: 'assets/images/rw_task1_frame1.png',
+        wideVideo: 'assets/videos/rw_corn_ours_wide.mp4'
       },
       tidying: {
         name: 'Tabletop tidying',
-        baseSr: '50%',
-        oursSr: '100%',
-        delta: '+50',
-        wideVideo: 'assets/videos/rw_tidying_ours_wide.mp4',
-        frames: [
-          { img: 'assets/images/rw_task2_frame1.png', label: '1. Approach first item', step: 'Stage 1' },
-          { img: 'assets/images/rw_task2_frame2.png', label: '2. Grasp & transfer', step: 'Stage 2' },
-          { img: 'assets/images/rw_task2_frame3.png', label: '3. Pick remaining object', step: 'Stage 3' },
-          { img: 'assets/images/rw_task2_frame4.png', label: '4. Tabletop fully cleared', step: 'Stage 4' }
-        ]
+        poster: 'assets/images/rw_task2_frame1.png',
+        wideVideo: 'assets/videos/rw_tidying_ours_wide.mp4'
       }
     };
 
     const autoStage = document.getElementById('rwAutoStage');
     const tabs = Array.from(document.querySelectorAll('#rwAutoTabs .tab-pill'));
-    const phasesHost = document.getElementById('rwPhases');
     const mainPoster = document.getElementById('rwMainPoster');
     const mainVideo = document.getElementById('rwMainVideo');
     const mainCaption = document.getElementById('rwMainCaption');
@@ -1985,25 +2221,8 @@
     if (!mainVideo || !tabs.length) return;
 
     let currentTask = 'pouring';
-    let currentPhase = 0;
     let rwInView = false;
     let rwUserPaused = false;
-
-    function selectPhase(i) {
-      const t = TASKS[currentTask];
-      currentPhase = i;
-      if (mainPoster) mainPoster.src = t.frames[i].img;
-      clockEl.textContent = `Stage ${i + 1} / 4`;
-      scrubber.value = String(Math.round((i / 3) * 100));
-
-      phasesHost.querySelectorAll('.phase-btn').forEach((btn, idx) => {
-        btn.classList.toggle('active', idx === i);
-      });
-
-      if (mainVideo.closest('.video-slot-host').classList.contains('has-video') && mainVideo.duration) {
-        mainVideo.currentTime = (i / 4) * mainVideo.duration;
-      }
-    }
 
     function loadTask(key) {
       currentTask = key;
@@ -2011,25 +2230,11 @@
       tabs.forEach((b) => b.classList.toggle('active', b.dataset.task === key));
 
       if (mainCaption) mainCaption.textContent = t.name;
+      if (mainPoster) mainPoster.src = t.poster;
+      if (scrubber) scrubber.value = '0';
+      if (clockEl) clockEl.textContent = '0.0s / 0.0s';
       attachAutoVideo(mainVideo, t.wideVideo);
-
-      phasesHost.innerHTML = t.frames
-        .map(
-          (f, i) => `
-          <button class="phase-btn ${i === 0 ? 'active' : ''}" data-phase="${i}">
-            <div class="phase-thumb"><img src="${f.img}" alt="${f.label}" /></div>
-            <div class="phase-title">${f.label}</div>
-            <div class="phase-step">${f.step}</div>
-          </button>`
-        )
-        .join('');
-
-      phasesHost.querySelectorAll('.phase-btn').forEach((btn) => {
-        btn.addEventListener('click', () => selectPhase(Number(btn.dataset.phase)));
-      });
-
       rwUserPaused = false;
-      selectPhase(0);
     }
 
     tabs.forEach((b) => b.addEventListener('click', () => loadTask(b.dataset.task)));
@@ -2048,6 +2253,9 @@
 
     mainVideo.loop = true;
     mainVideo.addEventListener('loadedmetadata', () => {
+      if (clockEl && mainVideo.duration) {
+        clockEl.textContent = `${mainVideo.currentTime.toFixed(1)}s / ${mainVideo.duration.toFixed(1)}s`;
+      }
       if (rwInView && !rwUserPaused) mainVideo.play().catch(() => {});
       updateRwPlayIcon();
     });
@@ -2057,11 +2265,7 @@
       if (!mainVideo.duration) return;
       const pct = (mainVideo.currentTime / mainVideo.duration) * 100;
       scrubber.value = pct.toFixed(1);
-      const stIdx = Math.min(3, Math.floor((mainVideo.currentTime / mainVideo.duration) * 4));
       clockEl.textContent = `${mainVideo.currentTime.toFixed(1)}s / ${mainVideo.duration.toFixed(1)}s`;
-      phasesHost.querySelectorAll('.phase-btn').forEach((btn, idx) => {
-        btn.classList.toggle('active', idx === stIdx);
-      });
     });
 
     scrubber.addEventListener('input', () => {
@@ -2069,9 +2273,6 @@
       const hasVid = mainVideo.closest('.video-slot-host').classList.contains('has-video');
       if (hasVid && mainVideo.duration) {
         mainVideo.currentTime = (val / 100) * mainVideo.duration;
-      } else {
-        const idx = Math.min(3, Math.floor((val / 100) * 4));
-        selectPhase(idx);
       }
     });
 
@@ -2086,8 +2287,6 @@
           mainVideo.pause();
         }
         updateRwPlayIcon();
-      } else {
-        selectPhase((currentPhase + 1) % 4);
       }
     });
 

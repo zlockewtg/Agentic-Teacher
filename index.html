@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=40" />
+  <link rel="stylesheet" href="assets/css/style.css?v=42" />
 </head>
 <body>
 
@@ -34,7 +34,7 @@
         <li><a href="#overview">Overview</a></li>
         <li><a href="#method">Method</a></li>
         <li><a href="#glance">Repair Cases</a></li>
-        <li><a href="#results">Simulation</a></li>
+        <li><a href="#results">Simulation Results</a></li>
         <li><a href="#curation">Ablation</a></li>
         <li><a href="#real-world">Real World</a></li>
         <li><a href="#analysis">Analysis</a></li>
@@ -142,7 +142,7 @@
   <section class="section section-tint" id="method">
     <div class="wrap">
       <p class="eyebrow">Method &middot; Agentic-Teacher</p>
-      <h2 class="section-title">Diagnose failures, synthesize code policies, and <span class="hl">adapt trajectories for VLA learning</span>.</h2>
+      <h2 class="section-title">Diagnose failures, synthesize code policies, and adapt trajectories for VLA learning.</h2>
       <p class="lede">
         Given a base VLA checkpoint and configured perception and control tools, Agentic-Teacher connects failure diagnosis, closed-loop code-policy exploration, and distribution-aligned trajectory processing into a single post-training loop.
       </p>
@@ -285,77 +285,72 @@
           </div>
         </div>
 
-        <!-- ===== MODULE 2 DETAILED DEMO: REAL SIMULATION ITERATIVE EXPLORATION ===== -->
+        <!-- ===== MODULE 2 DETAILED DEMO: ANIMATED CLOSED-LOOP REPAIR SYNTHESIS ===== -->
         <div class="method-demo-pane" id="methodDemo2">
           <div class="stage-toolbar">
             <div>
               <p class="chart-eyebrow">Agentic Code-Policy Exploration</p>
               <h3 class="chart-title">Closed-loop repair synthesis via execution feedback and skill reuse</h3>
             </div>
+            <div class="m2-step-pills" id="m2IterTabs" role="tablist">
+              <button class="m2-step-pill active fail-pill" data-iter="0"><span class="m2-step-dot"></span>Iter 1 &middot; Fail</button>
+              <button class="m2-step-pill fail-pill" data-iter="1"><span class="m2-step-dot"></span>Iter 2 &middot; Revise</button>
+              <button class="m2-step-pill ok-pill" data-iter="2"><span class="m2-step-dot"></span>Iter 3 &middot; Success</button>
+            </div>
           </div>
 
-          <div class="m2-iter-grid" id="m2IterGrid">
-            <!-- Iteration 1 -->
-            <div class="m2-iter-card fail">
-              <div class="m2-iter-head">
-                <strong class="m2-iter-name">Iteration 1</strong>
-                <span class="badge fail">FAIL</span>
-              </div>
-              <div class="m2-iter-vid-wrap">
-                <video id="m2Iter1Vid" src="assets/videos/demo/moka_ep20_c0005_wide.mp4" controls muted loop playsinline preload="metadata"></video>
-              </div>
-              <div class="m2-iter-log">
-                <div class="m2-log-row">
-                  <span class="m2-log-k">Proposal</span>
-                  <span class="m2-log-v">Reuses guarded grasp and burner-release skills from the skill library.</span>
+          <div class="m2-loop-stage" id="m2LoopStage">
+            <!-- Top Row: Simulation Video + Live Agent Log & Diagnosis Panel -->
+            <div class="m2-loop-top">
+              <div class="m2-loop-vid-col">
+                <div class="real-video-frame m2-loop-frame" id="m2LoopFrame">
+                  <span class="m2-phase-pill" id="m2PhasePill">Executing policy &middot; Iter 1</span>
+                  <video id="m2LoopVid" src="assets/videos/demo/moka_ep20_c0005_wide.mp4" muted playsinline preload="metadata"></video>
+                  <div class="vid-outcome-badge fail" id="m2OutcomeBadge" aria-hidden="true">
+                    <svg id="m2OutcomeSvg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6L18 18M18 6L6 18"/></svg>
+                    <span id="m2OutcomeLbl">Failed</span>
+                  </div>
                 </div>
-                <div class="m2-log-row warn">
-                  <span class="m2-log-k">Feedback</span>
-                  <span class="m2-log-v">Oversized object grounding triggers the release guard above the burner.</span>
+                <div class="m3-mini-transport" style="margin-top: 8px;">
+                  <button class="play-btn" id="m2PlayBtn" aria-label="Play or pause synthesis loop">
+                    <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" id="m2PlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg>
+                  </button>
+                  <input class="scrubber" type="range" id="m2Scrubber" min="0" max="100" step="0.5" value="0" aria-label="Iteration playback scrubber" />
+                  <span class="transport-clock" id="m2Clock">0.0s / 0.0s</span>
+                  <button class="m3-speed-btn" id="m2SpeedBtn" type="button" title="Toggle speed">2&times;</button>
+                </div>
+              </div>
+
+              <div class="m2-feedback-col" id="m2FeedbackPanel">
+                <div class="m2-fb-step" id="m2FbLog">
+                  <div class="m2-fb-head">
+                    <span class="m2-fb-tag log" id="m2LogTag">Execution Log</span>
+                    <span class="m2-fb-status fail" id="m2StatusBadge">FAIL</span>
+                  </div>
+                  <p class="m2-fb-mono" id="m2LogText"></p>
+                </div>
+                <div class="m2-fb-step" id="m2FbDiag">
+                  <div class="m2-fb-head">
+                    <span class="m2-fb-tag diag">Agent Diagnosis</span>
+                  </div>
+                  <p class="m2-fb-body" id="m2DiagText"></p>
+                </div>
+                <div class="m2-fb-step" id="m2FbPatch">
+                  <div class="m2-fb-head">
+                    <span class="m2-fb-tag patch" id="m2PatchTag">Next Code Patch</span>
+                  </div>
+                  <p class="m2-fb-body" id="m2PatchText"></p>
                 </div>
               </div>
             </div>
 
-            <!-- Iteration 2 -->
-            <div class="m2-iter-card fail">
-              <div class="m2-iter-head">
-                <strong class="m2-iter-name">Iteration 2</strong>
-                <span class="badge fail">FAIL</span>
+            <!-- Bottom Panel: Key Code Policy Snippet with Live Green Diff Highlights -->
+            <div class="m2-code-panel">
+              <div class="m2-code-head">
+                <span class="m2-code-title" id="m2CodeTitle">Key code policy &middot; Iteration 1 (initial skill composition)</span>
+                <span class="m2-code-legend"><i></i>Added by agent</span>
               </div>
-              <div class="m2-iter-vid-wrap">
-                <video id="m2Iter2Vid" src="assets/videos/demo/moka_ep20_c0009_wide.mp4" controls muted loop playsinline preload="metadata"></video>
-              </div>
-              <div class="m2-iter-log">
-                <div class="m2-log-row">
-                  <span class="m2-log-k">Revision</span>
-                  <span class="m2-log-v">Tightens moka-pot and stove-top grounding so the first pot lands cleanly.</span>
-                </div>
-                <div class="m2-log-row warn">
-                  <span class="m2-log-k">Feedback</span>
-                  <span class="m2-log-v">Second pot tips off the burner edge due to mismatched target selection.</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Iteration 3 -->
-            <div class="m2-iter-card success">
-              <div class="m2-iter-head">
-                <strong class="m2-iter-name">Iteration 3</strong>
-                <span class="badge success">SUCCESS</span>
-              </div>
-              <div class="m2-iter-vid-wrap ours">
-                <video id="m2Iter3Vid" src="assets/videos/demo/moka_ep20_c0011_wide.mp4" controls muted loop playsinline preload="metadata"></video>
-              </div>
-              <div class="m2-iter-log">
-                <div class="m2-log-row">
-                  <span class="m2-log-k">Revision</span>
-                  <span class="m2-log-v">Selects the reachable pot nearest the hand while reusing the burner placement skill.</span>
-                </div>
-                <div class="m2-log-row ok">
-                  <span class="m2-log-k">Verified</span>
-                  <span class="m2-log-v">Both pots settle upright on the stove and expand across remaining cluster failures.</span>
-                </div>
-              </div>
+              <pre class="m2-code-pre" id="m2CodeBody"></pre>
             </div>
           </div>
         </div>
@@ -569,19 +564,19 @@
 
           <!-- ===== TAB 4: ANALYSIS (DISTRIBUTION ALIGNMENT) ===== -->
           <div class="m3-stage-pane" id="m3PaneAnalysis">
-            <div class="fig3-web-card fig3-in-curation" id="fig3WebCard">
-            <div class="chart-card-head">
-              <div>
-                <p class="chart-eyebrow">Distribution Alignment</p>
-                <h3 class="chart-title">Distribution alignment across action magnitudes, idle frames, and flow matching loss</h3>
+            <div class="m3-video-card m3-analysis-card" id="fig3WebCard">
+              <div class="m3-card-head m3-analysis-head">
+                <div class="m3-analysis-title-wrap">
+                  <span class="m3-step-badge">ANALYSIS</span>
+                  <strong>Distribution alignment across action magnitudes, idle frames, and flow matching loss</strong>
+                </div>
+                <div class="fig3-legend-pills" id="fig3GroupFilter">
+                  <button class="fig3-group-pill active" data-group="all">All groups</button>
+                  <button class="fig3-group-pill" data-group="Initial"><span class="dot-inline" style="background: #8F7AB0; margin: 0;"></span>Initial</button>
+                  <button class="fig3-group-pill" data-group="Processed"><span class="dot-inline" style="background: #5D7FB8; margin: 0;"></span>Processed</button>
+                  <button class="fig3-group-pill" data-group="VLA"><span class="dot-inline" style="background: #7AA38D; margin: 0;"></span>VLA</button>
+                </div>
               </div>
-              <div class="fig3-legend-pills" id="fig3GroupFilter">
-                <button class="fig3-group-pill active" data-group="all">All groups</button>
-                <button class="fig3-group-pill" data-group="Initial"><span class="dot-inline" style="background: #8F7AB0; margin: 0;"></span>Initial</button>
-                <button class="fig3-group-pill" data-group="Processed"><span class="dot-inline" style="background: #5D7FB8; margin: 0;"></span>Processed</button>
-                <button class="fig3-group-pill" data-group="VLA"><span class="dot-inline" style="background: #7AA38D; margin: 0;"></span>VLA</button>
-              </div>
-            </div>
 
             <!-- Cropped End-Effector Trajectory Overlays -->
             <div class="fig3-paths-row">
@@ -649,7 +644,7 @@
   <section class="section" id="glance">
     <div class="wrap">
       <p class="eyebrow">Repair Cases</p>
-      <h2 class="section-title">Local code-policy interventions from <span class="hl">causal failure states</span>.</h2>
+      <h2 class="section-title">Examples of Agentic-Teacher Repairs and Post-Trained VLA Rollouts</h2>
       <p class="lede">
         Pretrained VLAs already complete portions of a task successfully. By reusing the valid execution prefix and intervening from the causal failure state <em>t</em><sup>*</sup>, coding agents repair failed rollouts across LIBERO-10, MetaWorld-10, and RoboCasa—and synthesize full-task demonstrations from initialization when the base policy starts at 0% success.
       </p>
@@ -738,11 +733,11 @@
     </div>
   </section>
 
-  <!-- ==================== SIMULATION EXPERIMENTS ==================== -->
+  <!-- ==================== SIMULATION RESULTS ==================== -->
   <section class="section section-tint" id="results">
     <div class="wrap">
-      <p class="eyebrow">Simulation Experiments</p>
-      <h2 class="section-title">Stronger standalone VLA performance <span class="hl">beyond RFT and from 0% base</span>.</h2>
+      <p class="eyebrow">Simulation Results</p>
+      <h2 class="section-title">Agentic-Teacher Enhances Base VLA Capabilities</h2>
       <p class="lede">
         Across 50 unseen evaluation initializations per task on LIBERO-10, MetaWorld-10, and three RoboCasa tasks, augmenting successful rollouts with failure-driven corrective supervision consistently surpasses both the base &pi;<sub>0</sub> checkpoint and Rejection Fine-Tuning (RFT, fine-tuning on successful base rollouts only)—and unlocks RoboCasa tasks starting from 0.0% base success.
       </p>
@@ -840,7 +835,7 @@
   <section class="section" id="curation">
     <div class="wrap">
       <p class="eyebrow">Ablation</p>
-      <h2 class="section-title">Successful execution alone does not ensure <span class="hl">effective VLA learning</span>.</h2>
+      <h2 class="section-title">Successful execution alone does not ensure effective VLA learning.</h2>
       <p class="lede">
         Raw code-policy trajectories complete the task yet yield 0.0% standalone VLA success when used directly for post-training. Across 120 trajectories on LIBERO-Long task 0 and LIBERO-Object task 0 (evaluated at training step 4,000), each adaptation stage progressively aligns programmatic rollouts with the base policy's action distribution—raising standalone VLA success to 95.0%.
       </p>
@@ -915,7 +910,7 @@
   <section class="section section-tint" id="real-world">
     <div class="wrap">
       <p class="eyebrow">Real-World Experiments</p>
-      <h2 class="section-title">Autonomous recovery and corrective post-training on <span class="hl">physical manipulation</span>.</h2>
+      <h2 class="section-title">Autonomous recovery and corrective post-training on physical manipulation.</h2>
       <p class="lede">
         Reusing skills learned in simulation, the agent monitors physical VLA rollouts, restores the robot to recoverable intervention states upon failure, and collects ~15 corrective segments per task for standalone &pi;<sub>0</sub> post-training.
       </p>
@@ -988,8 +983,8 @@
         </div>
       </div>
 
-      <!-- Part 2: Standalone Post-Trained VLA Rollouts -->
-      <h3 class="sub-heading" id="rwAutoHeading">2. Standalone VLA rollouts after Agentic-Teacher post-training</h3>
+      <!-- Part 2: Post-Trained VLA Rollouts -->
+      <h3 class="sub-heading" id="rwAutoHeading">2. VLA rollouts after Agentic-Teacher post-training</h3>
       <p class="sub-lede">
         Full autonomous execution of post-trained &pi;<sub>0</sub> on hardware without code-policy takeover.
       </p>
@@ -1018,15 +1013,13 @@
         <div class="scrubber-wrap">
           <input class="scrubber" type="range" id="rwScrubber" min="0" max="100" step="0.5" value="0" aria-label="Real-world video scrubber" />
         </div>
-        <span class="transport-clock" id="rwClock">Stage 1 / 4</span>
+        <span class="transport-clock" id="rwClock">0.0s / 13.7s</span>
         <div class="speed-group" id="rwSpeedGroup">
           <button class="speed-btn active" data-rate="1">1&times;</button>
           <button class="speed-btn" data-rate="2">2&times;</button>
           <button class="speed-btn" data-rate="4">4&times;</button>
         </div>
       </div>
-
-      <div class="phases" id="rwPhases"></div>
 
       <!-- Real-World Quantitative Summary Cards -->
       <h3 class="sub-heading" id="rwSrHeading">Success Rates</h3>
@@ -1089,7 +1082,7 @@
   <section class="section" id="analysis">
     <div class="wrap">
       <p class="eyebrow">Analysis</p>
-      <h2 class="section-title">Efficient trajectory collection and the <span class="hl">role of successful references</span>.</h2>
+      <h2 class="section-title">Efficient trajectory collection and the role of successful references.</h2>
       <p class="lede">
         Guided by failure diagnosis, reusable skills, and iterative program revision, Agentic-Teacher converts limited interaction budgets into usable demonstrations far more efficiently than sparse-reward RL—while revealing when successful reference trajectories accelerate exploration versus when fine-grained control requires environment interaction.
       </p>
@@ -1153,7 +1146,7 @@
   <section class="section section-tint" id="conclusion">
     <div class="wrap narrow">
       <p class="eyebrow">Conclusion</p>
-      <h2 class="section-title">Transferring agentic code-policy expertise into <span class="hl">standalone VLAs</span>.</h2>
+      <h2 class="section-title">Transferring agentic code-policy expertise into standalone VLAs.</h2>
       <p class="conclusion-text">
         We presented <strong>Agentic-Teacher</strong>, an autonomous data engine that turns coding agents into corrective teachers—connecting failure diagnosis, executable code-policy exploration, and distribution-aligned trajectory adaptation to improve standalone VLAs without per-intervention human actions. Across three simulation benchmarks and three real-world manipulation tasks, transferring local programmatic expertise back into the policy delivers consistent, verifiable gains.
       </p>
@@ -1216,9 +1209,9 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=40"></script>
-  <script src="assets/js/fm_catalog.js?v=40"></script>
-  <script src="assets/js/curation_dist.js?v=40"></script>
-  <script src="assets/js/main.js?v=41"></script>
+  <script src="assets/js/curves_data.js?v=42"></script>
+  <script src="assets/js/fm_catalog.js?v=42"></script>
+  <script src="assets/js/curation_dist.js?v=42"></script>
+  <script src="assets/js/main.js?v=42"></script>
 </body>
 </html>
