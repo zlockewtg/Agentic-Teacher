@@ -802,13 +802,11 @@
       if (m1SegFail) m1SegFail.style.width = `${wFail.toFixed(1)}%`;
       if (m1PinCausal) {
         m1PinCausal.style.left = `${wPrefix.toFixed(1)}%`;
-        m1PinCausal.classList.toggle('align-left', wPrefix < 16);
-        m1PinCausal.classList.toggle('align-right', wPrefix > 84);
+        m1PinCausal.classList.toggle('flip-right', wPrefix < 26);
       }
       if (m1PinFailure) {
         m1PinFailure.style.left = `${pinFailPct.toFixed(1)}%`;
-        m1PinFailure.classList.toggle('align-left', pinFailPct < 14);
-        m1PinFailure.classList.toggle('align-right', pinFailPct > 86);
+        m1PinFailure.classList.toggle('flip-left', pinFailPct > 74);
       }
     }
 

@@ -351,6 +351,7 @@ button {
   width: clamp(44px, 4.6vw, 58px);
   height: clamp(44px, 4.6vw, 58px);
   flex-shrink: 0;
+  filter: drop-shadow(0 6px 16px rgba(28, 22, 64, 0.36));
 }
 
 .hero-name {
@@ -2986,7 +2987,7 @@ button {
   align-items: center;
   gap: 10px;
   margin-top: 12px;
-  padding: 25px 12px 25px;
+  padding: 32px 14px 32px;
   background: #ffffff;
   border: 1px solid var(--rule);
   border-radius: 10px;
@@ -2995,7 +2996,7 @@ button {
 .m1-single-timeline {
   position: relative;
   flex: 1;
-  height: 18px;
+  height: 12px;
   border-radius: 999px;
   background: #efedf6;
   cursor: pointer;
@@ -3032,56 +3033,103 @@ button {
   opacity: 0.52;
 }
 
+/* One-sided directional pins with opposing left/right callout flags (zero cramped parallel sticks) */
 .m1-tl-pin {
   position: absolute;
-  top: -6px;
-  bottom: -6px;
-  width: 2.5px;
-  background: #b5651d;
+  width: 1.5px;
   pointer-events: auto;
   cursor: pointer;
   z-index: 3;
 }
 
-.m1-tl-pin span {
+.m1-tl-pin::after {
+  content: "";
   position: absolute;
-  top: -18px;
   left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
   transform: translateX(-50%);
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 700;
+}
+
+/* Intervention t* points strictly UPWARD, label extends leftward into prefix area */
+.m1-tl-pin.pin-intervention {
+  top: -11px;
+  bottom: 0;
+  background: #c67624;
+}
+
+.m1-tl-pin.pin-intervention::after {
+  bottom: 9px;
+  background: #c67624;
+  box-shadow: 0 0 0 1.5px #ffffff;
+}
+
+.m1-tl-pin.pin-intervention span {
+  position: absolute;
+  bottom: calc(100% + 2px);
+  right: -4px;
+  left: auto;
+  transform: none;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   color: #9a5314;
-  background: #fff7ec;
-  padding: 1px 5px;
-  border-radius: 4px;
-  border: 1px solid rgba(181, 101, 29, 0.38);
+  background: #fff9f0;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(198, 118, 36, 0.34);
+  box-shadow: 0 1px 3px rgba(154, 83, 20, 0.08);
   white-space: nowrap;
   line-height: 1.25;
 }
 
+.m1-tl-pin.pin-intervention.flip-right span {
+  right: auto;
+  left: -4px;
+}
+
+/* Causal frame points strictly DOWNWARD, label extends rightward into failure area */
 .m1-tl-pin.pin-causal {
+  top: 0;
+  bottom: -11px;
   background: #c4534d;
-  z-index: 3;
+}
+
+.m1-tl-pin.pin-causal::after {
+  top: 9px;
+  background: #c4534d;
+  box-shadow: 0 0 0 1.5px #ffffff;
 }
 
 .m1-tl-pin.pin-causal span {
-  top: auto;
-  bottom: -18px;
+  position: absolute;
+  top: calc(100% + 2px);
+  left: -4px;
+  right: auto;
+  transform: none;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   color: #a93b35;
-  background: #fdf2f1;
-  border-color: rgba(196, 83, 77, 0.42);
+  background: #fef4f3;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(196, 83, 77, 0.34);
+  box-shadow: 0 1px 3px rgba(169, 59, 53, 0.08);
+  white-space: nowrap;
+  line-height: 1.25;
 }
 
-.m1-tl-pin.align-left span {
-  left: 0;
-  transform: none;
-}
-
-.m1-tl-pin.align-right span {
+.m1-tl-pin.pin-causal.flip-left span {
   left: auto;
-  right: 0;
-  transform: none;
+  right: -4px;
+}
+
+.m1-tl-pin:hover span {
+  filter: brightness(0.97);
 }
 
 .m1-tl-playhead {
