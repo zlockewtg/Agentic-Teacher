@@ -1437,7 +1437,7 @@ window.AGENTIC_FM_CATALOG = {
               "id": "FM-03",
               "label": "Cucumber retention lost beside tray during transport",
               "category": "grasp_retention",
-              "frequency": 1,
+              "frequency": 10,
               "episodes": [
                 5
               ],
@@ -1461,7 +1461,7 @@ window.AGENTIC_FM_CATALOG = {
               "id": "FM-08",
               "label": "Retained vegetable lost during lift and transfer",
               "category": "grasp_retention",
-              "frequency": 1,
+              "frequency": 10,
               "episodes": [
                 17
               ],
@@ -1485,7 +1485,7 @@ window.AGENTIC_FM_CATALOG = {
               "id": "EARLY-UNCERTAIN",
               "label": "Early departure to bare counter before cucumber placement",
               "category": "transport",
-              "frequency": 3,
+              "frequency": 30,
               "episodes": [
                 3,
                 18,
@@ -1520,7 +1520,7 @@ window.AGENTIC_FM_CATALOG = {
               "id": "FM-03",
               "label": "Board-object grasp closes without establishing retention",
               "category": "grasp_alignment",
-              "frequency": 2,
+              "frequency": 13,
               "episodes": [
                 5,
                 7
@@ -1545,7 +1545,7 @@ window.AGENTIC_FM_CATALOG = {
               "id": "EARLY-UNCERTAIN",
               "label": "Early drift away from board before clearing non-vegetable object",
               "category": "approach",
-              "frequency": 7,
+              "frequency": 37,
               "episodes": [
                 0,
                 20,

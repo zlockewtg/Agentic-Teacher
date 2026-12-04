@@ -554,12 +554,12 @@
 
       if (repStagePill) {
         const repT = (repVid && Number.isFinite(repVid.currentTime)) ? repVid.currentTime : curT;
-        if (activeDomain === 'robocasa' || simStartFrame <= 0) {
+        if (simStartFrame <= 0) {
           repStagePill.style.display = 'none';
         } else {
           repStagePill.style.display = '';
           if (repT < handoff) {
-            repStagePill.textContent = 'Base VLA prefix';
+            repStagePill.textContent = 'Base VLA rollout';
             repStagePill.classList.remove('code-active');
           } else {
             repStagePill.textContent = 'Code-policy takeover';
@@ -1051,67 +1051,71 @@
       selectM1Bench('libero', false);
     }
 
-    /* ===== MODULE 2: Animated Closed-Loop Repair Synthesis (Video + Execution Log + Key Code Diff) ===== */
+    /* ===== MODULE 2: Animated Closed-Loop Repair Synthesis (Real soup-cheese ep23 c0001 -> c0002 -> c0003) ===== */
     const M2_ITERS = [
       {
         idx: 0,
         success: false,
-        video: 'assets/videos/demo/moka_ep20_c0005_wide.mp4',
+        video: 'assets/videos/demo/soup_ep23_c0001_wide.mp4',
         phaseRun: 'Executing policy · Iter 1',
         phaseEnd: 'Failure detected · Reading execution log',
-        logText: 'FAIL · Pot 1 release guard aborted 4.2 cm above stove burner (object bbox oversized).',
-        diagText: 'Coarse SAM mask overestimates pot width, triggering the clearance guard before burner contact.',
+        logText: 'FAIL · Guarded grasp descent stalled (1.82 cm residual); asymmetric finger contact [0.0351, -0.0400] before close.',
+        diagText: 'Fixed top-down jaw orientation collides with the adjacent red tomato can sitting right beside the blue alphabet soup can.',
         patchTag: 'Next Code Patch → Iter 2',
-        patchText: 'Add tight mask erosion on moka pot & stove burner before computing grasp and release targets.',
-        codeTitle: 'Key code policy · Iteration 1 (initial skill composition)',
+        patchText: 'Detect the neighboring tomato can with SAM3 and rotate grasp yaw perpendicular to the center-to-neighbor axis.',
+        codeTitle: 'Key code policy · Iteration 1 (fixed top-down grasp yaw)',
         lines: [
-          { cls: '', html: '<span class="ck-kw">def</span> <span class="ck-fn">repair_two_moka_pots</span>(env):' },
-          { cls: '', html: '    pots = <span class="ck-fn">detect_objects</span>(<span class="ck-str">"moka_pot"</span>)' },
-          { cls: '', html: '    burners = <span class="ck-fn">detect_objects</span>(<span class="ck-str">"stove_burner"</span>)' },
-          { cls: '', html: '    <span class="ck-kw">for</span> pot, burner <span class="ck-kw">in</span> <span class="ck-fn">zip</span>(pots, burners):' },
-          { cls: '', html: '        <span class="ck-fn">guarded_grasp_handle</span>(env, pot)        <span class="ck-cm"># skill library</span>' },
-          { cls: '', html: '        <span class="ck-fn">place_on_burner</span>(env, pot, burner)     <span class="ck-cm"># skill library</span>' }
+          { cls: '', html: '<span class="ck-cm"># Acquire blue alphabet soup can &amp; place both items in basket</span>' },
+          { cls: '', html: 'quat = np.array([<span class="ck-str">0.0</span>, <span class="ck-str">1.0</span>, <span class="ck-str">0.0</span>, <span class="ck-str">0.0</span>])  <span class="ck-cm"># fixed top-down yaw</span>' },
+          { cls: '', html: 'contact = np.array([center[<span class="ck-str">0</span>], center[<span class="ck-str">1</span>], bounds[<span class="ck-str">1</span>, <span class="ck-str">2</span>] - <span class="ck-str">0.03</span>])' },
+          { cls: '', html: 'res = <span class="ck-fn">grasp_if_unheld</span>(obs, PROMPTS[<span class="ck-str">"soup"</span>], contact + [<span class="ck-str">0</span>, <span class="ck-str">0</span>, <span class="ck-str">0.10</span>], contact, quat)' },
+          { cls: '', html: '<span class="ck-fn">move</span>(safe_lift_pose, quat, gripper=<span class="ck-str">1.0</span>)' },
+          { cls: '', html: '<span class="ck-kw">if</span> <span class="ck-fn">estimate_grasp_state</span>(obs, PROMPTS[<span class="ck-str">"soup"</span>])[<span class="ck-str">"state"</span>] != <span class="ck-str">"held"</span>: <span class="ck-kw">return False</span>' },
+          { cls: '', html: '<span class="ck-fn">place_in_basket_and_fetch_cheese</span>(obs, target_basket)' }
         ]
       },
       {
         idx: 1,
         success: false,
-        video: 'assets/videos/demo/moka_ep20_c0009_wide.mp4',
+        video: 'assets/videos/demo/soup_ep23_c0002_wide.mp4',
         phaseRun: 'Executing patched policy · Iter 2',
-        phaseEnd: 'Pot 2 failed · Reading execution log',
-        logText: 'FAIL · Pot 1 settled upright, but Pot 2 tipped off burner edge (far pot chosen first).',
-        diagText: 'Tighter grounding fixes Pot 1, yet arbitrary pot ordering forces a cross-reach that clips the burner.',
+        phaseEnd: 'Aborted over basket · Reading execution log',
+        logText: 'FAIL · Neighbor-clear yaw grasped & lifted soup cleanly, but held-check aborted after basket view-shift (can out of frame).',
+        diagText: 'Rotating jaw yaw clears the adjacent can, yet keeping that sideways yaw during transport pushes the held can outside camera visibility.',
         patchTag: 'Next Code Patch → Iter 3',
-        patchText: 'Sort candidate pots by distance to end-effector and pick the nearest reachable pot first.',
-        codeTitle: 'Key code policy · Iteration 2 (+ tight mask grounding)',
+        patchText: 'After lifting clear of the table, rotate the wrist back to the verified observable transport quaternion before approaching the basket.',
+        codeTitle: 'Key code policy · Iteration 2 (+ neighbor-clear grasp yaw)',
         lines: [
-          { cls: '', html: '<span class="ck-kw">def</span> <span class="ck-fn">repair_two_moka_pots</span>(env):' },
-          { cls: 'added', html: '<span class="ck-plus">+</span>   pots = <span class="ck-fn">detect_objects</span>(<span class="ck-str">"moka_pot"</span>, tight_mask=<span class="ck-kw">True</span>)' },
-          { cls: 'added', html: '<span class="ck-plus">+</span>   burners = <span class="ck-fn">detect_objects</span>(<span class="ck-str">"stove_burner"</span>, tight_mask=<span class="ck-kw">True</span>)' },
-          { cls: '', html: '    <span class="ck-kw">for</span> pot, burner <span class="ck-kw">in</span> <span class="ck-fn">zip</span>(pots, burners):' },
-          { cls: '', html: '        <span class="ck-fn">guarded_grasp_handle</span>(env, pot)' },
-          { cls: '', html: '        <span class="ck-fn">place_on_burner</span>(env, pot, burner)' }
+          { cls: '', html: 'quat = np.array([<span class="ck-str">0.0</span>, <span class="ck-str">1.0</span>, <span class="ck-str">0.0</span>, <span class="ck-str">0.0</span>])' },
+          { cls: 'added', html: '<span class="ck-plus">+</span> <span class="ck-kw">for</span> cand <span class="ck-kw">in</span> <span class="ck-fn">segment_sam3_text_prompt</span>(rgb, <span class="ck-str">"red and green tomato soup can"</span>):' },
+          { cls: 'added', html: '<span class="ck-plus">+</span>     delta = np.median(pts, axis=<span class="ck-str">0</span>)[:<span class="ck-str">2</span>] - center[:<span class="ck-str">2</span>]' },
+          { cls: 'added', html: '<span class="ck-plus">+</span>     <span class="ck-kw">if</span> <span class="ck-str">0.04</span> &lt; np.linalg.norm(delta) &lt; <span class="ck-str">0.16</span>: axis = delta / np.linalg.norm(delta)' },
+          { cls: 'added', html: '<span class="ck-plus">+</span> quat = <span class="ck-fn">rotation_matrix_to_quaternion</span>([[axis[<span class="ck-str">0</span>], axis[<span class="ck-str">1</span>], <span class="ck-str">0</span>], [axis[<span class="ck-str">1</span>], -axis[<span class="ck-str">0</span>], <span class="ck-str">0</span>], [<span class="ck-str">0</span>, <span class="ck-str">0</span>, -<span class="ck-str">1</span>]])' },
+          { cls: '', html: 'res = <span class="ck-fn">grasp_if_unheld</span>(obs, PROMPTS[<span class="ck-str">"soup"</span>], pre_pose, contact, quat)' },
+          { cls: '', html: '<span class="ck-fn">move</span>(safe_lift_pose, quat, gripper=<span class="ck-str">1.0</span>)' },
+          { cls: '', html: '<span class="ck-fn">place_in_basket_and_fetch_cheese</span>(obs, target_basket)' }
         ]
       },
       {
         idx: 2,
         success: true,
-        video: 'assets/videos/demo/moka_ep20_c0011_wide.mp4',
+        video: 'assets/videos/demo/soup_ep23_c0003_wide.mp4',
         phaseRun: 'Executing patched policy · Iter 3',
-        phaseEnd: 'Verified · Both pots settled upright',
-        logText: 'SUCCESS · Both moka pots placed upright on stove burners (task predicate satisfied).',
-        diagText: 'Nearest-first target ordering eliminates cross-reach collisions while reusing both placement skills.',
+        phaseEnd: 'Verified · Soup & cream cheese placed in basket',
+        logText: 'SUCCESS · Neighbor-clear grasp + post-lift transport posture keeps soup visible; both soup and cream cheese deposited in basket.',
+        diagText: 'Decoupling acquisition yaw (clearing the adjacent can) from transport posture (preserving camera visibility) resolves the entire rollout.',
         patchTag: 'Verified Policy',
-        patchText: 'Accepted into the repair pool and expanded across remaining failure trajectories in this cluster.',
-        codeTitle: 'Key code policy · Iteration 3 (+ nearest reachable pot selection)',
+        patchText: 'Accepted into the repair dataset (soup_open_approach_obstructed) and expanded across the failure cluster.',
+        codeTitle: 'Key code policy · Iteration 3 (+ post-lift observable transport posture)',
         lines: [
-          { cls: '', html: '<span class="ck-kw">def</span> <span class="ck-fn">repair_two_moka_pots</span>(env):' },
-          { cls: 'kept-added', html: '    pots = <span class="ck-fn">detect_objects</span>(<span class="ck-str">"moka_pot"</span>, tight_mask=<span class="ck-kw">True</span>)' },
-          { cls: 'kept-added', html: '    burners = <span class="ck-fn">detect_objects</span>(<span class="ck-str">"stove_burner"</span>, tight_mask=<span class="ck-kw">True</span>)' },
-          { cls: 'added', html: '<span class="ck-plus">+</span>   pots = <span class="ck-fn">sort_nearest_reachable</span>(pots, env.ee_pos)' },
-          { cls: '', html: '    <span class="ck-kw">for</span> pot, burner <span class="ck-kw">in</span> <span class="ck-fn">zip</span>(pots, burners):' },
-          { cls: '', html: '        <span class="ck-fn">guarded_grasp_handle</span>(env, pot)' },
-          { cls: '', html: '        <span class="ck-fn">place_on_burner</span>(env, pot, burner)' }
+          { cls: 'kept-added', html: '  axis = <span class="ck-fn">find_adjacent_can_axis</span>(obs, <span class="ck-str">"red and green tomato soup can"</span>, center)' },
+          { cls: 'kept-added', html: '  quat = <span class="ck-fn">rotation_matrix_to_quaternion</span>([[axis[<span class="ck-str">0</span>], axis[<span class="ck-str">1</span>], <span class="ck-str">0</span>], [axis[<span class="ck-str">1</span>], -axis[<span class="ck-str">0</span>], <span class="ck-str">0</span>], [<span class="ck-str">0</span>, <span class="ck-str">0</span>, -<span class="ck-str">1</span>]])' },
+          { cls: '', html: '  res = <span class="ck-fn">grasp_if_unheld</span>(obs, PROMPTS[<span class="ck-str">"soup"</span>], pre_pose, contact, quat)' },
+          { cls: '', html: '  <span class="ck-fn">move</span>(safe_lift_pose, quat, gripper=<span class="ck-str">1.0</span>)' },
+          { cls: 'added', html: '<span class="ck-plus">+</span> <span class="ck-kw">if</span> kind == <span class="ck-str">"soup"</span>:' },
+          { cls: 'added', html: '<span class="ck-plus">+</span>     quat = np.array([-<span class="ck-str">0.037</span>, <span class="ck-str">0.924</span>, -<span class="ck-str">0.370</span>, -<span class="ck-str">0.087</span>])  <span class="ck-cm"># verified transport pose</span>' },
+          { cls: 'added', html: '<span class="ck-plus">+</span>     <span class="ck-fn">move</span>(<span class="ck-fn">get_robot_state</span>(obs)[<span class="ck-str">"motion_target_position"</span>], quat, gripper=<span class="ck-str">1.0</span>)' },
+          { cls: '', html: '  <span class="ck-fn">place_in_basket_and_fetch_cheese</span>(obs, target_basket)' }
         ]
       }
     ];
@@ -2193,16 +2197,19 @@
     const TASKS = {
       pouring: {
         name: 'Water pouring',
+        baseSpeed: 7,
         poster: 'assets/images/rw_task3_frame1.png',
         wideVideo: 'assets/videos/rw_pouring_ours_wide.mp4'
       },
       corn: {
         name: 'Corn roasting',
+        baseSpeed: 12.6,
         poster: 'assets/images/rw_task1_frame1.png',
         wideVideo: 'assets/videos/rw_corn_ours_wide.mp4'
       },
       tidying: {
         name: 'Tabletop tidying',
+        baseSpeed: 7,
         poster: 'assets/images/rw_task2_frame1.png',
         wideVideo: 'assets/videos/rw_tidying_ours_wide.mp4'
       }
@@ -2224,6 +2231,18 @@
     let rwInView = false;
     let rwUserPaused = false;
 
+    function fmtSpeed(val) {
+      const rounded = Math.round(val * 10) / 10;
+      return Number.isInteger(rounded) ? `${rounded}×` : `${rounded.toFixed(1)}×`;
+    }
+
+    function updateRwSpeedLabels(baseSpeed) {
+      speedBtns.forEach((b) => {
+        const mult = parseFloat(b.dataset.rate) || 1;
+        b.textContent = fmtSpeed(baseSpeed * mult);
+      });
+    }
+
     function loadTask(key) {
       currentTask = key;
       const t = TASKS[key];
@@ -2233,6 +2252,9 @@
       if (mainPoster) mainPoster.src = t.poster;
       if (scrubber) scrubber.value = '0';
       if (clockEl) clockEl.textContent = '0.0s / 0.0s';
+      updateRwSpeedLabels(t.baseSpeed || 7);
+      speedBtns.forEach((b) => b.classList.toggle('active', parseFloat(b.dataset.rate) === 1));
+      mainVideo.playbackRate = 1;
       attachAutoVideo(mainVideo, t.wideVideo);
       rwUserPaused = false;
     }
