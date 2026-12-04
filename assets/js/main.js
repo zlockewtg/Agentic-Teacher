@@ -751,6 +751,8 @@
     const m1PrefixText = document.getElementById('m1PrefixText');
     const m1CausalText = document.getElementById('m1CausalText');
     const m1FailText = document.getElementById('m1FailText');
+    const m1StatCount = document.getElementById('m1StatCount');
+    const m1StatShare = document.getElementById('m1StatShare');
     const m1StageCards = Array.from(document.querySelectorAll('#m1StageCards .m1-stage-card'));
 
     const m1BenchMap = {};
@@ -851,6 +853,45 @@
       syncModule1UI();
     }
 
+    function conciseM1Text(text, maxChars) {
+      let s = String(text || '').trim();
+      if (!s) return '';
+      // Fix missing spaces/zeros from upstream diagnosis export & remove raw frame indices
+      s = s
+        .replace(/\b(starts|ends|begins|peaks|from|to|at|near|stops at)\./gi, '$1 0.')
+        .replace(/([a-z])\.(\d)/gi, '$1 0.$2')
+        .replace(/\bunsuccessful the transition\b/gi, 'the failed transition')
+        .replace(/\s*\(\s*f\s*=?\s*\d+\s*\)/gi, '')
+        .replace(/\b(?:from|at|after|before|around|near)\s+f\s*=?\s*\d+\b/gi, '')
+        .replace(/\s*-\d{2,4}\b/g, '')
+        .replace(/\b\d{2,4}\s+onward\b/gi, 'Subsequent frames')
+        .replace(/;\s*\d{2,4}\s+(starts|begins)\b/gi, '; then $1')
+        .replace(/\s{2,}/g, ' ')
+        .replace(/\s+([.,;:])/g, '$1')
+        .trim();
+      const sentences = s.split(/(?<=[.!?])\s+/).filter(Boolean);
+      let out = sentences[0] || s;
+      if (out.length < 52 && sentences[1]) {
+        let s2 = sentences[1];
+        const semi2 = s2.indexOf(';');
+        if (semi2 > 20 && (out.length + semi2 + 2) <= maxChars) {
+          s2 = s2.slice(0, semi2).trim() + '.';
+        }
+        if ((out.length + s2.length + 1) <= maxChars + 24) {
+          out = `${out} ${s2}`;
+        }
+      }
+      if (out.length > maxChars) {
+        const semi = out.indexOf(';');
+        if (semi > 42 && semi <= maxChars) {
+          out = out.slice(0, semi).trim() + '.';
+        } else {
+          out = out.slice(0, maxChars).replace(/\s+\S*$/, '').replace(/[,;:\s]+$/, '') + '.';
+        }
+      }
+      return out.charAt(0).toUpperCase() + out.slice(1);
+    }
+
     function selectM1Fm(idx, shouldPlay) {
       const task = getM1Task();
       if (!task || !task.failureModes.length) return;
@@ -863,17 +904,33 @@
       if (m1FmHeading) m1FmHeading.textContent = name;
       const hasPrefix = (Number(fm.startFrame) || 0) > 0;
       if (m1PrefixText) {
-        m1PrefixText.textContent = fm.prefixReason || (hasPrefix
+        const rawP = fm.prefixReason || (hasPrefix
           ? 'Base π₀ completes earlier task prerequisites cleanly with the scene intact.'
           : 'Zero-base task: no valid rollout prefix can be reused prior to intervention.');
+        m1PrefixText.textContent = conciseM1Text(rawP, 118);
       }
       if (m1CausalText) {
-        m1CausalText.textContent = fm.causalReason || (hasPrefix
+        const rawC = fm.causalReason || (hasPrefix
           ? 'Selected at the entry of the failing stage while the object and arm pose remain recoverable.'
           : 'Selected task initialization so the code policy controls the full task from the start.');
+        m1CausalText.textContent = conciseM1Text(rawC, 128);
       }
       if (m1FailText) {
-        m1FailText.textContent = fm.failReason || cleanMechanism(fm.mechanism || fm.label || name);
+        const rawF = fm.failReason || cleanMechanism(fm.mechanism || fm.label || name);
+        m1FailText.textContent = conciseM1Text(rawF, 132);
+      }
+
+      // Compute exact trajectory count & share of all failures in this task
+      const fmCount = Number(fm.frequency) || (Array.isArray(fm.episodes) ? fm.episodes.length : 0);
+      const taskTotalFail = task.failureModes.reduce((sum, f) => {
+        return sum + (Number(f.frequency) || (Array.isArray(f.episodes) ? f.episodes.length : 0));
+      }, 0);
+      const sharePct = taskTotalFail > 0 ? ((fmCount / taskTotalFail) * 100) : 0;
+      if (m1StatCount) {
+        m1StatCount.textContent = `${fmCount} ${fmCount === 1 ? 'trajectory' : 'trajectories'}`;
+      }
+      if (m1StatShare) {
+        m1StatShare.textContent = `${sharePct.toFixed(1)}% (${fmCount} / ${taskTotalFail})`;
       }
 
       layoutM1Timeline(fm);

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=39" />
+  <link rel="stylesheet" href="assets/css/style.css?v=40" />
 </head>
 <body>
 
@@ -32,8 +32,8 @@
       </a>
       <ul class="nav-links" id="navLinks">
         <li><a href="#overview">Overview</a></li>
-        <li><a href="#glance">Repair Cases</a></li>
         <li><a href="#method">Method</a></li>
+        <li><a href="#glance">Repair Cases</a></li>
         <li><a href="#results">Simulation</a></li>
         <li><a href="#curation">Ablation</a></li>
         <li><a href="#real-world">Real World</a></li>
@@ -124,109 +124,16 @@
   </section>
 
   <!-- ==================== OVERVIEW ==================== -->
-  <section class="section section-tint" id="overview">
+  <section class="section" id="overview">
     <div class="wrap">
       <p class="eyebrow">Overview</p>
-      <h2 class="section-title">Autonomous corrective experts for <span class="hl">failure-driven VLA post-training</span>.</h2>
+      <h2 class="section-title">Autonomous corrective experts for failure-driven VLA post-training.</h2>
       <p class="lede">
         Building on intervention-based data aggregation (DAgger), Agentic-Teacher replaces per-intervention human experts with coding agents that diagnose failed VLA rollouts, synthesize and validate local code-policy experts from execution feedback, and adapt corrective trajectories for supervised post-training—yielding an updated VLA that executes independently at test time.
       </p>
 
       <div class="overview-stage has-video" id="overviewStage">
         <video controls playsinline preload="metadata" poster="assets/images/overview_poster.jpg?v=35" src="assets/videos/overview.mp4?v=30"></video>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== REPAIR CASES ==================== -->
-  <section class="section" id="glance">
-    <div class="wrap">
-      <p class="eyebrow">Repair Cases</p>
-      <h2 class="section-title">Local code-policy interventions from <span class="hl">causal failure states</span>.</h2>
-      <p class="lede">
-        Pretrained VLAs already complete portions of a task successfully. By reusing the valid execution prefix and intervening from the causal failure state <em>t</em><sup>*</sup>, coding agents repair failed rollouts across LIBERO-10, MetaWorld-10, and RoboCasa—and synthesize full-task demonstrations from initialization when the base policy starts at 0% success.
-      </p>
-
-      <div class="glance-stage-card" id="glanceStageCard">
-        <div class="glance-topbar">
-          <div class="pill-tabs" id="glanceBenchTabs" role="tablist">
-            <button class="tab-pill active" data-domain="libero">LIBERO-10</button>
-            <button class="tab-pill" data-domain="metaworld">MetaWorld-10</button>
-            <button class="tab-pill" data-domain="robocasa">RoboCasa</button>
-          </div>
-        </div>
-
-        <!-- Simulation 3-Column Comparison (Base VLA | Code-Policy Repair | Post-Trained VLA) -->
-        <div id="glanceSimStage">
-          <div class="glance-picker-bar" id="glancePickerBar">
-            <label class="picker-field">
-              <span class="picker-label">Task</span>
-              <select class="catalog-select" id="glanceTaskSelect" aria-label="Select benchmark task"></select>
-            </label>
-            <label class="picker-field picker-field-fm">
-              <span class="picker-label">Failure Mode</span>
-              <select class="catalog-select" id="glanceFmSelect" aria-label="Select failure mode"></select>
-            </label>
-          </div>
-          <div class="repair-triple-grid">
-            <div>
-              <div class="compare-col-head">
-                <span class="m-name" id="gFailTitle">Base VLA Rollout</span>
-              </div>
-              <div class="real-video-frame wide-rect" id="gFailFrame">
-                <video id="gFailVideo" src="assets/videos/catalog/libero_two-moka-stove_open_alignment_lost_ep04_fail.mp4" muted playsinline preload="auto"></video>
-                <div class="vid-outcome-badge fail" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6L18 18M18 6L6 18"/></svg>
-                  <span>Failed</span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div class="compare-col-head">
-                <span class="m-name ours" id="gRepTitle">Code-Policy Repair</span>
-              </div>
-              <div class="real-video-frame wide-rect ours" id="gRepFrame">
-                <span class="repair-stage-pill" id="gRepStagePill">Base VLA prefix</span>
-                <video id="gRepVideo" src="assets/videos/catalog/libero_two-moka-stove_open_alignment_lost_ep04_fullrepair.mp4" muted playsinline preload="auto"></video>
-                <div class="vid-outcome-badge ok" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13L10 18L19 7"/></svg>
-                  <span>Repaired</span>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div class="compare-col-head">
-                <span class="m-name vla-post" id="gVlaTitle">Post-Trained VLA</span>
-              </div>
-              <div class="real-video-frame wide-rect vla-post" id="gVlaFrame">
-                <video id="gVlaVideo" src="assets/videos/catalog/libero_two-moka-stove_vla_success.mp4" muted playsinline preload="auto"></video>
-                <div class="vid-outcome-badge ok" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13L10 18L19 7"/></svg>
-                  <span>Success</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="transport-bar">
-            <button class="play-btn" id="gPlayBtn" aria-label="Play or pause repair showcase">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" id="gPlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg>
-            </button>
-            <div class="scrubber-wrap">
-              <div class="scrubber-ticks">
-                <span class="scrubber-tick" id="gSplitTick" style="left: 30%; background: var(--causal);"></span>
-              </div>
-              <input class="scrubber" type="range" id="gScrubber" min="0" max="100" step="0.2" value="0" aria-label="Repair comparison scrubber" />
-            </div>
-            <span class="transport-clock" id="gClock">0.0s / 26.0s</span>
-            <div class="speed-group" id="gSpeedGroup">
-              <button class="speed-btn" data-rate="1">1&times;</button>
-              <button class="speed-btn active" data-rate="2">2&times;</button>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -318,6 +225,9 @@
           <!-- Unified Causal Frame Localization Stage: Single Wide Video + Single Segmented Timeline + Agent Selection Rationale -->
           <div class="m1-loc-grid">
             <div class="m1-video-col">
+              <div class="compare-col-head" style="margin-bottom: 6px;">
+                <span class="m-name">Failure mode examples</span>
+              </div>
               <div class="real-video-frame wide-rect m1-stage-frame phase-prefix" id="m1VideoFrame">
                 <span class="frame-status-pill" id="m1PhasePill">Base VLA policy rollout</span>
                 <video id="m1FailVideo" src="assets/videos/catalog/libero_cheese-butter_fm01_ep22_fail.mp4" muted loop playsinline preload="auto"></video>
@@ -360,6 +270,16 @@
                   <span class="m1-st-tag fail">Failure Divergence</span>
                   <span class="m1-st-text" id="m1FailText"></span>
                 </button>
+              </div>
+              <div class="m1-cluster-stats" id="m1ClusterStats">
+                <div class="m1-stat-item">
+                  <span class="m1-stat-label">Trajectories in mode</span>
+                  <span class="m1-stat-value" id="m1StatCount">4</span>
+                </div>
+                <div class="m1-stat-item">
+                  <span class="m1-stat-label">Share of task failures</span>
+                  <span class="m1-stat-value accent" id="m1StatShare">57.1% (4 / 7)</span>
+                </div>
               </div>
             </div>
           </div>
@@ -725,8 +645,101 @@
     </div>
   </section>
 
+  <!-- ==================== REPAIR CASES ==================== -->
+  <section class="section" id="glance">
+    <div class="wrap">
+      <p class="eyebrow">Repair Cases</p>
+      <h2 class="section-title">Local code-policy interventions from <span class="hl">causal failure states</span>.</h2>
+      <p class="lede">
+        Pretrained VLAs already complete portions of a task successfully. By reusing the valid execution prefix and intervening from the causal failure state <em>t</em><sup>*</sup>, coding agents repair failed rollouts across LIBERO-10, MetaWorld-10, and RoboCasa—and synthesize full-task demonstrations from initialization when the base policy starts at 0% success.
+      </p>
+
+      <div class="glance-stage-card" id="glanceStageCard">
+        <div class="glance-topbar">
+          <div class="pill-tabs" id="glanceBenchTabs" role="tablist">
+            <button class="tab-pill active" data-domain="libero">LIBERO-10</button>
+            <button class="tab-pill" data-domain="metaworld">MetaWorld-10</button>
+            <button class="tab-pill" data-domain="robocasa">RoboCasa</button>
+          </div>
+        </div>
+
+        <!-- Simulation 3-Column Comparison (Base VLA | Code-Policy Repair | Post-Trained VLA) -->
+        <div id="glanceSimStage">
+          <div class="glance-picker-bar" id="glancePickerBar">
+            <label class="picker-field">
+              <span class="picker-label">Task</span>
+              <select class="catalog-select" id="glanceTaskSelect" aria-label="Select benchmark task"></select>
+            </label>
+            <label class="picker-field picker-field-fm">
+              <span class="picker-label">Failure Mode</span>
+              <select class="catalog-select" id="glanceFmSelect" aria-label="Select failure mode"></select>
+            </label>
+          </div>
+          <div class="repair-triple-grid">
+            <div>
+              <div class="compare-col-head">
+                <span class="m-name" id="gFailTitle">Base VLA Rollout</span>
+              </div>
+              <div class="real-video-frame wide-rect" id="gFailFrame">
+                <video id="gFailVideo" src="assets/videos/catalog/libero_two-moka-stove_open_alignment_lost_ep04_fail.mp4" muted playsinline preload="auto"></video>
+                <div class="vid-outcome-badge fail" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M6 6L18 18M18 6L6 18"/></svg>
+                  <span>Failed</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="compare-col-head">
+                <span class="m-name ours" id="gRepTitle">Code-Policy Repair</span>
+              </div>
+              <div class="real-video-frame wide-rect ours" id="gRepFrame">
+                <span class="repair-stage-pill" id="gRepStagePill">Base VLA prefix</span>
+                <video id="gRepVideo" src="assets/videos/catalog/libero_two-moka-stove_open_alignment_lost_ep04_fullrepair.mp4" muted playsinline preload="auto"></video>
+                <div class="vid-outcome-badge ok" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13L10 18L19 7"/></svg>
+                  <span>Repaired</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="compare-col-head">
+                <span class="m-name vla-post" id="gVlaTitle">Post-Trained VLA</span>
+              </div>
+              <div class="real-video-frame wide-rect vla-post" id="gVlaFrame">
+                <video id="gVlaVideo" src="assets/videos/catalog/libero_two-moka-stove_vla_success.mp4" muted playsinline preload="auto"></video>
+                <div class="vid-outcome-badge ok" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13L10 18L19 7"/></svg>
+                  <span>Success</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="transport-bar">
+            <button class="play-btn" id="gPlayBtn" aria-label="Play or pause repair showcase">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" id="gPlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg>
+            </button>
+            <div class="scrubber-wrap">
+              <div class="scrubber-ticks">
+                <span class="scrubber-tick" id="gSplitTick" style="left: 30%; background: var(--causal);"></span>
+              </div>
+              <input class="scrubber" type="range" id="gScrubber" min="0" max="100" step="0.2" value="0" aria-label="Repair comparison scrubber" />
+            </div>
+            <span class="transport-clock" id="gClock">0.0s / 26.0s</span>
+            <div class="speed-group" id="gSpeedGroup">
+              <button class="speed-btn" data-rate="1">1&times;</button>
+              <button class="speed-btn active" data-rate="2">2&times;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== SIMULATION EXPERIMENTS ==================== -->
-  <section class="section" id="results">
+  <section class="section section-tint" id="results">
     <div class="wrap">
       <p class="eyebrow">Simulation Experiments</p>
       <h2 class="section-title">Stronger standalone VLA performance <span class="hl">beyond RFT and from 0% base</span>.</h2>
@@ -824,7 +837,7 @@
   </section>
 
   <!-- ==================== ABLATION ==================== -->
-  <section class="section section-tint" id="curation">
+  <section class="section" id="curation">
     <div class="wrap">
       <p class="eyebrow">Ablation</p>
       <h2 class="section-title">Successful execution alone does not ensure <span class="hl">effective VLA learning</span>.</h2>
@@ -899,7 +912,7 @@
   </section>
 
   <!-- ==================== REAL-WORLD EXPERIMENTS ==================== -->
-  <section class="section" id="real-world">
+  <section class="section section-tint" id="real-world">
     <div class="wrap">
       <p class="eyebrow">Real-World Experiments</p>
       <h2 class="section-title">Autonomous recovery and corrective post-training on <span class="hl">physical manipulation</span>.</h2>
@@ -911,7 +924,7 @@
         <span class="hw-chip"><strong>Robot:</strong> Franka arm + Robotiq gripper</span>
         <span class="hw-chip"><strong>Cameras:</strong> 2&times; Intel RealSense D435i</span>
         <span class="hw-chip"><strong>Stage Monitors:</strong> SAM3 segmentation &amp; gripper force</span>
-        <span class="hw-chip"><strong>Post-Training:</strong> ~15 segments &middot; 1,000 steps</span>
+        <span class="hw-chip"><strong>Post-Training:</strong> ~15 segments &middot; 2,000 steps</span>
       </div>
 
       <!-- Part 1: Before / After Failure & Code-Policy Repair -->
@@ -1073,7 +1086,7 @@
   </section>
 
   <!-- ==================== EFFICIENCY & REFERENCE ANALYSIS ==================== -->
-  <section class="section section-tint" id="analysis">
+  <section class="section" id="analysis">
     <div class="wrap">
       <p class="eyebrow">Analysis</p>
       <h2 class="section-title">Efficient trajectory collection and the <span class="hl">role of successful references</span>.</h2>
@@ -1137,7 +1150,7 @@
   </section>
 
   <!-- ==================== CONCLUSION ==================== -->
-  <section class="section" id="conclusion">
+  <section class="section section-tint" id="conclusion">
     <div class="wrap narrow">
       <p class="eyebrow">Conclusion</p>
       <h2 class="section-title">Transferring agentic code-policy expertise into <span class="hl">standalone VLAs</span>.</h2>
@@ -1148,7 +1161,7 @@
   </section>
 
   <!-- ==================== BIBTEX ==================== -->
-  <section class="section section-tint" id="bibtex">
+  <section class="section" id="bibtex">
     <div class="wrap narrow">
       <div class="bibtex-card">
         <div class="bibtex-head">
@@ -1203,9 +1216,9 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=39"></script>
-  <script src="assets/js/fm_catalog.js?v=39"></script>
-  <script src="assets/js/curation_dist.js?v=39"></script>
-  <script src="assets/js/main.js?v=39"></script>
+  <script src="assets/js/curves_data.js?v=40"></script>
+  <script src="assets/js/fm_catalog.js?v=40"></script>
+  <script src="assets/js/curation_dist.js?v=40"></script>
+  <script src="assets/js/main.js?v=41"></script>
 </body>
 </html>
