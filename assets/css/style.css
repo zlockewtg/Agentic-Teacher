@@ -351,7 +351,6 @@ button {
   width: clamp(44px, 4.6vw, 58px);
   height: clamp(44px, 4.6vw, 58px);
   flex-shrink: 0;
-  filter: drop-shadow(0 6px 16px rgba(28, 22, 64, 0.36));
 }
 
 .hero-name {
