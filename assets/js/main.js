@@ -685,101 +685,129 @@
       fmSelect.value = String(idx);
     }
 
-    // Real-World 6-case paired repair showcase inside Repair Cases
-    const RW_GLANCE_TASKS = {
-      pouring_align: {
+    // Real-World Task + Failure-Mode paired repair catalog inside Repair Cases
+    const RW_GLANCE_CATALOG = [
+      {
+        slug: 'water-pouring',
+        label: 'Water pouring (10% → 90% · 2 FMs)',
         domainTag: 'Real World · Water pouring: 10% → 90% (+80)',
-        failTitle: 'Before Repair · Base &pi;<sub>0</sub> (Spout off-center: 53.64 mm)',
-        failBadge: 'FAIL · 10% Base SR',
-        failCam: 'RealSense D435i · Base π₀',
-        failPill: 'Spout off-center',
-        failVideo: 'assets/videos/rw_pouring_align_base.mp4',
-        repTitle: 'After Repair · Code Policy (Align 2.91 mm, pour &amp; level)',
-        repBadge: 'REPAIRED · 90% SR',
-        repCam: 'Franka + Robotiq · Code Policy',
-        repPill: 'Error 53.64 → 2.91 mm ✓',
-        repVideo: 'assets/videos/rw_pouring_align_repair.mp4',
-        showFig2: false,
-        meta: '<span><strong>Real World · Water pouring (Pouring alignment):</strong> Base &pi;<sub>0</sub> reaches the mug with a 53.64&nbsp;mm spout offset; Agentic-Teacher restores the pre-pour pose, centers the spout within <strong>2.91&nbsp;mm</strong>, completes the pour, and returns the kettle upright—lifting standalone &pi;<sub>0</sub> from 10% to <strong>90%</strong>.</span><a href="#real-world" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">Real-world section &darr;</a>'
+        failureModes: [
+          {
+            id: 'spout_alignment',
+            label: 'Pouring alignment: spout off-center (53.64 → 2.91 mm)',
+            failTitle: 'Before Repair · Base &pi;<sub>0</sub> (Spout off-center: 53.64 mm)',
+            failBadge: 'FAIL · 10% Base SR',
+            failCam: 'RealSense D435i · Base π₀',
+            failPill: 'Spout off-center',
+            failVideo: 'assets/videos/rw_pouring_align_base.mp4',
+            repTitle: 'After Repair · Code Policy (Align 2.91 mm, pour &amp; level)',
+            repBadge: 'REPAIRED · 90% SR',
+            repCam: 'Franka + Robotiq · Code Policy',
+            repPill: 'Error 53.64 → 2.91 mm ✓',
+            repVideo: 'assets/videos/rw_pouring_align_repair.mp4',
+            showFig2: false,
+            meta: '<span><strong>Real World · Water pouring (Pouring alignment):</strong> Base &pi;<sub>0</sub> reaches the mug with a 53.64&nbsp;mm spout offset; Agentic-Teacher restores the pre-pour pose, centers the spout within <strong>2.91&nbsp;mm</strong>, completes the pour, and returns the kettle upright—lifting standalone &pi;<sub>0</sub> from 10% to <strong>90%</strong>.</span><a href="#real-world" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">Real-world section &darr;</a>'
+          },
+          {
+            id: 'handle_grasp',
+            label: 'Handle grasp: missed kettle handle',
+            failTitle: 'Before Repair · Base &pi;<sub>0</sub> (Handle grasp: missed handle)',
+            failBadge: 'FAIL · 10% Base SR',
+            failCam: 'RealSense D435i · Base π₀',
+            failPill: 'Missed kettle handle',
+            failVideo: 'assets/videos/rw_pouring_grasp_base.mp4',
+            repTitle: 'After Repair · Code Policy (Retract, align, close &amp; lift)',
+            repBadge: 'REPAIRED · 90% SR',
+            repCam: 'Franka + Robotiq · Code Policy',
+            repPill: 'Verified handle grasp ✓',
+            repVideo: 'assets/videos/rw_pouring_grasp_repair.mp4',
+            showFig2: false,
+            meta: '<span><strong>Real World · Water pouring (Handle grasp):</strong> Base &pi;<sub>0</sub> closes off the kettle handle; local code-policy repair retracts and opens the gripper, aligns with the handle, closes, verifies grip, and lifts cleanly.</span><a href="#real-world" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">Real-world section &darr;</a>'
+          }
+        ]
       },
-      pouring_grasp: {
-        domainTag: 'Real World · Water pouring: 10% → 90% (+80)',
-        failTitle: 'Before Repair · Base &pi;<sub>0</sub> (Handle grasp: missed handle)',
-        failBadge: 'FAIL · 10% Base SR',
-        failCam: 'RealSense D435i · Base π₀',
-        failPill: 'Missed kettle handle',
-        failVideo: 'assets/videos/rw_pouring_grasp_base.mp4',
-        repTitle: 'After Repair · Code Policy (Retract, align, close &amp; lift)',
-        repBadge: 'REPAIRED · 90% SR',
-        repCam: 'Franka + Robotiq · Code Policy',
-        repPill: 'Verified handle grasp ✓',
-        repVideo: 'assets/videos/rw_pouring_grasp_repair.mp4',
-        showFig2: false,
-        meta: '<span><strong>Real World · Water pouring (Handle grasp):</strong> Base &pi;<sub>0</sub> closes off the kettle handle; local code-policy repair retracts and opens the gripper, aligns with the handle, closes, verifies grip, and lifts cleanly.</span><a href="#real-world" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">Real-world section &darr;</a>'
-      },
-      corn_door: {
+      {
+        slug: 'corn-roasting',
+        label: 'Corn roasting (30% → 100% · 2 FMs)',
         domainTag: 'Real World · Corn roasting: 30% → 100% (+70)',
-        failTitle: 'Before Repair · Base &pi;<sub>0</sub> (Door closing: handle collision)',
-        failBadge: 'FAIL · 30% Base SR',
-        failCam: 'RealSense D435i · Base π₀',
-        failPill: 'Handle collision',
-        failVideo: 'assets/videos/rw_corn_door_base.mp4',
-        repTitle: 'After Repair · Code Policy (Move outward 15 mm &amp; close)',
-        repBadge: 'REPAIRED · 100% SR',
-        repCam: 'Franka + Robotiq · Code Policy',
-        repPill: 'Drawer closed cleanly ✓',
-        repVideo: 'assets/videos/rw_corn_door_repair.mp4',
-        showFig2: false,
-        meta: '<span><strong>Real World · Corn roasting (Door closing):</strong> While closing the air-fryer drawer, base &pi;<sub>0</sub> collides with the drawer handle during descent; Agentic-Teacher moves outward 15&nbsp;mm, descends below the handle, and closes the drawer—lifting standalone &pi;<sub>0</sub> from 30% to <strong>100%</strong>.</span><a href="#real-world" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">Real-world section &darr;</a>'
+        failureModes: [
+          {
+            id: 'handle_collision',
+            label: 'Door closing: handle collision during descent',
+            failTitle: 'Before Repair · Base &pi;<sub>0</sub> (Door closing: handle collision)',
+            failBadge: 'FAIL · 30% Base SR',
+            failCam: 'RealSense D435i · Base π₀',
+            failPill: 'Handle collision',
+            failVideo: 'assets/videos/rw_corn_door_base.mp4',
+            repTitle: 'After Repair · Code Policy (Move outward 15 mm &amp; close)',
+            repBadge: 'REPAIRED · 100% SR',
+            repCam: 'Franka + Robotiq · Code Policy',
+            repPill: 'Drawer closed cleanly ✓',
+            repVideo: 'assets/videos/rw_corn_door_repair.mp4',
+            showFig2: false,
+            meta: '<span><strong>Real World · Corn roasting (Door closing):</strong> While closing the air-fryer drawer, base &pi;<sub>0</sub> collides with the drawer handle during descent; Agentic-Teacher moves outward 15&nbsp;mm, descends below the handle, and closes the drawer—lifting standalone &pi;<sub>0</sub> from 30% to <strong>100%</strong>.</span><a href="#real-world" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">Real-world section &darr;</a>'
+          },
+          {
+            id: 'corn_grasp',
+            label: 'Corn grasp: object not secured',
+            failTitle: 'Before Repair · Base &pi;<sub>0</sub> (Corn grasp: object not secured)',
+            failBadge: 'FAIL · 30% Base SR',
+            failCam: 'RealSense D435i · Base π₀',
+            failPill: 'Empty corn grasp',
+            failVideo: 'assets/videos/rw_corn_base.mp4',
+            repTitle: 'After Repair · Code Policy (Restore pose, align &amp; lift)',
+            repBadge: 'REPAIRED · 100% SR',
+            repCam: 'Franka + Robotiq · Code Policy',
+            repPill: 'Verified corn lift ✓',
+            repVideo: 'assets/videos/rw_corn_ours.mp4',
+            showFig2: true,
+            meta: '<span><strong>Real World · Corn roasting (Corn grasp):</strong> Base &pi;<sub>0</sub> closes above grasp height on the corn cob; synthesized code policy restores a safe intervention pose, aligns and secures the corn, and completes placement.</span><a href="#real-world" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">Real-world section &darr;</a>'
+          }
+        ]
       },
-      corn_grasp: {
-        domainTag: 'Real World · Corn roasting: 30% → 100% (+70)',
-        failTitle: 'Before Repair · Base &pi;<sub>0</sub> (Corn grasp: object not secured)',
-        failBadge: 'FAIL · 30% Base SR',
-        failCam: 'RealSense D435i · Base π₀',
-        failPill: 'Empty corn grasp',
-        failVideo: 'assets/videos/rw_corn_base.mp4',
-        repTitle: 'After Repair · Code Policy (Restore pose, align &amp; lift)',
-        repBadge: 'REPAIRED · 100% SR',
-        repCam: 'Franka + Robotiq · Code Policy',
-        repPill: 'Verified corn lift ✓',
-        repVideo: 'assets/videos/rw_corn_ours.mp4',
-        showFig2: true,
-        meta: '<span><strong>Real World · Corn roasting (Corn grasp):</strong> Base &pi;<sub>0</sub> closes above grasp height on the corn cob; synthesized code policy restores a safe intervention pose, aligns and secures the corn, and completes placement.</span><a href="#real-world" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">Real-world section &darr;</a>'
-      },
-      tidying_scrubber: {
+      {
+        slug: 'tabletop-tidying',
+        label: 'Tabletop tidying (50% → 100% · 2 FMs)',
         domainTag: 'Real World · Tabletop tidying: 50% → 100% (+50)',
-        failTitle: 'Before Repair · Base &pi;<sub>0</sub> (Scrubber left behind · ep12)',
-        failBadge: 'FAIL · 50% Base SR',
-        failCam: 'RealSense D435i · Base π₀',
-        failPill: 'Scrubber missed',
-        failVideo: 'assets/videos/rw_tidying_scrubber_base.mp4',
-        repTitle: 'After Repair · Code Policy (Relocalize, re-grasp &amp; bin)',
-        repBadge: 'REPAIRED · 100% SR',
-        repCam: 'Franka + Robotiq · Code Policy',
-        repPill: 'Verified bin release ✓',
-        repVideo: 'assets/videos/rw_tidying_scrubber_repair.mp4',
-        showFig2: false,
-        meta: '<span><strong>Real World · Tabletop tidying (Scrubber recovery):</strong> After placing the pepper and snack, base &pi;<sub>0</sub> leaves the steel-wool scrubber behind; code-policy repair relocalizes the scrubber, re-grasps it cleanly, and releases it into the storage bin—lifting standalone &pi;<sub>0</sub> from 50% to <strong>100%</strong>.</span><a href="#real-world" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">Real-world section &darr;</a>'
-      },
-      tidying_pepper: {
-        domainTag: 'Real World · Tabletop tidying: 50% → 100% (+50)',
-        failTitle: 'Before Repair · Base &pi;<sub>0</sub> (Off-center pepper grasp)',
-        failBadge: 'FAIL · 50% Base SR',
-        failCam: 'RealSense D435i · Base π₀',
-        failPill: 'Pepper misaligned',
-        failVideo: 'assets/videos/rw_tidying_base.mp4',
-        repTitle: 'After Repair · Code Policy (Relocalized grasp &amp; release)',
-        repBadge: 'REPAIRED · 100% SR',
-        repCam: 'Franka + Robotiq · Code Policy',
-        repPill: 'Verified repair ✓',
-        repVideo: 'assets/videos/rw_tidying_ours.mp4',
-        showFig2: false,
-        meta: '<span><strong>Real World · Tabletop tidying (Pepper grasp):</strong> Base &pi;<sub>0</sub> misaligns with the plush red pepper during tabletop clearing; code-policy repair resets, centers the grasp, and releases it into the white storage bin.</span><a href="#real-world" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">Real-world section &darr;</a>'
+        failureModes: [
+          {
+            id: 'scrubber_left_behind',
+            label: 'Object collection: scrubber left behind (ep12)',
+            failTitle: 'Before Repair · Base &pi;<sub>0</sub> (Scrubber left behind · ep12)',
+            failBadge: 'FAIL · 50% Base SR',
+            failCam: 'RealSense D435i · Base π₀',
+            failPill: 'Scrubber missed',
+            failVideo: 'assets/videos/rw_tidying_scrubber_base.mp4',
+            repTitle: 'After Repair · Code Policy (Relocalize, re-grasp &amp; bin)',
+            repBadge: 'REPAIRED · 100% SR',
+            repCam: 'Franka + Robotiq · Code Policy',
+            repPill: 'Verified bin release ✓',
+            repVideo: 'assets/videos/rw_tidying_scrubber_repair.mp4',
+            showFig2: false,
+            meta: '<span><strong>Real World · Tabletop tidying (Scrubber recovery):</strong> After placing the pepper and snack, base &pi;<sub>0</sub> leaves the steel-wool scrubber behind; code-policy repair relocalizes the scrubber, re-grasps it cleanly, and releases it into the storage bin—lifting standalone &pi;<sub>0</sub> from 50% to <strong>100%</strong>.</span><a href="#real-world" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">Real-world section &darr;</a>'
+          },
+          {
+            id: 'pepper_grasp',
+            label: 'Object grasp: gripper misaligned with pepper',
+            failTitle: 'Before Repair · Base &pi;<sub>0</sub> (Off-center pepper grasp)',
+            failBadge: 'FAIL · 50% Base SR',
+            failCam: 'RealSense D435i · Base π₀',
+            failPill: 'Pepper misaligned',
+            failVideo: 'assets/videos/rw_tidying_base.mp4',
+            repTitle: 'After Repair · Code Policy (Relocalized grasp &amp; release)',
+            repBadge: 'REPAIRED · 100% SR',
+            repCam: 'Franka + Robotiq · Code Policy',
+            repPill: 'Verified repair ✓',
+            repVideo: 'assets/videos/rw_tidying_ours.mp4',
+            showFig2: false,
+            meta: '<span><strong>Real World · Tabletop tidying (Pepper grasp):</strong> Base &pi;<sub>0</sub> misaligns with the plush red pepper during tabletop clearing; code-policy repair resets, centers the grasp, and releases it into the white storage bin.</span><a href="#real-world" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; white-space: nowrap;">Real-world section &darr;</a>'
+          }
+        ]
       }
-    };
+    ];
 
-    const rwGlanceTabs = Array.from(document.querySelectorAll('#glanceRealTaskTabs .tab-pill'));
+    const rwTaskSelect = document.getElementById('glanceRwTaskSelect');
+    const rwFmSelect = document.getElementById('glanceRwFmSelect');
     const gRwFailTitle = document.getElementById('gRwFailTitle');
     const gRwFailBadge = document.getElementById('gRwFailBadge');
     const gRwFailCam = document.getElementById('gRwFailCam');
@@ -791,14 +819,33 @@
     const gRwRepPill = document.getElementById('gRwRepPill');
     const gRwRepVideo = document.getElementById('gRwRepVideo');
     const glanceRealFig2Wrap = document.getElementById('glanceRealFig2Wrap');
-    let activeRwGlance = 'pouring_align';
+    let activeRwTaskIdx = 0;
+    let activeRwFmIdx = 0;
 
-    function selectRwGlanceTask(taskKey, shouldPlay) {
-      const cfg = RW_GLANCE_TASKS[taskKey] || RW_GLANCE_TASKS.pouring_align;
-      activeRwGlance = taskKey;
-      rwGlanceTabs.forEach((b) => b.classList.toggle('active', b.dataset.rwtask === taskKey));
+    if (rwTaskSelect) {
+      rwTaskSelect.innerHTML = RW_GLANCE_CATALOG.map((t, i) =>
+        `<option value="${i}">${escHtml(t.label)}</option>`
+      ).join('');
+    }
+
+    function populateRwFmOptions(taskIdx, fmIdx) {
+      const task = RW_GLANCE_CATALOG[taskIdx] || RW_GLANCE_CATALOG[0];
+      if (rwFmSelect) {
+        rwFmSelect.innerHTML = task.failureModes.map((f, i) =>
+          `<option value="${i}">${escHtml(f.label)}</option>`
+        ).join('');
+        rwFmSelect.value = String(fmIdx || 0);
+      }
+      activeRwFmIdx = fmIdx || 0;
+    }
+
+    function renderRwGlancePair(shouldPlay) {
+      const task = RW_GLANCE_CATALOG[activeRwTaskIdx] || RW_GLANCE_CATALOG[0];
+      const cfg = task.failureModes[activeRwFmIdx] || task.failureModes[0];
+      if (rwTaskSelect) rwTaskSelect.value = String(activeRwTaskIdx);
+      if (rwFmSelect) rwFmSelect.value = String(activeRwFmIdx);
       if (activeDomain === 'realworld') {
-        domainTag.textContent = cfg.domainTag;
+        domainTag.textContent = task.domainTag;
         metaBar.innerHTML = cfg.meta;
       }
       if (gRwFailTitle) gRwFailTitle.innerHTML = cfg.failTitle;
@@ -831,9 +878,21 @@
       }
     }
 
-    rwGlanceTabs.forEach((b) => {
-      b.addEventListener('click', () => selectRwGlanceTask(b.dataset.rwtask, true));
-    });
+    populateRwFmOptions(0, 0);
+
+    if (rwTaskSelect) {
+      rwTaskSelect.addEventListener('change', () => {
+        activeRwTaskIdx = Number(rwTaskSelect.value) || 0;
+        populateRwFmOptions(activeRwTaskIdx, 0);
+        renderRwGlancePair(true);
+      });
+    }
+    if (rwFmSelect) {
+      rwFmSelect.addEventListener('change', () => {
+        activeRwFmIdx = Number(rwFmSelect.value) || 0;
+        renderRwGlancePair(true);
+      });
+    }
 
     function selectDomain(key) {
       activeDomain = key;
@@ -843,7 +902,8 @@
         simStage.style.display = 'none';
         realStage.style.display = 'block';
         gSeq.pauseAll();
-        selectRwGlanceTask(activeRwGlance, true);
+        populateRwFmOptions(activeRwTaskIdx, activeRwFmIdx);
+        renderRwGlancePair(true);
         return;
       }
 

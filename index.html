@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css?v=29" />
+  <link rel="stylesheet" href="assets/css/style.css?v=30" />
 </head>
 <body>
 
@@ -121,15 +121,15 @@
     <div class="hero-media" id="heroMedia">
       <!-- Slide 0: Real-world water pouring (AI-enhanced full-view HD frame) -->
       <div class="hero-slide active" data-title="Real-World · Water pouring">
-        <img class="hero-poster" src="assets/images/hero_rw_pouring_enhanced.jpg?v=29" alt="Franka arm pouring water from a gooseneck kettle into a glass mug" />
+        <img class="hero-poster" src="assets/images/hero_rw_pouring_enhanced.jpg?v=30" alt="Franka arm pouring water from a gooseneck kettle into a glass mug" />
       </div>
       <!-- Slide 1: Real-world corn roasting (AI-enhanced full-view HD frame) -->
       <div class="hero-slide" data-title="Real-World · Corn roasting">
-        <img class="hero-poster" src="assets/images/hero_rw_corn_enhanced.jpg?v=29" alt="Franka arm placing corn cob into an air fryer" />
+        <img class="hero-poster" src="assets/images/hero_rw_corn_enhanced.jpg?v=30" alt="Franka arm placing corn cob into an air fryer" />
       </div>
       <!-- Slide 2: Real-world tabletop tidying (AI-enhanced full-view HD frame) -->
       <div class="hero-slide" data-title="Real-World · Tabletop tidying">
-        <img class="hero-poster" src="assets/images/hero_rw_tidying_enhanced.jpg?v=29" alt="Franka arm tidying tabletop objects into a storage bin" />
+        <img class="hero-poster" src="assets/images/hero_rw_tidying_enhanced.jpg?v=30" alt="Franka arm tidying tabletop objects into a storage bin" />
       </div>
     </div>
 
@@ -225,7 +225,7 @@
       </p>
 
       <div class="overview-stage has-video" id="overviewStage">
-        <video controls playsinline preload="metadata" src="assets/videos/overview.mp4?v=29"></video>
+        <video controls playsinline preload="metadata" src="assets/videos/overview.mp4?v=30"></video>
       </div>
 
       <div class="overview-strip">
@@ -261,10 +261,10 @@
       <div class="glance-stage-card" id="glanceStageCard">
         <div class="glance-topbar">
           <div class="pill-tabs" id="glanceBenchTabs" role="tablist">
-            <button class="tab-pill active" data-domain="libero">LIBERO-10 (10 tasks)</button>
-            <button class="tab-pill" data-domain="metaworld">MetaWorld-10 (4 tasks)</button>
-            <button class="tab-pill" data-domain="robocasa">RoboCasa (3 tasks)</button>
-            <button class="tab-pill" data-domain="realworld">Real World (6 cases)</button>
+            <button class="tab-pill active" data-domain="libero">LIBERO-10</button>
+            <button class="tab-pill" data-domain="metaworld">MetaWorld-10</button>
+            <button class="tab-pill" data-domain="robocasa">RoboCasa</button>
+            <button class="tab-pill" data-domain="realworld">Real World</button>
           </div>
           <span class="mono-tag" id="glanceDomainTag">Base &pi;₀ 24% &rarr; Agentic-Teacher 78%</span>
         </div>
@@ -331,15 +331,17 @@
           </div>
         </div>
 
-        <!-- Real-World 6-Case Repair Stage (Paired Before/After Videos from Realworld Demo + qh01) -->
+        <!-- Real-World Task & Failure-Mode Repair Stage -->
         <div id="glanceRealStage" style="display: none;">
-          <div class="pill-tabs" id="glanceRealTaskTabs" role="tablist" style="margin-bottom: 14px;">
-            <button class="tab-pill active" data-rwtask="pouring_align">Pouring &middot; Spout alignment</button>
-            <button class="tab-pill" data-rwtask="pouring_grasp">Pouring &middot; Missed handle</button>
-            <button class="tab-pill" data-rwtask="corn_door">Corn &middot; Handle collision</button>
-            <button class="tab-pill" data-rwtask="corn_grasp">Corn &middot; Corn grasp</button>
-            <button class="tab-pill" data-rwtask="tidying_scrubber">Tidying &middot; Scrubber left behind</button>
-            <button class="tab-pill" data-rwtask="tidying_pepper">Tidying &middot; Pepper grasp</button>
+          <div class="glance-picker-bar" id="glanceRealPickerBar">
+            <label class="picker-field">
+              <span class="picker-label">Task</span>
+              <select class="catalog-select" id="glanceRwTaskSelect" aria-label="Select real-world task"></select>
+            </label>
+            <label class="picker-field picker-field-fm">
+              <span class="picker-label">Failure Mode</span>
+              <select class="catalog-select" id="glanceRwFmSelect" aria-label="Select real-world failure mode"></select>
+            </label>
           </div>
           <div class="repair-pair-grid" style="margin-bottom: 12px;">
             <div>
@@ -993,9 +995,9 @@
           <div class="collapsible-body">
             <div class="chart-card-head" style="margin-bottom: 12px;">
               <div class="seg" id="perTaskTabs">
-                <button class="seg-btn active" data-bench="libero">LIBERO-10 (10 tasks)</button>
-                <button class="seg-btn" data-bench="metaworld">MetaWorld-10 (10 tasks)</button>
-                <button class="seg-btn" data-bench="robocasa">RoboCasa (3 tasks)</button>
+                <button class="seg-btn active" data-bench="libero">LIBERO-10</button>
+                <button class="seg-btn" data-bench="metaworld">MetaWorld-10</button>
+                <button class="seg-btn" data-bench="robocasa">RoboCasa</button>
               </div>
             </div>
             <div class="svg-chart-box" id="perTaskChartBox"></div>
@@ -1496,10 +1498,10 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=29"></script>
-  <script src="assets/js/demo_data.js?v=29"></script>
-  <script src="assets/js/fm_catalog.js?v=29"></script>
-  <script src="assets/js/curation_dist.js?v=29"></script>
-  <script src="assets/js/main.js?v=29"></script>
+  <script src="assets/js/curves_data.js?v=30"></script>
+  <script src="assets/js/demo_data.js?v=30"></script>
+  <script src="assets/js/fm_catalog.js?v=30"></script>
+  <script src="assets/js/curation_dist.js?v=30"></script>
+  <script src="assets/js/main.js?v=30"></script>
 </body>
 </html>
