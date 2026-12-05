@@ -1436,10 +1436,8 @@
     const m3s1Clock = document.getElementById('m3s1Clock');
     const m3s1PillL = document.getElementById('m3s1PillL');
     const m3s1PillR = document.getElementById('m3s1PillR');
-    const m3s1WaveHost = document.getElementById('m3s1WaveHost');
-    const m3s1RollVal = document.getElementById('m3s1RollVal');
-    const m3s1PitchVal = document.getElementById('m3s1PitchVal');
-    const m3s1YawVal = document.getElementById('m3s1YawVal');
+    const m3s1TransHost = document.getElementById('m3s1TransHost');
+    const m3s1RotHost = document.getElementById('m3s1RotHost');
     const m3s1DofBars = document.getElementById('m3s1DofBars');
 
     // Step 2 refs
@@ -1489,11 +1487,32 @@
     }
 
     // Build Step 1, Step 2, and Step 3 static SVG charts (proportioned cleanly for side-by-side right column)
-    const M3_S1_W = 620, M3_S1_H = 310, M3_S1_PL = 54, M3_S1_PR = 12, M3_S1_PT = 12, M3_S1_PB = 24;
-    const M3_S1_LANES = [
-      { key: 'roll',  label: 'Roll',  color: '#7D63A8', y0: 12,  h: 82 },
-      { key: 'pitch', label: 'Pitch', color: '#368757', y0: 106, h: 82 },
-      { key: 'yaw',   label: 'Yaw',   color: '#4f70b8', y0: 200, h: 82 }
+    const M3_S1_W = 316, M3_S1_H = 332, M3_S1_PL = 42, M3_S1_PR = 10;
+    const M3_S1_GROUPS = [
+      {
+        id: 'trans',
+        host: m3s1TransHost,
+        title: 'Translation (X / Y / Z)',
+        yLim: 1.0,
+        yLbl: '1.0',
+        lanes: [
+          { key: 'x', label: 'X', color: '#7D63A8', y0: 28,  h: 82 },
+          { key: 'y', label: 'Y', color: '#368757', y0: 122, h: 82 },
+          { key: 'z', label: 'Z', color: '#4f70b8', y0: 216, h: 82 }
+        ]
+      },
+      {
+        id: 'rot',
+        host: m3s1RotHost,
+        title: 'Rotation (Roll / Pitch / Yaw)',
+        yLim: 0.14,
+        yLbl: '0.14',
+        lanes: [
+          { key: 'roll',  label: 'Roll',  color: '#7D63A8', y0: 28,  h: 82 },
+          { key: 'pitch', label: 'Pitch', color: '#368757', y0: 122, h: 82 },
+          { key: 'yaw',   label: 'Yaw',   color: '#4f70b8', y0: 216, h: 82 }
+        ]
+      }
     ];
     const M3_S2_W = 660, M3_S2_H = 228, M3_S2_PL = 46, M3_S2_PR = 14, M3_S2_PT = 16, M3_S2_PB = 26;
     const M3_S3_W = 660, M3_S3_H = 224, M3_S3_PL = 38, M3_S3_PR = 14, M3_S3_PT = 22, M3_S3_PB = 26;
@@ -1527,22 +1546,23 @@
     function initModule3StaticCharts() {
       if (!m3Data) return;
 
-      // Step 1: Full-width 3-Lane Roll / Pitch / Yaw Action Comparison SVG (1000x264)
-      if (m3s1WaveHost) {
-        const s1 = m3Data.step1.series;
-        const rotMap = m3Data.step1.rotSeries || { yaw: s1.map((r) => [r[0], r[1]]) };
-        const fps1 = m3Data.step1.fps || 20;
-        const dur1 = s1.length / fps1;
-        const W = M3_S1_W, H = M3_S1_H, pL = M3_S1_PL, pR = M3_S1_PR;
-        const cw = W - pL - pR;
-        const yLim = 0.14;
-        const nPts = s1.length;
-        const sx = (i) => pL + (i / (nPts - 1)) * cw;
-        const tickCount = 6;
-        const tickSecs = Array.from({ length: tickCount + 1 }, (_, k) => (k / tickCount) * dur1);
+      // Step 1: Side-by-side 6-DoF Action Comparison SVGs (Translation X/Y/Z + Rotation Roll/Pitch/Yaw)
+      const s1 = m3Data.step1.series;
+      const dofMap = m3Data.step1.dofSeries || m3Data.step1.rotSeries || {};
+      const fps1 = m3Data.step1.fps || 20;
+      const dur1 = s1.length / fps1;
+      const W = M3_S1_W, H = M3_S1_H, pL = M3_S1_PL, pR = M3_S1_PR;
+      const cw = W - pL - pR;
+      const nPts = s1.length;
+      const sx = (i) => pL + (i / (nPts - 1)) * cw;
+      const tickCount = 3;
+      const tickSecs = Array.from({ length: tickCount + 1 }, (_, k) => (k / tickCount) * dur1);
 
-        const laneMarkup = M3_S1_LANES.map((ln) => {
-          const arr = rotMap[ln.key] || s1.map((r) => [r[0], r[1]]);
+      M3_S1_GROUPS.forEach((grp) => {
+        if (!grp.host) return;
+        const yLim = grp.yLim;
+        const laneMarkup = grp.lanes.map((ln) => {
+          const arr = dofMap[ln.key] || s1.map((r) => [r[0], r[1]]);
           const sy = (v) => ln.y0 + (1 - (Math.max(-yLim, Math.min(yLim, v)) + yLim) / (2 * yLim)) * ln.h;
           const dCode = arr.map((pair, i) => `${i === 0 ? 'M' : 'L'}${sx(i).toFixed(1)},${sy(pair[0]).toFixed(1)}`).join(' ');
           const dExec = arr.map((pair, i) => `${i === 0 ? 'M' : 'L'}${sx(i).toFixed(1)},${sy(pair[1]).toFixed(1)}`).join(' ');
@@ -1551,35 +1571,38 @@
           return `
             <rect x="${pL}" y="${ln.y0}" width="${cw}" height="${ln.h}" rx="6" fill="#ffffff" stroke="#ede9f6" stroke-width="1" />
             <line x1="${pL}" y1="${yZero}" x2="${W - pR}" y2="${yZero}" stroke="#dfdaec" stroke-width="1" stroke-dasharray="3 4" />
-            <path d="${dCode}" fill="none" stroke="#a6a0b5" stroke-width="1.5" opacity="0.85" stroke-linejoin="round" />
-            <path d="${dExec}" fill="none" stroke="${ln.color}" stroke-width="1.95" stroke-linejoin="round" />
-            <text x="${pL - 10}" y="${yMid}" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700" fill="${ln.color}">${ln.label}</text>
-            <text x="${pL + 6}" y="${ln.y0 + 11}" font-family="Space Mono, monospace" font-size="9" fill="#9a94a8">+0.14</text>
-            <text x="${pL + 6}" y="${ln.y0 + ln.h - 4}" font-family="Space Mono, monospace" font-size="9" fill="#9a94a8">-0.14</text>
+            <path d="${dCode}" fill="none" stroke="#a6a0b5" stroke-width="1.35" opacity="0.86" stroke-linejoin="round" />
+            <path d="${dExec}" fill="none" stroke="${ln.color}" stroke-width="1.75" stroke-linejoin="round" />
+            <text x="${pL - 7}" y="${yMid}" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="11.5" font-weight="700" fill="${ln.color}">${ln.label}</text>
+            <text x="${pL + 5}" y="${ln.y0 + 10}" font-family="Space Mono, monospace" font-size="8.2" fill="#9a94a8">+${grp.yLbl}</text>
+            <text x="${pL + 5}" y="${ln.y0 + ln.h - 4}" font-family="Space Mono, monospace" font-size="8.2" fill="#9a94a8">-${grp.yLbl}</text>
+            <text id="m3s1Lbl_${ln.key}" x="${W - pR - 5}" y="${ln.y0 + 10}" text-anchor="end" font-family="Space Mono, monospace" font-size="8.8" font-weight="700" fill="${ln.color}">+0.000</text>
           `;
         }).join('');
 
-        const dotsMarkup = M3_S1_LANES.map((ln) => {
-          const arr = rotMap[ln.key] || s1.map((r) => [r[0], r[1]]);
+        const dotsMarkup = grp.lanes.map((ln) => {
+          const arr = dofMap[ln.key] || s1.map((r) => [r[0], r[1]]);
           const sy0 = ln.y0 + (1 - (Math.max(-yLim, Math.min(yLim, arr[0][1])) + yLim) / (2 * yLim)) * ln.h;
-          return `<circle id="m3s1Dot_${ln.key}" cx="${pL}" cy="${sy0.toFixed(1)}" r="4.3" fill="#ffffff" stroke="${ln.color}" stroke-width="2.3" />`;
+          return `<circle id="m3s1Dot_${ln.key}" cx="${pL}" cy="${sy0.toFixed(1)}" r="3.8" fill="#ffffff" stroke="${ln.color}" stroke-width="2.1" />`;
         }).join('');
 
-        m3s1WaveHost.innerHTML = `
-          <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Action comparison across Roll, Pitch, and Yaw rotation axes">
+        grp.host.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${grp.title} action comparison">
+            <text x="${pL}" y="17" font-family="Space Grotesk, sans-serif" font-size="11.5" font-weight="700" fill="#474454">${grp.title}</text>
             ${laneMarkup}
-            <line id="m3s1Cursor" x1="${pL}" y1="10" x2="${pL}" y2="284" stroke="#17161d" stroke-width="1.4" />
+            <line id="m3s1Cursor_${grp.id}" x1="${pL}" y1="26" x2="${pL}" y2="300" stroke="#17161d" stroke-width="1.3" />
             ${dotsMarkup}
-            ${tickSecs.map((sec, idx) => `<text x="${(pL + (idx / tickCount) * cw).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="#7a748a">${sec.toFixed(0)}s</text>`).join('')}
+            ${tickSecs.map((sec, idx) => `<text x="${(pL + (idx / tickCount) * cw).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-family="Space Mono, monospace" font-size="10.2" fill="#7a748a">${sec.toFixed(0)}s</text>`).join('')}
           </svg>`;
-        attachDragScrub(m3s1WaveHost, W, pL, pR, (p) => {
+
+        attachDragScrub(grp.host, W, pL, pR, (p) => {
           if (!m3s1VidClean) return;
           const d = m3s1VidClean.duration || dur1;
           m3s1VidClean.currentTime = p * d;
           if (m3s1VidNoisy && m3s1VidNoisy.readyState >= 1) m3s1VidNoisy.currentTime = p * d;
           syncModule3Telemetry();
         });
-      }
+      });
 
       // Step 2: Single Unified Full-Width Multi-Signal Threshold Chart (Translation + Rotation + Gripper normalized by threshold) + Filmstrip
       if (m3s2CombinedHost) {
@@ -1742,31 +1765,30 @@
         if (m3s1PillR) m3s1PillR.style.display = pct >= 0.87 ? 'block' : 'none';
 
         const s1 = m3Data.step1.series;
-        const rotMap = m3Data.step1.rotSeries || {};
+        const dofMap = m3Data.step1.dofSeries || m3Data.step1.rotSeries || {};
         const idx = Math.min(s1.length - 1, Math.floor(pct * (s1.length - 1)));
         const row = s1[idx];
         const fmtS = (v) => `${v >= 0 ? '+' : ''}${v.toFixed(4)}`;
-        const rollVal = rotMap.roll && rotMap.roll[idx] ? rotMap.roll[idx][1] : 0;
-        const pitchVal = rotMap.pitch && rotMap.pitch[idx] ? rotMap.pitch[idx][1] : 0;
-        const yawVal = rotMap.yaw && rotMap.yaw[idx] ? rotMap.yaw[idx][1] : row[1];
-        if (m3s1RollVal) m3s1RollVal.textContent = fmtS(rollVal);
-        if (m3s1PitchVal) m3s1PitchVal.textContent = fmtS(pitchVal);
-        if (m3s1YawVal) m3s1YawVal.textContent = fmtS(yawVal);
+        const fmt3 = (v) => `${v >= 0 ? '+' : ''}${v.toFixed(3)}`;
 
-        const cur = document.getElementById('m3s1Cursor');
         const x1 = (M3_S1_PL + pct * (M3_S1_W - M3_S1_PL - M3_S1_PR)).toFixed(1);
-        if (cur) {
-          cur.setAttribute('x1', x1); cur.setAttribute('x2', x1);
-        }
-        const axisVals = { roll: rollVal, pitch: pitchVal, yaw: yawVal };
-        M3_S1_LANES.forEach((ln) => {
-          const dot = document.getElementById('m3s1Dot_' + ln.key);
-          if (dot) {
-            const v = Math.max(-0.14, Math.min(0.14, axisVals[ln.key] || 0));
-            const cy = ln.y0 + (1 - (v + 0.14) / 0.28) * ln.h;
-            dot.setAttribute('cx', x1);
-            dot.setAttribute('cy', cy.toFixed(1));
-          }
+        M3_S1_GROUPS.forEach((grp) => {
+          const cur = document.getElementById('m3s1Cursor_' + grp.id);
+          if (cur) { cur.setAttribute('x1', x1); cur.setAttribute('x2', x1); }
+          const yLim = grp.yLim;
+          grp.lanes.forEach((ln) => {
+            const pair = dofMap[ln.key] && dofMap[ln.key][idx];
+            const val = pair ? pair[1] : 0;
+            const dot = document.getElementById('m3s1Dot_' + ln.key);
+            if (dot) {
+              const clamped = Math.max(-yLim, Math.min(yLim, val));
+              const cy = ln.y0 + (1 - (clamped + yLim) / (2 * yLim)) * ln.h;
+              dot.setAttribute('cx', x1);
+              dot.setAttribute('cy', cy.toFixed(1));
+            }
+            const lbl = document.getElementById('m3s1Lbl_' + ln.key);
+            if (lbl) lbl.textContent = fmt3(val);
+          });
         });
         for (let k = 0; k < 6; k++) {
           const nv = row[2 + k];

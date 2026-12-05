@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=54" />
-  <link rel="stylesheet" href="assets/css/style.css?v=54" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=55" />
+  <link rel="stylesheet" href="assets/css/style.css?v=55" />
 </head>
 <body>
 
@@ -433,17 +433,18 @@
 
                 <div class="m3-split-chart-col">
                   <div class="m3-pf-chart-head">
-                    <span class="m3-pf-chart-title">Action comparison &middot; Roll / Pitch / Yaw</span>
+                    <span class="m3-pf-chart-title">Action comparison &middot; 6-DoF</span>
                     <div class="m3-pf-inline-meta">
                       <span class="m3-legend-inline">
                         <span><i style="background:#9a95aa;"></i>Without noise</span>
-                        <span><i style="background:#7D63A8;"></i>Roll <strong class="m3-inline-num" id="m3s1RollVal">+0.0000</strong></span>
-                        <span><i style="background:#368757;"></i>Pitch <strong class="m3-inline-num" id="m3s1PitchVal">+0.0000</strong></span>
-                        <span><i style="background:#4f70b8;"></i>Yaw <strong class="m3-inline-num accent" id="m3s1YawVal">+0.0000</strong></span>
+                        <span><i style="background:#7D63A8;"></i>With correlated noise</span>
                       </span>
                     </div>
                   </div>
-                  <div class="m3-pf-svg-box m3-seekable" id="m3s1WaveHost"></div>
+                  <div class="m3-s1-dual-charts" id="m3s1WaveHost">
+                    <div class="m3-pf-svg-box m3-seekable" id="m3s1TransHost"></div>
+                    <div class="m3-pf-svg-box m3-seekable" id="m3s1RotHost"></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1230,9 +1231,9 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=54"></script>
-  <script src="assets/js/fm_catalog.js?v=54"></script>
-  <script src="assets/js/curation_dist.js?v=54"></script>
-  <script src="assets/js/main.js?v=54"></script>
+  <script src="assets/js/curves_data.js?v=55"></script>
+  <script src="assets/js/fm_catalog.js?v=55"></script>
+  <script src="assets/js/curation_dist.js?v=55"></script>
+  <script src="assets/js/main.js?v=55"></script>
 </body>
 </html>

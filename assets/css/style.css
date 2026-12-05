@@ -5575,7 +5575,19 @@ button {
 }
 
 .m3-split-body.step1-split {
-  grid-template-columns: 0.94fr 1.06fr;
+  grid-template-columns: 0.90fr 1.10fr;
+}
+
+.m3-s1-dual-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .m3-s1-dual-charts {
+    grid-template-columns: 1fr;
+  }
 }
 
 .m3-split-body.step2-split,
