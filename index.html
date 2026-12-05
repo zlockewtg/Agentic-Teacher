@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=60" />
-  <link rel="stylesheet" href="assets/css/style.css?v=60" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=61" />
+  <link rel="stylesheet" href="assets/css/style.css?v=61" />
 </head>
 <body>
 
@@ -236,44 +236,6 @@
                 <span class="frame-status-pill" id="m1PhasePill">Base VLA rollout</span>
                 <video id="m1FailVideo" src="assets/videos/catalog/libero_cheese-butter_fm01_ep22_fail.mp4" muted loop playsinline preload="auto"></video>
               </div>
-
-              <!-- Single Unified Segmented Timeline -->
-              <div class="m1-timeline-wrap">
-                <button class="play-btn" id="m1PlayBtn" aria-label="Play or pause rollout">
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" id="m1PlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg>
-                </button>
-                <div class="m1-single-timeline" id="m1Timeline" role="slider" aria-label="Causal frame localization timeline" tabindex="0">
-                  <div class="m1-tl-seg prefix" id="m1SegPrefix"></div>
-                  <div class="m1-tl-seg causal" id="m1SegCausal"></div>
-                  <div class="m1-tl-seg fail" id="m1SegFail"></div>
-                  <div class="m1-tl-pin pin-intervention" id="m1PinCausal" title="Jump to intervention point t*"><span>Intervention t*</span></div>
-                  <div class="m1-tl-pin pin-causal" id="m1PinFailure" title="Jump to causal failure frame"><span>Causal frame</span></div>
-                  <div class="m1-tl-playhead" id="m1Playhead"></div>
-                </div>
-                <span class="transport-clock" id="m1Clock">0.0s / 26.0s</span>
-                <button class="m3-speed-btn" id="m1SpeedBtn" type="button" title="Toggle speed">2&times;</button>
-              </div>
-              <div class="m1-tl-legend">
-                <span><i class="tl-dot prefix"></i>Base VLA rollout</span>
-                <span><i class="tl-dot causal"></i>Intervention point <em>t</em><sup>*</sup></span>
-                <span><i class="tl-dot fail"></i>Causal frame &amp; failure</span>
-              </div>
-              <div class="fm-kf-strip m1-kf-strip" id="m1KfStrip">
-                <button class="fm-kf-card intervention" id="m1IntCard" type="button" title="Jump to intervention frame t*">
-                  <div class="fm-kf-thumb"><img id="m1IntImg" src="assets/images/fm_frames/libero_cheese-butter_00_fm01_int.jpg" alt="Intervention frame t*" loading="lazy" /></div>
-                  <div class="fm-kf-meta">
-                    <span class="fm-kf-tag intervention">Intervention frame (t*)</span>
-                    <span class="fm-kf-sub">Takeover state before failure</span>
-                  </div>
-                </button>
-                <button class="fm-kf-card causal" id="m1CauCard" type="button" title="Jump to causal failure frame">
-                  <div class="fm-kf-thumb"><img id="m1CauImg" src="assets/images/fm_frames/libero_cheese-butter_00_fm01_cau.jpg" alt="Causal failure frame" loading="lazy" /></div>
-                  <div class="fm-kf-meta">
-                    <span class="fm-kf-tag causal">Causal frame</span>
-                    <span class="fm-kf-sub">Onset of failure divergence</span>
-                  </div>
-                </button>
-              </div>
             </div>
 
             <div class="m1-analysis-col">
@@ -303,6 +265,47 @@
                 </div>
               </div>
             </div>
+          </div>
+
+          <!-- Aligned Bottom Control Row: Segmented Timeline + Keyframe Cards side-by-side -->
+          <div class="m1-bottom-bar">
+            <div class="m1-timeline-wrap">
+              <button class="play-btn" id="m1PlayBtn" aria-label="Play or pause rollout">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" id="m1PlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg>
+              </button>
+              <div class="m1-single-timeline" id="m1Timeline" role="slider" aria-label="Causal frame localization timeline" tabindex="0">
+                <div class="m1-tl-seg prefix" id="m1SegPrefix"></div>
+                <div class="m1-tl-seg causal" id="m1SegCausal"></div>
+                <div class="m1-tl-seg fail" id="m1SegFail"></div>
+                <div class="m1-tl-pin pin-intervention" id="m1PinCausal" title="Jump to intervention point t*"><span>Intervention t*</span></div>
+                <div class="m1-tl-pin pin-causal" id="m1PinFailure" title="Jump to causal failure frame"><span>Causal frame</span></div>
+                <div class="m1-tl-playhead" id="m1Playhead"></div>
+              </div>
+              <span class="transport-clock" id="m1Clock">0.0s / 26.0s</span>
+              <button class="m3-speed-btn" id="m1SpeedBtn" type="button" title="Toggle speed">2&times;</button>
+            </div>
+
+            <div class="fm-kf-strip m1-kf-strip" id="m1KfStrip">
+              <button class="fm-kf-card intervention" id="m1IntCard" type="button" title="Jump to intervention frame t*">
+                <div class="fm-kf-thumb"><img id="m1IntImg" src="assets/images/fm_frames/libero_cheese-butter_00_fm01_int.jpg" alt="Intervention frame t*" loading="lazy" /></div>
+                <div class="fm-kf-meta">
+                  <span class="fm-kf-tag intervention">Intervention frame (t*)</span>
+                  <span class="fm-kf-sub">Takeover state before failure</span>
+                </div>
+              </button>
+              <button class="fm-kf-card causal" id="m1CauCard" type="button" title="Jump to causal failure frame">
+                <div class="fm-kf-thumb"><img id="m1CauImg" src="assets/images/fm_frames/libero_cheese-butter_00_fm01_cau.jpg" alt="Causal failure frame" loading="lazy" /></div>
+                <div class="fm-kf-meta">
+                  <span class="fm-kf-tag causal">Causal frame</span>
+                  <span class="fm-kf-sub">Onset of failure divergence</span>
+                </div>
+              </button>
+            </div>
+          </div>
+          <div class="m1-tl-legend">
+            <span><i class="tl-dot prefix"></i>Base VLA rollout</span>
+            <span><i class="tl-dot causal"></i>Intervention point <em>t</em><sup>*</sup></span>
+            <span><i class="tl-dot fail"></i>Causal frame &amp; failure</span>
           </div>
         </div>
 
@@ -1226,9 +1229,9 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=60"></script>
-  <script src="assets/js/fm_catalog.js?v=60"></script>
-  <script src="assets/js/curation_dist.js?v=60"></script>
-  <script src="assets/js/main.js?v=60"></script>
+  <script src="assets/js/curves_data.js?v=61"></script>
+  <script src="assets/js/fm_catalog.js?v=61"></script>
+  <script src="assets/js/curation_dist.js?v=61"></script>
+  <script src="assets/js/main.js?v=61"></script>
 </body>
 </html>

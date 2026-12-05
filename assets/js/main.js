@@ -1672,11 +1672,14 @@
           </svg>`;
 
         if (m3s2FrameCount) {
-          m3s2FrameCount.textContent = `${m3Data.step2.totalFrames} → ${m3Data.step2.keptFrames} frames`;
+          const rm = m3Data.step2.totalFrames - m3Data.step2.keptFrames;
+          const rmPct = ((rm / m3Data.step2.totalFrames) * 100).toFixed(1);
+          m3s2FrameCount.textContent = `${m3Data.step2.totalFrames} → ${m3Data.step2.keptFrames} frames (−${rmPct}% idle)`;
         }
         if (m3s2Filmstrip) {
-          const fW = M3_S2_W, fH = 34, fpL = M3_S2_PL, fpR = M3_S2_PR;
+          const fW = M3_S2_W, fH = 44, fpL = M3_S2_PL, fpR = M3_S2_PR;
           const fcw = fW - fpL - fpR;
+          const barY = 11, barH = 22, barRx = 11;
           const rects = [];
           let segStart = 0;
           for (let i = 1; i <= s2.length; i++) {
@@ -1685,18 +1688,54 @@
               const x0 = fpL + (segStart / s2.length) * fcw;
               const x1 = fpL + (i / s2.length) * fcw;
               const rw = Math.max(1.2, x1 - x0);
-              const fill = st === 2 ? '#4f70b8' : (st === 0 ? 'rgba(196,83,77,0.45)' : 'rgba(54,135,87,0.75)');
-              const ry = st === 0 ? 12 : 5;
-              const rh = st === 0 ? 11 : 24;
-              rects.push(`<rect x="${x0.toFixed(2)}" y="${ry}" width="${rw.toFixed(2)}" height="${rh}" fill="${fill}" />`);
+              if (st === 0) {
+                rects.push(`<rect x="${x0.toFixed(2)}" y="${barY}" width="${rw.toFixed(2)}" height="${barH}" fill="#fdf0ef" />`);
+                rects.push(`<rect x="${x0.toFixed(2)}" y="${barY}" width="${rw.toFixed(2)}" height="${barH}" fill="url(#m3s2IdleHatch)" />`);
+              } else {
+                const fill = st === 2 ? 'url(#m3s2GripGrad)' : 'url(#m3s2MotGrad)';
+                rects.push(`<rect x="${x0.toFixed(2)}" y="${barY}" width="${rw.toFixed(2)}" height="${barH}" fill="${fill}" />`);
+              }
               segStart = i;
             }
           }
           m3s2Filmstrip.innerHTML = `
             <svg viewBox="0 0 ${fW} ${fH}" role="img" aria-label="Frame-accurate idle-frame removal timeline across all ${s2.length} frames">
-              <rect x="${fpL}" y="5" width="${fcw}" height="24" rx="4" fill="#f7f6fb" stroke="#e4e0ef" stroke-width="1" />
-              ${rects.join('')}
-              <line id="m3s2FilmCur" x1="${fpL}" y1="1" x2="${fpL}" y2="${fH - 1}" stroke="#17161d" stroke-width="2.2" />
+              <defs>
+                <clipPath id="m3s2BarClip">
+                  <rect x="${fpL}" y="${barY}" width="${fcw}" height="${barH}" rx="${barRx}" />
+                </clipPath>
+                <linearGradient id="m3s2MotGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#45a86d" />
+                  <stop offset="100%" stop-color="#318252" />
+                </linearGradient>
+                <linearGradient id="m3s2GripGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6084cf" />
+                  <stop offset="100%" stop-color="#4465ad" />
+                </linearGradient>
+                <linearGradient id="m3s2Sheen" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24" />
+                  <stop offset="45%" stop-color="#ffffff" stop-opacity="0.0" />
+                  <stop offset="100%" stop-color="#17161d" stop-opacity="0.06" />
+                </linearGradient>
+                <pattern id="m3s2IdleHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="6" stroke="#df8d88" stroke-width="1.5" stroke-opacity="0.65" />
+                </pattern>
+                <filter id="m3s2CurShadow" x="-50%" y="-20%" width="200%" height="150%">
+                  <feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#17161d" flood-opacity="0.28" />
+                </filter>
+              </defs>
+              <text x="${fpL - 9}" y="${barY + barH / 2 + 4}" text-anchor="end" font-family="Space Mono, monospace" font-size="10.5" fill="#7a748a">Frames</text>
+              <rect x="${fpL}" y="${barY}" width="${fcw}" height="${barH}" rx="${barRx}" fill="#f5f3fa" />
+              <g clip-path="url(#m3s2BarClip)">
+                ${rects.join('')}
+                <rect x="${fpL}" y="${barY}" width="${fcw}" height="${barH}" fill="url(#m3s2Sheen)" />
+              </g>
+              <rect x="${fpL}" y="${barY}" width="${fcw}" height="${barH}" rx="${barRx}" fill="none" stroke="rgba(23,22,29,0.14)" stroke-width="1.15" />
+              <g id="m3s2FilmCur" transform="translate(${fpL}, 0)" filter="url(#m3s2CurShadow)">
+                <line x1="0" y1="6" x2="0" y2="38" stroke="#17161d" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="0" cy="6" r="4.3" fill="#ffffff" stroke="#17161d" stroke-width="2.1" />
+                <circle cx="0" cy="38" r="2.4" fill="#17161d" />
+              </g>
             </svg>`;
         }
 
@@ -1848,7 +1887,11 @@
         if (m3s1VidNoisy && m3s1VidNoisy.readyState >= 2 && Math.abs(m3s1VidNoisy.currentTime - t) > 0.14) {
           m3s1VidNoisy.currentTime = t;
         }
-        if (m3s1Scrubber) m3s1Scrubber.value = (pct * 100).toFixed(1);
+        if (m3s1Scrubber) {
+          const pctStr = (pct * 100).toFixed(1);
+          m3s1Scrubber.value = pctStr;
+          m3s1Scrubber.style.setProperty('--pct', `${pctStr}%`);
+        }
         if (m3s1Clock) m3s1Clock.textContent = `${t.toFixed(1)}s / ${dur.toFixed(1)}s`;
         if (m3s1PillL) m3s1PillL.style.display = pct >= 0.87 ? 'block' : 'none';
         if (m3s1PillR) m3s1PillR.style.display = pct >= 0.87 ? 'block' : 'none';
@@ -1894,7 +1937,11 @@
             : (m3s2Vid.currentTime || 0));
         const frameIdx = Math.max(0, Math.min(s2.length - 1, Math.floor(t * fps + 1e-4)));
         const exactPct = frameIdx / (s2.length - 1);
-        if (m3s2Scrubber) m3s2Scrubber.value = ((t / dur) * 100).toFixed(1);
+        if (m3s2Scrubber) {
+          const pctStr = ((t / dur) * 100).toFixed(1);
+          m3s2Scrubber.value = pctStr;
+          m3s2Scrubber.style.setProperty('--pct', `${pctStr}%`);
+        }
         if (m3s2Clock) m3s2Clock.textContent = `${t.toFixed(1)}s / ${dur.toFixed(1)}s`;
         if (m3s2StepLbl) m3s2StepLbl.textContent = `Step ${frameIdx} / ${s2.length}`;
 
@@ -1927,15 +1974,18 @@
         const filmCur = document.getElementById('m3s2FilmCur');
         if (filmCur) {
           const fx = (M3_S2_PL + ((frameIdx + 0.5) / s2.length) * (M3_S2_W - M3_S2_PL - M3_S2_PR)).toFixed(1);
-          filmCur.setAttribute('x1', fx);
-          filmCur.setAttribute('x2', fx);
+          filmCur.setAttribute('transform', `translate(${fx}, 0)`);
         }
       }
       if (m3CurMode === 'filter' && m3s3VidWide && m3s3VidWide.duration) {
         const dur = m3s3VidWide.duration || 25.8;
         const t = m3s3VidWide.currentTime || 0;
         const pct = Math.max(0, Math.min(1, t / dur));
-        if (m3s3Scrubber) m3s3Scrubber.value = (pct * 100).toFixed(1);
+        if (m3s3Scrubber) {
+          const pctStr = (pct * 100).toFixed(1);
+          m3s3Scrubber.value = pctStr;
+          m3s3Scrubber.style.setProperty('--pct', `${pctStr}%`);
+        }
         if (m3s3Clock) m3s3Clock.textContent = `${t.toFixed(1)}s / ${dur.toFixed(1)}s`;
         const s3 = m3Data.step3.lossSeries;
         const nSteps3 = m3Data.step3.numSteps || m3Data.numSteps;
