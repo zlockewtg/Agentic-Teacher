@@ -1677,9 +1677,9 @@
           m3s2FrameCount.textContent = `${m3Data.step2.totalFrames} → ${m3Data.step2.keptFrames} frames (−${rmPct}% idle)`;
         }
         if (m3s2Filmstrip) {
-          const fW = M3_S2_W, fH = 44, fpL = M3_S2_PL, fpR = M3_S2_PR;
+          const fW = M3_S2_W, fH = 34, fpL = M3_S2_PL, fpR = M3_S2_PR;
           const fcw = fW - fpL - fpR;
-          const barY = 11, barH = 22, barRx = 11;
+          const barY = 10, barH = 14, barRx = 7;
           const rects = [];
           let segStart = 0;
           for (let i = 1; i <= s2.length; i++) {
@@ -1689,10 +1689,10 @@
               const x1 = fpL + (i / s2.length) * fcw;
               const rw = Math.max(1.2, x1 - x0);
               if (st === 0) {
-                rects.push(`<rect x="${x0.toFixed(2)}" y="${barY}" width="${rw.toFixed(2)}" height="${barH}" fill="#fdf0ef" />`);
+                rects.push(`<rect x="${x0.toFixed(2)}" y="${barY}" width="${rw.toFixed(2)}" height="${barH}" fill="rgba(196,83,77,0.14)" />`);
                 rects.push(`<rect x="${x0.toFixed(2)}" y="${barY}" width="${rw.toFixed(2)}" height="${barH}" fill="url(#m3s2IdleHatch)" />`);
               } else {
-                const fill = st === 2 ? 'url(#m3s2GripGrad)' : 'url(#m3s2MotGrad)';
+                const fill = st === 2 ? 'rgba(79,112,184,0.40)' : 'rgba(54,135,87,0.34)';
                 rects.push(`<rect x="${x0.toFixed(2)}" y="${barY}" width="${rw.toFixed(2)}" height="${barH}" fill="${fill}" />`);
               }
               segStart = i;
@@ -1704,37 +1704,19 @@
                 <clipPath id="m3s2BarClip">
                   <rect x="${fpL}" y="${barY}" width="${fcw}" height="${barH}" rx="${barRx}" />
                 </clipPath>
-                <linearGradient id="m3s2MotGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#45a86d" />
-                  <stop offset="100%" stop-color="#318252" />
-                </linearGradient>
-                <linearGradient id="m3s2GripGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#6084cf" />
-                  <stop offset="100%" stop-color="#4465ad" />
-                </linearGradient>
-                <linearGradient id="m3s2Sheen" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.24" />
-                  <stop offset="45%" stop-color="#ffffff" stop-opacity="0.0" />
-                  <stop offset="100%" stop-color="#17161d" stop-opacity="0.06" />
-                </linearGradient>
                 <pattern id="m3s2IdleHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                  <line x1="0" y1="0" x2="0" y2="6" stroke="#df8d88" stroke-width="1.5" stroke-opacity="0.65" />
+                  <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(196,83,77,0.30)" stroke-width="1.15" />
                 </pattern>
-                <filter id="m3s2CurShadow" x="-50%" y="-20%" width="200%" height="150%">
-                  <feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#17161d" flood-opacity="0.28" />
-                </filter>
               </defs>
-              <text x="${fpL - 9}" y="${barY + barH / 2 + 4}" text-anchor="end" font-family="Space Mono, monospace" font-size="10.5" fill="#7a748a">Frames</text>
+              <text x="${fpL - 9}" y="${barY + barH / 2 + 3.5}" text-anchor="end" font-family="Space Mono, monospace" font-size="10.5" fill="#8b859a">Frames</text>
               <rect x="${fpL}" y="${barY}" width="${fcw}" height="${barH}" rx="${barRx}" fill="#f5f3fa" />
               <g clip-path="url(#m3s2BarClip)">
                 ${rects.join('')}
-                <rect x="${fpL}" y="${barY}" width="${fcw}" height="${barH}" fill="url(#m3s2Sheen)" />
               </g>
-              <rect x="${fpL}" y="${barY}" width="${fcw}" height="${barH}" rx="${barRx}" fill="none" stroke="rgba(23,22,29,0.14)" stroke-width="1.15" />
-              <g id="m3s2FilmCur" transform="translate(${fpL}, 0)" filter="url(#m3s2CurShadow)">
-                <line x1="0" y1="6" x2="0" y2="38" stroke="#17161d" stroke-width="2.2" stroke-linecap="round" />
-                <circle cx="0" cy="6" r="4.3" fill="#ffffff" stroke="#17161d" stroke-width="2.1" />
-                <circle cx="0" cy="38" r="2.4" fill="#17161d" />
+              <rect x="${fpL}" y="${barY}" width="${fcw}" height="${barH}" rx="${barRx}" fill="none" stroke="rgba(125,99,168,0.16)" stroke-width="1" />
+              <g id="m3s2FilmCur" transform="translate(${fpL}, 0)">
+                <line x1="0" y1="6" x2="0" y2="28" stroke="#2c2838" stroke-width="1.75" stroke-linecap="round" />
+                <circle cx="0" cy="6" r="3.4" fill="#ffffff" stroke="#2c2838" stroke-width="1.75" />
               </g>
             </svg>`;
         }
