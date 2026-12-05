@@ -1433,42 +1433,80 @@
         </div>`).join('');
     }
 
-    // Build Step 1, Step 2, and Step 3 static SVG charts
+    // Build Step 1, Step 2, and Step 3 static SVG charts (ProgressFlip-style full-width 1000px viewBox)
+    const M3_S1_W = 1000, M3_S1_H = 185, M3_S1_PL = 54, M3_S1_PR = 18, M3_S1_PT = 18, M3_S1_PB = 28;
+    const M3_S2_W = 1000, M3_S2_H = 98,  M3_S2_PL = 50, M3_S2_PR = 16, M3_S2_PT = 10, M3_S2_PB = 14;
+    const M3_S3_W = 1000, M3_S3_H = 212, M3_S3_PL = 46, M3_S3_PR = 18, M3_S3_PT = 24, M3_S3_PB = 28;
+
+    function attachDragScrub(hostEl, viewW, padL, padR, onPct) {
+      if (!hostEl) return;
+      const calc = (e) => {
+        const rect = hostEl.getBoundingClientRect();
+        const svgX = ((e.clientX - rect.left) / rect.width) * viewW;
+        return Math.max(0, Math.min(1, (svgX - padL) / (viewW - padL - padR)));
+      };
+      let dragging = false;
+      hostEl.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        try { hostEl.setPointerCapture(e.pointerId); } catch (_) {}
+        onPct(calc(e));
+      });
+      hostEl.addEventListener('pointermove', (e) => {
+        if (dragging) onPct(calc(e));
+      });
+      hostEl.addEventListener('pointerup', () => { dragging = false; });
+      hostEl.addEventListener('pointercancel', () => { dragging = false; });
+    }
+
     function initModule3StaticCharts() {
       if (!m3Data) return;
 
-      // Step 1: Yaw action comparison SVG scaffold
+      // Step 1: Full-width Yaw action comparison SVG (1000x185)
       if (m3s1WaveHost) {
         const s1 = m3Data.step1.series;
         const fps1 = m3Data.step1.fps || 20;
         const dur1 = s1.length / fps1;
-        const W = 380, H = 92, pL = 32, pR = 8, pT = 10, pB = 18;
+        const W = M3_S1_W, H = M3_S1_H, pL = M3_S1_PL, pR = M3_S1_PR, pT = M3_S1_PT, pB = M3_S1_PB;
         const cw = W - pL - pR, ch = H - pT - pB;
         const yLim = 0.14;
         const sx = (i) => pL + (i / (s1.length - 1)) * cw;
         const sy = (v) => pT + (1 - (Math.max(-yLim, Math.min(yLim, v)) + yLim) / (2 * yLim)) * ch;
         const dClean = s1.map((row, i) => `${i === 0 ? 'M' : 'L'}${sx(i).toFixed(1)},${sy(row[0]).toFixed(1)}`).join(' ');
         const dNoisy = s1.map((row, i) => `${i === 0 ? 'M' : 'L'}${sx(i).toFixed(1)},${sy(row[1]).toFixed(1)}`).join(' ');
-        const tickSecs = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(f * dur1));
+        const tickCount = 6;
+        const tickSecs = Array.from({ length: tickCount + 1 }, (_, k) => (k / tickCount) * dur1);
         m3s1WaveHost.innerHTML = `
           <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Action comparison yaw rotation with and without noise">
-            <line x1="${pL}" y1="${sy(0).toFixed(1)}" x2="${W - pR}" y2="${sy(0).toFixed(1)}" stroke="#e3dff0" stroke-width="1" stroke-dasharray="3 2" />
-            <path d="${dClean}" fill="none" stroke="#9e99ad" stroke-width="1.35" opacity="0.8" />
-            <path d="${dNoisy}" fill="none" stroke="#6d54a3" stroke-width="1.6" />
-            <line id="m3s1Cursor" x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + ch}" stroke="#17161d" stroke-width="1.6" />
-            <text x="2" y="${pT + 9}" font-family="Space Mono, monospace" font-size="8.5" fill="#8b859a">+0.14</text>
-            <text x="2" y="${pT + ch}" font-family="Space Mono, monospace" font-size="8.5" fill="#8b859a">-0.14</text>
-            ${tickSecs.map((sec, idx) => `<text x="${(pL + (idx / 4) * cw).toFixed(1)}" y="${H - 4}" text-anchor="middle" font-family="Space Mono, monospace" font-size="8.5" fill="#8b859a">${sec}s</text>`).join('')}
+            <line x1="${pL}" y1="${sy(0.14).toFixed(1)}" x2="${W - pR}" y2="${sy(0.14).toFixed(1)}" stroke="#ece8f4" stroke-width="1" stroke-dasharray="3 4" />
+            <line x1="${pL}" y1="${sy(0.07).toFixed(1)}" x2="${W - pR}" y2="${sy(0.07).toFixed(1)}" stroke="#f2eff8" stroke-width="1" stroke-dasharray="3 4" />
+            <line x1="${pL}" y1="${sy(0).toFixed(1)}" x2="${W - pR}" y2="${sy(0).toFixed(1)}" stroke="#d8d2e6" stroke-width="1.2" />
+            <line x1="${pL}" y1="${sy(-0.07).toFixed(1)}" x2="${W - pR}" y2="${sy(-0.07).toFixed(1)}" stroke="#f2eff8" stroke-width="1" stroke-dasharray="3 4" />
+            <line x1="${pL}" y1="${sy(-0.14).toFixed(1)}" x2="${W - pR}" y2="${sy(-0.14).toFixed(1)}" stroke="#ece8f4" stroke-width="1" stroke-dasharray="3 4" />
+            <path d="${dClean}" fill="none" stroke="#9e99ad" stroke-width="1.7" opacity="0.82" stroke-linejoin="round" />
+            <path d="${dNoisy}" fill="none" stroke="#6d54a3" stroke-width="2.1" stroke-linejoin="round" />
+            <line id="m3s1Cursor" x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + ch}" stroke="#17161d" stroke-width="1.4" />
+            <circle id="m3s1CursorDot" cx="${pL}" cy="${sy(s1[0][1]).toFixed(1)}" r="4.8" fill="#ffffff" stroke="#6d54a3" stroke-width="2.4" />
+            <text x="${pL - 8}" y="${(sy(0.14) + 4).toFixed(1)}" text-anchor="end" font-family="Space Mono, monospace" font-size="11.5" fill="#7a748a">+0.14</text>
+            <text x="${pL - 8}" y="${(sy(0) + 4).toFixed(1)}" text-anchor="end" font-family="Space Mono, monospace" font-size="11.5" fill="#7a748a">0</text>
+            <text x="${pL - 8}" y="${(sy(-0.14) + 4).toFixed(1)}" text-anchor="end" font-family="Space Mono, monospace" font-size="11.5" fill="#7a748a">-0.14</text>
+            ${tickSecs.map((sec, idx) => `<text x="${(pL + (idx / tickCount) * cw).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-family="Space Mono, monospace" font-size="11.5" fill="#7a748a">${sec.toFixed(0)}s</text>`).join('')}
           </svg>`;
+        attachDragScrub(m3s1WaveHost, W, pL, pR, (p) => {
+          if (!m3s1VidClean) return;
+          const d = m3s1VidClean.duration || dur1;
+          m3s1VidClean.currentTime = p * d;
+          if (m3s1VidNoisy && m3s1VidNoisy.readyState >= 1) m3s1VidNoisy.currentTime = p * d;
+          syncModule3Telemetry();
+        });
       }
 
-      // Step 2: Translation, Rotation & Gripper Finger Threshold Waveforms + Frame-Accurate Filmstrip
+      // Step 2: Full-width Translation, Rotation & Gripper Finger Threshold Waveforms + Filmstrip (1000px)
       if (m3s2TransHost && m3s2RotHost) {
         const s2 = m3Data.step2.series;
-        const W = 430, H = 58, pL = 26, pR = 8, pT = 6, pB = 8;
+        const W = M3_S2_W, H = M3_S2_H, pL = M3_S2_PL, pR = M3_S2_PR, pT = M3_S2_PT, pB = M3_S2_PB;
         const cw = W - pL - pR, ch = H - pT - pB;
 
-        const mkThreshSvg = (colIdx, yMax, thresh, cursorId, threshCol, bandFill) => {
+        const mkThreshSvg = (colIdx, yMax, yMaxLbl, thresh, cursorId, threshCol, bandFill) => {
           const sx = (i) => pL + (i / (s2.length - 1)) * cw;
           const sy = (v) => pT + (1 - Math.min(1, v / yMax)) * ch;
           const ty = sy(thresh).toFixed(1);
@@ -1476,31 +1514,35 @@
           for (let i = 1; i < s2.length; i++) {
             const st = s2[i][2];
             const stroke = st === 2 ? '#4f70b8' : (st === 0 ? '#c4534d' : '#2d2b38');
-            segs += `<line x1="${sx(i - 1).toFixed(1)}" y1="${sy(s2[i - 1][colIdx] || 0).toFixed(1)}" x2="${sx(i).toFixed(1)}" y2="${sy(s2[i][colIdx] || 0).toFixed(1)}" stroke="${stroke}" stroke-width="1.5" />`;
+            segs += `<line x1="${sx(i - 1).toFixed(1)}" y1="${sy(s2[i - 1][colIdx] || 0).toFixed(1)}" x2="${sx(i).toFixed(1)}" y2="${sy(s2[i][colIdx] || 0).toFixed(1)}" stroke="${stroke}" stroke-width="1.85" stroke-linecap="round" />`;
           }
           return `
             <svg viewBox="0 0 ${W} ${H}" role="img">
-              <rect x="${pL}" y="${ty}" width="${cw}" height="${(pT + ch - Number(ty)).toFixed(1)}" fill="${bandFill}" opacity="0.6" />
-              <line x1="${pL}" y1="${ty}" x2="${W - pR}" y2="${ty}" stroke="${threshCol}" stroke-width="1.15" stroke-dasharray="4 3" />
+              <line x1="${pL}" y1="${pT}" x2="${W - pR}" y2="${pT}" stroke="#efecf6" stroke-width="1" stroke-dasharray="3 4" />
+              <rect x="${pL}" y="${ty}" width="${cw}" height="${(pT + ch - Number(ty)).toFixed(1)}" fill="${bandFill}" opacity="0.65" />
+              <line x1="${pL}" y1="${ty}" x2="${W - pR}" y2="${ty}" stroke="${threshCol}" stroke-width="1.35" stroke-dasharray="5 4" />
+              <line x1="${pL}" y1="${pT + ch}" x2="${W - pR}" y2="${pT + ch}" stroke="#d8d2e6" stroke-width="1" />
               ${segs}
-              <line id="${cursorId}" x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + ch}" stroke="#17161d" stroke-width="1.6" />
-              <circle id="${cursorId}Dot" cx="${pL}" cy="${pT + ch}" r="3.2" fill="#17161d" />
+              <line id="${cursorId}" x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + ch}" stroke="#17161d" stroke-width="1.4" />
+              <circle id="${cursorId}Dot" cx="${pL}" cy="${pT + ch}" r="4.4" fill="#ffffff" stroke="#17161d" stroke-width="2.2" />
+              <text x="${pL - 8}" y="${pT + 9}" text-anchor="end" font-family="Space Mono, monospace" font-size="11" fill="#7a748a">${yMaxLbl}</text>
+              <text x="${pL - 8}" y="${pT + ch}" text-anchor="end" font-family="Space Mono, monospace" font-size="11" fill="#7a748a">0</text>
             </svg>`;
         };
         const yMaxTrans = m3Data.step2.yMaxTrans || 14.0;
         const yMaxRot = m3Data.step2.yMaxRot || 0.035;
         const yMaxFinger = m3Data.step2.yMaxFinger || 6.0;
-        m3s2TransHost.innerHTML = mkThreshSvg(0, yMaxTrans, 1.0, 'm3s2TransCur', '#c4534d', '#fdeceb');
-        m3s2RotHost.innerHTML = mkThreshSvg(1, yMaxRot, 0.003, 'm3s2RotCur', '#c4534d', '#fdeceb');
+        m3s2TransHost.innerHTML = mkThreshSvg(0, yMaxTrans, `${Math.round(yMaxTrans)}`, 1.0, 'm3s2TransCur', '#c4534d', '#fdeceb');
+        m3s2RotHost.innerHTML = mkThreshSvg(1, yMaxRot, `${yMaxRot.toFixed(2)}`, 0.003, 'm3s2RotCur', '#c4534d', '#fdeceb');
         if (m3s2FingerHost) {
-          m3s2FingerHost.innerHTML = mkThreshSvg(3, yMaxFinger, 0.1, 'm3s2FingerCur', '#4f70b8', '#eef3fc');
+          m3s2FingerHost.innerHTML = mkThreshSvg(3, yMaxFinger, `${Math.round(yMaxFinger)}`, 0.1, 'm3s2FingerCur', '#4f70b8', '#eef3fc');
         }
 
         if (m3s2FrameCount) {
           m3s2FrameCount.textContent = `${m3Data.step2.totalFrames} → ${m3Data.step2.keptFrames} frames`;
         }
         if (m3s2Filmstrip) {
-          const fW = 430, fH = 28, fpL = 26, fpR = 8;
+          const fW = M3_S2_W, fH = 34, fpL = M3_S2_PL, fpR = M3_S2_PR;
           const fcw = fW - fpL - fpR;
           const rects = [];
           let segStart = 0;
@@ -1509,46 +1551,40 @@
               const st = s2[segStart][2];
               const x0 = fpL + (segStart / s2.length) * fcw;
               const x1 = fpL + (i / s2.length) * fcw;
-              const rw = Math.max(0.8, x1 - x0);
-              const fill = st === 2 ? '#4f70b8' : (st === 0 ? 'rgba(196,83,77,0.45)' : 'rgba(54,135,87,0.72)');
-              const ry = st === 0 ? 11 : 4;
-              const rh = st === 0 ? 10 : 20;
+              const rw = Math.max(1.2, x1 - x0);
+              const fill = st === 2 ? '#4f70b8' : (st === 0 ? 'rgba(196,83,77,0.45)' : 'rgba(54,135,87,0.75)');
+              const ry = st === 0 ? 12 : 5;
+              const rh = st === 0 ? 11 : 24;
               rects.push(`<rect x="${x0.toFixed(2)}" y="${ry}" width="${rw.toFixed(2)}" height="${rh}" fill="${fill}" />`);
               segStart = i;
             }
           }
           m3s2Filmstrip.innerHTML = `
             <svg viewBox="0 0 ${fW} ${fH}" role="img" aria-label="Frame-accurate idle-frame removal timeline across all ${s2.length} frames">
-              <rect x="${fpL}" y="4" width="${fcw}" height="20" rx="3" fill="#f7f6fb" stroke="#e4e0ef" stroke-width="0.8" />
+              <rect x="${fpL}" y="5" width="${fcw}" height="24" rx="4" fill="#f7f6fb" stroke="#e4e0ef" stroke-width="1" />
               ${rects.join('')}
-              <line id="m3s2FilmCur" x1="${fpL}" y1="1" x2="${fpL}" y2="${fH - 1}" stroke="#17161d" stroke-width="2" />
+              <line id="m3s2FilmCur" x1="${fpL}" y1="1" x2="${fpL}" y2="${fH - 1}" stroke="#17161d" stroke-width="2.2" />
             </svg>`;
         }
 
-        // Click-to-seek on any Step 2 waveform or the frame-accurate timeline
-        const attachStep2Seek = (el) => {
-          if (!el || !m3s2Vid) return;
-          el.addEventListener('click', (e) => {
-            const rect = el.getBoundingClientRect();
-            const svgX = ((e.clientX - rect.left) / rect.width) * 430;
-            const p = Math.max(0, Math.min(1, (svgX - 26) / (430 - 26 - 8)));
-            const dur = m3s2Vid.duration || (s2.length / (m3Data.step2.fps || 20));
-            m3s2Vid.currentTime = p * dur;
-            syncModule3Telemetry(m3s2Vid.currentTime);
-          });
+        const seekStep2 = (p) => {
+          if (!m3s2Vid) return;
+          const dur = m3s2Vid.duration || (s2.length / (m3Data.step2.fps || 20));
+          m3s2Vid.currentTime = p * dur;
+          syncModule3Telemetry(m3s2Vid.currentTime);
         };
-        attachStep2Seek(m3s2TransHost);
-        attachStep2Seek(m3s2RotHost);
-        attachStep2Seek(m3s2FingerHost);
-        attachStep2Seek(m3s2Filmstrip);
+        attachDragScrub(m3s2TransHost, W, pL, pR, seekStep2);
+        attachDragScrub(m3s2RotHost, W, pL, pR, seekStep2);
+        attachDragScrub(m3s2FingerHost, W, pL, pR, seekStep2);
+        attachDragScrub(m3s2Filmstrip, W, pL, pR, seekStep2);
       }
 
-      // Step 3: Flow Matching Loss Timeline SVG with shaded anomaly regions + sliding local window
+      // Step 3: Full-width Flow Matching Loss Timeline SVG (1000x212, ProgressFlip proportions)
       if (m3s3WaveHost) {
         const s3 = m3Data.step3.lossSeries;
         const nSteps3 = m3Data.step3.numSteps || m3Data.numSteps;
         const spikes = m3Data.step3.spikes || [];
-        const W = 420, H = 118, pL = 28, pR = 10, pT = 18, pB = 20;
+        const W = M3_S3_W, H = M3_S3_H, pL = M3_S3_PL, pR = M3_S3_PR, pT = M3_S3_PT, pB = M3_S3_PB;
         const cw = W - pL - pR, ch = H - pT - pB;
         const yMax = 3.0;
         const sx = (i) => pL + (i / (s3.length - 1)) * cw;
@@ -1559,22 +1595,31 @@
         const spikeBands = spikes.map((sp) => {
           const x0 = sxStep(sp.s0);
           const x1 = sxStep(sp.s1);
-          return `<rect x="${x0.toFixed(1)}" y="${pT}" width="${Math.max(4, x1 - x0).toFixed(1)}" height="${ch}" fill="#FDECEB" opacity="0.85" />`;
+          return `<rect x="${x0.toFixed(1)}" y="${pT}" width="${Math.max(8, x1 - x0).toFixed(1)}" height="${ch}" rx="4" fill="#FDECEB" opacity="0.88" />`;
         }).join('');
         m3s3WaveHost.innerHTML = `
           <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Flow matching loss across detour trajectory">
             ${spikeBands}
-            <line x1="${pL}" y1="${sy(1.0).toFixed(1)}" x2="${W - pR}" y2="${sy(1.0).toFixed(1)}" stroke="#ece8f4" stroke-width="1" />
-            <line x1="${pL}" y1="${sy(2.0).toFixed(1)}" x2="${W - pR}" y2="${sy(2.0).toFixed(1)}" stroke="#ece8f4" stroke-width="1" />
-            <rect id="m3s3WinBox" x="${pL}" y="${pT}" width="${winW}" height="${ch}" rx="4" fill="rgba(93,127,184,0.18)" stroke="#5D7FB8" stroke-width="1.4" />
-            <text id="m3s3WinLbl" x="${pL}" y="11" font-family="Space Mono, monospace" font-size="8.5" font-weight="700" fill="#41649B">Window</text>
-            <path d="${dPath}" fill="none" stroke="#4770b3" stroke-width="1.65" />
-            <line x1="${pL}" y1="${pT + ch}" x2="${W - pR}" y2="${pT + ch}" stroke="#A4B0C2" stroke-width="1" />
-            <text x="6" y="${sy(2.0).toFixed(1)}" font-family="Space Mono, monospace" font-size="8.5" fill="#8b859a">2</text>
-            <text x="6" y="${sy(1.0).toFixed(1)}" font-family="Space Mono, monospace" font-size="8.5" fill="#8b859a">1</text>
-            <text x="6" y="${(pT + ch).toFixed(1)}" font-family="Space Mono, monospace" font-size="8.5" fill="#8b859a">0</text>
-            ${[0, 130, 260, 390, nSteps3].map((st) => `<text x="${sxStep(st).toFixed(1)}" y="${H - 4}" text-anchor="middle" font-family="Space Mono, monospace" font-size="8.5" fill="#8b859a">${st}</text>`).join('')}
+            <line x1="${pL}" y1="${sy(3.0).toFixed(1)}" x2="${W - pR}" y2="${sy(3.0).toFixed(1)}" stroke="#ece8f4" stroke-width="1" stroke-dasharray="3 4" />
+            <line x1="${pL}" y1="${sy(2.0).toFixed(1)}" x2="${W - pR}" y2="${sy(2.0).toFixed(1)}" stroke="#ece8f4" stroke-width="1" stroke-dasharray="3 4" />
+            <line x1="${pL}" y1="${sy(1.0).toFixed(1)}" x2="${W - pR}" y2="${sy(1.0).toFixed(1)}" stroke="#ece8f4" stroke-width="1" stroke-dasharray="3 4" />
+            <rect id="m3s3WinBox" x="${pL}" y="${pT}" width="${winW}" height="${ch}" rx="5" fill="rgba(93,127,184,0.18)" stroke="#5D7FB8" stroke-width="1.8" />
+            <text id="m3s3WinLbl" x="${pL}" y="15" font-family="Space Mono, monospace" font-size="11.5" font-weight="700" fill="#41649B">Window</text>
+            <path d="${dPath}" fill="none" stroke="#4770b3" stroke-width="2.1" stroke-linejoin="round" />
+            <circle id="m3s3Dot" cx="${pL}" cy="${sy(s3[0]).toFixed(1)}" r="4.8" fill="#ffffff" stroke="#4770b3" stroke-width="2.4" />
+            <line x1="${pL}" y1="${pT + ch}" x2="${W - pR}" y2="${pT + ch}" stroke="#c9c2d8" stroke-width="1.2" />
+            <text x="${pL - 10}" y="${(sy(3.0) + 4).toFixed(1)}" text-anchor="end" font-family="Space Mono, monospace" font-size="11.5" fill="#7a748a">3</text>
+            <text x="${pL - 10}" y="${(sy(2.0) + 4).toFixed(1)}" text-anchor="end" font-family="Space Mono, monospace" font-size="11.5" fill="#7a748a">2</text>
+            <text x="${pL - 10}" y="${(sy(1.0) + 4).toFixed(1)}" text-anchor="end" font-family="Space Mono, monospace" font-size="11.5" fill="#7a748a">1</text>
+            <text x="${pL - 10}" y="${(pT + ch + 4).toFixed(1)}" text-anchor="end" font-family="Space Mono, monospace" font-size="11.5" fill="#7a748a">0</text>
+            ${[0, 100, 200, 300, 400, nSteps3].map((st) => `<text x="${sxStep(st).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-family="Space Mono, monospace" font-size="11.5" fill="#7a748a">${st}</text>`).join('')}
           </svg>`;
+        attachDragScrub(m3s3WaveHost, W, pL, pR, (p) => {
+          if (!m3s3VidWide) return;
+          const d = m3s3VidWide.duration || 25.8;
+          m3s3VidWide.currentTime = p * d;
+          syncModule3Telemetry();
+        });
       }
     }
 
@@ -1604,9 +1649,17 @@
         if (m3s1CodeVal) m3s1CodeVal.textContent = fmtS(row[0]);
         if (m3s1ExecVal) m3s1ExecVal.textContent = fmtS(row[1]);
         const cur = document.getElementById('m3s1Cursor');
+        const curDot = document.getElementById('m3s1CursorDot');
+        const x1 = (M3_S1_PL + pct * (M3_S1_W - M3_S1_PL - M3_S1_PR)).toFixed(1);
         if (cur) {
-          const x = (32 + pct * (380 - 32 - 8)).toFixed(1);
-          cur.setAttribute('x1', x); cur.setAttribute('x2', x);
+          cur.setAttribute('x1', x1); cur.setAttribute('x2', x1);
+        }
+        if (curDot) {
+          const ch1 = M3_S1_H - M3_S1_PT - M3_S1_PB;
+          const clampedY = Math.max(-0.14, Math.min(0.14, row[1]));
+          const cy1 = (M3_S1_PT + (1 - (clampedY + 0.14) / 0.28) * ch1).toFixed(1);
+          curDot.setAttribute('cx', x1);
+          curDot.setAttribute('cy', cy1);
         }
         for (let k = 0; k < 6; k++) {
           const nv = row[2 + k];
@@ -1643,35 +1696,35 @@
         if (m3s2RotVal) m3s2RotVal.textContent = `${rotRad.toFixed(5)} rad`;
         if (m3s2FingerVal) m3s2FingerVal.textContent = `${fingerMm.toFixed(3)} mm`;
         if (m3s2Banner) {
-          m3s2Banner.className = 'm3-status-banner ' + (st === 2 ? 'gripper' : (st === 0 ? 'remove' : 'motion'));
+          m3s2Banner.className = 'm3-status-pill ' + (st === 2 ? 'gripper' : (st === 0 ? 'remove' : 'motion'));
           m3s2Banner.textContent = st === 2 ? 'GRIPPER ACTION · KEEP' : (st === 0 ? 'IDLE PAUSE · REMOVE' : 'ACTIVE MOTION · KEEP');
         }
-        const x = (26 + exactPct * (430 - 26 - 8)).toFixed(1);
-        const ch = 58 - 6 - 8;
+        const x = (M3_S2_PL + exactPct * (M3_S2_W - M3_S2_PL - M3_S2_PR)).toFixed(1);
+        const ch = M3_S2_H - M3_S2_PT - M3_S2_PB;
         const tCur = document.getElementById('m3s2TransCur');
         const tDot = document.getElementById('m3s2TransCurDot');
         if (tCur) { tCur.setAttribute('x1', x); tCur.setAttribute('x2', x); }
         if (tDot) {
           tDot.setAttribute('cx', x);
-          tDot.setAttribute('cy', (6 + (1 - Math.min(1, trMm / yMaxTrans)) * ch).toFixed(1));
+          tDot.setAttribute('cy', (M3_S2_PT + (1 - Math.min(1, trMm / yMaxTrans)) * ch).toFixed(1));
         }
         const rCur = document.getElementById('m3s2RotCur');
         const rDot = document.getElementById('m3s2RotCurDot');
         if (rCur) { rCur.setAttribute('x1', x); rCur.setAttribute('x2', x); }
         if (rDot) {
           rDot.setAttribute('cx', x);
-          rDot.setAttribute('cy', (6 + (1 - Math.min(1, rotRad / yMaxRot)) * ch).toFixed(1));
+          rDot.setAttribute('cy', (M3_S2_PT + (1 - Math.min(1, rotRad / yMaxRot)) * ch).toFixed(1));
         }
         const fCur = document.getElementById('m3s2FingerCur');
         const fDot = document.getElementById('m3s2FingerCurDot');
         if (fCur) { fCur.setAttribute('x1', x); fCur.setAttribute('x2', x); }
         if (fDot) {
           fDot.setAttribute('cx', x);
-          fDot.setAttribute('cy', (6 + (1 - Math.min(1, fingerMm / yMaxFinger)) * ch).toFixed(1));
+          fDot.setAttribute('cy', (M3_S2_PT + (1 - Math.min(1, fingerMm / yMaxFinger)) * ch).toFixed(1));
         }
         const filmCur = document.getElementById('m3s2FilmCur');
         if (filmCur) {
-          const fx = (26 + ((frameIdx + 0.5) / s2.length) * (430 - 26 - 8)).toFixed(1);
+          const fx = (M3_S2_PL + ((frameIdx + 0.5) / s2.length) * (M3_S2_W - M3_S2_PL - M3_S2_PR)).toFixed(1);
           filmCur.setAttribute('x1', fx);
           filmCur.setAttribute('x2', fx);
         }
@@ -1708,14 +1761,25 @@
         });
         const winBox = document.getElementById('m3s3WinBox');
         const winLbl = document.getElementById('m3s3WinLbl');
+        const s3Dot = document.getElementById('m3s3Dot');
         if (winBox) {
-          const cw = 420 - 28 - 10;
+          const cw = M3_S3_W - M3_S3_PL - M3_S3_PR;
+          const ch3 = M3_S3_H - M3_S3_PT - M3_S3_PB;
           const ww = (20 / nSteps3) * cw;
-          const wx = 28 + pct * (cw - ww);
+          const wx = M3_S3_PL + pct * (cw - ww);
+          const isSp = lossVal >= 1.25;
           winBox.setAttribute('x', wx.toFixed(1));
-          winBox.setAttribute('stroke', lossVal >= 1.25 ? '#c4534d' : '#5D7FB8');
-          winBox.setAttribute('fill', lossVal >= 1.25 ? 'rgba(196,83,77,0.22)' : 'rgba(93,127,184,0.18)');
-          if (winLbl) winLbl.setAttribute('x', Math.min(420 - 52, wx).toFixed(1));
+          winBox.setAttribute('stroke', isSp ? '#c4534d' : '#5D7FB8');
+          winBox.setAttribute('fill', isSp ? 'rgba(196,83,77,0.22)' : 'rgba(93,127,184,0.18)');
+          if (winLbl) {
+            winLbl.setAttribute('x', Math.min(M3_S3_W - 72, wx).toFixed(1));
+            winLbl.setAttribute('fill', isSp ? '#c4534d' : '#41649B');
+          }
+          if (s3Dot) {
+            s3Dot.setAttribute('cx', (M3_S3_PL + pct * cw).toFixed(1));
+            s3Dot.setAttribute('cy', (M3_S3_PT + (1 - Math.min(1, lossVal / 3.0)) * ch3).toFixed(1));
+            s3Dot.setAttribute('stroke', isSp ? '#c4534d' : '#4770b3');
+          }
         }
       }
     }
@@ -2215,25 +2279,47 @@
       requestAnimationFrame(tickRepPair);
     }
 
-    /* ----- Part 2: Post-Trained VLA Rollouts ----- */
+    /* ----- Part 2: Post-Trained VLA Rollouts (with ProgressFlip-Style Stage Keyframe Selector) ----- */
     const TASKS = {
       pouring: {
         name: 'Water pouring',
         baseSpeed: 7,
+        durHint: 13.7,
         poster: 'assets/images/rw_task3_frame1.png',
-        wideVideo: 'assets/videos/rw_pouring_ours_wide.mp4'
+        wideVideo: 'assets/videos/rw_pouring_ours_wide.mp4',
+        stages: [
+          { t: 0.0,  title: '1. Approach kettle',   img: 'assets/images/rw_stages/pouring_s1.jpg' },
+          { t: 7.0,  title: '2. Grasp handle',      img: 'assets/images/rw_stages/pouring_s2.jpg' },
+          { t: 9.0,  title: '3. Lift & align spout', img: 'assets/images/rw_stages/pouring_s3.jpg' },
+          { t: 11.5, title: '4. Pour into mug',     img: 'assets/images/rw_stages/pouring_s4.jpg' }
+        ]
       },
       corn: {
         name: 'Corn roasting',
         baseSpeed: 7,
+        durHint: 51.4,
         poster: 'assets/images/rw_task1_frame1.png',
-        wideVideo: 'assets/videos/rw_corn_ours_wide.mp4'
+        wideVideo: 'assets/videos/rw_corn_ours_wide.mp4',
+        stages: [
+          { t: 0.0,  title: '1. Pull open basket',  img: 'assets/images/rw_stages/corn_s1.jpg' },
+          { t: 13.5, title: '2. Grasp corn',        img: 'assets/images/rw_stages/corn_s2.jpg' },
+          { t: 26.0, title: '3. Place in fryer',    img: 'assets/images/rw_stages/corn_s3.jpg' },
+          { t: 33.0, title: '4. Close basket',      img: 'assets/images/rw_stages/corn_s4.jpg' },
+          { t: 43.0, title: '5. Turn timer knob',   img: 'assets/images/rw_stages/corn_s5.jpg' }
+        ]
       },
       tidying: {
         name: 'Tabletop tidying',
         baseSpeed: 7,
+        durHint: 17.7,
         poster: 'assets/images/rw_task2_frame1.png',
-        wideVideo: 'assets/videos/rw_tidying_ours_wide.mp4'
+        wideVideo: 'assets/videos/rw_tidying_ours_wide.mp4',
+        stages: [
+          { t: 0.0,  title: '1. Pick up chili',     img: 'assets/images/rw_stages/tidying_s1.jpg' },
+          { t: 6.0,  title: '2. Collect snack pack', img: 'assets/images/rw_stages/tidying_s2.jpg' },
+          { t: 11.2, title: '3. Grasp scrubber',    img: 'assets/images/rw_stages/tidying_s3.jpg' },
+          { t: 15.2, title: '4. Place all in bin',  img: 'assets/images/rw_stages/tidying_s4.jpg' }
+        ]
       }
     };
 
@@ -2244,6 +2330,8 @@
     const mainCaption = document.getElementById('rwMainCaption');
     const clockEl = document.getElementById('rwClock');
     const scrubber = document.getElementById('rwScrubber');
+    const stageTicksEl = document.getElementById('rwStageTicks');
+    const phaseStripEl = document.getElementById('rwPhaseStrip');
     const playBtn = document.getElementById('rwPlayBtn');
     const speedBtns = Array.from(document.querySelectorAll('#rwSpeedGroup .speed-btn'));
 
@@ -2252,16 +2340,68 @@
     let currentTask = 'pouring';
     let rwInView = false;
     let rwUserPaused = false;
+    let phaseBtns = [];
 
     function fmtSpeed(val) {
       const rounded = Math.round(val * 10) / 10;
       return Number.isInteger(rounded) ? `${rounded}×` : `${rounded.toFixed(1)}×`;
     }
 
+    function fmtStageClock(sec) {
+      const s = Math.max(0, Math.round(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${String(r).padStart(2, '0')}`;
+    }
+
     function updateRwSpeedLabels(baseSpeed) {
       speedBtns.forEach((b) => {
         const mult = parseFloat(b.dataset.rate) || 1;
         b.textContent = fmtSpeed(baseSpeed * mult);
+      });
+    }
+
+    function renderRwTicks(task) {
+      if (!stageTicksEl || !task || !task.stages) return;
+      const dur = (Number.isFinite(mainVideo.duration) && mainVideo.duration > 0.5) ? mainVideo.duration : (task.durHint || 15);
+      stageTicksEl.innerHTML = task.stages
+        .filter((st) => st.t > 0.1 && st.t < dur - 0.1)
+        .map((st) => `<span class="scrubber-tick" style="left:${((st.t / dur) * 100).toFixed(2)}%;"></span>`)
+        .join('');
+    }
+
+    function syncActivePhase(curTime) {
+      const task = TASKS[currentTask];
+      if (!task || !task.stages || !phaseBtns.length) return;
+      let activeIdx = 0;
+      for (let i = 0; i < task.stages.length; i++) {
+        if (curTime + 0.15 >= task.stages[i].t) activeIdx = i;
+      }
+      phaseBtns.forEach((btn, i) => btn.classList.toggle('on', i === activeIdx));
+    }
+
+    function renderPhaseStrip(task) {
+      if (!phaseStripEl || !task || !task.stages) return;
+      phaseStripEl.style.setProperty('--rw-cols', String(task.stages.length));
+      phaseStripEl.innerHTML = task.stages.map((st, idx) => `
+        <button class="rw-phase${idx === 0 ? ' on' : ''}" type="button" data-stage-idx="${idx}" data-t="${st.t}">
+          <img src="${st.img}" alt="${st.title}" loading="lazy" />
+          <b>${st.title}</b>
+          <small>${fmtStageClock(st.t)}</small>
+        </button>`).join('');
+      phaseBtns = Array.from(phaseStripEl.querySelectorAll('.rw-phase'));
+      phaseBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetT = parseFloat(btn.dataset.t) || 0;
+          const hasVid = mainVideo.closest('.video-slot-host').classList.contains('has-video');
+          if (hasVid) {
+            const dur = Number.isFinite(mainVideo.duration) && mainVideo.duration > 0.5 ? mainVideo.duration : (task.durHint || 15);
+            mainVideo.currentTime = Math.min(dur - 0.08, targetT);
+            rwUserPaused = false;
+            mainVideo.play().catch(() => {});
+            syncActivePhase(targetT);
+          }
+        });
       });
     }
 
@@ -2273,10 +2413,12 @@
       if (mainCaption) mainCaption.textContent = t.name;
       if (mainPoster) mainPoster.src = t.poster;
       if (scrubber) scrubber.value = '0';
-      if (clockEl) clockEl.textContent = '0.0s / 0.0s';
+      if (clockEl) clockEl.textContent = `0.0s / ${(t.durHint || 0).toFixed(1)}s`;
       updateRwSpeedLabels(t.baseSpeed || 7);
       speedBtns.forEach((b) => b.classList.toggle('active', parseFloat(b.dataset.rate) === 1));
       mainVideo.playbackRate = 1;
+      renderPhaseStrip(t);
+      renderRwTicks(t);
       attachAutoVideo(mainVideo, t.wideVideo);
       rwUserPaused = false;
     }
@@ -2300,6 +2442,8 @@
       if (clockEl && mainVideo.duration) {
         clockEl.textContent = `${mainVideo.currentTime.toFixed(1)}s / ${mainVideo.duration.toFixed(1)}s`;
       }
+      renderRwTicks(TASKS[currentTask]);
+      syncActivePhase(mainVideo.currentTime || 0);
       if (rwInView && !rwUserPaused) mainVideo.play().catch(() => {});
       updateRwPlayIcon();
     });
@@ -2310,6 +2454,10 @@
       const pct = (mainVideo.currentTime / mainVideo.duration) * 100;
       scrubber.value = pct.toFixed(1);
       clockEl.textContent = `${mainVideo.currentTime.toFixed(1)}s / ${mainVideo.duration.toFixed(1)}s`;
+      syncActivePhase(mainVideo.currentTime);
+    });
+    mainVideo.addEventListener('seeked', () => {
+      syncActivePhase(mainVideo.currentTime || 0);
     });
 
     scrubber.addEventListener('input', () => {

@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=48" />
-  <link rel="stylesheet" href="assets/css/style.css?v=48" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=49" />
+  <link rel="stylesheet" href="assets/css/style.css?v=49" />
 </head>
 <body>
 
@@ -373,13 +373,12 @@
 
           <!-- ===== STEP 1: NOISE INJECTION ===== -->
           <div class="m3-stage-pane active" id="m3PaneNoise">
-            <div class="m3-studio-grid">
-              <!-- Left: Real Without-noise vs With-noise paired rollout videos -->
-              <div class="m3-video-card">
-                <div class="m3-card-head">
-                  <span class="m3-step-badge">STEP 1</span>
-                  <strong>Noise injection &middot; Paired rollout comparison</strong>
-                </div>
+            <div class="m3-pf-card">
+              <div class="m3-card-head">
+                <span class="m3-step-badge">STEP 1</span>
+                <strong>Noise injection &middot; Paired rollout comparison</strong>
+              </div>
+              <div class="m3-s1-vid-stage">
                 <div class="m3-dual-vid-row">
                   <div class="m3-mini-vid-box">
                     <div class="m3-mini-vid-top"><span>Without noise</span></div>
@@ -396,37 +395,33 @@
                     </div>
                   </div>
                 </div>
-                <div class="m3-mini-transport">
-                  <button class="play-btn" id="m3s1PlayBtn" aria-label="Play or pause Step 1"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" id="m3s1PlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg></button>
-                  <input class="scrubber" type="range" id="m3s1Scrubber" min="0" max="100" step="0.3" value="0" aria-label="Step 1 playback scrubber" />
-                  <span class="transport-clock" id="m3s1Clock">0.0s / 13.3s</span>
-                  <button class="m3-speed-btn" id="m3s1SpeedBtn" type="button" title="Toggle playback speed">2&times;</button>
-                </div>
+              </div>
+              <div class="m3-mini-transport">
+                <button class="play-btn" id="m3s1PlayBtn" aria-label="Play or pause Step 1"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" id="m3s1PlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg></button>
+                <input class="scrubber" type="range" id="m3s1Scrubber" min="0" max="100" step="0.3" value="0" aria-label="Step 1 playback scrubber" />
+                <span class="transport-clock" id="m3s1Clock">0.0s / 13.3s</span>
+                <button class="m3-speed-btn" id="m3s1SpeedBtn" type="button" title="Toggle playback speed">2&times;</button>
               </div>
 
-              <!-- Right: Action comparison Yaw + Live 6-DoF Injected Noise Bars -->
-              <div class="m3-telemetry-card">
-                <div class="m3-sub-block">
-                  <div class="m3-sub-head">
-                    <span>Action comparison &middot; Yaw rotation</span>
+              <!-- Full-Width ProgressFlip-Style Synchronized Telemetry Below -->
+              <div class="m3-pf-chart-section">
+                <div class="m3-pf-chart-head">
+                  <span class="m3-pf-chart-title">Action comparison &middot; Yaw rotation</span>
+                  <div class="m3-pf-inline-meta">
                     <span class="m3-legend-inline">
-                      <span><i style="background:#9a95aa;"></i>Code policy</span>
-                      <span><i style="background:#6d54a3;"></i>Executed</span>
+                      <span><i style="background:#9a95aa;"></i>Code policy <strong class="m3-inline-num" id="m3s1CodeVal">+0.0000</strong></span>
+                      <span><i style="background:#6d54a3;"></i>Executed <strong class="m3-inline-num accent" id="m3s1ExecVal">+0.0000</strong></span>
                     </span>
                   </div>
-                  <div class="m3-svg-box" id="m3s1WaveHost"></div>
-                  <div class="m3-readout-pair">
-                    <div><span class="m3-num" id="m3s1CodeVal">+0.0000</span><span class="m3-num-lbl">Code action</span></div>
-                    <div><span class="m3-num accent" id="m3s1ExecVal">+0.0000</span><span class="m3-num-lbl">Executed action</span></div>
-                  </div>
                 </div>
+                <div class="m3-pf-svg-box m3-seekable" id="m3s1WaveHost"></div>
 
-                <div class="m3-sub-block" style="margin-top: 10px;">
+                <div class="m3-sub-block m3-dof-panel">
                   <div class="m3-sub-head">
                     <span>Injected arm-action noise</span>
                     <span class="mono-tag">-0.06 &larr; 0 &rarr; +0.06</span>
                   </div>
-                  <div class="m3-dof-bars" id="m3s1DofBars"></div>
+                  <div class="m3-dof-bars m3-dof-grid" id="m3s1DofBars"></div>
                 </div>
               </div>
             </div>
@@ -434,66 +429,66 @@
 
           <!-- ===== STEP 2: IDLE-FRAME REMOVAL ===== -->
           <div class="m3-stage-pane" id="m3PaneIdle">
-            <div class="m3-studio-grid m3-step2-grid">
-              <!-- Left: Live Video + Dynamic Color-Coded Status Banner -->
-              <div class="m3-video-card">
-                <div class="m3-card-head">
-                  <span class="m3-step-badge">STEP 2</span>
-                  <strong>Idle-frame removal &middot; Live frame classifier</strong>
-                  <span class="mono-tag" id="m3s2StepLbl">Step 0 / 375</span>
-                </div>
-                <div class="m3-vid-frame m3-vid-tall">
+            <div class="m3-pf-card">
+              <div class="m3-card-head">
+                <span class="m3-step-badge">STEP 2</span>
+                <strong>Idle-frame removal &middot; Live frame classifier</strong>
+                <span class="m3-status-pill motion" id="m3s2Banner">ACTIVE MOTION &middot; KEEP</span>
+                <span class="mono-tag" id="m3s2StepLbl">Step 0 / 375</span>
+              </div>
+              <div class="m3-single-vid-stage">
+                <div class="m3-vid-frame">
                   <video id="m3s2Vid" src="assets/videos/demo/pudding_ep14_f215_repair_wide.mp4" muted loop playsinline preload="metadata"></video>
                 </div>
-                <div class="m3-status-banner motion" id="m3s2Banner">ACTIVE MOTION &middot; KEEP</div>
-                <div class="m3-mini-transport">
-                  <button class="play-btn" id="m3s2PlayBtn" aria-label="Play or pause Step 2"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" id="m3s2PlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg></button>
-                  <input class="scrubber" type="range" id="m3s2Scrubber" min="0" max="100" step="0.2" value="0" aria-label="Step 2 playback scrubber" />
-                  <span class="transport-clock" id="m3s2Clock">0.0s / 18.8s</span>
-                  <button class="m3-speed-btn" id="m3s2SpeedBtn" type="button" title="Toggle playback speed">1&times;</button>
-                </div>
+              </div>
+              <div class="m3-mini-transport">
+                <button class="play-btn" id="m3s2PlayBtn" aria-label="Play or pause Step 2"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" id="m3s2PlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg></button>
+                <input class="scrubber" type="range" id="m3s2Scrubber" min="0" max="100" step="0.2" value="0" aria-label="Step 2 playback scrubber" />
+                <span class="transport-clock" id="m3s2Clock">0.0s / 18.8s</span>
+                <button class="m3-speed-btn" id="m3s2SpeedBtn" type="button" title="Toggle playback speed">1&times;</button>
               </div>
 
-              <!-- Right: Motion vs Near-Zero Threshold Waveforms + Live Filmstrip -->
-              <div class="m3-telemetry-card">
-                <div class="m3-sub-block">
-                  <div class="m3-sub-head">
-                    <span>Per-step change vs. retention threshold</span>
-                  </div>
+              <!-- Full-Width Wide Threshold Waveforms + Frame-Accurate Filmstrip Below -->
+              <div class="m3-pf-chart-section">
+                <div class="m3-pf-chart-head">
+                  <span class="m3-pf-chart-title">Per-step change vs. retention threshold</span>
+                  <span class="m3-legend-inline">
+                    <span><i style="background:#368757;"></i>Motion</span>
+                    <span><i style="background:#4f70b8;"></i>Gripper (kept)</span>
+                    <span><i style="background:#c4534d;"></i>Idle (removed)</span>
+                  </span>
+                </div>
+                <div class="m3-pf-thresh-stack">
                   <div class="m3-thresh-row">
                     <div class="m3-thresh-head">
                       <span class="m3-thresh-name">Translation</span>
                       <span class="m3-thresh-val" id="m3s2TransVal">0.000 mm</span>
                       <span class="m3-thresh-lim">Threshold: 1.000 mm</span>
                     </div>
-                    <div class="m3-svg-box m3-seekable" id="m3s2TransHost"></div>
+                    <div class="m3-pf-svg-box m3-seekable" id="m3s2TransHost"></div>
                   </div>
-                  <div class="m3-thresh-row" style="margin-top: 6px;">
+                  <div class="m3-thresh-row">
                     <div class="m3-thresh-head">
                       <span class="m3-thresh-name">Rotation</span>
                       <span class="m3-thresh-val" id="m3s2RotVal">0.00000 rad</span>
                       <span class="m3-thresh-lim">Threshold: 0.003 rad</span>
                     </div>
-                    <div class="m3-svg-box m3-seekable" id="m3s2RotHost"></div>
+                    <div class="m3-pf-svg-box m3-seekable" id="m3s2RotHost"></div>
                   </div>
-                  <div class="m3-thresh-row" style="margin-top: 6px;">
+                  <div class="m3-thresh-row">
                     <div class="m3-thresh-head">
                       <span class="m3-thresh-name">Gripper finger</span>
                       <span class="m3-thresh-val" id="m3s2FingerVal">0.000 mm</span>
                       <span class="m3-thresh-lim" style="color:#4f70b8;">Threshold: 0.100 mm</span>
                     </div>
-                    <div class="m3-svg-box m3-seekable" id="m3s2FingerHost"></div>
+                    <div class="m3-pf-svg-box m3-seekable" id="m3s2FingerHost"></div>
                   </div>
                 </div>
 
-                <div class="m3-sub-block" style="margin-top: 8px;">
-                  <div class="m3-sub-head">
-                    <span><strong id="m3s2FrameCount">375 &rarr; 265 frames</strong></span>
-                    <span class="m3-legend-inline">
-                      <span><i style="background:#368757;"></i>Motion</span>
-                      <span><i style="background:#4f70b8;"></i>Gripper (kept)</span>
-                      <span><i style="background:#c4534d;"></i>Idle (removed)</span>
-                    </span>
+                <div class="m3-pf-film-block">
+                  <div class="m3-sub-head" style="margin-bottom: 6px;">
+                    <span>Retained trajectory &middot; <strong id="m3s2FrameCount">375 &rarr; 265 frames</strong></span>
+                    <span class="mono-tag">Click chart to scrub</span>
                   </div>
                   <div class="m3-filmstrip m3-seekable" id="m3s2Filmstrip"></div>
                 </div>
@@ -520,27 +515,28 @@
               </div>
             </div>
 
-            <div class="m3-studio-grid m3-step3-grid" style="margin-top: 12px;">
-              <div class="m3-video-card">
-                <div class="m3-card-head">
-                  <span class="m3-step-badge">STEP 3</span>
-                  <strong>Flow matching loss filter &middot; Detecting anomalous trajectories</strong>
-                  <span class="mono-tag" id="m3s3StepRange">Steps 001&ndash;020</span>
-                </div>
-                <div class="m3-vid-frame m3-vid-tall">
+            <div class="m3-pf-card" style="margin-top: 12px;">
+              <div class="m3-card-head">
+                <span class="m3-step-badge">STEP 3</span>
+                <strong>Flow matching loss filter &middot; Detecting anomalous trajectories</strong>
+                <span class="mono-tag" id="m3s3StepRange">Steps 001&ndash;020</span>
+              </div>
+              <div class="m3-single-vid-stage">
+                <div class="m3-vid-frame">
                   <video id="m3s3VidWide" src="assets/videos/demo/mugs_ep41_wide.mp4" muted loop playsinline preload="metadata"></video>
                 </div>
-                <div class="m3-mini-transport">
-                  <button class="play-btn" id="m3s3PlayBtn" aria-label="Play or pause Step 3"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" id="m3s3PlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg></button>
-                  <input class="scrubber" type="range" id="m3s3Scrubber" min="0" max="100" step="0.3" value="0" aria-label="Step 3 playback scrubber" />
-                  <span class="transport-clock" id="m3s3Clock">0.0s / 25.8s</span>
-                  <button class="m3-speed-btn" id="m3s3SpeedBtn" type="button" title="Toggle playback speed">2&times;</button>
-                </div>
+              </div>
+              <div class="m3-mini-transport">
+                <button class="play-btn" id="m3s3PlayBtn" aria-label="Play or pause Step 3"><svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" id="m3s3PlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg></button>
+                <input class="scrubber" type="range" id="m3s3Scrubber" min="0" max="100" step="0.3" value="0" aria-label="Step 3 playback scrubber" />
+                <span class="transport-clock" id="m3s3Clock">0.0s / 25.8s</span>
+                <button class="m3-speed-btn" id="m3s3SpeedBtn" type="button" title="Toggle playback speed">2&times;</button>
               </div>
 
-              <div class="m3-telemetry-card">
-                <div class="m3-fm-big-readout">
-                  <div>
+              <!-- Full-Width ProgressFlip-Style Flow Matching Loss Curve Below -->
+              <div class="m3-pf-chart-section">
+                <div class="m3-fm-big-readout m3-pf-loss-bar">
+                  <div class="m3-pf-loss-left">
                     <span class="m3-horizon-pill">LOCAL WINDOW &middot; FROZEN &pi;<sub>0</sub></span>
                     <div class="m3-big-loss" id="m3s3BigLoss">2.1448</div>
                     <div class="m3-big-sub" id="m3s3LossSub">Flow matching loss &middot; Action steps 001&ndash;020</div>
@@ -549,7 +545,7 @@
                     <span class="m3-loss-status" id="m3s3AnomalyTag">Higher loss &rarr; lower compatibility</span>
                   </div>
                 </div>
-                <div class="m3-svg-box" id="m3s3WaveHost" style="margin-top: 8px;"></div>
+                <div class="m3-pf-svg-box m3-seekable" id="m3s3WaveHost" style="margin-top: 10px;"></div>
                 <div class="m3-spike-chips" id="m3s3SpikeChips">
                   <span class="m3-spike-lbl">Anomalies:</span>
                   <button class="m3-spike-btn" data-step="22">180&deg; wrist spin</button>
@@ -1012,6 +1008,7 @@
           <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M3 2L10 6L3 10V2Z"/></svg>
         </button>
         <div class="scrubber-wrap">
+          <div class="scrubber-ticks" id="rwStageTicks"></div>
           <input class="scrubber" type="range" id="rwScrubber" min="0" max="100" step="0.5" value="0" aria-label="Real-world video scrubber" />
         </div>
         <span class="transport-clock" id="rwClock">0.0s / 13.7s</span>
@@ -1021,6 +1018,9 @@
           <button class="speed-btn" data-rate="4">28&times;</button>
         </div>
       </div>
+
+      <!-- ProgressFlip-style Keyframe Stage Selector -->
+      <div class="rw-phases" id="rwPhaseStrip" aria-label="Select task execution stage"></div>
 
       <!-- Real-World Quantitative Summary Cards -->
       <h3 class="sub-heading" id="rwSrHeading">Success Rates</h3>
@@ -1208,9 +1208,9 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=47"></script>
-  <script src="assets/js/fm_catalog.js?v=47"></script>
-  <script src="assets/js/curation_dist.js?v=47"></script>
-  <script src="assets/js/main.js?v=47"></script>
+  <script src="assets/js/curves_data.js?v=49"></script>
+  <script src="assets/js/fm_catalog.js?v=49"></script>
+  <script src="assets/js/curation_dist.js?v=49"></script>
+  <script src="assets/js/main.js?v=49"></script>
 </body>
 </html>
