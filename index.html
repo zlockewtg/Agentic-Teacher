@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=59" />
-  <link rel="stylesheet" href="assets/css/style.css?v=59" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=60" />
+  <link rel="stylesheet" href="assets/css/style.css?v=60" />
 </head>
 <body>
 
@@ -441,17 +441,10 @@
                 </div>
               </div>
 
-              <!-- Row 2: Action Modality Scatter Analysis (Before noise vs After noise vs Base VLA) -->
+              <!-- Row 2: Static Roll vs. Yaw Action Modality Scatter Analysis -->
               <div class="m3-s1-modality-block">
                 <div class="m3-s1-modality-head">
-                  <div class="m3-s1-modality-title-wrap">
-                    <span class="m3-pf-chart-title">Action modality comparison &middot; Code policy vs. Correlated noise vs. Base VLA (&pi;<sub>0</sub>)</span>
-                    <span class="m3-s1-modality-sub">Same LIBERO task (<em>soup-tomato</em>) &middot; 2D action support &amp; 1&sigma; covariance ellipse</span>
-                  </div>
-                  <div class="m3-s1-mod-tabs" id="m3s1ModTabs" role="tablist" aria-label="Action modality projection">
-                    <button class="m3-mod-pill active" type="button" data-proj="rot" aria-selected="true">Rotation (Roll vs. Yaw)</button>
-                    <button class="m3-mod-pill" type="button" data-proj="trans" aria-selected="false">Translation (X vs. Y)</button>
-                  </div>
+                  <span class="m3-pf-chart-title">Action modality comparison &middot; Roll vs. Yaw</span>
                 </div>
                 <div class="m3-s1-scatter-grid" id="m3s1ScatterGrid"></div>
               </div>
@@ -566,9 +559,6 @@
                 </div>
               </div>
             </div>
-            <p class="m3-step-prose">
-              <strong>Why flow matching loss filtering works:</strong> Unnatural wrist flips and redundant detours produce sharp flow matching loss spikes under the frozen base VLA (&pi;<sub>0</sub>). Evaluating each candidate trajectory with the frozen base policy and filtering high-loss outliers removes off-manifold executions that would otherwise degrade downstream post-training.
-            </p>
           </div>
 
           <!-- ===== TAB 4: ANALYSIS (DISTRIBUTION ALIGNMENT) ===== -->
@@ -784,9 +774,6 @@
           </div>
         </div>
         <div class="svg-chart-box" id="benchmarkChartBox"></div>
-        <p style="font-size: 13px; color: var(--muted); margin: 12px 0 0;">
-          RFT cannot run on RoboCasa because the base checkpoint yields 0.0% successful trajectories; Agentic-Teacher repairs failed rollouts directly and reaches <strong>30.0%</strong>.
-        </p>
       </div>
 
       <!-- Collapsible Per-Task Breakdown (Default Collapsed) -->
@@ -1239,9 +1226,9 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=59"></script>
-  <script src="assets/js/fm_catalog.js?v=59"></script>
-  <script src="assets/js/curation_dist.js?v=59"></script>
-  <script src="assets/js/main.js?v=59"></script>
+  <script src="assets/js/curves_data.js?v=60"></script>
+  <script src="assets/js/fm_catalog.js?v=60"></script>
+  <script src="assets/js/curation_dist.js?v=60"></script>
+  <script src="assets/js/main.js?v=60"></script>
 </body>
 </html>
