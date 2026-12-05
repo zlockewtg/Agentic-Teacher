@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=57" />
-  <link rel="stylesheet" href="assets/css/style.css?v=57" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=59" />
+  <link rel="stylesheet" href="assets/css/style.css?v=59" />
 </head>
 <body>
 
@@ -439,6 +439,21 @@
                     <div class="m3-pf-svg-box m3-seekable" id="m3s1RotHost"></div>
                   </div>
                 </div>
+              </div>
+
+              <!-- Row 2: Action Modality Scatter Analysis (Before noise vs After noise vs Base VLA) -->
+              <div class="m3-s1-modality-block">
+                <div class="m3-s1-modality-head">
+                  <div class="m3-s1-modality-title-wrap">
+                    <span class="m3-pf-chart-title">Action modality comparison &middot; Code policy vs. Correlated noise vs. Base VLA (&pi;<sub>0</sub>)</span>
+                    <span class="m3-s1-modality-sub">Same LIBERO task (<em>soup-tomato</em>) &middot; 2D action support &amp; 1&sigma; covariance ellipse</span>
+                  </div>
+                  <div class="m3-s1-mod-tabs" id="m3s1ModTabs" role="tablist" aria-label="Action modality projection">
+                    <button class="m3-mod-pill active" type="button" data-proj="rot" aria-selected="true">Rotation (Roll vs. Yaw)</button>
+                    <button class="m3-mod-pill" type="button" data-proj="trans" aria-selected="false">Translation (X vs. Y)</button>
+                  </div>
+                </div>
+                <div class="m3-s1-scatter-grid" id="m3s1ScatterGrid"></div>
               </div>
             </div>
           </div>
@@ -1224,9 +1239,9 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=57"></script>
-  <script src="assets/js/fm_catalog.js?v=57"></script>
-  <script src="assets/js/curation_dist.js?v=57"></script>
-  <script src="assets/js/main.js?v=57"></script>
+  <script src="assets/js/curves_data.js?v=59"></script>
+  <script src="assets/js/fm_catalog.js?v=59"></script>
+  <script src="assets/js/curation_dist.js?v=59"></script>
+  <script src="assets/js/main.js?v=59"></script>
 </body>
 </html>

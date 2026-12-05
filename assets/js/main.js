@@ -645,14 +645,14 @@
 
     if (gIntCard) {
       gIntCard.addEventListener('click', () => {
-        simUserPaused = false;
-        seekSimAll(getSimHandoffSec(), true);
+        simUserPaused = true;
+        seekSimAll(getSimHandoffSec(), false);
       });
     }
     if (gCauCard) {
       gCauCard.addEventListener('click', () => {
-        simUserPaused = false;
-        seekSimAll(getSimCausalSec(), true);
+        simUserPaused = true;
+        seekSimAll(getSimCausalSec(), false);
       });
     }
 
@@ -811,6 +811,7 @@
     let m1FmIdx = 0;
     let m1SplitStart = 0.30;   // normalized t* position in [0, 1]
     let m1SplitFail = 0.38;    // normalized failure divergence position in [0, 1]
+    let m1UserPaused = false;
 
     function m1Esc(s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -910,6 +911,14 @@
       syncModule1UI();
     }
 
+    function pauseM1AtPct(pct) {
+      if (!m1FailVideo) return;
+      m1UserPaused = true;
+      m1FailVideo.pause();
+      seekM1Pct(pct);
+      syncM1PlayIcon();
+    }
+
     function conciseM1Text(text, maxChars) {
       let s = String(text || '').trim();
       if (!s) return '';
@@ -998,6 +1007,7 @@
           m1FailVideo.load();
         }
         m1FailVideo.currentTime = 0;
+        if (shouldPlay) m1UserPaused = false;
         if (shouldPlay && activeMod === 1 && methodInView) {
           m1FailVideo.play().catch(() => {});
         } else {
@@ -1066,8 +1076,10 @@
     if (m1PlayBtn && m1FailVideo) {
       m1PlayBtn.addEventListener('click', () => {
         if (m1FailVideo.paused) {
+          m1UserPaused = false;
           m1FailVideo.play().catch(() => {});
         } else {
+          m1UserPaused = true;
           m1FailVideo.pause();
         }
         syncM1PlayIcon();
@@ -1111,10 +1123,10 @@
       });
     }
     if (m1IntCard) {
-      m1IntCard.addEventListener('click', () => seekM1Pct(m1SplitStart + 0.002));
+      m1IntCard.addEventListener('click', () => pauseM1AtPct(m1SplitStart + 0.002));
     }
     if (m1CauCard) {
-      m1CauCard.addEventListener('click', () => seekM1Pct(m1SplitFail + 0.002));
+      m1CauCard.addEventListener('click', () => pauseM1AtPct(m1SplitFail + 0.002));
     }
     m1StageCards.forEach((card) => {
       card.addEventListener('click', () => {
@@ -1438,6 +1450,9 @@
     const m3s1PillR = document.getElementById('m3s1PillR');
     const m3s1TransHost = document.getElementById('m3s1TransHost');
     const m3s1RotHost = document.getElementById('m3s1RotHost');
+    const m3s1ScatterGrid = document.getElementById('m3s1ScatterGrid');
+    const m3s1ModTabs = Array.from(document.querySelectorAll('#m3s1ModTabs .m3-mod-pill'));
+    let m3s1ModProj = 'rot';
 
     // Step 2 refs
     const m3s2Vid = document.getElementById('m3s2Vid');
@@ -1473,7 +1488,7 @@
     if (m3s3VidWide) m3s3VidWide.playbackRate = 2;
 
     // Build Step 1, Step 2, and Step 3 static SVG charts (proportioned cleanly for side-by-side right column)
-    const M3_S1_W = 316, M3_S1_H = 332, M3_S1_PL = 42, M3_S1_PR = 10;
+    const M3_S1_W = 326, M3_S1_H = 356, M3_S1_PL = 52, M3_S1_PR = 10;
     const M3_S1_GROUPS = [
       {
         id: 'trans',
@@ -1482,9 +1497,9 @@
         yLim: 1.0,
         yLbl: '1.0',
         lanes: [
-          { key: 'x', label: 'X', color: '#7D63A8', y0: 28,  h: 82 },
-          { key: 'y', label: 'Y', color: '#368757', y0: 122, h: 82 },
-          { key: 'z', label: 'Z', color: '#4f70b8', y0: 216, h: 82 }
+          { key: 'x', label: 'X', color: '#7D63A8', y0: 32,  h: 86 },
+          { key: 'y', label: 'Y', color: '#368757', y0: 130, h: 86 },
+          { key: 'z', label: 'Z', color: '#4f70b8', y0: 228, h: 86 }
         ]
       },
       {
@@ -1494,12 +1509,27 @@
         yLim: 0.14,
         yLbl: '0.14',
         lanes: [
-          { key: 'roll',  label: 'Roll',  color: '#7D63A8', y0: 28,  h: 82 },
-          { key: 'pitch', label: 'Pitch', color: '#368757', y0: 122, h: 82 },
-          { key: 'yaw',   label: 'Yaw',   color: '#4f70b8', y0: 216, h: 82 }
+          { key: 'roll',  label: 'Roll',  color: '#7D63A8', y0: 32,  h: 86 },
+          { key: 'pitch', label: 'Pitch', color: '#368757', y0: 130, h: 86 },
+          { key: 'yaw',   label: 'Yaw',   color: '#4f70b8', y0: 228, h: 86 }
         ]
       }
     ];
+    const M3_S1_SCAT_W = 280, M3_S1_SCAT_H = 232, M3_S1_SCAT_PL = 46, M3_S1_SCAT_PR = 14, M3_S1_SCAT_PT = 12, M3_S1_SCAT_PB = 34;
+    const M3_S1_MODALITY_CFG = {
+      rot: {
+        xIdx: 3, yIdx: 5, lim: 0.13, ticks: [-0.12, 0, 0.12],
+        xLbl: 'Roll (rad)', yLbl: 'Yaw (rad)',
+        fmtTick: (v) => (v === 0 ? '0' : (v > 0 ? '+' : '') + v.toFixed(2)),
+        statText: (st) => `${st.nearZeroRY.toFixed(1)}% near 0 · ‖ω‖̄=${st.meanRotNorm.toFixed(3)}`
+      },
+      trans: {
+        xIdx: 0, yIdx: 1, lim: 1.0, ticks: [-1.0, 0, 1.0],
+        xLbl: 'ΔX (norm)', yLbl: 'ΔY (norm)',
+        fmtTick: (v) => (v === 0 ? '0' : (v > 0 ? '+' : '') + v.toFixed(1)),
+        statText: (st) => `${st.nearZeroXY.toFixed(1)}% near 0 · ${st.axisDomXY.toFixed(0)}% 1-axis`
+      }
+    };
     const M3_S2_W = 660, M3_S2_H = 228, M3_S2_PL = 46, M3_S2_PR = 14, M3_S2_PT = 16, M3_S2_PB = 26;
     const M3_S3_W = 660, M3_S3_H = 224, M3_S3_PL = 38, M3_S3_PR = 14, M3_S3_PT = 22, M3_S3_PB = 26;
     const m3s2NormY = (ratio) => {
@@ -1553,32 +1583,32 @@
           const dCode = arr.map((pair, i) => `${i === 0 ? 'M' : 'L'}${sx(i).toFixed(1)},${sy(pair[0]).toFixed(1)}`).join(' ');
           const dExec = arr.map((pair, i) => `${i === 0 ? 'M' : 'L'}${sx(i).toFixed(1)},${sy(pair[1]).toFixed(1)}`).join(' ');
           const yZero = sy(0).toFixed(1);
-          const yMid = (ln.y0 + ln.h / 2 + 4).toFixed(1);
+          const yMid = (ln.y0 + ln.h / 2 + 5).toFixed(1);
           return `
             <rect x="${pL}" y="${ln.y0}" width="${cw}" height="${ln.h}" rx="6" fill="#ffffff" stroke="#ede9f6" stroke-width="1" />
             <line x1="${pL}" y1="${yZero}" x2="${W - pR}" y2="${yZero}" stroke="#dfdaec" stroke-width="1" stroke-dasharray="3 4" />
-            <path d="${dCode}" fill="none" stroke="#a6a0b5" stroke-width="1.35" opacity="0.86" stroke-linejoin="round" />
-            <path d="${dExec}" fill="none" stroke="${ln.color}" stroke-width="1.75" stroke-linejoin="round" />
-            <text x="${pL - 7}" y="${yMid}" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="11.5" font-weight="700" fill="${ln.color}">${ln.label}</text>
-            <text x="${pL + 5}" y="${ln.y0 + 10}" font-family="Space Mono, monospace" font-size="8.2" fill="#9a94a8">+${grp.yLbl}</text>
-            <text x="${pL + 5}" y="${ln.y0 + ln.h - 4}" font-family="Space Mono, monospace" font-size="8.2" fill="#9a94a8">-${grp.yLbl}</text>
-            <text id="m3s1Lbl_${ln.key}" x="${W - pR - 5}" y="${ln.y0 + 10}" text-anchor="end" font-family="Space Mono, monospace" font-size="8.8" font-weight="700" fill="${ln.color}">+0.000</text>
+            <path d="${dCode}" fill="none" stroke="#a6a0b5" stroke-width="1.45" opacity="0.88" stroke-linejoin="round" />
+            <path d="${dExec}" fill="none" stroke="${ln.color}" stroke-width="1.9" stroke-linejoin="round" />
+            <text x="${pL - 8}" y="${yMid}" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="14.5" font-weight="700" fill="${ln.color}">${ln.label}</text>
+            <text x="${pL + 6}" y="${ln.y0 + 15}" font-family="Space Mono, monospace" font-size="11.5" fill="#736d86" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round;">+${grp.yLbl}</text>
+            <text x="${pL + 6}" y="${ln.y0 + ln.h - 5}" font-family="Space Mono, monospace" font-size="11.5" fill="#736d86" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round;">-${grp.yLbl}</text>
+            <text id="m3s1Lbl_${ln.key}" x="${W - pR - 6}" y="${ln.y0 + 15}" text-anchor="end" font-family="Space Mono, monospace" font-size="12.5" font-weight="700" fill="${ln.color}" style="paint-order:stroke;stroke:#ffffff;stroke-width:3.2px;stroke-linejoin:round;">+0.000</text>
           `;
         }).join('');
 
         const dotsMarkup = grp.lanes.map((ln) => {
           const arr = dofMap[ln.key] || s1.map((r) => [r[0], r[1]]);
           const sy0 = ln.y0 + (1 - (Math.max(-yLim, Math.min(yLim, arr[0][1])) + yLim) / (2 * yLim)) * ln.h;
-          return `<circle id="m3s1Dot_${ln.key}" cx="${pL}" cy="${sy0.toFixed(1)}" r="3.8" fill="#ffffff" stroke="${ln.color}" stroke-width="2.1" />`;
+          return `<circle id="m3s1Dot_${ln.key}" cx="${pL}" cy="${sy0.toFixed(1)}" r="4.2" fill="#ffffff" stroke="${ln.color}" stroke-width="2.2" />`;
         }).join('');
 
         grp.host.innerHTML = `
           <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${grp.title} action comparison">
-            <text x="${pL}" y="17" font-family="Space Grotesk, sans-serif" font-size="11.5" font-weight="700" fill="#474454">${grp.title}</text>
+            <text x="${pL}" y="21" font-family="Space Grotesk, sans-serif" font-size="15.2" font-weight="700" fill="#2b2838">${grp.title}</text>
             ${laneMarkup}
-            <line id="m3s1Cursor_${grp.id}" x1="${pL}" y1="26" x2="${pL}" y2="300" stroke="#17161d" stroke-width="1.3" />
+            <line id="m3s1Cursor_${grp.id}" x1="${pL}" y1="30" x2="${pL}" y2="316" stroke="#17161d" stroke-width="1.35" />
             ${dotsMarkup}
-            ${tickSecs.map((sec, idx) => `<text x="${(pL + (idx / tickCount) * cw).toFixed(1)}" y="${H - 7}" text-anchor="middle" font-family="Space Mono, monospace" font-size="10.2" fill="#7a748a">${sec.toFixed(0)}s</text>`).join('')}
+            ${tickSecs.map((sec, idx) => `<text x="${(pL + (idx / tickCount) * cw).toFixed(1)}" y="${H - 11}" text-anchor="middle" font-family="Space Mono, monospace" font-size="12.8" fill="#635d75">${sec.toFixed(0)}s</text>`).join('')}
           </svg>`;
 
         attachDragScrub(grp.host, W, pL, pR, (p) => {
@@ -1586,6 +1616,23 @@
           const d = m3s1VidClean.duration || dur1;
           m3s1VidClean.currentTime = p * d;
           if (m3s1VidNoisy && m3s1VidNoisy.readyState >= 1) m3s1VidNoisy.currentTime = p * d;
+          syncModule3Telemetry();
+        });
+      });
+
+      // Step 1 Row 2: Action Modality Scatter Plot (Without noise vs With correlated noise vs Base VLA)
+      renderStep1ModalityScatter(m3s1ModProj);
+      m3s1ModTabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.proj || 'rot';
+          if (next === m3s1ModProj) return;
+          m3s1ModProj = next;
+          m3s1ModTabs.forEach((b) => {
+            const on = b.dataset.proj === next;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          renderStep1ModalityScatter(next);
           syncModule3Telemetry();
         });
       });
@@ -1731,6 +1778,90 @@
       }
     }
 
+    function renderStep1ModalityScatter(projKey) {
+      if (!m3s1ScatterGrid || !m3Data || !m3Data.step1 || !m3Data.step1.modalityScatter) return;
+      const ms = m3Data.step1.modalityScatter;
+      const cfg = M3_S1_MODALITY_CFG[projKey] || M3_S1_MODALITY_CFG.rot;
+      const W = M3_S1_SCAT_W, H = M3_S1_SCAT_H;
+      const pL = M3_S1_SCAT_PL, pR = M3_S1_SCAT_PR, pT = M3_S1_SCAT_PT, pB = M3_S1_SCAT_PB;
+      const cw = W - pL - pR, ch = H - pT - pB;
+      const lim = cfg.lim;
+      const clamp = (v) => Math.max(-lim, Math.min(lim, v));
+      const sx = (v) => pL + ((clamp(v) + lim) / (2 * lim)) * cw;
+      const sy = (v) => pT + (1 - (clamp(v) + lim) / (2 * lim)) * ch;
+      const x0 = sx(0), y0 = sy(0);
+
+      const panels = [
+        { key: 'clean', title: 'Without noise', cardCls: '', color: '#7d7792', pts: ms.clean, stat: ms.stats.clean, liveId: 'm3s1ScatDotClean' },
+        { key: 'noisy', title: 'With correlated noise', cardCls: 'is-noisy', color: '#7D63A8', pts: ms.noisy, stat: ms.stats.noisy, liveId: 'm3s1ScatDotNoisy' },
+        { key: 'vla',   title: 'Base VLA (π₀)', cardCls: 'is-vla', color: '#368757', pts: ms.vla, stat: ms.stats.vla, liveId: '' }
+      ];
+
+      const buildEllipse = (pts, color) => {
+        if (!pts || pts.length < 3) return '';
+        const px = pts.map((r) => sx(r[cfg.xIdx]));
+        const py = pts.map((r) => sy(r[cfg.yIdx]));
+        const n = px.length;
+        const mx = px.reduce((a, b) => a + b, 0) / n;
+        const my = py.reduce((a, b) => a + b, 0) / n;
+        let sxx = 0, syy = 0, sxy = 0;
+        for (let i = 0; i < n; i++) {
+          const dx = px[i] - mx, dy = py[i] - my;
+          sxx += dx * dx; syy += dy * dy; sxy += dx * dy;
+        }
+        sxx /= n; syy /= n; sxy /= n;
+        const tr = sxx + syy;
+        const disc = Math.sqrt(Math.max(0, (sxx - syy) * (sxx - syy) + 4 * sxy * sxy));
+        const l1 = Math.max(4, (tr + disc) / 2);
+        const l2 = Math.max(4, (tr - disc) / 2);
+        const rx = Math.sqrt(l1), ry = Math.sqrt(l2);
+        const ang = 0.5 * Math.atan2(2 * sxy, sxx - syy) * (180 / Math.PI);
+        return `<ellipse cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" rx="${rx.toFixed(1)}" ry="${ry.toFixed(1)}" transform="rotate(${ang.toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)})" fill="${color}" fill-opacity="0.11" stroke="${color}" stroke-width="1.6" stroke-dasharray="4 3" />`;
+      };
+
+      m3s1ScatterGrid.innerHTML = panels.map((p) => {
+        const dots = p.pts.map((r) =>
+          `<circle cx="${sx(r[cfg.xIdx]).toFixed(1)}" cy="${sy(r[cfg.yIdx]).toFixed(1)}" r="2.75" fill="${p.color}" fill-opacity="0.46" />`
+        ).join('');
+        const liveDot = p.liveId && p.pts.length
+          ? `<circle id="${p.liveId}" cx="${sx(p.pts[0][cfg.xIdx]).toFixed(1)}" cy="${sy(p.pts[0][cfg.yIdx]).toFixed(1)}" r="5" fill="#ffffff" stroke="#17161d" stroke-width="2.1" />`
+          : '';
+        const xTicks = cfg.ticks.map((tv) =>
+          `<text x="${sx(tv).toFixed(1)}" y="${pT + ch + 14}" text-anchor="middle" font-family="Space Mono, monospace" font-size="10.5" fill="#767089">${cfg.fmtTick(tv)}</text>`
+        ).join('');
+        const yTicks = cfg.ticks.map((tv) =>
+          `<text x="${pL - 6}" y="${(sy(tv) + 3.5).toFixed(1)}" text-anchor="end" font-family="Space Mono, monospace" font-size="10.5" fill="#767089">${cfg.fmtTick(tv)}</text>`
+        ).join('');
+        const gridLines = cfg.ticks.filter((tv) => tv !== 0).map((tv) => `
+          <line x1="${sx(tv).toFixed(1)}" y1="${pT}" x2="${sx(tv).toFixed(1)}" y2="${pT + ch}" stroke="#efecf7" stroke-width="1" />
+          <line x1="${pL}" y1="${sy(tv).toFixed(1)}" x2="${pL + cw}" y2="${sy(tv).toFixed(1)}" stroke="#efecf7" stroke-width="1" />
+        `).join('');
+
+        return `
+          <div class="m3-s1-scat-card ${p.cardCls}">
+            <div class="m3-s1-scat-top">
+              <span class="m3-s1-scat-name"><i class="m3-s1-scat-dot" style="background:${p.color};"></i>${p.title}</span>
+              <span class="m3-s1-scat-stat">${cfg.statText(p.stat)}</span>
+            </div>
+            <div class="m3-s1-scat-svg-wrap">
+              <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${p.title} ${cfg.xLbl} vs ${cfg.yLbl} scatter">
+                <rect x="${pL}" y="${pT}" width="${cw}" height="${ch}" rx="7" fill="#ffffff" stroke="#e9e4f4" stroke-width="1" />
+                ${gridLines}
+                <line x1="${x0.toFixed(1)}" y1="${pT}" x2="${x0.toFixed(1)}" y2="${pT + ch}" stroke="#d6d0e6" stroke-width="1.15" stroke-dasharray="3 3" />
+                <line x1="${pL}" y1="${y0.toFixed(1)}" x2="${pL + cw}" y2="${y0.toFixed(1)}" stroke="#d6d0e6" stroke-width="1.15" stroke-dasharray="3 3" />
+                ${buildEllipse(p.pts, p.color)}
+                ${dots}
+                ${liveDot}
+                ${xTicks}
+                ${yTicks}
+                <text x="${(pL + cw / 2).toFixed(1)}" y="${H - 4}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11.5" font-weight="600" fill="#544f66">${cfg.xLbl}</text>
+                <text x="12" y="${(pT + ch / 2).toFixed(1)}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11.5" font-weight="600" fill="#544f66" transform="rotate(-90 12 ${(pT + ch / 2).toFixed(1)})">${cfg.yLbl}</text>
+              </svg>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
     initModule3StaticCharts();
 
     // Real-time 60fps synchronization of Module 3 live telemetry with its active step video!
@@ -1776,6 +1907,30 @@
             if (lbl) lbl.textContent = fmt3(val);
           });
         });
+
+        // Sync live current-step markers in the Action Modality Scatter panels
+        const ms = m3Data.step1.modalityScatter;
+        if (ms) {
+          const cfg = M3_S1_MODALITY_CFG[m3s1ModProj] || M3_S1_MODALITY_CFG.rot;
+          const lim = cfg.lim;
+          const cw = M3_S1_SCAT_W - M3_S1_SCAT_PL - M3_S1_SCAT_PR;
+          const ch = M3_S1_SCAT_H - M3_S1_SCAT_PT - M3_S1_SCAT_PB;
+          const clamp = (v) => Math.max(-lim, Math.min(lim, v));
+          const sx = (v) => M3_S1_SCAT_PL + ((clamp(v) + lim) / (2 * lim)) * cw;
+          const sy = (v) => M3_S1_SCAT_PT + (1 - (clamp(v) + lim) / (2 * lim)) * ch;
+          const cDot = document.getElementById('m3s1ScatDotClean');
+          if (cDot && ms.clean && ms.clean.length) {
+            const cRow = ms.clean[Math.min(ms.clean.length - 1, Math.floor(pct * (ms.clean.length - 1)))];
+            cDot.setAttribute('cx', sx(cRow[cfg.xIdx]).toFixed(1));
+            cDot.setAttribute('cy', sy(cRow[cfg.yIdx]).toFixed(1));
+          }
+          const nDot = document.getElementById('m3s1ScatDotNoisy');
+          if (nDot && ms.noisy && ms.noisy.length) {
+            const nRow = ms.noisy[Math.min(ms.noisy.length - 1, Math.floor(pct * (ms.noisy.length - 1)))];
+            nDot.setAttribute('cx', sx(nRow[cfg.xIdx]).toFixed(1));
+            nDot.setAttribute('cy', sy(nRow[cfg.yIdx]).toFixed(1));
+          }
+        }
       }
       if (m3CurMode === 'idle' && m3s2Vid && m3s2Vid.duration) {
         const s2 = m3Data.step2.series;
@@ -2034,7 +2189,7 @@
     /* ===== Module Video Playback Coordination ===== */
     function syncPlaybackState() {
       if (m1FailVideo) {
-        if (activeMod === 1 && methodInView) {
+        if (activeMod === 1 && methodInView && !m1UserPaused) {
           m1FailVideo.play().catch(() => {});
         } else {
           m1FailVideo.pause();
