@@ -424,6 +424,11 @@
     const playIcon = document.getElementById('gPlayIcon');
     const scrubber = document.getElementById('gScrubber');
     const splitTick = document.getElementById('gSplitTick');
+    const causalTick = document.getElementById('gCausalTick');
+    const gIntCard = document.getElementById('gIntCard');
+    const gCauCard = document.getElementById('gCauCard');
+    const gIntImg = document.getElementById('gIntImg');
+    const gCauImg = document.getElementById('gCauImg');
     const clockEl = document.getElementById('gClock');
     const speedBtns = Array.from(document.querySelectorAll('#gSpeedGroup .speed-btn'));
 
@@ -440,6 +445,7 @@
     let simUserPaused = false;
     let simRate = 2;
     let simStartFrame = 0;
+    let simCausalFrame = 0;
     let simFailSteps = 520;
     let simAllDoneSince = 0;
 
@@ -487,6 +493,15 @@
       return Math.max(0, Math.min(durF, (simStartFrame / simFailSteps) * durF));
     }
 
+    function getSimCausalSec() {
+      if (!simFailSteps || simFailSteps <= 0) return 0;
+      const durF = safeDur(failVid, 12.0);
+      const cf = simCausalFrame > simStartFrame
+        ? simCausalFrame
+        : Math.min(simFailSteps, simStartFrame + Math.max(12, Math.round(simFailSteps * 0.06)));
+      return Math.max(0, Math.min(durF * 0.96, (cf / simFailSteps) * durF));
+    }
+
     function applySimRate(r) {
       simRate = r;
       simVids().forEach((v) => { v.playbackRate = r; });
@@ -531,10 +546,16 @@
     function syncSimUI() {
       const durTot = getSimTotalDur();
       const handoff = getSimHandoffSec();
+      const causalSec = getSimCausalSec();
       const splitPct = durTot > 0 ? Math.max(0, Math.min(100, (handoff / durTot) * 100)) : 0;
+      const causalPct = durTot > 0 ? Math.max(0, Math.min(100, (causalSec / durTot) * 100)) : 0;
       if (splitTick) {
         splitTick.style.display = handoff > 0.05 ? 'block' : 'none';
         splitTick.style.left = `${splitPct.toFixed(1)}%`;
+      }
+      if (causalTick) {
+        causalTick.style.display = causalSec > 0.05 ? 'block' : 'none';
+        causalTick.style.left = `${causalPct.toFixed(1)}%`;
       }
 
       const activeTimes = simVids().map((v) => {
@@ -543,6 +564,9 @@
         return Math.min(vd, ct);
       });
       const curT = activeTimes.length ? Math.max(...activeTimes) : 0;
+
+      if (gIntCard) gIntCard.classList.toggle('on', curT >= Math.max(0, handoff - 0.15) && curT < causalSec);
+      if (gCauCard) gCauCard.classList.toggle('on', curT >= causalSec);
 
       if (scrubber) scrubber.value = (durTot > 0 ? Math.max(0, Math.min(100, (curT / durTot) * 100)) : 0).toFixed(1);
       if (clockEl) clockEl.textContent = `${curT.toFixed(1)}s / ${durTot.toFixed(1)}s`;
@@ -619,6 +643,19 @@
       });
     }
 
+    if (gIntCard) {
+      gIntCard.addEventListener('click', () => {
+        simUserPaused = false;
+        seekSimAll(getSimHandoffSec(), true);
+      });
+    }
+    if (gCauCard) {
+      gCauCard.addEventListener('click', () => {
+        simUserPaused = false;
+        seekSimAll(getSimCausalSec(), true);
+      });
+    }
+
     function renderSimTriple() {
       const bench = benchMap[activeDomain];
       if (!bench) return;
@@ -644,7 +681,11 @@
         vlaVid.load();
       }
 
+      if (gIntImg && fm.interventionImg) gIntImg.src = fm.interventionImg;
+      if (gCauImg && fm.causalImg) gCauImg.src = fm.causalImg;
+
       simStartFrame = Number(fm.startFrame) || 0;
+      simCausalFrame = (fm.causalFrame !== null && fm.causalFrame !== undefined) ? Number(fm.causalFrame) : 0;
       simFailSteps = Number(fm.failSteps) || 520;
       simUserPaused = false;
       seekSimAll(0, glanceInView);
@@ -754,6 +795,10 @@
     const m1FailText = document.getElementById('m1FailText');
     const m1StatCount = document.getElementById('m1StatCount');
     const m1StatShare = document.getElementById('m1StatShare');
+    const m1IntCard = document.getElementById('m1IntCard');
+    const m1CauCard = document.getElementById('m1CauCard');
+    const m1IntImg = document.getElementById('m1IntImg');
+    const m1CauImg = document.getElementById('m1CauImg');
     const m1StageCards = Array.from(document.querySelectorAll('#m1StageCards .m1-stage-card'));
 
     const m1BenchMap = {};
@@ -850,6 +895,8 @@
       if (m1SegPrefix) m1SegPrefix.classList.toggle('lit', phase === 'prefix');
       if (m1SegCausal) m1SegCausal.classList.toggle('lit', phase === 'causal');
       if (m1SegFail) m1SegFail.classList.toggle('lit', phase === 'fail');
+      if (m1IntCard) m1IntCard.classList.toggle('on', phase === 'causal');
+      if (m1CauCard) m1CauCard.classList.toggle('on', phase === 'fail');
 
       m1StageCards.forEach((card) => {
         card.classList.toggle('active', card.dataset.stage === phase);
@@ -939,6 +986,9 @@
       if (m1StatShare) {
         m1StatShare.textContent = `${sharePct.toFixed(1)}% (${fmCount} / ${taskTotalFail})`;
       }
+
+      if (m1IntImg && fm.interventionImg) m1IntImg.src = fm.interventionImg;
+      if (m1CauImg && fm.causalImg) m1CauImg.src = fm.causalImg;
 
       layoutM1Timeline(fm);
 
@@ -1059,6 +1109,12 @@
         e.stopPropagation();
         seekM1Pct(m1SplitFail + 0.002);
       });
+    }
+    if (m1IntCard) {
+      m1IntCard.addEventListener('click', () => seekM1Pct(m1SplitStart + 0.002));
+    }
+    if (m1CauCard) {
+      m1CauCard.addEventListener('click', () => seekM1Pct(m1SplitFail + 0.002));
     }
     m1StageCards.forEach((card) => {
       card.addEventListener('click', () => {
@@ -1381,8 +1437,9 @@
     const m3s1PillL = document.getElementById('m3s1PillL');
     const m3s1PillR = document.getElementById('m3s1PillR');
     const m3s1WaveHost = document.getElementById('m3s1WaveHost');
-    const m3s1CodeVal = document.getElementById('m3s1CodeVal');
-    const m3s1ExecVal = document.getElementById('m3s1ExecVal');
+    const m3s1RollVal = document.getElementById('m3s1RollVal');
+    const m3s1PitchVal = document.getElementById('m3s1PitchVal');
+    const m3s1YawVal = document.getElementById('m3s1YawVal');
     const m3s1DofBars = document.getElementById('m3s1DofBars');
 
     // Step 2 refs
@@ -1432,7 +1489,12 @@
     }
 
     // Build Step 1, Step 2, and Step 3 static SVG charts (ProgressFlip-style full-width 1000px viewBox)
-    const M3_S1_W = 1000, M3_S1_H = 185, M3_S1_PL = 54, M3_S1_PR = 18, M3_S1_PT = 18, M3_S1_PB = 28;
+    const M3_S1_W = 1000, M3_S1_H = 264, M3_S1_PL = 66, M3_S1_PR = 18, M3_S1_PT = 12, M3_S1_PB = 26;
+    const M3_S1_LANES = [
+      { key: 'roll',  label: 'Roll',  color: '#7D63A8', y0: 14,  h: 66 },
+      { key: 'pitch', label: 'Pitch', color: '#368757', y0: 94,  h: 66 },
+      { key: 'yaw',   label: 'Yaw',   color: '#4f70b8', y0: 174, h: 66 }
+    ];
     const M3_S2_W = 1000, M3_S2_H = 212, M3_S2_PL = 54, M3_S2_PR = 18, M3_S2_PT = 18, M3_S2_PB = 28;
     const M3_S3_W = 1000, M3_S3_H = 212, M3_S3_PL = 46, M3_S3_PR = 18, M3_S3_PT = 24, M3_S3_PB = 28;
     const m3s2NormY = (ratio) => {
@@ -1465,35 +1527,50 @@
     function initModule3StaticCharts() {
       if (!m3Data) return;
 
-      // Step 1: Full-width Yaw action comparison SVG (1000x185)
+      // Step 1: Full-width 3-Lane Roll / Pitch / Yaw Action Comparison SVG (1000x264)
       if (m3s1WaveHost) {
         const s1 = m3Data.step1.series;
+        const rotMap = m3Data.step1.rotSeries || { yaw: s1.map((r) => [r[0], r[1]]) };
         const fps1 = m3Data.step1.fps || 20;
         const dur1 = s1.length / fps1;
-        const W = M3_S1_W, H = M3_S1_H, pL = M3_S1_PL, pR = M3_S1_PR, pT = M3_S1_PT, pB = M3_S1_PB;
-        const cw = W - pL - pR, ch = H - pT - pB;
+        const W = M3_S1_W, H = M3_S1_H, pL = M3_S1_PL, pR = M3_S1_PR;
+        const cw = W - pL - pR;
         const yLim = 0.14;
-        const sx = (i) => pL + (i / (s1.length - 1)) * cw;
-        const sy = (v) => pT + (1 - (Math.max(-yLim, Math.min(yLim, v)) + yLim) / (2 * yLim)) * ch;
-        const dClean = s1.map((row, i) => `${i === 0 ? 'M' : 'L'}${sx(i).toFixed(1)},${sy(row[0]).toFixed(1)}`).join(' ');
-        const dNoisy = s1.map((row, i) => `${i === 0 ? 'M' : 'L'}${sx(i).toFixed(1)},${sy(row[1]).toFixed(1)}`).join(' ');
+        const nPts = s1.length;
+        const sx = (i) => pL + (i / (nPts - 1)) * cw;
         const tickCount = 6;
         const tickSecs = Array.from({ length: tickCount + 1 }, (_, k) => (k / tickCount) * dur1);
+
+        const laneMarkup = M3_S1_LANES.map((ln) => {
+          const arr = rotMap[ln.key] || s1.map((r) => [r[0], r[1]]);
+          const sy = (v) => ln.y0 + (1 - (Math.max(-yLim, Math.min(yLim, v)) + yLim) / (2 * yLim)) * ln.h;
+          const dCode = arr.map((pair, i) => `${i === 0 ? 'M' : 'L'}${sx(i).toFixed(1)},${sy(pair[0]).toFixed(1)}`).join(' ');
+          const dExec = arr.map((pair, i) => `${i === 0 ? 'M' : 'L'}${sx(i).toFixed(1)},${sy(pair[1]).toFixed(1)}`).join(' ');
+          const yZero = sy(0).toFixed(1);
+          const yMid = (ln.y0 + ln.h / 2 + 4).toFixed(1);
+          return `
+            <rect x="${pL}" y="${ln.y0}" width="${cw}" height="${ln.h}" rx="6" fill="#ffffff" stroke="#ede9f6" stroke-width="1" />
+            <line x1="${pL}" y1="${yZero}" x2="${W - pR}" y2="${yZero}" stroke="#dfdaec" stroke-width="1" stroke-dasharray="3 4" />
+            <path d="${dCode}" fill="none" stroke="#a6a0b5" stroke-width="1.5" opacity="0.85" stroke-linejoin="round" />
+            <path d="${dExec}" fill="none" stroke="${ln.color}" stroke-width="1.95" stroke-linejoin="round" />
+            <text x="${pL - 10}" y="${yMid}" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="700" fill="${ln.color}">${ln.label}</text>
+            <text x="${pL + 6}" y="${ln.y0 + 11}" font-family="Space Mono, monospace" font-size="9" fill="#9a94a8">+0.14</text>
+            <text x="${pL + 6}" y="${ln.y0 + ln.h - 4}" font-family="Space Mono, monospace" font-size="9" fill="#9a94a8">-0.14</text>
+          `;
+        }).join('');
+
+        const dotsMarkup = M3_S1_LANES.map((ln) => {
+          const arr = rotMap[ln.key] || s1.map((r) => [r[0], r[1]]);
+          const sy0 = ln.y0 + (1 - (Math.max(-yLim, Math.min(yLim, arr[0][1])) + yLim) / (2 * yLim)) * ln.h;
+          return `<circle id="m3s1Dot_${ln.key}" cx="${pL}" cy="${sy0.toFixed(1)}" r="4.3" fill="#ffffff" stroke="${ln.color}" stroke-width="2.3" />`;
+        }).join('');
+
         m3s1WaveHost.innerHTML = `
-          <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Action comparison yaw rotation with and without noise">
-            <line x1="${pL}" y1="${sy(0.14).toFixed(1)}" x2="${W - pR}" y2="${sy(0.14).toFixed(1)}" stroke="#ece8f4" stroke-width="1" stroke-dasharray="3 4" />
-            <line x1="${pL}" y1="${sy(0.07).toFixed(1)}" x2="${W - pR}" y2="${sy(0.07).toFixed(1)}" stroke="#f2eff8" stroke-width="1" stroke-dasharray="3 4" />
-            <line x1="${pL}" y1="${sy(0).toFixed(1)}" x2="${W - pR}" y2="${sy(0).toFixed(1)}" stroke="#d8d2e6" stroke-width="1.2" />
-            <line x1="${pL}" y1="${sy(-0.07).toFixed(1)}" x2="${W - pR}" y2="${sy(-0.07).toFixed(1)}" stroke="#f2eff8" stroke-width="1" stroke-dasharray="3 4" />
-            <line x1="${pL}" y1="${sy(-0.14).toFixed(1)}" x2="${W - pR}" y2="${sy(-0.14).toFixed(1)}" stroke="#ece8f4" stroke-width="1" stroke-dasharray="3 4" />
-            <path d="${dClean}" fill="none" stroke="#9e99ad" stroke-width="1.7" opacity="0.82" stroke-linejoin="round" />
-            <path d="${dNoisy}" fill="none" stroke="#6d54a3" stroke-width="2.1" stroke-linejoin="round" />
-            <line id="m3s1Cursor" x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + ch}" stroke="#17161d" stroke-width="1.4" />
-            <circle id="m3s1CursorDot" cx="${pL}" cy="${sy(s1[0][1]).toFixed(1)}" r="4.8" fill="#ffffff" stroke="#6d54a3" stroke-width="2.4" />
-            <text x="${pL - 8}" y="${(sy(0.14) + 4).toFixed(1)}" text-anchor="end" font-family="Space Mono, monospace" font-size="11.5" fill="#7a748a">+0.14</text>
-            <text x="${pL - 8}" y="${(sy(0) + 4).toFixed(1)}" text-anchor="end" font-family="Space Mono, monospace" font-size="11.5" fill="#7a748a">0</text>
-            <text x="${pL - 8}" y="${(sy(-0.14) + 4).toFixed(1)}" text-anchor="end" font-family="Space Mono, monospace" font-size="11.5" fill="#7a748a">-0.14</text>
-            ${tickSecs.map((sec, idx) => `<text x="${(pL + (idx / tickCount) * cw).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-family="Space Mono, monospace" font-size="11.5" fill="#7a748a">${sec.toFixed(0)}s</text>`).join('')}
+          <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Action comparison across Roll, Pitch, and Yaw rotation axes">
+            ${laneMarkup}
+            <line id="m3s1Cursor" x1="${pL}" y1="12" x2="${pL}" y2="242" stroke="#17161d" stroke-width="1.4" />
+            ${dotsMarkup}
+            ${tickSecs.map((sec, idx) => `<text x="${(pL + (idx / tickCount) * cw).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="#7a748a">${sec.toFixed(0)}s</text>`).join('')}
           </svg>`;
         attachDragScrub(m3s1WaveHost, W, pL, pR, (p) => {
           if (!m3s1VidClean) return;
@@ -1665,24 +1742,32 @@
         if (m3s1PillR) m3s1PillR.style.display = pct >= 0.87 ? 'block' : 'none';
 
         const s1 = m3Data.step1.series;
+        const rotMap = m3Data.step1.rotSeries || {};
         const idx = Math.min(s1.length - 1, Math.floor(pct * (s1.length - 1)));
         const row = s1[idx];
         const fmtS = (v) => `${v >= 0 ? '+' : ''}${v.toFixed(4)}`;
-        if (m3s1CodeVal) m3s1CodeVal.textContent = fmtS(row[0]);
-        if (m3s1ExecVal) m3s1ExecVal.textContent = fmtS(row[1]);
+        const rollVal = rotMap.roll && rotMap.roll[idx] ? rotMap.roll[idx][1] : 0;
+        const pitchVal = rotMap.pitch && rotMap.pitch[idx] ? rotMap.pitch[idx][1] : 0;
+        const yawVal = rotMap.yaw && rotMap.yaw[idx] ? rotMap.yaw[idx][1] : row[1];
+        if (m3s1RollVal) m3s1RollVal.textContent = fmtS(rollVal);
+        if (m3s1PitchVal) m3s1PitchVal.textContent = fmtS(pitchVal);
+        if (m3s1YawVal) m3s1YawVal.textContent = fmtS(yawVal);
+
         const cur = document.getElementById('m3s1Cursor');
-        const curDot = document.getElementById('m3s1CursorDot');
         const x1 = (M3_S1_PL + pct * (M3_S1_W - M3_S1_PL - M3_S1_PR)).toFixed(1);
         if (cur) {
           cur.setAttribute('x1', x1); cur.setAttribute('x2', x1);
         }
-        if (curDot) {
-          const ch1 = M3_S1_H - M3_S1_PT - M3_S1_PB;
-          const clampedY = Math.max(-0.14, Math.min(0.14, row[1]));
-          const cy1 = (M3_S1_PT + (1 - (clampedY + 0.14) / 0.28) * ch1).toFixed(1);
-          curDot.setAttribute('cx', x1);
-          curDot.setAttribute('cy', cy1);
-        }
+        const axisVals = { roll: rollVal, pitch: pitchVal, yaw: yawVal };
+        M3_S1_LANES.forEach((ln) => {
+          const dot = document.getElementById('m3s1Dot_' + ln.key);
+          if (dot) {
+            const v = Math.max(-0.14, Math.min(0.14, axisVals[ln.key] || 0));
+            const cy = ln.y0 + (1 - (v + 0.14) / 0.28) * ln.h;
+            dot.setAttribute('cx', x1);
+            dot.setAttribute('cy', cy.toFixed(1));
+          }
+        });
         for (let k = 0; k < 6; k++) {
           const nv = row[2 + k];
           const fill = document.getElementById('m3DofFill' + k);

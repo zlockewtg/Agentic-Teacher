@@ -37,7 +37,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "Soup can stands upright on the table with the open gripper completing coarse approach.",
               "causalReason": "Intervene at t* as final descent begins above the soup can, while the can is undisturbed and reachable.",
               "failReason": "Open gripper stalls above the can top instead of descending around its sides, resulting in an empty closure.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_soup-tomato_ep17_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_soup-tomato_ep17_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_soup-tomato_00_fm-01_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_soup-tomato_00_fm-01_cau.jpg"
             },
             {
               "id": "FM-02",
@@ -63,7 +65,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "Soup can stands upright beside the juice carton with the scene completely intact.",
               "causalReason": "Intervene at t* before terminal descent enters the narrow corridor next to the adjacent juice carton.",
               "failReason": "The near finger catches the adjacent carton corridor, stalling descent and pushing the carton sideways before any grasp.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_soup-tomato_ep18_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_soup-tomato_ep18_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_soup-tomato_01_fm-02_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_soup-tomato_01_fm-02_cau.jpg"
             },
             {
               "id": "FM-03",
@@ -88,7 +92,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "Soup can is already placed in the basket; the open gripper completes approach to the upright tomato sauce.",
               "causalReason": "Intervene at t* right before the first closing command around the tomato can, while it is still upright.",
               "failReason": "Asymmetric finger closure tilts and deflects the tomato can rather than enclosing it, producing an empty lift.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_soup-tomato_ep39_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_soup-tomato_ep39_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_soup-tomato_02_fm-03_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_soup-tomato_02_fm-03_cau.jpg"
             }
           ],
           "vlaSuccessVideo": "assets/videos/catalog/libero_soup-tomato_vla_success.mp4"
@@ -125,7 +131,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "Cream cheese is already placed in the basket; butter sits upright with the open gripper approaching.",
               "causalReason": "Intervene at t* as coarse travel ends above the butter, before final descent enters the cluttered carton corridor.",
               "failReason": "Descent blocks above the butter against the adjacent can/carton corridor, later tipping the milk carton downstream.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_cheese-butter_ep22_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_cheese-butter_ep22_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_cheese-butter_00_fm01_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_cheese-butter_00_fm01_cau.jpg"
             },
             {
               "id": "FM02",
@@ -151,7 +159,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "Cream cheese is already placed inside the stationary basket; butter remains upright on the table.",
               "causalReason": "Intervene at t* before vertical descent passes too close to the basket rim.",
               "failReason": "The descending hand strikes and tilts the basket rim instead of clearing it, leaving the butter ungrasped.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_cheese-butter_ep38_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_cheese-butter_ep38_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_cheese-butter_01_fm02_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_cheese-butter_01_fm02_cau.jpg"
             },
             {
               "id": "FM03",
@@ -175,7 +185,9 @@ window.AGENTIC_FM_CATALOG = {
               "fullRepairVideo": "assets/videos/catalog/libero_cheese-butter_fm03_ep43_fullrepair.mp4",
               "prefixReason": "Cream cheese is grasped and lifted cleanly off the table while the basket remains upright.",
               "causalReason": "Intervene at t* at the transition from vertical lift to lateral transfer, while the cheese is still securely held.",
-              "failReason": "During lateral transfer, the fingers collapse inward and the cheese slips out, falling beside the basket before release."
+              "failReason": "During lateral transfer, the fingers collapse inward and the cheese slips out, falling beside the basket before release.",
+              "interventionImg": "assets/images/fm_frames/libero_cheese-butter_02_fm03_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_cheese-butter_02_fm03_cau.jpg"
             }
           ],
           "vlaSuccessVideo": "assets/videos/catalog/libero_cheese-butter_vla_success.mp4"
@@ -212,7 +224,9 @@ window.AGENTIC_FM_CATALOG = {
               "fullRepairVideo": "assets/videos/catalog/libero_stove-moka_fm01_ep05_fullrepair.mp4",
               "prefixReason": "Stove is turned on (glowing red); the moka pot sits upright on the table with the open gripper approaching.",
               "causalReason": "Intervene at t* as lateral travel shifts to final descent toward the moka handle, before any pan contact.",
-              "failReason": "Open fingers deflect and stall inside the moka/pan-handle corridor, failing to enclose the moka pot handle."
+              "failReason": "Open fingers deflect and stall inside the moka/pan-handle corridor, failing to enclose the moka pot handle.",
+              "interventionImg": "assets/images/fm_frames/libero_stove-moka_00_fm01_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_stove-moka_00_fm01_cau.jpg"
             },
             {
               "id": "FM02",
@@ -237,7 +251,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "Stove is turned on; the moka pot remains upright on the table as the open hand begins vertical descent.",
               "causalReason": "Intervene at t* at the start of terminal descent above the upright moka pot.",
               "failReason": "The misaligned descent aborts early and retracts upward before the open fingers reach the handle, followed by empty wandering.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_stove-moka_ep07_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_stove-moka_ep07_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_stove-moka_01_fm02_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_stove-moka_01_fm02_cau.jpg"
             },
             {
               "id": "FM03",
@@ -262,7 +278,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "Stove is turned on and the gripper has closed around the upright moka pot handle.",
               "causalReason": "Intervene at t* right as upward lift starts while the pot is still upright and firmly held.",
               "failReason": "During lift, the moka pot rotates sharply inside the closed gripper, causing a severe tilt that prevents stove placement.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_stove-moka_ep09_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_stove-moka_ep09_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_stove-moka_02_fm03_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_stove-moka_02_fm03_cau.jpg"
             }
           ],
           "vlaSuccessVideo": "assets/videos/catalog/libero_stove-moka_vla_success.mp4"
@@ -296,7 +314,9 @@ window.AGENTIC_FM_CATALOG = {
               "fullRepairVideo": "assets/videos/catalog/libero_bowl-drawer_fm01_ep26_fullrepair.mp4",
               "prefixReason": "Black bowl is already released inside the open bottom drawer with the empty hand outside the front face.",
               "causalReason": "Intervene at t* as the gripper transitions from front alignment to the inward drawer-closing push.",
-              "failReason": "Inward motion stalls abruptly against the lower cabinet edge before full closure despite continued forward commands."
+              "failReason": "Inward motion stalls abruptly against the lower cabinet edge before full closure despite continued forward commands.",
+              "interventionImg": "assets/images/fm_frames/libero_bowl-drawer_00_fm01_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_bowl-drawer_00_fm01_cau.jpg"
             }
           ],
           "vlaSuccessVideo": "assets/videos/catalog/libero_bowl-drawer_vla_success.mp4"
@@ -331,7 +351,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "White mug is already placed on the left plate; the yellow mug is grasped and carried above the right plate.",
               "causalReason": "Intervene at t* as lateral alignment finishes and vertical setdown begins, while the yellow mug is still retained.",
               "failReason": "The gripper releases at an offset position over the plate edge rather than centered, leaving the mug displaced.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_mugs-plates_ep00_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_mugs-plates_ep00_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_mugs-plates_00_yellow_offset_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_mugs-plates_00_yellow_offset_cau.jpg"
             },
             {
               "id": "white_hover",
@@ -361,7 +383,9 @@ window.AGENTIC_FM_CATALOG = {
               "fullRepairVideo": "assets/videos/catalog/libero_mugs-plates_white_hover_ep09_fullrepair.mp4",
               "prefixReason": "White mug is grasped, lifted, and carried cleanly above the left plate.",
               "causalReason": "Intervene at t* right as lateral motion settles and downward setdown begins above the plate.",
-              "failReason": "Downward motion reverses upward before contact, leaving the white mug hovering in the gripper instead of being released."
+              "failReason": "Downward motion reverses upward before contact, leaving the white mug hovering in the gripper instead of being released.",
+              "interventionImg": "assets/images/fm_frames/libero_mugs-plates_01_white_hover_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_mugs-plates_01_white_hover_cau.jpg"
             },
             {
               "id": "white_offset",
@@ -387,7 +411,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "White mug is grasped and transported upright above the left plate.",
               "causalReason": "Intervene at t* as terminal setdown begins while the mug is still upright and under gripper control.",
               "failReason": "Descent arrests on an offset plate rim; releasing from this unstable contact causes the mug to tilt over.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_mugs-plates_ep11_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_mugs-plates_ep11_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_mugs-plates_02_white_offset_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_mugs-plates_02_white_offset_cau.jpg"
             },
             {
               "id": "white_grasp_obstruction",
@@ -411,7 +437,9 @@ window.AGENTIC_FM_CATALOG = {
               "fullRepairVideo": "assets/videos/catalog/libero_mugs-plates_white_grasp_obstruction_ep41_fullrepair.mp4",
               "prefixReason": "White mug sits upright on the table; the open gripper completes coarse approach.",
               "causalReason": "Intervene at t* as the open hand begins terminal descent and wrist alignment around the mug.",
-              "failReason": "One finger presses against the mug rim during open descent, stalling enclosure and triggering repeated failed retries."
+              "failReason": "One finger presses against the mug rim during open descent, stalling enclosure and triggering repeated failed retries.",
+              "interventionImg": "assets/images/fm_frames/libero_mugs-plates_03_white_grasp_obstruction_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_mugs-plates_03_white_grasp_obstruction_cau.jpg"
             }
           ],
           "vlaSuccessVideo": "assets/videos/catalog/libero_mugs-plates_vla_success.mp4"
@@ -444,7 +472,9 @@ window.AGENTIC_FM_CATALOG = {
               "fullRepairVideo": "assets/videos/catalog/libero_book-caddy_book_insertion_edge_obstruction_ep38_fullrepair.mp4",
               "prefixReason": "Standing book is grasped and lifted clear of the table with the caddy undisturbed.",
               "causalReason": "Intervene at t* as the lifted book begins lateral transport toward the back compartment of the caddy.",
-              "failReason": "During insertion descent, the held book catches on the compartment rim (vertical progress stalls) and stays stuck outside."
+              "failReason": "During insertion descent, the held book catches on the compartment rim (vertical progress stalls) and stays stuck outside.",
+              "interventionImg": "assets/images/fm_frames/libero_book-caddy_00_book_insertion_edge_obstruction_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_book-caddy_00_book_insertion_edge_obstruction_cau.jpg"
             },
             {
               "id": "open_hand_pushes_book",
@@ -469,7 +499,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "Open gripper approaches the standing book without disturbing it.",
               "causalReason": "Intervene at t* as lateral approach yields to vertical descent above the upright book.",
               "failReason": "Open fingers strike the top/side of the standing book during descent, tipping it over before any grasp closure.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_book-caddy_ep44_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_book-caddy_ep44_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_book-caddy_01_open_hand_pushes_book_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_book-caddy_01_open_hand_pushes_book_cau.jpg"
             }
           ],
           "vlaSuccessVideo": "assets/videos/catalog/libero_book-caddy_vla_success.mp4"
@@ -511,7 +543,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "White mug is stably placed on the plate; the open gripper completes an unobstructed approach to the pudding.",
               "causalReason": "Intervene at t* right before the first grasp closure while the pudding box sits undisturbed on the table.",
               "failReason": "The fingers close nearly empty and fail to retain the pudding box during lift, leaving it on the table.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_mug-pudding_ep05_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_mug-pudding_ep05_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_mug-pudding_00_pudding_first_grasp_not_retained_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_mug-pudding_00_pudding_first_grasp_not_retained_cau.jpg"
             },
             {
               "id": "pudding_terminal_contact_without_release",
@@ -536,7 +570,9 @@ window.AGENTIC_FM_CATALOG = {
               "fullRepairVideo": "assets/videos/catalog/libero_mug-pudding_pudding_terminal_contact_without_release_ep08_fullrepair.mp4",
               "prefixReason": "White mug is placed on the plate; the pudding box is grasped and transported toward the right of the plate.",
               "causalReason": "Intervene at t* as lateral travel settles into vertical setdown while the pudding box is securely held.",
-              "failReason": "The held box reaches the table beside the plate and stalls under continuous downward pressure without opening to release."
+              "failReason": "The held box reaches the table beside the plate and stalls under continuous downward pressure without opening to release.",
+              "interventionImg": "assets/images/fm_frames/libero_mug-pudding_01_pudding_terminal_contact_without_release_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_mug-pudding_01_pudding_terminal_contact_without_release_cau.jpg"
             },
             {
               "id": "open_hand_approach_obstructed",
@@ -564,7 +600,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "White mug is stably supported on the plate; the pudding box sits untouched beneath the open gripper.",
               "causalReason": "Intervene at t* right before final vertical descent above the untouched pudding box.",
               "failReason": "Open-hand descent stalls offset against the box instead of straddling it, blocking subsequent grasp closure.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_mug-pudding_ep15_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_mug-pudding_ep15_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_mug-pudding_02_open_hand_approach_obstructed_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_mug-pudding_02_open_hand_approach_obstructed_cau.jpg"
             }
           ],
           "vlaSuccessVideo": "assets/videos/catalog/libero_mug-pudding_vla_success.mp4"
@@ -598,7 +636,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "Alphabet soup is grasped and transported directly above the basket interior; cream cheese is untouched.",
               "causalReason": "Intervene at t* at the first release command while the soup can is cleanly positioned over the basket.",
               "failReason": "The gripper only opens briefly before immediately re-closing, keeping the soup can attached and carrying it back out.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_soup-cheese_ep19_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_soup-cheese_ep19_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_soup-cheese_00_soup_release_aborted_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_soup-cheese_00_soup_release_aborted_cau.jpg"
             },
             {
               "id": "soup_open_approach_obstructed",
@@ -623,7 +663,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "Alphabet soup can stands upright and accessible with the open gripper approaching.",
               "causalReason": "Intervene at t* right as lateral alignment yields to final local descent above the soup can.",
               "failReason": "Open-hand contact against the soup rim halts descent and pushes/tips the can before any grasp closure.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_soup-cheese_ep23_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_soup-cheese_ep23_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_soup-cheese_01_soup_open_approach_obstructed_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_soup-cheese_01_soup_open_approach_obstructed_cau.jpg"
             },
             {
               "id": "cheese_open_approach_obstructed",
@@ -648,7 +690,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "Alphabet soup is placed inside the basket; cream cheese sits untouched on the table.",
               "causalReason": "Intervene at t* as the open gripper settles above the cheese before final downward contact.",
               "failReason": "Descent stalls in front of the cheese box rather than straddling it, leading to persistent pressing and failed grasps.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_soup-cheese_ep38_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_soup-cheese_ep38_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_soup-cheese_02_cheese_open_approach_obstructed_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_soup-cheese_02_cheese_open_approach_obstructed_cau.jpg"
             }
           ],
           "vlaSuccessVideo": "assets/videos/catalog/libero_soup-cheese_vla_success.mp4"
@@ -686,7 +730,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "First moka pot is placed upright on the stove; second pot sits untouched under the open gripper.",
               "causalReason": "Intervene at t* as lateral approach yields to final descent toward the second pot handle.",
               "failReason": "Open fingers collide with the upper handle/lid junction, tilting and tipping the second pot before grasp closure.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_two-moka-stove_ep01_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_two-moka-stove_ep01_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_two-moka-stove_00_second_open_contact_obstruction_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_two-moka-stove_00_second_open_contact_obstruction_cau.jpg"
             },
             {
               "id": "open_alignment_lost",
@@ -721,7 +767,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "Both moka pots stand upright on the table; the open gripper descends beside the first pot handle.",
               "causalReason": "Intervene at t* right as initial descent settles at handle height while the pot is still upright.",
               "failReason": "Instead of closing on the handle, the open wrist pitches and turns away, pushing and tipping the pot.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_two-moka-stove_ep04_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_two-moka-stove_ep04_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_two-moka-stove_01_open_alignment_lost_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_two-moka-stove_01_open_alignment_lost_cau.jpg"
             },
             {
               "id": "first_open_contact_obstruction",
@@ -751,7 +799,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "Both moka pots stand upright on the table with the open gripper above the first handle.",
               "causalReason": "Intervene at t* before final descent makes contact with the first pot body.",
               "failReason": "Open fingers jam against the handle/body during descent; continued downward pressure tilts the pot before closure.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_two-moka-stove_ep10_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_two-moka-stove_ep10_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_two-moka-stove_02_first_open_contact_obstruction_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_two-moka-stove_02_first_open_contact_obstruction_cau.jpg"
             },
             {
               "id": "second_retained_motion_deviation",
@@ -781,7 +831,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "First pot is on the stove; the second pot is grasped and lifted clear of the table.",
               "causalReason": "Intervene at t* at the start of lateral transport while the held second pot is upright and clear.",
               "failReason": "In transit toward the stove, severe wrist pitch inverts the held pot and drives it into the deposited first pot.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_two-moka-stove_ep29_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_two-moka-stove_ep29_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_two-moka-stove_03_second_retained_motion_deviation_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_two-moka-stove_03_second_retained_motion_deviation_cau.jpg"
             },
             {
               "id": "first_setdown_stall",
@@ -806,7 +858,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "First moka pot is grasped and transported cleanly above the clear stove top.",
               "causalReason": "Intervene at t* as terminal descent begins above the stove burner.",
               "failReason": "The gripper reverses upward and hovers with delayed release, exhausting the episode horizon before placing the second pot.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_two-moka-stove_ep19_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_two-moka-stove_ep19_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_two-moka-stove_04_first_setdown_stall_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_two-moka-stove_04_first_setdown_stall_cau.jpg"
             },
             {
               "id": "first_acquisition_press",
@@ -831,7 +885,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "First moka pot stands upright and accessible as the gripper begins closing around its handle.",
               "causalReason": "Intervene at t* at initial handle closure before excessive downward pressing builds up.",
               "failReason": "After closure, sustained downward pressure pins and tilts the pot against the table, exhausting the rollout budget.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_two-moka-stove_ep21_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_two-moka-stove_ep21_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_two-moka-stove_05_first_acquisition_press_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_two-moka-stove_05_first_acquisition_press_cau.jpg"
             },
             {
               "id": "first_offset_support",
@@ -859,7 +915,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "First moka pot is lifted clear of the table and carried toward the stove top.",
               "causalReason": "Intervene at t* as lateral delivery transitions to terminal setdown above the stove.",
               "failReason": "The first pot descends onto the rear stove knob/edge instead of the clear burner, blocking the two-pot arrangement.",
-              "vlaSuccessVideo": "assets/videos/catalog/libero_two-moka-stove_ep23_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/libero_two-moka-stove_ep23_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/libero_two-moka-stove_06_first_offset_support_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_two-moka-stove_06_first_offset_support_cau.jpg"
             }
           ],
           "vlaSuccessVideo": "assets/videos/catalog/libero_two-moka-stove_vla_success.mp4"
@@ -896,7 +954,9 @@ window.AGENTIC_FM_CATALOG = {
               "fullRepairVideo": "assets/videos/catalog/libero_mug-microwave_mug_insertion_obstruction_ep16_fullrepair.mp4",
               "prefixReason": "Yellow-and-white mug is grasped upright and carried toward the open microwave doorway.",
               "causalReason": "Intervene at t* before doorway entry while the mug is upright and clear of the microwave lip.",
-              "failReason": "The mug catches on the outer doorway edge, halting forward insertion and twisting outside the cavity."
+              "failReason": "The mug catches on the outer doorway edge, halting forward insertion and twisting outside the cavity.",
+              "interventionImg": "assets/images/fm_frames/libero_mug-microwave_00_mug_insertion_obstruction_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_mug-microwave_00_mug_insertion_obstruction_cau.jpg"
             },
             {
               "id": "mug_open_descent_obstruction",
@@ -920,7 +980,9 @@ window.AGENTIC_FM_CATALOG = {
               "fullRepairVideo": "assets/videos/catalog/libero_mug-microwave_mug_open_descent_obstruction_ep37_fullrepair.mp4",
               "prefixReason": "Target mug stands upright on the table with the open gripper aligned beside its handle.",
               "causalReason": "Intervene at t* as handle alignment shifts into final downward approach, before finger deflection.",
-              "failReason": "One open finger presses beside the handle instead of straddling it, stalling descent and sliding the mug away."
+              "failReason": "One open finger presses beside the handle instead of straddling it, stalling descent and sliding the mug away.",
+              "interventionImg": "assets/images/fm_frames/libero_mug-microwave_01_mug_open_descent_obstruction_int.jpg",
+              "causalImg": "assets/images/fm_frames/libero_mug-microwave_01_mug_open_descent_obstruction_cau.jpg"
             }
           ],
           "vlaSuccessVideo": "assets/videos/catalog/libero_mug-microwave_vla_success.mp4"
@@ -976,7 +1038,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "Gripper closes the initial 29.8 cm gap cleanly and enters the target neighborhood.",
               "causalReason": "Intervene at t* right before the closest pass (1.8 cm from goal), before the policy reverses away.",
               "failReason": "Instead of converging onto the target, the end effector retreats to 15.6 cm away and times out.",
-              "vlaSuccessVideo": "assets/videos/catalog/mw_reach-v3_ep01_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/mw_reach-v3_ep01_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/metaworld_reach-v3_00_fm-01_int.jpg",
+              "causalImg": "assets/images/fm_frames/metaworld_reach-v3_00_fm-01_cau.jpg"
             },
             {
               "id": "FM-02",
@@ -1009,7 +1073,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "Gripper moves toward the target region from 26.0 cm away along a clean initial prefix.",
               "causalReason": "Intervene at t* before the offset approach veers away (minimum distance stalls at 11.5 cm).",
               "failReason": "After reaching an 11.5 cm offset, the arm drifts back out to 23.4 cm from the goal until timeout.",
-              "vlaSuccessVideo": "assets/videos/catalog/mw_reach-v3_ep06_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/mw_reach-v3_ep06_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/metaworld_reach-v3_01_fm-02_int.jpg",
+              "causalImg": "assets/images/fm_frames/metaworld_reach-v3_01_fm-02_cau.jpg"
             },
             {
               "id": "FM-03",
@@ -1039,7 +1105,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "Gripper reduces the 31.7 cm initial distance cleanly and arrives within 1.1 cm of the target.",
               "causalReason": "Intervene at t* upon entering the near-target zone so final convergence finishes cleanly.",
               "failReason": "Near the goal (1.1–4.6 cm), fine-alignment actions oscillate and stall without triggering task success.",
-              "vlaSuccessVideo": "assets/videos/catalog/mw_reach-v3_ep07_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/mw_reach-v3_ep07_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/metaworld_reach-v3_02_fm-03_int.jpg",
+              "causalImg": "assets/images/fm_frames/metaworld_reach-v3_02_fm-03_cau.jpg"
             }
           ],
           "vlaSuccessVideo": "assets/videos/catalog/mw_reach-v3_vla_success.mp4"
@@ -1077,7 +1145,9 @@ window.AGENTIC_FM_CATALOG = {
               "fullRepairVideo": "assets/videos/catalog/mw_push-v3_fm-01_ep21_fullrepair.mp4",
               "prefixReason": "Gripper moves into the puck neighborhood cleanly from initialization (puck 31.8 cm from goal).",
               "causalReason": "Intervene at t* before contact so the code policy aligns squarely behind the puck toward the goal.",
-              "failReason": "Contact fails to drive the puck forward (0.0 cm displacement; puck remains 31.8 cm from goal at timeout)."
+              "failReason": "Contact fails to drive the puck forward (0.0 cm displacement; puck remains 31.8 cm from goal at timeout).",
+              "interventionImg": "assets/images/fm_frames/metaworld_push-v3_00_fm-01_int.jpg",
+              "causalImg": "assets/images/fm_frames/metaworld_push-v3_00_fm-01_cau.jpg"
             },
             {
               "id": "FM-02",
@@ -1110,7 +1180,9 @@ window.AGENTIC_FM_CATALOG = {
               "fullRepairVideo": "assets/videos/catalog/mw_push-v3_fm-02_ep00_fullrepair.mp4",
               "prefixReason": "Gripper reaches the puck cleanly (starting 23.1 cm from goal) and initiates contact.",
               "causalReason": "Intervene at t* at contact entry before an off-axis push steers the puck away from the goal.",
-              "failReason": "Misaligned pushing drives the puck off-line (closest 19.5 cm, drifting to 33.1 cm from goal at timeout)."
+              "failReason": "Misaligned pushing drives the puck off-line (closest 19.5 cm, drifting to 33.1 cm from goal at timeout).",
+              "interventionImg": "assets/images/fm_frames/metaworld_push-v3_01_fm-02_int.jpg",
+              "causalImg": "assets/images/fm_frames/metaworld_push-v3_01_fm-02_cau.jpg"
             },
             {
               "id": "FM-03",
@@ -1139,7 +1211,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "Gripper approaches and pushes the puck from 21.8 cm down to 6.5 cm from the goal.",
               "causalReason": "Intervene at t* before final push alignment loses control in the near-goal zone.",
               "failReason": "An unstable push carries the puck past the goal or loses contact, ending 32.9 cm away at timeout.",
-              "vlaSuccessVideo": "assets/videos/catalog/mw_push-v3_ep10_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/mw_push-v3_ep10_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/metaworld_push-v3_02_fm-03_int.jpg",
+              "causalImg": "assets/images/fm_frames/metaworld_push-v3_02_fm-03_cau.jpg"
             }
           ],
           "vlaSuccessVideo": "assets/videos/catalog/mw_push-v3_vla_success.mp4"
@@ -1181,7 +1255,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "Gripper approaches the puck on the table cleanly from initialization.",
               "causalReason": "Intervene at t* right before grasp closure so the fingers center and secure the puck before lifting.",
               "failReason": "Gripper closes without lifting the puck (peak height only 2.3 cm; puck stays 30.4 cm from goal).",
-              "vlaSuccessVideo": "assets/videos/catalog/mw_pick-place-v3_ep00_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/mw_pick-place-v3_ep00_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/metaworld_pick-place-v3_00_fm-01_int.jpg",
+              "causalImg": "assets/images/fm_frames/metaworld_pick-place-v3_00_fm-01_cau.jpg"
             },
             {
               "id": "FM-02",
@@ -1213,7 +1289,9 @@ window.AGENTIC_FM_CATALOG = {
               "fullRepairVideo": "assets/videos/catalog/mw_pick-place-v3_fm-02_ep05_fullrepair.mp4",
               "prefixReason": "Gripper grasps the puck and lifts it cleanly to 21.3 cm above the table.",
               "causalReason": "Intervene at t* at transport entry while the lifted puck is securely retained, before path drift.",
-              "failReason": "Off-target transport stays ≥ 12.6 cm from the goal and drops the puck 26.1 cm away before timeout."
+              "failReason": "Off-target transport stays ≥ 12.6 cm from the goal and drops the puck 26.1 cm away before timeout.",
+              "interventionImg": "assets/images/fm_frames/metaworld_pick-place-v3_01_fm-02_int.jpg",
+              "causalImg": "assets/images/fm_frames/metaworld_pick-place-v3_01_fm-02_cau.jpg"
             },
             {
               "id": "FM-03",
@@ -1245,7 +1323,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "Gripper lifts the puck (22.1 cm peak) and carries it within 8.1 cm of the goal.",
               "causalReason": "Intervene at t* upon reaching the goal neighborhood for stable final placement.",
               "failReason": "Unstable near-goal alignment carries the puck back away or drops it 21.0 cm outside the target zone.",
-              "vlaSuccessVideo": "assets/videos/catalog/mw_pick-place-v3_ep02_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/mw_pick-place-v3_ep02_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/metaworld_pick-place-v3_02_fm-03_int.jpg",
+              "causalImg": "assets/images/fm_frames/metaworld_pick-place-v3_02_fm-03_cau.jpg"
             }
           ],
           "vlaSuccessVideo": "assets/videos/catalog/mw_pick-place-v3_vla_success.mp4"
@@ -1282,7 +1362,9 @@ window.AGENTIC_FM_CATALOG = {
               "fullRepairVideo": "assets/videos/catalog/mw_peg-insert-side-v3_fm-01_ep13_fullrepair.mp4",
               "prefixReason": "Gripper approaches the peg on the table cleanly before closing.",
               "causalReason": "Intervene at t* right before grasp closure so the peg is firmly centered and lifted.",
-              "failReason": "Closure fails to establish a sustained lift (peak height only 3.9 cm; peg remains ≥ 31.6 cm from hole)."
+              "failReason": "Closure fails to establish a sustained lift (peak height only 3.9 cm; peg remains ≥ 31.6 cm from hole).",
+              "interventionImg": "assets/images/fm_frames/metaworld_peg-insert-side-v3_00_fm-01_int.jpg",
+              "causalImg": "assets/images/fm_frames/metaworld_peg-insert-side-v3_00_fm-01_cau.jpg"
             },
             {
               "id": "FM-02",
@@ -1312,7 +1394,9 @@ window.AGENTIC_FM_CATALOG = {
               "fullRepairVideo": "assets/videos/catalog/mw_peg-insert-side-v3_fm-02_ep01_fullrepair.mp4",
               "prefixReason": "Gripper grasps the peg and lifts it to 18.7 cm above the table.",
               "causalReason": "Intervene at t* at transport entry while the peg is securely held above the table.",
-              "failReason": "The peg slips from the gripper mid-transport (closest 20.2 cm) and falls to the table before insertion."
+              "failReason": "The peg slips from the gripper mid-transport (closest 20.2 cm) and falls to the table before insertion.",
+              "interventionImg": "assets/images/fm_frames/metaworld_peg-insert-side-v3_01_fm-02_int.jpg",
+              "causalImg": "assets/images/fm_frames/metaworld_peg-insert-side-v3_01_fm-02_cau.jpg"
             },
             {
               "id": "FM-03",
@@ -1345,7 +1429,9 @@ window.AGENTIC_FM_CATALOG = {
               "prefixReason": "Gripper lifts the peg (20.2 cm height) and transports it within 9.9 cm of the side slot.",
               "causalReason": "Intervene at t* before final insertion alignment so the peg axis lines up cleanly with the slot.",
               "failReason": "The held peg remains misaligned with the hole axis (~10.4 cm residual offset) and stalls until timeout.",
-              "vlaSuccessVideo": "assets/videos/catalog/mw_peg-insert-side-v3_ep00_vla_success.mp4"
+              "vlaSuccessVideo": "assets/videos/catalog/mw_peg-insert-side-v3_ep00_vla_success.mp4",
+              "interventionImg": "assets/images/fm_frames/metaworld_peg-insert-side-v3_02_fm-03_int.jpg",
+              "causalImg": "assets/images/fm_frames/metaworld_peg-insert-side-v3_02_fm-03_cau.jpg"
             }
           ],
           "vlaSuccessVideo": "assets/videos/catalog/mw_peg-insert-side-v3_vla_success.mp4"
@@ -1422,7 +1508,9 @@ window.AGENTIC_FM_CATALOG = {
               "fullRepairVideo": "assets/videos/catalog/rc_toaster_fm01_repair.mp4",
               "prefixReason": "Zero-base task (0% base success): no valid rollout prefix can be reused.",
               "causalReason": "Intervene at initialization (t* = 0) so the code policy executes the full door-closing trajectory.",
-              "failReason": "Base π₀ misses the oven-door latch trajectory and stalls without closing the door."
+              "failReason": "Base π₀ misses the oven-door latch trajectory and stalls without closing the door.",
+              "interventionImg": "assets/images/fm_frames/robocasa_CloseToasterOvenDoor_00_fm-01_int.jpg",
+              "causalImg": "assets/images/fm_frames/robocasa_CloseToasterOvenDoor_00_fm-01_cau.jpg"
             }
           ],
           "vlaSuccessVideo": "assets/videos/catalog/rc_toaster_vla_success.mp4"
@@ -1455,7 +1543,9 @@ window.AGENTIC_FM_CATALOG = {
               "fullRepairVideo": "assets/videos/catalog/rc_veggie_fm03_ep05_fullrepair.mp4",
               "prefixReason": "Base π₀ places the first vegetable and grasps the cucumber prior to transfer.",
               "causalReason": "Intervene at t* before transfer loss so the code policy stabilizes the grasp and places the cucumber on the tray.",
-              "failReason": "During transfer toward the tray, the cucumber slips from the closed fingers and falls onto the counter."
+              "failReason": "During transfer toward the tray, the cucumber slips from the closed fingers and falls onto the counter.",
+              "interventionImg": "assets/images/fm_frames/robocasa_VeggieDipPrep_00_fm-03_int.jpg",
+              "causalImg": "assets/images/fm_frames/robocasa_VeggieDipPrep_00_fm-03_cau.jpg"
             },
             {
               "id": "FM-08",
@@ -1479,7 +1569,9 @@ window.AGENTIC_FM_CATALOG = {
               "fullRepairVideo": "assets/videos/catalog/rc_veggie_fm08_ep17_fullrepair.mp4",
               "prefixReason": "Base π₀ completes carrot placement and closes around the cucumber before lifting.",
               "causalReason": "Intervene at t* right before lift and transfer to secure the cucumber cleanly.",
-              "failReason": "The lifted cucumber loses grip mid-transfer and drops before reaching the serving tray."
+              "failReason": "The lifted cucumber loses grip mid-transfer and drops before reaching the serving tray.",
+              "interventionImg": "assets/images/fm_frames/robocasa_VeggieDipPrep_01_fm-08_int.jpg",
+              "causalImg": "assets/images/fm_frames/robocasa_VeggieDipPrep_01_fm-08_cau.jpg"
             },
             {
               "id": "EARLY-UNCERTAIN",
@@ -1505,7 +1597,9 @@ window.AGENTIC_FM_CATALOG = {
               "fullRepairVideo": "assets/videos/catalog/rc_veggie_earlyuncertain_ep03_fullrepair.mp4",
               "prefixReason": "Base π₀ completes initial handling before beginning to drift off-task.",
               "causalReason": "Intervene at t* right before off-target drift so the code policy places the cucumber and bowl onto the tray.",
-              "failReason": "The gripper wanders off toward the empty counter while the cucumber remains outside the tray."
+              "failReason": "The gripper wanders off toward the empty counter while the cucumber remains outside the tray.",
+              "interventionImg": "assets/images/fm_frames/robocasa_VeggieDipPrep_02_early-uncertain_int.jpg",
+              "causalImg": "assets/images/fm_frames/robocasa_VeggieDipPrep_02_early-uncertain_cau.jpg"
             }
           ],
           "vlaSuccessVideo": "assets/videos/catalog/rc_veggie_vla_success.mp4"
@@ -1539,7 +1633,9 @@ window.AGENTIC_FM_CATALOG = {
               "fullRepairVideo": "assets/videos/catalog/rc_clear_fm03_ep05_repair.mp4",
               "prefixReason": "Zero-base task: Base π₀ approaches the cutting board off-center on the very first grasp.",
               "causalReason": "Intervene at initialization (t* = 0) so the code policy aligns squarely with the non-vegetable object.",
-              "failReason": "The gripper closes with the object outside the left finger, leaving the item ungrasped on the board."
+              "failReason": "The gripper closes with the object outside the left finger, leaving the item ungrasped on the board.",
+              "interventionImg": "assets/images/fm_frames/robocasa_ClearCuttingBoard_00_fm-03_int.jpg",
+              "causalImg": "assets/images/fm_frames/robocasa_ClearCuttingBoard_00_fm-03_cau.jpg"
             },
             {
               "id": "EARLY-UNCERTAIN",
@@ -1569,7 +1665,9 @@ window.AGENTIC_FM_CATALOG = {
               "fullRepairVideo": "assets/videos/catalog/rc_clear_early_ep00_fullrepair.mp4",
               "prefixReason": "Base π₀ enters the workspace above the cutting board before drifting away.",
               "causalReason": "Intervene at t* right before the wrist leaves the board region so the code policy clears the item.",
-              "failReason": "The arm drifts away toward the empty stove, leaving the non-vegetable item untouched on the board."
+              "failReason": "The arm drifts away toward the empty stove, leaving the non-vegetable item untouched on the board.",
+              "interventionImg": "assets/images/fm_frames/robocasa_ClearCuttingBoard_01_early-uncertain_int.jpg",
+              "causalImg": "assets/images/fm_frames/robocasa_ClearCuttingBoard_01_early-uncertain_cau.jpg"
             }
           ],
           "vlaSuccessVideo": "assets/videos/catalog/rc_clear_vla_success.mp4"

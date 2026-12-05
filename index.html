@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=50" />
-  <link rel="stylesheet" href="assets/css/style.css?v=50" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=51" />
+  <link rel="stylesheet" href="assets/css/style.css?v=51" />
 </head>
 <body>
 
@@ -254,6 +254,22 @@
                 <span><i class="tl-dot causal"></i>Intervention point <em>t</em><sup>*</sup></span>
                 <span><i class="tl-dot fail"></i>Causal frame &amp; failure</span>
               </div>
+              <div class="fm-kf-strip m1-kf-strip" id="m1KfStrip">
+                <button class="fm-kf-card intervention" id="m1IntCard" type="button" title="Jump to intervention frame t*">
+                  <div class="fm-kf-thumb"><img id="m1IntImg" src="assets/images/fm_frames/libero_cheese-butter_00_fm01_int.jpg" alt="Intervention frame t*" loading="lazy" /></div>
+                  <div class="fm-kf-meta">
+                    <span class="fm-kf-tag intervention">Intervention frame (t*)</span>
+                    <span class="fm-kf-sub">Takeover state before failure</span>
+                  </div>
+                </button>
+                <button class="fm-kf-card causal" id="m1CauCard" type="button" title="Jump to causal failure frame">
+                  <div class="fm-kf-thumb"><img id="m1CauImg" src="assets/images/fm_frames/libero_cheese-butter_00_fm01_cau.jpg" alt="Causal failure frame" loading="lazy" /></div>
+                  <div class="fm-kf-meta">
+                    <span class="fm-kf-tag causal">Causal frame</span>
+                    <span class="fm-kf-sub">Onset of failure divergence</span>
+                  </div>
+                </button>
+              </div>
             </div>
 
             <div class="m1-analysis-col">
@@ -406,11 +422,13 @@
               <!-- Full-Width ProgressFlip-Style Synchronized Telemetry Below -->
               <div class="m3-pf-chart-section">
                 <div class="m3-pf-chart-head">
-                  <span class="m3-pf-chart-title">Action comparison &middot; Yaw rotation</span>
+                  <span class="m3-pf-chart-title">Action comparison &middot; Roll / Pitch / Yaw</span>
                   <div class="m3-pf-inline-meta">
                     <span class="m3-legend-inline">
-                      <span><i style="background:#9a95aa;"></i>Code policy <strong class="m3-inline-num" id="m3s1CodeVal">+0.0000</strong></span>
-                      <span><i style="background:#6d54a3;"></i>Executed <strong class="m3-inline-num accent" id="m3s1ExecVal">+0.0000</strong></span>
+                      <span><i style="background:#9a95aa;"></i>Code policy</span>
+                      <span><i style="background:#7D63A8;"></i>Roll <strong class="m3-inline-num" id="m3s1RollVal">+0.0000</strong></span>
+                      <span><i style="background:#368757;"></i>Pitch <strong class="m3-inline-num" id="m3s1PitchVal">+0.0000</strong></span>
+                      <span><i style="background:#4f70b8;"></i>Yaw <strong class="m3-inline-num accent" id="m3s1YawVal">+0.0000</strong></span>
                     </span>
                   </div>
                 </div>
@@ -695,6 +713,7 @@
             <div class="scrubber-wrap">
               <div class="scrubber-ticks">
                 <span class="scrubber-tick" id="gSplitTick" style="left: 30%; background: var(--causal);"></span>
+                <span class="scrubber-tick" id="gCausalTick" style="left: 35%; background: #c4534d;"></span>
               </div>
               <input class="scrubber" type="range" id="gScrubber" min="0" max="100" step="0.2" value="0" aria-label="Repair comparison scrubber" />
             </div>
@@ -703,6 +722,24 @@
               <button class="speed-btn" data-rate="1">1&times;</button>
               <button class="speed-btn active" data-rate="2">2&times;</button>
             </div>
+          </div>
+
+          <!-- 1-Frame Intervention (t*) & Causal Failure Frame Snapshots -->
+          <div class="fm-kf-strip glance-kf-strip" id="gKfStrip">
+            <button class="fm-kf-card intervention" id="gIntCard" type="button" title="Jump to intervention frame t*">
+              <div class="fm-kf-thumb"><img id="gIntImg" src="assets/images/fm_frames/libero_two-moka-stove_01_open_alignment_lost_int.jpg" alt="Intervention frame t*" loading="lazy" /></div>
+              <div class="fm-kf-meta">
+                <span class="fm-kf-tag intervention">Intervention frame (t*)</span>
+                <span class="fm-kf-sub">Recoverable pre-failure state where code policy takes over</span>
+              </div>
+            </button>
+            <button class="fm-kf-card causal" id="gCauCard" type="button" title="Jump to causal failure frame">
+              <div class="fm-kf-thumb"><img id="gCauImg" src="assets/images/fm_frames/libero_two-moka-stove_01_open_alignment_lost_cau.jpg" alt="Causal failure frame" loading="lazy" /></div>
+              <div class="fm-kf-meta">
+                <span class="fm-kf-tag causal">Causal frame</span>
+                <span class="fm-kf-sub">Failure-onset frame where the base VLA diverges</span>
+              </div>
+            </button>
           </div>
         </div>
       </div>
@@ -1187,9 +1224,9 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=50"></script>
-  <script src="assets/js/fm_catalog.js?v=50"></script>
-  <script src="assets/js/curation_dist.js?v=50"></script>
-  <script src="assets/js/main.js?v=50"></script>
+  <script src="assets/js/curves_data.js?v=51"></script>
+  <script src="assets/js/fm_catalog.js?v=51"></script>
+  <script src="assets/js/curation_dist.js?v=51"></script>
+  <script src="assets/js/main.js?v=51"></script>
 </body>
 </html>
