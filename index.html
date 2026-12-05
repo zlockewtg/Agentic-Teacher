@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=51" />
-  <link rel="stylesheet" href="assets/css/style.css?v=51" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=52" />
+  <link rel="stylesheet" href="assets/css/style.css?v=52" />
 </head>
 <body>
 
@@ -209,6 +209,10 @@
               <button class="tab-pill" data-bench="robocasa">RoboCasa</button>
             </div>
           </div>
+
+          <p class="m1-stage-note">
+            For each failed rollout, the agent first localizes the <strong>causal frame</strong>&mdash;the earliest onset of the root-cause error&mdash;and then selects a recoverable <strong>intervention state <em>t</em><sup>*</sup></strong> at or before it (typically the entry of the affected stage, while prior subgoals and the scene remain intact). The environment is rolled back to <em>t</em><sup>*</sup> so the code policy takes over cleanly and completes the task.
+          </p>
 
           <!-- Task selector + Failure Mode dropdown (matching Repair Cases) -->
           <div class="glance-picker-bar" id="m1PickerBar">
@@ -640,7 +644,7 @@
       <p class="eyebrow">Repair Cases</p>
       <h2 class="section-title">Examples of Agentic-Teacher Repairs and Post-Trained VLA Rollouts</h2>
       <p class="lede">
-        Pretrained VLAs already complete portions of a task successfully. By reusing the valid execution prefix and intervening from the causal failure state <em>t</em><sup>*</sup>, coding agents repair failed rollouts across LIBERO-10, MetaWorld-10, and RoboCasa—and synthesize full-task demonstrations from initialization when the base policy starts at 0% success.
+        Pretrained VLAs already complete portions of a task successfully. By tracing each failure to its causal frame, reusing the valid execution prefix, and intervening from a recoverable pre-failure state <em>t</em><sup>*</sup>, coding agents repair failed rollouts across LIBERO-10, MetaWorld-10, and RoboCasa—and synthesize full-task demonstrations from initialization when the base policy starts at 0% success.
       </p>
 
       <div class="glance-stage-card" id="glanceStageCard">
