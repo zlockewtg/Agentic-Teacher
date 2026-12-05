@@ -1438,7 +1438,6 @@
     const m3s1PillR = document.getElementById('m3s1PillR');
     const m3s1TransHost = document.getElementById('m3s1TransHost');
     const m3s1RotHost = document.getElementById('m3s1RotHost');
-    const m3s1DofBars = document.getElementById('m3s1DofBars');
 
     // Step 2 refs
     const m3s2Vid = document.getElementById('m3s2Vid');
@@ -1472,19 +1471,6 @@
     if (m3s1VidNoisy) m3s1VidNoisy.playbackRate = 2;
     if (m3s2Vid) m3s2Vid.playbackRate = 1;
     if (m3s3VidWide) m3s3VidWide.playbackRate = 2;
-
-    const DOF_NAMES = ['X', 'Y', 'Z', 'Roll', 'Pitch', 'Yaw'];
-    if (m3s1DofBars) {
-      m3s1DofBars.innerHTML = DOF_NAMES.map((lbl, i) => `
-        <div class="m3-dof-row">
-          <span class="m3-dof-lbl">${lbl}</span>
-          <div class="m3-dof-track">
-            <span class="m3-dof-mid"></span>
-            <span class="m3-dof-fill" id="m3DofFill${i}" style="left:50%;width:0%;"></span>
-          </div>
-          <span class="m3-dof-val" id="m3DofVal${i}">+0.0000</span>
-        </div>`).join('');
-    }
 
     // Build Step 1, Step 2, and Step 3 static SVG charts (proportioned cleanly for side-by-side right column)
     const M3_S1_W = 316, M3_S1_H = 332, M3_S1_PL = 42, M3_S1_PR = 10;
@@ -1790,17 +1776,6 @@
             if (lbl) lbl.textContent = fmt3(val);
           });
         });
-        for (let k = 0; k < 6; k++) {
-          const nv = row[2 + k];
-          const fill = document.getElementById('m3DofFill' + k);
-          const valEl = document.getElementById('m3DofVal' + k);
-          if (fill) {
-            const w = Math.min(48, Math.abs(nv / 0.06) * 48);
-            fill.style.left = nv >= 0 ? '50%' : `${(50 - w).toFixed(1)}%`;
-            fill.style.width = `${w.toFixed(1)}%`;
-          }
-          if (valEl) valEl.textContent = fmtS(nv);
-        }
       }
       if (m3CurMode === 'idle' && m3s2Vid && m3s2Vid.duration) {
         const s2 = m3Data.step2.series;

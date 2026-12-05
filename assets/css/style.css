@@ -5575,7 +5575,8 @@ button {
 }
 
 .m3-split-body.step1-split {
-  grid-template-columns: 0.90fr 1.10fr;
+  grid-template-columns: 0.96fr 1.04fr;
+  align-items: center;
 }
 
 .m3-s1-dual-charts {
