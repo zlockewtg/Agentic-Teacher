@@ -5558,35 +5558,55 @@ button {
   }
 }
 
-/* ===== ProgressFlip-Inspired Unified Vertical Showcase for Data Curation (Steps 1-3) ===== */
+/* ===== Unified Side-by-Side Split Layout for Data Curation (Steps 1-3): Video Left, Chart Right ===== */
 .m3-pf-card {
   background: #ffffff;
   border: 1px solid var(--rule);
   border-radius: 18px;
-  padding: 20px 22px 22px;
+  padding: 18px 20px 20px;
   display: flex;
   flex-direction: column;
 }
 
-.m3-s1-vid-stage {
-  width: 100%;
-  max-width: 680px;
-  margin: 4px auto 4px;
-}
-
-.m3-s1-vid-stage .m3-dual-vid-row {
+.m3-split-body {
+  display: grid;
   gap: 18px;
+  align-items: start;
 }
 
-.m3-single-vid-stage {
-  width: 100%;
-  max-width: 380px;
-  margin: 4px auto 4px;
+.m3-split-body.step1-split {
+  grid-template-columns: 0.94fr 1.06fr;
 }
 
-.m3-single-vid-stage .m3-vid-frame {
+.m3-split-body.step2-split,
+.m3-split-body.step3-split {
+  grid-template-columns: 0.72fr 1.28fr;
+}
+
+.m3-split-vid-col,
+.m3-split-chart-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.m3-split-vid-col > .m3-vid-frame {
   aspect-ratio: 1 / 1;
   border-radius: 12px;
+}
+
+.m3-dof-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+}
+
+@media (max-width: 920px) {
+  .m3-split-body.step1-split,
+  .m3-split-body.step2-split,
+  .m3-split-body.step3-split {
+    grid-template-columns: 1fr;
+  }
 }
 
 .m3-status-pill {

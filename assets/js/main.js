@@ -1488,15 +1488,15 @@
         </div>`).join('');
     }
 
-    // Build Step 1, Step 2, and Step 3 static SVG charts (ProgressFlip-style full-width 1000px viewBox)
-    const M3_S1_W = 1000, M3_S1_H = 264, M3_S1_PL = 66, M3_S1_PR = 18, M3_S1_PT = 12, M3_S1_PB = 26;
+    // Build Step 1, Step 2, and Step 3 static SVG charts (proportioned cleanly for side-by-side right column)
+    const M3_S1_W = 620, M3_S1_H = 310, M3_S1_PL = 54, M3_S1_PR = 12, M3_S1_PT = 12, M3_S1_PB = 24;
     const M3_S1_LANES = [
-      { key: 'roll',  label: 'Roll',  color: '#7D63A8', y0: 14,  h: 66 },
-      { key: 'pitch', label: 'Pitch', color: '#368757', y0: 94,  h: 66 },
-      { key: 'yaw',   label: 'Yaw',   color: '#4f70b8', y0: 174, h: 66 }
+      { key: 'roll',  label: 'Roll',  color: '#7D63A8', y0: 12,  h: 82 },
+      { key: 'pitch', label: 'Pitch', color: '#368757', y0: 106, h: 82 },
+      { key: 'yaw',   label: 'Yaw',   color: '#4f70b8', y0: 200, h: 82 }
     ];
-    const M3_S2_W = 1000, M3_S2_H = 212, M3_S2_PL = 54, M3_S2_PR = 18, M3_S2_PT = 18, M3_S2_PB = 28;
-    const M3_S3_W = 1000, M3_S3_H = 212, M3_S3_PL = 46, M3_S3_PR = 18, M3_S3_PT = 24, M3_S3_PB = 28;
+    const M3_S2_W = 660, M3_S2_H = 228, M3_S2_PL = 46, M3_S2_PR = 14, M3_S2_PT = 16, M3_S2_PB = 26;
+    const M3_S3_W = 660, M3_S3_H = 224, M3_S3_PL = 38, M3_S3_PR = 14, M3_S3_PT = 22, M3_S3_PB = 26;
     const m3s2NormY = (ratio) => {
       const r = Math.max(0, Math.min(50, ratio));
       const ch = M3_S2_H - M3_S2_PT - M3_S2_PB;
@@ -1568,7 +1568,7 @@
         m3s1WaveHost.innerHTML = `
           <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Action comparison across Roll, Pitch, and Yaw rotation axes">
             ${laneMarkup}
-            <line id="m3s1Cursor" x1="${pL}" y1="12" x2="${pL}" y2="242" stroke="#17161d" stroke-width="1.4" />
+            <line id="m3s1Cursor" x1="${pL}" y1="10" x2="${pL}" y2="284" stroke="#17161d" stroke-width="1.4" />
             ${dotsMarkup}
             ${tickSecs.map((sec, idx) => `<text x="${(pL + (idx / tickCount) * cw).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="#7a748a">${sec.toFixed(0)}s</text>`).join('')}
           </svg>`;
@@ -1874,7 +1874,7 @@
           winBox.setAttribute('stroke', isSp ? '#c4534d' : '#5D7FB8');
           winBox.setAttribute('fill', isSp ? 'rgba(196,83,77,0.22)' : 'rgba(93,127,184,0.18)');
           if (winLbl) {
-            winLbl.setAttribute('x', Math.min(M3_S3_W - 118, wx).toFixed(1));
+            winLbl.setAttribute('x', Math.min(M3_S3_W - 108, wx).toFixed(1));
             winLbl.setAttribute('fill', isSp ? '#c4534d' : '#41649B');
           }
           if (s3Dot) {
