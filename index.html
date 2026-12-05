@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=49" />
-  <link rel="stylesheet" href="assets/css/style.css?v=49" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=50" />
+  <link rel="stylesheet" href="assets/css/style.css?v=50" />
 </head>
 <body>
 
@@ -448,47 +448,26 @@
                 <button class="m3-speed-btn" id="m3s2SpeedBtn" type="button" title="Toggle playback speed">1&times;</button>
               </div>
 
-              <!-- Full-Width Wide Threshold Waveforms + Frame-Accurate Filmstrip Below -->
+              <!-- Unified Full-Width Multi-Signal Threshold Chart + Frame-Accurate Filmstrip Below -->
               <div class="m3-pf-chart-section">
                 <div class="m3-pf-chart-head">
-                  <span class="m3-pf-chart-title">Per-step change vs. retention threshold</span>
-                  <span class="m3-legend-inline">
-                    <span><i style="background:#368757;"></i>Motion</span>
-                    <span><i style="background:#4f70b8;"></i>Gripper (kept)</span>
-                    <span><i style="background:#c4534d;"></i>Idle (removed)</span>
-                  </span>
-                </div>
-                <div class="m3-pf-thresh-stack">
-                  <div class="m3-thresh-row">
-                    <div class="m3-thresh-head">
-                      <span class="m3-thresh-name">Translation</span>
-                      <span class="m3-thresh-val" id="m3s2TransVal">0.000 mm</span>
-                      <span class="m3-thresh-lim">Threshold: 1.000 mm</span>
-                    </div>
-                    <div class="m3-pf-svg-box m3-seekable" id="m3s2TransHost"></div>
-                  </div>
-                  <div class="m3-thresh-row">
-                    <div class="m3-thresh-head">
-                      <span class="m3-thresh-name">Rotation</span>
-                      <span class="m3-thresh-val" id="m3s2RotVal">0.00000 rad</span>
-                      <span class="m3-thresh-lim">Threshold: 0.003 rad</span>
-                    </div>
-                    <div class="m3-pf-svg-box m3-seekable" id="m3s2RotHost"></div>
-                  </div>
-                  <div class="m3-thresh-row">
-                    <div class="m3-thresh-head">
-                      <span class="m3-thresh-name">Gripper finger</span>
-                      <span class="m3-thresh-val" id="m3s2FingerVal">0.000 mm</span>
-                      <span class="m3-thresh-lim" style="color:#4f70b8;">Threshold: 0.100 mm</span>
-                    </div>
-                    <div class="m3-pf-svg-box m3-seekable" id="m3s2FingerHost"></div>
+                  <span class="m3-pf-chart-title">Per-step change relative to retention threshold (1&times;)</span>
+                  <div class="m3-s2-live-metrics">
+                    <span class="m3-s2-chip"><i style="background:#7D63A8;"></i>Translation <strong id="m3s2TransVal">0.000 mm</strong> <em>/ 1.0 mm</em></span>
+                    <span class="m3-s2-chip"><i style="background:#368757;"></i>Rotation <strong id="m3s2RotVal">0.00000 rad</strong> <em>/ 0.003 rad</em></span>
+                    <span class="m3-s2-chip"><i style="background:#4f70b8;"></i>Gripper <strong id="m3s2FingerVal">0.000 mm</strong> <em>/ 0.1 mm</em></span>
                   </div>
                 </div>
+                <div class="m3-pf-svg-box m3-seekable" id="m3s2CombinedHost"></div>
 
                 <div class="m3-pf-film-block">
                   <div class="m3-sub-head" style="margin-bottom: 6px;">
                     <span>Retained trajectory &middot; <strong id="m3s2FrameCount">375 &rarr; 265 frames</strong></span>
-                    <span class="mono-tag">Click chart to scrub</span>
+                    <span class="m3-legend-inline">
+                      <span><i style="background:#368757;"></i>Motion</span>
+                      <span><i style="background:#4f70b8;"></i>Gripper (kept)</span>
+                      <span><i style="background:#c4534d;"></i>Idle (removed)</span>
+                    </span>
                   </div>
                   <div class="m3-filmstrip m3-seekable" id="m3s2Filmstrip"></div>
                 </div>
@@ -537,7 +516,7 @@
               <div class="m3-pf-chart-section">
                 <div class="m3-fm-big-readout m3-pf-loss-bar">
                   <div class="m3-pf-loss-left">
-                    <span class="m3-horizon-pill">LOCAL WINDOW &middot; FROZEN &pi;<sub>0</sub></span>
+                    <span class="m3-horizon-pill">ACTION HORIZON &middot; FROZEN &pi;<sub>0</sub></span>
                     <div class="m3-big-loss" id="m3s3BigLoss">2.1448</div>
                     <div class="m3-big-sub" id="m3s3LossSub">Flow matching loss &middot; Action steps 001&ndash;020</div>
                   </div>
@@ -1208,9 +1187,9 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=49"></script>
-  <script src="assets/js/fm_catalog.js?v=49"></script>
-  <script src="assets/js/curation_dist.js?v=49"></script>
-  <script src="assets/js/main.js?v=49"></script>
+  <script src="assets/js/curves_data.js?v=50"></script>
+  <script src="assets/js/fm_catalog.js?v=50"></script>
+  <script src="assets/js/curation_dist.js?v=50"></script>
+  <script src="assets/js/main.js?v=50"></script>
 </body>
 </html>

@@ -1397,9 +1397,7 @@
     const m3s2TransVal = document.getElementById('m3s2TransVal');
     const m3s2RotVal = document.getElementById('m3s2RotVal');
     const m3s2FingerVal = document.getElementById('m3s2FingerVal');
-    const m3s2TransHost = document.getElementById('m3s2TransHost');
-    const m3s2RotHost = document.getElementById('m3s2RotHost');
-    const m3s2FingerHost = document.getElementById('m3s2FingerHost');
+    const m3s2CombinedHost = document.getElementById('m3s2CombinedHost');
     const m3s2FrameCount = document.getElementById('m3s2FrameCount');
     const m3s2Filmstrip = document.getElementById('m3s2Filmstrip');
 
@@ -1435,8 +1433,14 @@
 
     // Build Step 1, Step 2, and Step 3 static SVG charts (ProgressFlip-style full-width 1000px viewBox)
     const M3_S1_W = 1000, M3_S1_H = 185, M3_S1_PL = 54, M3_S1_PR = 18, M3_S1_PT = 18, M3_S1_PB = 28;
-    const M3_S2_W = 1000, M3_S2_H = 98,  M3_S2_PL = 50, M3_S2_PR = 16, M3_S2_PT = 10, M3_S2_PB = 14;
+    const M3_S2_W = 1000, M3_S2_H = 212, M3_S2_PL = 54, M3_S2_PR = 18, M3_S2_PT = 18, M3_S2_PB = 28;
     const M3_S3_W = 1000, M3_S3_H = 212, M3_S3_PL = 46, M3_S3_PR = 18, M3_S3_PT = 24, M3_S3_PB = 28;
+    const m3s2NormY = (ratio) => {
+      const r = Math.max(0, Math.min(50, ratio));
+      const ch = M3_S2_H - M3_S2_PT - M3_S2_PB;
+      const frac = Math.log(1 + 2.5 * r) / Math.log(1 + 2.5 * 50);
+      return M3_S2_PT + (1 - frac) * ch;
+    };
 
     function attachDragScrub(hostEl, viewW, padL, padR, onPct) {
       if (!hostEl) return;
@@ -1500,43 +1504,63 @@
         });
       }
 
-      // Step 2: Full-width Translation, Rotation & Gripper Finger Threshold Waveforms + Filmstrip (1000px)
-      if (m3s2TransHost && m3s2RotHost) {
+      // Step 2: Single Unified Full-Width Multi-Signal Threshold Chart (Translation + Rotation + Gripper normalized by threshold) + Filmstrip
+      if (m3s2CombinedHost) {
         const s2 = m3Data.step2.series;
         const W = M3_S2_W, H = M3_S2_H, pL = M3_S2_PL, pR = M3_S2_PR, pT = M3_S2_PT, pB = M3_S2_PB;
         const cw = W - pL - pR, ch = H - pT - pB;
+        const sx = (i) => pL + (i / (s2.length - 1)) * cw;
+        const ty1 = m3s2NormY(1.0);
 
-        const mkThreshSvg = (colIdx, yMax, yMaxLbl, thresh, cursorId, threshCol, bandFill) => {
-          const sx = (i) => pL + (i / (s2.length - 1)) * cw;
-          const sy = (v) => pT + (1 - Math.min(1, v / yMax)) * ch;
-          const ty = sy(thresh).toFixed(1);
-          let segs = '';
-          for (let i = 1; i < s2.length; i++) {
-            const st = s2[i][2];
-            const stroke = st === 2 ? '#4f70b8' : (st === 0 ? '#c4534d' : '#2d2b38');
-            segs += `<line x1="${sx(i - 1).toFixed(1)}" y1="${sy(s2[i - 1][colIdx] || 0).toFixed(1)}" x2="${sx(i).toFixed(1)}" y2="${sy(s2[i][colIdx] || 0).toFixed(1)}" stroke="${stroke}" stroke-width="1.85" stroke-linecap="round" />`;
+        // Background vertical shading for removed idle spans (st === 0)
+        const idleSpans = [];
+        let idleStart = -1;
+        for (let i = 0; i <= s2.length; i++) {
+          const isIdle = i < s2.length && s2[i][2] === 0;
+          if (isIdle && idleStart < 0) idleStart = i;
+          else if (!isIdle && idleStart >= 0) {
+            const x0 = sx(idleStart);
+            const x1 = sx(Math.min(s2.length - 1, i));
+            idleSpans.push(`<rect x="${x0.toFixed(1)}" y="${pT}" width="${Math.max(2, x1 - x0).toFixed(1)}" height="${ch}" fill="#FDECEB" opacity="0.65" />`);
+            idleStart = -1;
           }
-          return `
-            <svg viewBox="0 0 ${W} ${H}" role="img">
-              <line x1="${pL}" y1="${pT}" x2="${W - pR}" y2="${pT}" stroke="#efecf6" stroke-width="1" stroke-dasharray="3 4" />
-              <rect x="${pL}" y="${ty}" width="${cw}" height="${(pT + ch - Number(ty)).toFixed(1)}" fill="${bandFill}" opacity="0.65" />
-              <line x1="${pL}" y1="${ty}" x2="${W - pR}" y2="${ty}" stroke="${threshCol}" stroke-width="1.35" stroke-dasharray="5 4" />
-              <line x1="${pL}" y1="${pT + ch}" x2="${W - pR}" y2="${pT + ch}" stroke="#d8d2e6" stroke-width="1" />
-              ${segs}
-              <line id="${cursorId}" x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + ch}" stroke="#17161d" stroke-width="1.4" />
-              <circle id="${cursorId}Dot" cx="${pL}" cy="${pT + ch}" r="4.4" fill="#ffffff" stroke="#17161d" stroke-width="2.2" />
-              <text x="${pL - 8}" y="${pT + 9}" text-anchor="end" font-family="Space Mono, monospace" font-size="11" fill="#7a748a">${yMaxLbl}</text>
-              <text x="${pL - 8}" y="${pT + ch}" text-anchor="end" font-family="Space Mono, monospace" font-size="11" fill="#7a748a">0</text>
-            </svg>`;
-        };
-        const yMaxTrans = m3Data.step2.yMaxTrans || 14.0;
-        const yMaxRot = m3Data.step2.yMaxRot || 0.035;
-        const yMaxFinger = m3Data.step2.yMaxFinger || 6.0;
-        m3s2TransHost.innerHTML = mkThreshSvg(0, yMaxTrans, `${Math.round(yMaxTrans)}`, 1.0, 'm3s2TransCur', '#c4534d', '#fdeceb');
-        m3s2RotHost.innerHTML = mkThreshSvg(1, yMaxRot, `${yMaxRot.toFixed(2)}`, 0.003, 'm3s2RotCur', '#c4534d', '#fdeceb');
-        if (m3s2FingerHost) {
-          m3s2FingerHost.innerHTML = mkThreshSvg(3, yMaxFinger, `${Math.round(yMaxFinger)}`, 0.1, 'm3s2FingerCur', '#4f70b8', '#eef3fc');
         }
+
+        const pathFor = (colIdx, thresh) => s2.map((row, i) => {
+          const y = m3s2NormY((row[colIdx] || 0) / thresh);
+          return `${i === 0 ? 'M' : 'L'}${sx(i).toFixed(1)},${y.toFixed(1)}`;
+        }).join(' ');
+
+        const dTrans = pathFor(0, 1.0);
+        const dRot = pathFor(1, 0.003);
+        const dFinger = pathFor(3, 0.1);
+        const yTicks = [
+          { r: 50, lbl: '50×' },
+          { r: 20, lbl: '20×' },
+          { r: 5,  lbl: '5×' },
+          { r: 1,  lbl: '1×' },
+          { r: 0,  lbl: '0' }
+        ];
+        const stepTicks = [0, 75, 150, 225, 300, s2.length];
+
+        m3s2CombinedHost.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Unified translation, rotation, and gripper finger change normalized to retention threshold">
+            ${idleSpans.join('')}
+            <rect x="${pL}" y="${ty1.toFixed(1)}" width="${cw}" height="${(pT + ch - ty1).toFixed(1)}" fill="#FDECEB" opacity="0.58" />
+            ${yTicks.filter((tk) => tk.r > 1).map((tk) => `<line x1="${pL}" y1="${m3s2NormY(tk.r).toFixed(1)}" x2="${W - pR}" y2="${m3s2NormY(tk.r).toFixed(1)}" stroke="#ece8f4" stroke-width="1" stroke-dasharray="3 4" />`).join('')}
+            <line x1="${pL}" y1="${ty1.toFixed(1)}" x2="${W - pR}" y2="${ty1.toFixed(1)}" stroke="#c4534d" stroke-width="1.5" stroke-dasharray="6 4" />
+            <text x="${W - pR - 6}" y="${(ty1 - 5).toFixed(1)}" text-anchor="end" font-family="Space Mono, monospace" font-size="10.5" font-weight="700" fill="#b84a44">Retention threshold (1×)</text>
+            <line x1="${pL}" y1="${pT + ch}" x2="${W - pR}" y2="${pT + ch}" stroke="#c9c2d8" stroke-width="1.15" />
+            <path d="${dFinger}" fill="none" stroke="#4f70b8" stroke-width="1.95" stroke-linejoin="round" opacity="0.92" />
+            <path d="${dRot}" fill="none" stroke="#368757" stroke-width="1.85" stroke-linejoin="round" opacity="0.9" />
+            <path d="${dTrans}" fill="none" stroke="#7D63A8" stroke-width="2.1" stroke-linejoin="round" />
+            <line id="m3s2Cursor" x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + ch}" stroke="#17161d" stroke-width="1.4" />
+            <circle id="m3s2FingerDot" cx="${pL}" cy="${m3s2NormY((s2[0][3] || 0) / 0.1).toFixed(1)}" r="4.2" fill="#ffffff" stroke="#4f70b8" stroke-width="2.2" />
+            <circle id="m3s2RotDot" cx="${pL}" cy="${m3s2NormY((s2[0][1] || 0) / 0.003).toFixed(1)}" r="4.2" fill="#ffffff" stroke="#368757" stroke-width="2.2" />
+            <circle id="m3s2TransDot" cx="${pL}" cy="${m3s2NormY((s2[0][0] || 0) / 1.0).toFixed(1)}" r="4.5" fill="#ffffff" stroke="#7D63A8" stroke-width="2.4" />
+            ${yTicks.map((tk) => `<text x="${pL - 9}" y="${(m3s2NormY(tk.r) + 4).toFixed(1)}" text-anchor="end" font-family="Space Mono, monospace" font-size="11" font-weight="${tk.r === 1 ? '700' : '400'}" fill="${tk.r === 1 ? '#b84a44' : '#7a748a'}">${tk.lbl}</text>`).join('')}
+            ${stepTicks.map((st) => `<text x="${(pL + (st / s2.length) * cw).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="#7a748a">${st}</text>`).join('')}
+          </svg>`;
 
         if (m3s2FrameCount) {
           m3s2FrameCount.textContent = `${m3Data.step2.totalFrames} → ${m3Data.step2.keptFrames} frames`;
@@ -1573,9 +1597,7 @@
           m3s2Vid.currentTime = p * dur;
           syncModule3Telemetry(m3s2Vid.currentTime);
         };
-        attachDragScrub(m3s2TransHost, W, pL, pR, seekStep2);
-        attachDragScrub(m3s2RotHost, W, pL, pR, seekStep2);
-        attachDragScrub(m3s2FingerHost, W, pL, pR, seekStep2);
+        attachDragScrub(m3s2CombinedHost, W, pL, pR, seekStep2);
         attachDragScrub(m3s2Filmstrip, W, pL, pR, seekStep2);
       }
 
@@ -1604,7 +1626,7 @@
             <line x1="${pL}" y1="${sy(2.0).toFixed(1)}" x2="${W - pR}" y2="${sy(2.0).toFixed(1)}" stroke="#ece8f4" stroke-width="1" stroke-dasharray="3 4" />
             <line x1="${pL}" y1="${sy(1.0).toFixed(1)}" x2="${W - pR}" y2="${sy(1.0).toFixed(1)}" stroke="#ece8f4" stroke-width="1" stroke-dasharray="3 4" />
             <rect id="m3s3WinBox" x="${pL}" y="${pT}" width="${winW}" height="${ch}" rx="5" fill="rgba(93,127,184,0.18)" stroke="#5D7FB8" stroke-width="1.8" />
-            <text id="m3s3WinLbl" x="${pL}" y="15" font-family="Space Mono, monospace" font-size="11.5" font-weight="700" fill="#41649B">Window</text>
+            <text id="m3s3WinLbl" x="${pL}" y="15" font-family="Space Mono, monospace" font-size="11.5" font-weight="700" fill="#41649B">Action horizon</text>
             <path d="${dPath}" fill="none" stroke="#4770b3" stroke-width="2.1" stroke-linejoin="round" />
             <circle id="m3s3Dot" cx="${pL}" cy="${sy(s3[0]).toFixed(1)}" r="4.8" fill="#ffffff" stroke="#4770b3" stroke-width="2.4" />
             <line x1="${pL}" y1="${pT + ch}" x2="${W - pR}" y2="${pT + ch}" stroke="#c9c2d8" stroke-width="1.2" />
@@ -1700,27 +1722,22 @@
           m3s2Banner.textContent = st === 2 ? 'GRIPPER ACTION · KEEP' : (st === 0 ? 'IDLE PAUSE · REMOVE' : 'ACTIVE MOTION · KEEP');
         }
         const x = (M3_S2_PL + exactPct * (M3_S2_W - M3_S2_PL - M3_S2_PR)).toFixed(1);
-        const ch = M3_S2_H - M3_S2_PT - M3_S2_PB;
-        const tCur = document.getElementById('m3s2TransCur');
-        const tDot = document.getElementById('m3s2TransCurDot');
-        if (tCur) { tCur.setAttribute('x1', x); tCur.setAttribute('x2', x); }
+        const s2Cur = document.getElementById('m3s2Cursor');
+        if (s2Cur) { s2Cur.setAttribute('x1', x); s2Cur.setAttribute('x2', x); }
+        const tDot = document.getElementById('m3s2TransDot');
         if (tDot) {
           tDot.setAttribute('cx', x);
-          tDot.setAttribute('cy', (M3_S2_PT + (1 - Math.min(1, trMm / yMaxTrans)) * ch).toFixed(1));
+          tDot.setAttribute('cy', m3s2NormY(trMm / 1.0).toFixed(1));
         }
-        const rCur = document.getElementById('m3s2RotCur');
-        const rDot = document.getElementById('m3s2RotCurDot');
-        if (rCur) { rCur.setAttribute('x1', x); rCur.setAttribute('x2', x); }
+        const rDot = document.getElementById('m3s2RotDot');
         if (rDot) {
           rDot.setAttribute('cx', x);
-          rDot.setAttribute('cy', (M3_S2_PT + (1 - Math.min(1, rotRad / yMaxRot)) * ch).toFixed(1));
+          rDot.setAttribute('cy', m3s2NormY(rotRad / 0.003).toFixed(1));
         }
-        const fCur = document.getElementById('m3s2FingerCur');
-        const fDot = document.getElementById('m3s2FingerCurDot');
-        if (fCur) { fCur.setAttribute('x1', x); fCur.setAttribute('x2', x); }
+        const fDot = document.getElementById('m3s2FingerDot');
         if (fDot) {
           fDot.setAttribute('cx', x);
-          fDot.setAttribute('cy', (M3_S2_PT + (1 - Math.min(1, fingerMm / yMaxFinger)) * ch).toFixed(1));
+          fDot.setAttribute('cy', m3s2NormY(fingerMm / 0.1).toFixed(1));
         }
         const filmCur = document.getElementById('m3s2FilmCur');
         if (filmCur) {
@@ -1772,7 +1789,7 @@
           winBox.setAttribute('stroke', isSp ? '#c4534d' : '#5D7FB8');
           winBox.setAttribute('fill', isSp ? 'rgba(196,83,77,0.22)' : 'rgba(93,127,184,0.18)');
           if (winLbl) {
-            winLbl.setAttribute('x', Math.min(M3_S3_W - 72, wx).toFixed(1));
+            winLbl.setAttribute('x', Math.min(M3_S3_W - 118, wx).toFixed(1));
             winLbl.setAttribute('fill', isSp ? '#c4534d' : '#41649B');
           }
           if (s3Dot) {
