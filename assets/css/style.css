@@ -1652,90 +1652,8 @@ button {
   background: #fbfafe;
   border: 1px solid #e8e3f3;
   border-radius: 16px;
-  padding: 14px 16px 12px;
+  padding: 16px 16px 12px;
   margin-bottom: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.m2-anim-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.m2-anim-steps {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.m2-anim-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 11px 4px 6px;
-  border-radius: 999px;
-  border: 1px solid #e4dff0;
-  background: #ffffff;
-  color: #655e7a;
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.m2-anim-pill span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: rgba(125, 99, 168, 0.12);
-  color: var(--at-dark);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-}
-
-.m2-anim-pill:hover {
-  border-color: rgba(125, 99, 168, 0.42);
-  color: var(--ink);
-}
-
-.m2-anim-pill.active {
-  background: rgba(125, 99, 168, 0.12);
-  border-color: rgba(125, 99, 168, 0.48);
-  color: var(--at-dark);
-}
-
-.m2-anim-pill.active span {
-  background: var(--at);
-  color: #ffffff;
-}
-
-.m2-anim-toggle {
-  border: 1px solid #e2dced;
-  background: #ffffff;
-  color: #655e7a;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all 0.16s ease;
-}
-
-.m2-anim-toggle:hover {
-  border-color: var(--at);
-  color: var(--at-dark);
 }
 
 .m2-anim-svg-wrap {
@@ -1826,73 +1744,37 @@ button {
 }
 
 .m2-flow-svg .mf-tile {
-  fill: rgba(54, 135, 87, 0.08);
-  stroke: rgba(54, 135, 87, 0.22);
+  fill: rgba(54, 135, 87, 0.15);
+  stroke: rgba(54, 135, 87, 0.42);
   stroke-width: 1.1;
-  transition: fill 0.35s ease, stroke 0.35s ease;
 }
 
 .m2-flow-svg .mf-tile-ok {
   font-size: 12px;
   font-weight: 700;
-  fill: rgba(46, 117, 76, 0.35);
-  transition: fill 0.35s ease;
+  fill: #266741;
 }
 
-/* Smooth animated dashed flow lines */
+/* Smooth continuous animated dashed flow lines */
 @keyframes mfDashFlow {
   from { stroke-dashoffset: 20; }
   to   { stroke-dashoffset: 0; }
 }
 
 .m2-flow-svg .mf-flow-line {
-  opacity: 0;
-  transition: opacity 0.25s ease;
+  opacity: 0.94;
+  animation: mfDashFlow 1.05s linear infinite;
 }
 
-.m2-flow-svg .mf-block .mf-card {
-  transition: stroke-width 0.25s ease, filter 0.25s ease, fill 0.25s ease;
+.m2-flow-svg .mf-edge-revise .mf-flow-line {
+  animation-duration: 0.95s;
 }
 
-/* Step 0: Parallel Dispatch + Call Tools */
-.m2-flow-svg.step-0 .mf-dispatch .mf-card { stroke-width: 2.2; filter: drop-shadow(0 4px 10px rgba(217,130,43,0.16)); }
-.m2-flow-svg.step-0 .mf-agents .mf-card { stroke-width: 2.2; filter: drop-shadow(0 4px 12px rgba(125,99,168,0.18)); }
-.m2-flow-svg.step-0 .mf-edge-dispatch .mf-flow-line,
-.m2-flow-svg.step-0 .mf-edge-tools .mf-flow-line { opacity: 1; animation: mfDashFlow 0.85s linear infinite; }
-
-/* Step 1: Small-batch Smoke Test + Fail->Revise loop */
-.m2-flow-svg.step-1 .mf-agents .mf-card,
-.m2-flow-svg.step-1 .mf-smoke .mf-card { stroke-width: 2.3; filter: drop-shadow(0 4px 12px rgba(79,112,184,0.20)); }
-.m2-flow-svg.step-1 .mf-edge-smoke .mf-flow-line,
-.m2-flow-svg.step-1 .mf-edge-revise .mf-flow-line { opacity: 1; animation: mfDashFlow 0.75s linear infinite; }
-.m2-flow-svg.step-1 .mf-seed.s2 { fill: rgba(196,83,77,0.22); stroke: #c4534d; stroke-width: 1.8; }
-
-/* Step 2: Smoke Pass -> Expand Cluster (all 8 same-mode trajectories light up green!) */
-.m2-flow-svg.step-2 .mf-smoke .mf-seed.s2 { fill: rgba(54,135,87,0.16); stroke: #368757; }
-.m2-flow-svg.step-2 .mf-expand .mf-card { stroke-width: 2.3; fill: rgba(54,135,87,0.03); filter: drop-shadow(0 4px 12px rgba(54,135,87,0.20)); }
-.m2-flow-svg.step-2 .mf-edge-expand .mf-flow-line { opacity: 1; animation: mfDashFlow 0.75s linear infinite; }
-.m2-flow-svg.step-2 .mf-tile { fill: rgba(54, 135, 87, 0.22); stroke: rgba(54, 135, 87, 0.58); }
-.m2-flow-svg.step-2 .mf-tile-ok { fill: #25643f; }
-
-/* Step 3: Distill Verified Policy -> Knowledge Library + Repair Dataset */
-.m2-flow-svg.step-3 .mf-tile { fill: rgba(54, 135, 87, 0.18); stroke: rgba(54, 135, 87, 0.45); }
-.m2-flow-svg.step-3 .mf-tile-ok { fill: #286943; }
-.m2-flow-svg.step-3 .mf-dataset .mf-card,
-.m2-flow-svg.step-3 .mf-knowledge .mf-card { stroke-width: 2.3; filter: drop-shadow(0 4px 12px rgba(54,135,87,0.18)); }
-.m2-flow-svg.step-3 .mf-edge-dataset .mf-flow-line,
-.m2-flow-svg.step-3 .mf-edge-distill .mf-flow-line { opacity: 1; animation: mfDashFlow 0.8s linear infinite; }
-.m2-flow-svg.step-3 .mf-know-chip.k1,
-.m2-flow-svg.step-3 .mf-know-chip.k2 { fill: rgba(54,135,87,0.12); stroke: #368757; stroke-width: 1.5; }
-
-/* Step 4: Cross-Task Skill Reuse (Knowledge + Tools -> Next Parallel Agents) */
-.m2-flow-svg.step-4 .mf-knowledge .mf-card,
-.m2-flow-svg.step-4 .mf-tools .mf-card,
-.m2-flow-svg.step-4 .mf-agents .mf-card { stroke-width: 2.3; filter: drop-shadow(0 4px 12px rgba(125,99,168,0.20)); }
-.m2-flow-svg.step-4 .mf-edge-reuse .mf-flow-line,
-.m2-flow-svg.step-4 .mf-edge-tools .mf-flow-line { opacity: 1; animation: mfDashFlow 0.8s linear infinite; }
-.m2-flow-svg.step-4 .mf-know-chip.k1 { fill: rgba(125,99,168,0.14); stroke: #7D63A8; stroke-width: 1.5; }
-.m2-flow-svg.step-4 .mf-agent-2 .mf-subbox,
-.m2-flow-svg.step-4 .mf-agent-n .mf-subbox { fill: rgba(125,99,168,0.10); stroke: #7D63A8; stroke-width: 1.6; }
+.m2-flow-svg .mf-edge-distill .mf-flow-line,
+.m2-flow-svg .mf-edge-reuse .mf-flow-line,
+.m2-flow-svg .mf-edge-tools .mf-flow-line {
+  animation-duration: 1.2s;
+}
 
 .m2-drill-head {
   display: flex;
@@ -1909,17 +1791,6 @@ button {
   align-items: center;
   gap: 9px;
   flex-wrap: wrap;
-}
-
-.m2-drill-badge {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--at-dark);
-  background: rgba(125, 99, 168, 0.12);
-  border: 1px solid rgba(125, 99, 168, 0.25);
-  border-radius: 999px;
-  padding: 3px 10px;
 }
 
 .m2-drill-title {

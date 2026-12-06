@@ -1234,45 +1234,6 @@
     const m2CodeTitle = document.getElementById('m2CodeTitle');
     const m2CodeBody = document.getElementById('m2CodeBody');
     const m2LiveAgentBadge = document.getElementById('m2LiveAgentBadge');
-    const m2FlowSvg = document.getElementById('m2FlowSvg');
-    const m2AnimSteps = Array.from(document.querySelectorAll('#m2AnimSteps .m2-anim-pill'));
-    const m2AnimToggle = document.getElementById('m2AnimToggle');
-    let m2AnimIdx = 0;
-    let m2AnimRunning = true;
-
-    function setM2AnimStep(idx) {
-      m2AnimIdx = ((idx % 5) + 5) % 5;
-      if (m2FlowSvg) {
-        m2FlowSvg.setAttribute('class', `m2-flow-svg step-${m2AnimIdx}`);
-        const s2Mark = m2FlowSvg.querySelector('.s2-mark');
-        if (s2Mark) {
-          const passed = m2AnimIdx >= 2;
-          s2Mark.textContent = passed ? '✓' : '✕';
-          s2Mark.style.fill = passed ? '#2e754c' : '#b84640';
-        }
-      }
-      m2AnimSteps.forEach((b) => b.classList.toggle('active', Number(b.dataset.step) === m2AnimIdx));
-    }
-
-    if (m2AnimSteps.length) {
-      m2AnimSteps.forEach((b) => {
-        b.addEventListener('click', () => {
-          setM2AnimStep(Number(b.dataset.step) || 0);
-        });
-      });
-      if (m2AnimToggle) {
-        m2AnimToggle.addEventListener('click', () => {
-          m2AnimRunning = !m2AnimRunning;
-          m2AnimToggle.textContent = m2AnimRunning ? 'Pause' : 'Play';
-        });
-      }
-      setM2AnimStep(0);
-      setInterval(() => {
-        if (m2AnimRunning && activeMod === 2 && methodInView) {
-          setM2AnimStep(m2AnimIdx + 1);
-        }
-      }, 2200);
-    }
 
     let m2IterIdx = 0;
     let m2Playing = true;
