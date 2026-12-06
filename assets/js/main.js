@@ -665,7 +665,8 @@
       const fm = task.failureModes[activeFmIdx] || task.failureModes[0];
       if (!fm) return;
 
-      const fullRepSrc = fm.fullRepairVideo || fm.repairVideo;
+      const fullRepSrcRaw = fm.fullRepairVideo || fm.repairVideo;
+      const fullRepSrc = fullRepSrcRaw && !fullRepSrcRaw.includes('?') ? `${fullRepSrcRaw}?v=65` : fullRepSrcRaw;
       const vlaSuccSrc = fm.vlaSuccessVideo || task.vlaSuccessVideo || fullRepSrc;
 
       if (failVid && failVid.getAttribute('src') !== fm.failVideo) {
@@ -1189,10 +1190,10 @@
       {
         idx: 2,
         success: true,
-        video: 'assets/videos/demo/soup_ep23_c0003_wide.mp4',
+        video: 'assets/videos/demo/soup_ep23_c0003_wide.mp4?v=65',
         phaseRun: 'Executing patched policy · Iter 3',
         phaseEnd: 'Verified · Soup & cream cheese placed in basket',
-        logText: 'SUCCESS · Neighbor-clear grasp + post-lift transport posture keeps soup visible; both soup and cream cheese deposited in basket.',
+        logText: 'SUCCESS · Neighbor-clear grasp + observable transport posture with continuous streaming waypoints; both soup and cream cheese placed smoothly in basket.',
         diagText: 'Decoupling acquisition yaw (clearing the adjacent can) from transport posture (preserving camera visibility) resolves the entire rollout.',
         patchTag: 'Verified Policy',
         patchText: 'Accepted into the repair dataset (soup_open_approach_obstructed) and expanded across the failure cluster.',
