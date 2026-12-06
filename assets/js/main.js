@@ -1232,6 +1232,7 @@
     const m2PatchText = document.getElementById('m2PatchText');
     const m2CodeTitle = document.getElementById('m2CodeTitle');
     const m2CodeBody = document.getElementById('m2CodeBody');
+    const m2LiveAgentBadge = document.getElementById('m2LiveAgentBadge');
 
     let m2IterIdx = 0;
     let m2Playing = true;
@@ -1271,6 +1272,10 @@
       if (m2PhasePill) {
         m2PhasePill.className = 'm2-phase-pill';
         m2PhasePill.textContent = it.phaseRun;
+      }
+      if (m2LiveAgentBadge) {
+        m2LiveAgentBadge.className = 'm2-job-live';
+        m2LiveAgentBadge.textContent = `Iter ${m2IterIdx + 1} · Running`;
       }
       if (m2OutcomeBadge && m2OutcomeSvg && m2OutcomeLbl) {
         m2OutcomeBadge.className = `vid-outcome-badge ${it.success ? 'ok' : 'fail'}`;
@@ -1335,7 +1340,11 @@
       const ct = Number.isFinite(m2LoopVid.currentTime) ? m2LoopVid.currentTime : 0;
       const ended = Boolean(m2LoopVid.ended || (Number.isFinite(m2LoopVid.duration) && m2LoopVid.duration > 0.2 && ct >= m2LoopVid.duration - 0.05));
 
-      if (m2Scrubber) m2Scrubber.value = Math.max(0, Math.min(100, (ct / dur) * 100)).toFixed(1);
+      if (m2Scrubber) {
+        const pctStr = Math.max(0, Math.min(100, (ct / dur) * 100)).toFixed(1);
+        m2Scrubber.value = pctStr;
+        m2Scrubber.style.setProperty('--pct', `${pctStr}%`);
+      }
       if (m2Clock) m2Clock.textContent = `${ct.toFixed(1)}s / ${dur.toFixed(1)}s`;
       if (m2LoopFrame) m2LoopFrame.classList.toggle('vid-finished', ended);
 
@@ -1350,11 +1359,19 @@
               m2PhasePill.className = `m2-phase-pill ${it.success ? 'verified' : 'analyzing'}`;
               m2PhasePill.textContent = it.phaseEnd;
             }
+            if (m2LiveAgentBadge) {
+              m2LiveAgentBadge.className = `m2-job-live ${it.success ? 'is-ok' : 'is-fail'}`;
+              m2LiveAgentBadge.textContent = it.success ? `Iter ${m2IterIdx + 1} · Verified ✓` : `Iter ${m2IterIdx + 1} · Smoke fail`;
+            }
           } else if (elapsed < 2250) {
             setM2FeedbackState('patch');
             if (m2PhasePill) {
               m2PhasePill.className = `m2-phase-pill ${it.success ? 'verified' : 'patching'}`;
               m2PhasePill.textContent = it.success ? 'Verified · Policy saved' : `Applying patch → Iter ${m2IterIdx + 2}`;
+            }
+            if (m2LiveAgentBadge) {
+              m2LiveAgentBadge.className = `m2-job-live ${it.success ? 'is-ok' : ''}`;
+              m2LiveAgentBadge.textContent = it.success ? 'Promoted ✓' : `Patching → Iter ${m2IterIdx + 2}`;
             }
           } else {
             loadM2Iter(m2IterIdx + 1, true);
