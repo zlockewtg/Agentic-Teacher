@@ -1702,6 +1702,11 @@ button {
 
 .m2-flow-svg .mf-chip {
   font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.m2-flow-svg .mf-smoke .mf-chip {
   font-size: 11px;
   font-weight: 600;
   fill: #47425b;
@@ -1709,9 +1714,13 @@ button {
 
 .m2-flow-svg .mf-micro {
   font-family: var(--font-mono);
-  font-size: 9.8px;
+  font-size: 9.5px;
   font-weight: 600;
   fill: #746d87;
+}
+
+.m2-flow-svg .mf-tools .mf-micro {
+  font-size: 9px;
 }
 
 .m2-flow-svg .mf-harness-tag {

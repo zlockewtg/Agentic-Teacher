@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=67" />
-  <link rel="stylesheet" href="assets/css/style.css?v=69" />
+  <link rel="stylesheet" href="assets/css/style.css?v=70" />
 </head>
 <body>
 
@@ -326,7 +326,7 @@
           <!-- Layer 1: Continuous Animated Visual Flowchart (Parallel Agents -> Smoke Test -> Cluster Expand -> Knowledge Reuse) -->
           <div class="m2-flow-panel" id="m2AnimPanel">
             <div class="m2-anim-svg-wrap">
-              <svg id="m2FlowSvg" class="m2-flow-svg" viewBox="0 0 980 352" role="img" aria-label="Animated multi-agent code-policy synthesis flowchart">
+              <svg id="m2FlowSvg" class="m2-flow-svg" viewBox="0 0 980 368" role="img" aria-label="Animated multi-agent code-policy synthesis flowchart">
                 <defs>
                   <marker id="m2ArrGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                     <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b93b0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -513,68 +513,88 @@
                   <text x="56" y="101.5" text-anchor="middle" class="mf-micro" fill="#286943">&rarr; Data Curation</text>
                 </g>
 
-                <!-- ===== VERTICAL ARROWS: DISTILL DOWN (Cluster -> Knowledge) & REUSE UP (Knowledge + Tools -> Agents) ===== -->
-                <!-- Distill DOWN -->
-                <g class="mf-edge mf-edge-distill">
-                  <path d="M733 186 V254" fill="none" stroke="rgba(54,135,87,0.22)" stroke-width="1.5"/>
-                  <path class="mf-flow-line" d="M733 186 V254" fill="none" stroke="#368757" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#m2ArrGreen)"/>
-                  <rect x="656" y="212" width="154" height="22" rx="11" fill="#f1faf4" stroke="rgba(54,135,87,0.28)"/>
-                  <text x="733" y="226.5" text-anchor="middle" class="mf-lbl" fill="#286943">&darr; Distill verified code</text>
-                </g>
-
-                <!-- Reuse UP from Knowledge -> Agents -->
-                <g class="mf-edge mf-edge-reuse">
-                  <path d="M460 258 C460 226 320 232 320 190" fill="none" stroke="rgba(125,99,168,0.22)" stroke-width="1.5"/>
-                  <path class="mf-flow-line" d="M460 258 C460 226 320 232 320 190" fill="none" stroke="#7D63A8" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#m2ArrPurple)"/>
-                  <rect x="334" y="212" width="166" height="22" rx="11" fill="#f6f2fc" stroke="rgba(125,99,168,0.28)"/>
-                  <text x="417" y="226.5" text-anchor="middle" class="mf-lbl" fill="#5e4689">&uarr; Next agents reuse</text>
-                </g>
-
-                <!-- Tool call UP from Tool Library -> Agents -->
-                <g class="mf-edge mf-edge-tools">
-                  <path d="M242 258 V190" fill="none" stroke="rgba(79,112,184,0.22)" stroke-width="1.5"/>
-                  <path class="mf-flow-line" d="M242 258 V190" fill="none" stroke="#4f70b8" stroke-width="2.1" stroke-dasharray="5 5" marker-end="url(#m2ArrBlue)"/>
-                  <rect x="195" y="212" width="94" height="22" rx="11" fill="#f2f6fd" stroke="rgba(79,112,184,0.25)"/>
-                  <text x="242" y="226.5" text-anchor="middle" class="mf-lbl" fill="#355292">&uarr; Call APIs</text>
-                </g>
-
-                <!-- ===== BOTTOM ROW: TOOL LIBRARY + KNOWLEDGE & SKILL LIBRARY ===== -->
+                <!-- ===== BOTTOM ROW: TOOL LIBRARY + KNOWLEDGE BASE ===== -->
                 <!-- Tool Library -->
-                <g class="mf-block mf-tools" transform="translate(14, 258)">
-                  <rect class="mf-card" width="322" height="80" rx="13" fill="rgba(79,112,184,0.05)" stroke="rgba(79,112,184,0.26)" stroke-width="1.4"/>
+                <g class="mf-block mf-tools" transform="translate(14, 260)">
+                  <rect class="mf-card" width="284" height="96" rx="13" fill="rgba(79,112,184,0.05)" stroke="rgba(79,112,184,0.26)" stroke-width="1.4"/>
                   <!-- Wrench icon -->
-                  <g transform="translate(14, 12)" stroke="#355292" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <g transform="translate(13, 11)" stroke="#355292" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12.5 3.5 A3.5 3.5 0 0 0 7.8 8.2 L3 13 A1.2 1.2 0 0 0 4.7 14.7 L9.5 9.9 A3.5 3.5 0 0 0 14.2 5.2 L12.2 7.2 L10.5 5.5 Z"/>
                   </g>
-                  <text x="36" y="25" class="mf-title" fill="#355292">Tool Library</text>
-                  <g transform="translate(14, 41)">
-                    <rect x="0" y="0" width="72" height="24" rx="7" fill="#ffffff" stroke="rgba(79,112,184,0.22)"/><text x="36" y="15.5" text-anchor="middle" class="mf-chip">Perception</text>
-                    <rect x="78" y="0" width="66" height="24" rx="7" fill="#ffffff" stroke="rgba(79,112,184,0.22)"/><text x="111" y="15.5" text-anchor="middle" class="mf-chip">3D Pose</text>
-                    <rect x="150" y="0" width="64" height="24" rx="7" fill="#ffffff" stroke="rgba(79,112,184,0.22)"/><text x="182" y="15.5" text-anchor="middle" class="mf-chip">Grasp</text>
-                    <rect x="220" y="0" width="74" height="24" rx="7" fill="#ffffff" stroke="rgba(79,112,184,0.22)"/><text x="257" y="15.5" text-anchor="middle" class="mf-chip">Control</text>
+                  <text x="35" y="24" class="mf-title" fill="#355292">Tool Library</text>
+                  <g transform="translate(12, 38)">
+                    <rect x="0" y="0" width="82" height="46" rx="8" fill="#ffffff" stroke="rgba(79,112,184,0.24)"/>
+                    <text x="41" y="20" text-anchor="middle" class="mf-chip" fill="#2c4680">SAM3</text>
+                    <text x="41" y="36" text-anchor="middle" class="mf-micro">Perception</text>
+
+                    <rect x="89" y="0" width="82" height="46" rx="8" fill="#ffffff" stroke="rgba(79,112,184,0.24)"/>
+                    <text x="130" y="20" text-anchor="middle" class="mf-chip" fill="#2c4680">GraspNet</text>
+                    <text x="130" y="36" text-anchor="middle" class="mf-micro">6-DoF Grasp</text>
+
+                    <rect x="178" y="0" width="82" height="46" rx="8" fill="#ffffff" stroke="rgba(79,112,184,0.24)"/>
+                    <text x="219" y="20" text-anchor="middle" class="mf-chip" fill="#2c4680">PyRoki</text>
+                    <text x="219" y="36" text-anchor="middle" class="mf-micro">IK &amp; Motion</text>
                   </g>
                 </g>
 
-                <!-- Knowledge & Skill Library -->
-                <g class="mf-block mf-knowledge" transform="translate(358, 258)">
-                  <rect class="mf-card" width="608" height="80" rx="13" fill="rgba(125,99,168,0.055)" stroke="rgba(125,99,168,0.28)" stroke-width="1.4"/>
+                <!-- Knowledge Base (api, skills, examples) -->
+                <g class="mf-block mf-knowledge" transform="translate(318, 260)">
+                  <rect class="mf-card" width="648" height="96" rx="13" fill="rgba(125,99,168,0.055)" stroke="rgba(125,99,168,0.28)" stroke-width="1.4"/>
                   <!-- Book icon -->
-                  <g transform="translate(14, 12)" stroke="#5e4689" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <g transform="translate(14, 11)" stroke="#5e4689" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M2 3.5 H7 A2.5 2.5 0 0 1 9.5 6 V15 A2 2 0 0 0 7.5 13 H2 Z"/>
                     <path d="M17 3.5 H12 A2.5 2.5 0 0 0 9.5 6 V15 A2 2 0 0 1 11.5 13 H17 Z"/>
                   </g>
-                  <text x="38" y="25" class="mf-title" fill="#5e4689">Knowledge &amp; Skill Library</text>
-                  <text x="218" y="25" class="mf-sub">Shared across tasks &amp; agents</text>
-                  <g transform="translate(14, 41)">
-                    <rect class="mf-know-chip k1" x="0" y="0" width="184" height="26" rx="8" fill="#ffffff" stroke="rgba(125,99,168,0.26)"/>
-                    <text x="92" y="17" text-anchor="middle" class="mf-chip" fill="#5e4689">&#9670; Reusable Skills</text>
+                  <text x="38" y="24" class="mf-title" fill="#5e4689">Knowledge Base</text>
+                  <text x="158" y="24" class="mf-sub">Shared across tasks &amp; agents</text>
+                  <g transform="translate(14, 38)">
+                    <!-- API -->
+                    <rect class="mf-know-chip k1" x="0" y="0" width="156" height="46" rx="8" fill="#ffffff" stroke="rgba(79,112,184,0.28)"/>
+                    <text x="78" y="20" text-anchor="middle" class="mf-chip" fill="#355292">API</text>
+                    <text x="78" y="36" text-anchor="middle" class="mf-micro">Tool &amp; env docs</text>
 
-                    <rect class="mf-know-chip k2" x="198" y="0" width="184" height="26" rx="8" fill="#ffffff" stroke="rgba(54,135,87,0.28)"/>
-                    <text x="290" y="17" text-anchor="middle" class="mf-chip" fill="#286943">&#10003; Verified Policies</text>
+                    <!-- Skills -->
+                    <rect class="mf-know-chip k2" x="172" y="0" width="190" height="46" rx="8" fill="#ffffff" stroke="rgba(125,99,168,0.34)"/>
+                    <text x="267" y="20" text-anchor="middle" class="mf-chip" fill="#5e4689">Skills</text>
+                    <text x="267" y="36" text-anchor="middle" class="mf-micro">General strategies</text>
 
-                    <rect class="mf-know-chip k3" x="396" y="0" width="184" height="26" rx="8" fill="#ffffff" stroke="rgba(196,83,77,0.24)"/>
-                    <text x="488" y="17" text-anchor="middle" class="mf-chip" fill="#9c3f3a">&#10005; Failure History</text>
+                    <!-- Internal flow: Examples -> Skills -->
+                    <g class="mf-edge mf-edge-extract">
+                      <path d="M428 24 H366" fill="none" stroke="rgba(125,99,168,0.22)" stroke-width="1.5"/>
+                      <path class="mf-flow-line" d="M428 24 H366" fill="none" stroke="#7D63A8" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#m2ArrPurple)"/>
+                      <text x="398" y="15" text-anchor="middle" class="mf-lbl" style="font-size:9.2px;" fill="#5e4689">Extract</text>
+                    </g>
+
+                    <!-- Examples -->
+                    <rect class="mf-know-chip k3" x="432" y="0" width="188" height="46" rx="8" fill="#ffffff" stroke="rgba(54,135,87,0.34)"/>
+                    <text x="526" y="20" text-anchor="middle" class="mf-chip" fill="#286943">Examples</text>
+                    <text x="526" y="36" text-anchor="middle" class="mf-micro">Verified repair code</text>
                   </g>
+                </g>
+
+                <!-- ===== VERTICAL ARROWS: SAVE TO EXAMPLES & RETRIEVE / CALL TOOLS ===== -->
+                <!-- Save verified repair code DOWN into Examples -->
+                <g class="mf-edge mf-edge-distill">
+                  <path d="M733 186 C733 224 858 218 858 294" fill="none" stroke="rgba(54,135,87,0.22)" stroke-width="1.5"/>
+                  <path class="mf-flow-line" d="M733 186 C733 224 858 218 858 294" fill="none" stroke="#368757" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#m2ArrGreen)"/>
+                  <rect x="718" y="214" width="156" height="22" rx="11" fill="#f1faf4" stroke="rgba(54,135,87,0.28)"/>
+                  <text x="796" y="228.5" text-anchor="middle" class="mf-lbl" fill="#286943">&darr; Save to Examples</text>
+                </g>
+
+                <!-- Retrieve UP from Knowledge Base -> Parallel Agents -->
+                <g class="mf-edge mf-edge-reuse">
+                  <path d="M490 260 C490 226 336 226 336 189" fill="none" stroke="rgba(125,99,168,0.22)" stroke-width="1.5"/>
+                  <path class="mf-flow-line" d="M490 260 C490 226 336 226 336 189" fill="none" stroke="#7D63A8" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#m2ArrPurple)"/>
+                  <rect x="338" y="214" width="150" height="22" rx="11" fill="#f6f2fc" stroke="rgba(125,99,168,0.28)"/>
+                  <text x="413" y="228.5" text-anchor="middle" class="mf-lbl" fill="#5e4689">&uarr; Retrieve &amp; reuse</text>
+                </g>
+
+                <!-- Call tools UP from Tool Library -> Parallel Agents -->
+                <g class="mf-edge mf-edge-tools">
+                  <path d="M242 260 V190" fill="none" stroke="rgba(79,112,184,0.22)" stroke-width="1.5"/>
+                  <path class="mf-flow-line" d="M242 260 V190" fill="none" stroke="#4f70b8" stroke-width="2.1" stroke-dasharray="5 5" marker-end="url(#m2ArrBlue)"/>
+                  <rect x="191" y="214" width="102" height="22" rx="11" fill="#f2f6fd" stroke="rgba(79,112,184,0.25)"/>
+                  <text x="242" y="228.5" text-anchor="middle" class="mf-lbl" fill="#355292">&uarr; Call tools</text>
                 </g>
               </svg>
             </div>
