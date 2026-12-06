@@ -2248,14 +2248,14 @@
           {
             id: 'handle_grasp',
             label: 'Handle grasp: missed kettle handle',
-            failVideo: 'assets/videos/rw_pouring_grasp_fail_aligned.mp4',
-            repVideo: 'assets/videos/rw_pouring_grasp_repair_aligned.mp4'
+            failVideo: 'assets/videos/rw_pouring_grasp_fail_aligned.mp4?v=72',
+            repVideo: 'assets/videos/rw_pouring_grasp_repair_aligned.mp4?v=72'
           },
           {
             id: 'spout_alignment',
             label: 'Pouring alignment: spout off-center',
-            failVideo: 'assets/videos/rw_pouring_align_fail_aligned.mp4',
-            repVideo: 'assets/videos/rw_pouring_align_repair_aligned.mp4'
+            failVideo: 'assets/videos/rw_pouring_align_fail_aligned.mp4?v=72',
+            repVideo: 'assets/videos/rw_pouring_align_repair_aligned.mp4?v=72'
           }
         ]
       },
@@ -2267,14 +2267,14 @@
           {
             id: 'corn_grasp',
             label: 'Corn grasp: object not secured',
-            failVideo: 'assets/videos/rw_corn_grasp_fail_aligned.mp4',
-            repVideo: 'assets/videos/rw_corn_grasp_repair_aligned.mp4'
+            failVideo: 'assets/videos/rw_corn_grasp_fail_aligned.mp4?v=72',
+            repVideo: 'assets/videos/rw_corn_grasp_repair_aligned.mp4?v=72'
           },
           {
             id: 'handle_collision',
             label: 'Door closing: handle collision during descent',
-            failVideo: 'assets/videos/rw_corn_door_fail_aligned.mp4',
-            repVideo: 'assets/videos/rw_corn_door_repair_aligned.mp4'
+            failVideo: 'assets/videos/rw_corn_door_fail_aligned.mp4?v=72',
+            repVideo: 'assets/videos/rw_corn_door_repair_aligned.mp4?v=72'
           }
         ]
       },
@@ -2286,8 +2286,8 @@
           {
             id: 'scrubber_left_behind',
             label: 'Object collection: scrubber left behind',
-            failVideo: 'assets/videos/rw_tidying_scrubber_fail_aligned.mp4',
-            repVideo: 'assets/videos/rw_tidying_scrubber_repair_aligned.mp4'
+            failVideo: 'assets/videos/rw_tidying_scrubber_fail_aligned.mp4?v=72',
+            repVideo: 'assets/videos/rw_tidying_scrubber_repair_aligned.mp4?v=72'
           }
         ]
       }
