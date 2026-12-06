@@ -1652,265 +1652,247 @@ button {
   background: #fbfafe;
   border: 1px solid #e8e3f3;
   border-radius: 16px;
-  padding: 16px 18px;
+  padding: 14px 16px 12px;
   margin-bottom: 18px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-}
-
-.m2-flow-intro {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.55;
-  color: var(--ink-soft);
-}
-
-.m2-flow-main {
-  display: grid;
-  grid-template-columns: minmax(175px, 0.85fr) 44px minmax(250px, 1.35fr) 52px minmax(210px, 1.05fr);
-  align-items: center;
-  gap: 4px;
-}
-
-.m2-flow-box {
-  background: #ffffff;
-  border: 1px solid #e8e4f3;
-  border-radius: 13px;
-  padding: 12px 13px;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  height: 100%;
-  box-sizing: border-box;
-}
-
-.m2-flow-box.dispatch {
-  background: rgba(217, 130, 43, 0.04);
-  border-color: rgba(217, 130, 43, 0.22);
-}
-
-.m2-flow-box.agents {
-  background: rgba(125, 99, 168, 0.04);
-  border-color: rgba(125, 99, 168, 0.24);
-}
-
-.m2-flow-box.harness {
-  background: rgba(79, 112, 184, 0.05);
-  border-color: rgba(79, 112, 184, 0.22);
-}
-
-.m2-flow-k {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #4f4962;
-}
-
-.m2-flow-stack,
-.m2-agent-lanes {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.m2-flow-pill {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 6px 9px;
-  border-radius: 8px;
-  background: #ffffff;
-  border: 1px solid rgba(217, 130, 43, 0.22);
-  font-size: 11.5px;
-  color: #5c566e;
-}
-
-.m2-flow-pill strong {
-  font-family: var(--font-display);
-  font-size: 12px;
-  color: #8f4e12;
-}
-
-.m2-flow-pill.muted,
-.m2-agent-row.muted {
-  opacity: 0.72;
-  border-style: dashed;
-}
-
-.m2-agent-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 6px 10px;
-  border-radius: 8px;
-  background: #ffffff;
-  border: 1px solid rgba(125, 99, 168, 0.24);
-}
-
-.m2-agent-badge {
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--at-dark);
-  white-space: nowrap;
-}
-
-.m2-agent-cycle {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: #655e7a;
-  white-space: nowrap;
-}
-
-.m2-harness-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.m2-harness-list li {
-  font-size: 12px;
-  line-height: 1.35;
-  color: #534d66;
-  padding-left: 12px;
-  position: relative;
-}
-
-.m2-harness-list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 6px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: rgba(79, 112, 184, 0.65);
-}
-
-.m2-harness-list strong {
-  color: #324c85;
-  font-weight: 600;
-}
-
-.m2-flow-conn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-}
-
-.m2-flow-conn svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.m2-flow-conn span {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 600;
-  color: #7b748f;
-}
-
-.m2-flow-conn.bi .conn-top {
-  color: var(--at-dark);
-}
-
-.m2-flow-conn.bi .conn-bot {
-  color: #3f5ea3;
-}
-
-.m2-flow-bus {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  padding: 2px 0;
-}
-
-.m2-bus-arrow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
-.m2-bus-pill {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  padding: 4px 12px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-.m2-bus-arrow.up .m2-bus-pill {
-  color: var(--at-dark);
-  background: rgba(125, 99, 168, 0.09);
-  border: 1px solid rgba(125, 99, 168, 0.20);
-}
-
-.m2-bus-arrow.down .m2-bus-pill {
-  color: #2d6f49;
-  background: rgba(54, 135, 87, 0.09);
-  border: 1px solid rgba(54, 135, 87, 0.22);
-}
-
-.m2-eco-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
 
-.m2-eco-card {
-  border-radius: 11px;
-  padding: 11px 13px;
+.m2-anim-bar {
   display: flex;
-  flex-direction: column;
-  gap: 5px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-.m2-eco-card.tools {
-  background: rgba(79, 112, 184, 0.06);
-  border: 1px solid rgba(79, 112, 184, 0.20);
+.m2-anim-steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
-.m2-eco-card.skills {
-  background: rgba(125, 99, 168, 0.06);
-  border: 1px solid rgba(125, 99, 168, 0.20);
+.m2-anim-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px 4px 6px;
+  border-radius: 999px;
+  border: 1px solid #e4dff0;
+  background: #ffffff;
+  color: #655e7a;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.m2-eco-card.pool {
-  background: rgba(54, 135, 87, 0.06);
-  border: 1px solid rgba(54, 135, 87, 0.20);
+.m2-anim-pill span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: rgba(125, 99, 168, 0.12);
+  color: var(--at-dark);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
 }
 
-.m2-eco-tag {
+.m2-anim-pill:hover {
+  border-color: rgba(125, 99, 168, 0.42);
+  color: var(--ink);
+}
+
+.m2-anim-pill.active {
+  background: rgba(125, 99, 168, 0.12);
+  border-color: rgba(125, 99, 168, 0.48);
+  color: var(--at-dark);
+}
+
+.m2-anim-pill.active span {
+  background: var(--at);
+  color: #ffffff;
+}
+
+.m2-anim-toggle {
+  border: 1px solid #e2dced;
+  background: #ffffff;
+  color: #655e7a;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.m2-anim-toggle:hover {
+  border-color: var(--at);
+  color: var(--at-dark);
+}
+
+.m2-anim-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.m2-flow-svg {
+  display: block;
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+}
+
+.m2-flow-svg .mf-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.m2-flow-svg .mf-sub {
+  font-family: var(--font-sans);
+  font-size: 10.8px;
+  fill: #726c84;
+}
+
+.m2-flow-svg .mf-item {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  fill: #312c42;
+}
+
+.m2-flow-svg .mf-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  fill: #644b91;
+}
+
+.m2-flow-svg .mf-lbl {
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
-.m2-eco-card.tools .m2-eco-tag { color: #39589a; }
-.m2-eco-card.skills .m2-eco-tag { color: var(--at-dark); }
-.m2-eco-card.pool .m2-eco-tag { color: #2b6f47; }
+.m2-flow-svg .mf-chip {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  fill: #47425b;
+}
 
-.m2-eco-card p {
-  margin: 0;
+.m2-flow-svg .mf-micro {
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+  font-weight: 600;
+  fill: #746d87;
+}
+
+.m2-flow-svg .mf-harness-tag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  fill: #3d5b9e;
+}
+
+.m2-flow-svg .mf-seed-k {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  fill: #5c566e;
+}
+
+.m2-flow-svg .mf-seed-v {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.m2-flow-svg .mf-seed-v.ok {
+  fill: #2e754c;
+}
+
+.m2-flow-svg .mf-seed-v.s2-mark {
+  fill: #b84640;
+}
+
+.m2-flow-svg .mf-tile {
+  fill: rgba(54, 135, 87, 0.08);
+  stroke: rgba(54, 135, 87, 0.22);
+  stroke-width: 1.1;
+  transition: fill 0.35s ease, stroke 0.35s ease;
+}
+
+.m2-flow-svg .mf-tile-ok {
   font-size: 12px;
-  line-height: 1.48;
-  color: #544e67;
+  font-weight: 700;
+  fill: rgba(46, 117, 76, 0.35);
+  transition: fill 0.35s ease;
 }
+
+/* Smooth animated dashed flow lines */
+@keyframes mfDashFlow {
+  from { stroke-dashoffset: 20; }
+  to   { stroke-dashoffset: 0; }
+}
+
+.m2-flow-svg .mf-flow-line {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.m2-flow-svg .mf-block .mf-card {
+  transition: stroke-width 0.25s ease, filter 0.25s ease, fill 0.25s ease;
+}
+
+/* Step 0: Parallel Dispatch + Call Tools */
+.m2-flow-svg.step-0 .mf-dispatch .mf-card { stroke-width: 2.2; filter: drop-shadow(0 4px 10px rgba(217,130,43,0.16)); }
+.m2-flow-svg.step-0 .mf-agents .mf-card { stroke-width: 2.2; filter: drop-shadow(0 4px 12px rgba(125,99,168,0.18)); }
+.m2-flow-svg.step-0 .mf-edge-dispatch .mf-flow-line,
+.m2-flow-svg.step-0 .mf-edge-tools .mf-flow-line { opacity: 1; animation: mfDashFlow 0.85s linear infinite; }
+
+/* Step 1: Small-batch Smoke Test + Fail->Revise loop */
+.m2-flow-svg.step-1 .mf-agents .mf-card,
+.m2-flow-svg.step-1 .mf-smoke .mf-card { stroke-width: 2.3; filter: drop-shadow(0 4px 12px rgba(79,112,184,0.20)); }
+.m2-flow-svg.step-1 .mf-edge-smoke .mf-flow-line,
+.m2-flow-svg.step-1 .mf-edge-revise .mf-flow-line { opacity: 1; animation: mfDashFlow 0.75s linear infinite; }
+.m2-flow-svg.step-1 .mf-seed.s2 { fill: rgba(196,83,77,0.22); stroke: #c4534d; stroke-width: 1.8; }
+
+/* Step 2: Smoke Pass -> Expand Cluster (all 8 same-mode trajectories light up green!) */
+.m2-flow-svg.step-2 .mf-smoke .mf-seed.s2 { fill: rgba(54,135,87,0.16); stroke: #368757; }
+.m2-flow-svg.step-2 .mf-expand .mf-card { stroke-width: 2.3; fill: rgba(54,135,87,0.03); filter: drop-shadow(0 4px 12px rgba(54,135,87,0.20)); }
+.m2-flow-svg.step-2 .mf-edge-expand .mf-flow-line { opacity: 1; animation: mfDashFlow 0.75s linear infinite; }
+.m2-flow-svg.step-2 .mf-tile { fill: rgba(54, 135, 87, 0.22); stroke: rgba(54, 135, 87, 0.58); }
+.m2-flow-svg.step-2 .mf-tile-ok { fill: #25643f; }
+
+/* Step 3: Distill Verified Policy -> Knowledge Library + Repair Dataset */
+.m2-flow-svg.step-3 .mf-tile { fill: rgba(54, 135, 87, 0.18); stroke: rgba(54, 135, 87, 0.45); }
+.m2-flow-svg.step-3 .mf-tile-ok { fill: #286943; }
+.m2-flow-svg.step-3 .mf-dataset .mf-card,
+.m2-flow-svg.step-3 .mf-knowledge .mf-card { stroke-width: 2.3; filter: drop-shadow(0 4px 12px rgba(54,135,87,0.18)); }
+.m2-flow-svg.step-3 .mf-edge-dataset .mf-flow-line,
+.m2-flow-svg.step-3 .mf-edge-distill .mf-flow-line { opacity: 1; animation: mfDashFlow 0.8s linear infinite; }
+.m2-flow-svg.step-3 .mf-know-chip.k1,
+.m2-flow-svg.step-3 .mf-know-chip.k2 { fill: rgba(54,135,87,0.12); stroke: #368757; stroke-width: 1.5; }
+
+/* Step 4: Cross-Task Skill Reuse (Knowledge + Tools -> Next Parallel Agents) */
+.m2-flow-svg.step-4 .mf-knowledge .mf-card,
+.m2-flow-svg.step-4 .mf-tools .mf-card,
+.m2-flow-svg.step-4 .mf-agents .mf-card { stroke-width: 2.3; filter: drop-shadow(0 4px 12px rgba(125,99,168,0.20)); }
+.m2-flow-svg.step-4 .mf-edge-reuse .mf-flow-line,
+.m2-flow-svg.step-4 .mf-edge-tools .mf-flow-line { opacity: 1; animation: mfDashFlow 0.8s linear infinite; }
+.m2-flow-svg.step-4 .mf-know-chip.k1 { fill: rgba(125,99,168,0.14); stroke: #7D63A8; stroke-width: 1.5; }
+.m2-flow-svg.step-4 .mf-agent-2 .mf-subbox,
+.m2-flow-svg.step-4 .mf-agent-n .mf-subbox { fill: rgba(125,99,168,0.10); stroke: #7D63A8; stroke-width: 1.6; }
 
 .m2-drill-head {
   display: flex;
@@ -1945,24 +1927,6 @@ button {
   font-size: 14.5px;
   font-weight: 600;
   color: var(--ink);
-}
-
-@media (max-width: 960px) {
-  .m2-flow-main {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-  .m2-flow-conn {
-    display: none;
-  }
-  .m2-flow-bus,
-  .m2-eco-grid {
-    grid-template-columns: 1fr;
-  }
-  .m2-bus-pill {
-    white-space: normal;
-    text-align: center;
-  }
 }
 
 .m2-step-pills {

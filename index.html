@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=66" />
-  <link rel="stylesheet" href="assets/css/style.css?v=66" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=67" />
+  <link rel="stylesheet" href="assets/css/style.css?v=67" />
 </head>
 <body>
 
@@ -323,102 +323,270 @@
             </div>
           </div>
 
-          <!-- Layer 1: General Multi-Agent Harness & Knowledge Accumulation Flowchart -->
-          <div class="m2-flow-panel">
-            <p class="m2-flow-intro">
-              Failure modes from multiple tasks are dispatched to independent coding agents running in parallel. All agents operate through one shared execution harness—querying unified tool and skill libraries, refining policies from rollout feedback, and distilling verified repairs back into the shared ecosystem.
-            </p>
-
-            <!-- Top Row: Dispatch -> Parallel Agents <-> Shared Execution Harness -->
-            <div class="m2-flow-main">
-              <!-- Stage 1: Task Dispatch -->
-              <div class="m2-flow-box dispatch">
-                <span class="m2-flow-k">1 &middot; Failure Dispatch</span>
-                <div class="m2-flow-stack">
-                  <div class="m2-flow-pill"><strong>Task A</strong><span>Failure modes &amp; <em>t</em><sup>*</sup></span></div>
-                  <div class="m2-flow-pill"><strong>Task B</strong><span>Failure modes &amp; <em>t</em><sup>*</sup></span></div>
-                  <div class="m2-flow-pill muted"><strong>Task N</strong><span>Queued failure modes</span></div>
-                </div>
+          <!-- Layer 1: Animated Visual Flowchart (Parallel Agents -> Smoke Test -> Cluster Expand -> Knowledge Reuse) -->
+          <div class="m2-flow-panel" id="m2AnimPanel">
+            <div class="m2-anim-bar">
+              <div class="m2-anim-steps" id="m2AnimSteps" role="tablist" aria-label="Synthesis workflow stages">
+                <button class="m2-anim-pill active" type="button" data-step="0"><span>1</span>Parallel Agents</button>
+                <button class="m2-anim-pill" type="button" data-step="1"><span>2</span>Smoke Test</button>
+                <button class="m2-anim-pill" type="button" data-step="2"><span>3</span>Expand Cluster</button>
+                <button class="m2-anim-pill" type="button" data-step="3"><span>4</span>Distill Knowledge</button>
+                <button class="m2-anim-pill" type="button" data-step="4"><span>5</span>Reuse Skills</button>
               </div>
-
-              <!-- Connector 1: Fan-out -->
-              <div class="m2-flow-conn" aria-hidden="true">
-                <svg viewBox="0 0 36 120" fill="none">
-                  <path d="M2 60 H14 C20 60 18 24 28 24 H33" stroke="#9b92b2" stroke-width="1.6" stroke-linecap="round"/>
-                  <path d="M2 60 H33" stroke="#9b92b2" stroke-width="1.6" stroke-linecap="round"/>
-                  <path d="M2 60 H14 C20 60 18 96 28 96 H33" stroke="#9b92b2" stroke-width="1.6" stroke-linecap="round"/>
-                  <path d="M29 20 L34 24 L29 28 M29 56 L34 60 L29 64 M29 92 L34 96 L29 100" stroke="#9b92b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span>Dispatch</span>
-              </div>
-
-              <!-- Stage 2: Parallel Coding Agents -->
-              <div class="m2-flow-box agents">
-                <span class="m2-flow-k">2 &middot; Parallel Coding Agents (1-to-1 Task Ownership)</span>
-                <div class="m2-agent-lanes">
-                  <div class="m2-agent-row">
-                    <span class="m2-agent-badge">Coding Agent 1</span>
-                    <span class="m2-agent-cycle">Retrieve &rarr; Synthesize &rarr; Revise</span>
-                  </div>
-                  <div class="m2-agent-row">
-                    <span class="m2-agent-badge">Coding Agent 2</span>
-                    <span class="m2-agent-cycle">Retrieve &rarr; Synthesize &rarr; Revise</span>
-                  </div>
-                  <div class="m2-agent-row muted">
-                    <span class="m2-agent-badge">Coding Agent N</span>
-                    <span class="m2-agent-cycle">Concurrent repair loop</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Connector 2: Bidirectional Candidates / Feedback -->
-              <div class="m2-flow-conn bi" aria-hidden="true">
-                <span class="conn-top">Policies</span>
-                <svg viewBox="0 0 44 40" fill="none">
-                  <path d="M4 13 H39 M34 8 L40 13 L34 18" stroke="#7D63A8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M40 27 H5 M10 22 L4 27 L10 32" stroke="#4f70b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span class="conn-bot">Feedback</span>
-              </div>
-
-              <!-- Stage 3: Shared Execution Harness -->
-              <div class="m2-flow-box harness">
-                <span class="m2-flow-k">3 &middot; Shared Execution Harness</span>
-                <ul class="m2-harness-list">
-                  <li><strong>State reset</strong> at verified <em>t</em><sup>*</sup></li>
-                  <li><strong>Worker pool</strong> for parallel rollouts</li>
-                  <li><strong>Smoke-test &rarr; expand</strong> across cluster</li>
-                  <li><strong>Video &amp; log feedback</strong> + verification</li>
-                </ul>
-              </div>
+              <button class="m2-anim-toggle" id="m2AnimToggle" type="button" title="Pause or play flowchart animation">Pause</button>
             </div>
 
-            <!-- Bidirectional Knowledge Bus between Top Loop and Shared Libraries -->
-            <div class="m2-flow-bus" aria-hidden="true">
-              <div class="m2-bus-arrow up">
-                <span class="m2-bus-line"></span>
-                <span class="m2-bus-pill">&uarr; Agents retrieve tools, reusable skills &amp; prior repair strategies</span>
-              </div>
-              <div class="m2-bus-arrow down">
-                <span class="m2-bus-line"></span>
-                <span class="m2-bus-pill">&darr; Verified policies distilled into skills &amp; promoted to training pool</span>
-              </div>
-            </div>
+            <div class="m2-anim-svg-wrap">
+              <svg id="m2FlowSvg" class="m2-flow-svg step-0" viewBox="0 0 980 352" role="img" aria-label="Animated multi-agent code-policy synthesis flowchart">
+                <defs>
+                  <marker id="m2ArrGray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#9b93b0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </marker>
+                  <marker id="m2ArrPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#7D63A8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  </marker>
+                  <marker id="m2ArrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#4f70b8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  </marker>
+                  <marker id="m2ArrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#368757" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  </marker>
+                  <marker id="m2ArrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#c4534d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                  </marker>
+                </defs>
 
-            <!-- Bottom Row: Shared Ecosystem (Tool Library | Skill Library | Verified Policy Pool) -->
-            <div class="m2-eco-grid">
-              <div class="m2-eco-card tools">
-                <span class="m2-eco-tag">Tool Library</span>
-                <p>Unified perception, 3D pose estimation, grasp planning, and continuous motion-control APIs invoked across tasks.</p>
-              </div>
-              <div class="m2-eco-card skills">
-                <span class="m2-eco-tag">Reusable Skill Library</span>
-                <p>Composable manipulation primitives and recovery patterns distilled from successful repairs so new agents build on proven building blocks.</p>
-              </div>
-              <div class="m2-eco-card pool">
-                <span class="m2-eco-tag">Verified Policy &amp; Trajectory Pool</span>
-                <p>Validated repair programs act as cross-task references (with failed attempts logged to avoid repetition), while verified trajectories feed into Data Curation.</p>
-              </div>
+                <!-- ===== BLOCK 1: FAILURE CLUSTERS ===== -->
+                <g class="mf-block mf-dispatch" transform="translate(14, 24)">
+                  <rect class="mf-card" width="148" height="162" rx="13" fill="rgba(217,130,43,0.05)" stroke="rgba(217,130,43,0.28)" stroke-width="1.4"/>
+                  <!-- Target icon -->
+                  <g transform="translate(12, 12)" stroke="#b8681b" stroke-width="1.6" fill="none">
+                    <circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="8" r="2.6"/>
+                  </g>
+                  <text x="33" y="24" class="mf-title" fill="#9a5314">Failure Modes</text>
+                  <g transform="translate(11, 38)">
+                    <rect width="126" height="32" rx="8" fill="#ffffff" stroke="rgba(217,130,43,0.24)" stroke-width="1"/>
+                    <text x="10" y="20" class="mf-item">Task A</text>
+                    <circle cx="82" cy="16" r="3.4" fill="rgba(196,83,77,0.55)"/><circle cx="95" cy="16" r="3.4" fill="rgba(196,83,77,0.55)"/><circle cx="108" cy="16" r="3.4" fill="rgba(196,83,77,0.55)"/>
+                  </g>
+                  <g transform="translate(11, 78)">
+                    <rect width="126" height="32" rx="8" fill="#ffffff" stroke="rgba(217,130,43,0.24)" stroke-width="1"/>
+                    <text x="10" y="20" class="mf-item">Task B</text>
+                    <circle cx="82" cy="16" r="3.4" fill="rgba(196,83,77,0.55)"/><circle cx="95" cy="16" r="3.4" fill="rgba(196,83,77,0.55)"/><circle cx="108" cy="16" r="3.4" fill="rgba(196,83,77,0.55)"/>
+                  </g>
+                  <g transform="translate(11, 118)" opacity="0.72">
+                    <rect width="126" height="32" rx="8" fill="#ffffff" stroke="rgba(217,130,43,0.24)" stroke-width="1" stroke-dasharray="3 3"/>
+                    <text x="10" y="20" class="mf-item">Task N</text>
+                    <circle cx="82" cy="16" r="3.4" fill="rgba(196,83,77,0.45)"/><circle cx="95" cy="16" r="3.4" fill="rgba(196,83,77,0.45)"/><circle cx="108" cy="16" r="3.4" fill="rgba(196,83,77,0.45)"/>
+                  </g>
+                </g>
+
+                <!-- ===== CONNECTOR 1: FAN-OUT DISPATCH ===== -->
+                <g class="mf-edge mf-edge-dispatch">
+                  <path d="M162 78 C182 78 182 78 202 78" fill="none" stroke="#9b93b0" stroke-width="1.6" marker-end="url(#m2ArrGray)"/>
+                  <path d="M162 118 C182 118 182 118 202 118" fill="none" stroke="#9b93b0" stroke-width="1.6" marker-end="url(#m2ArrGray)"/>
+                  <path d="M162 158 C182 158 182 158 202 158" fill="none" stroke="#9b93b0" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#m2ArrGray)"/>
+                  <path class="mf-flow-line" d="M162 78 H202" fill="none" stroke="#7D63A8" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#m2ArrPurple)"/>
+                  <path class="mf-flow-line" d="M162 118 H202" fill="none" stroke="#7D63A8" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#m2ArrPurple)"/>
+                </g>
+
+                <!-- ===== BLOCK 2: PARALLEL CODING AGENTS ===== -->
+                <g class="mf-block mf-agents" transform="translate(206, 24)">
+                  <rect class="mf-card" width="184" height="162" rx="13" fill="rgba(125,99,168,0.05)" stroke="rgba(125,99,168,0.28)" stroke-width="1.4"/>
+                  <!-- Bot icon -->
+                  <g transform="translate(12, 11)" stroke="#684d96" stroke-width="1.6" fill="none">
+                    <rect x="2" y="4" width="13" height="10" rx="3"/><line x1="8.5" y1="1" x2="8.5" y2="4"/><circle cx="6.2" cy="9" r="1" fill="#684d96"/><circle cx="10.8" cy="9" r="1" fill="#684d96"/>
+                  </g>
+                  <text x="34" y="24" class="mf-title" fill="#5e4689">Parallel Agents</text>
+                  <!-- Agent 1 -->
+                  <g class="mf-agent-1" transform="translate(11, 38)">
+                    <rect class="mf-subbox" width="162" height="32" rx="8" fill="#ffffff" stroke="rgba(125,99,168,0.28)" stroke-width="1.1"/>
+                    <text x="10" y="20" class="mf-item" fill="#5e4689">Agent 1</text>
+                    <rect x="108" y="7" width="44" height="18" rx="5" fill="rgba(125,99,168,0.11)"/>
+                    <text x="130" y="19.5" text-anchor="middle" class="mf-code">&lt;/&gt;</text>
+                  </g>
+                  <!-- Agent 2 -->
+                  <g class="mf-agent-2" transform="translate(11, 78)">
+                    <rect class="mf-subbox" width="162" height="32" rx="8" fill="#ffffff" stroke="rgba(125,99,168,0.28)" stroke-width="1.1"/>
+                    <text x="10" y="20" class="mf-item" fill="#5e4689">Agent 2</text>
+                    <rect x="108" y="7" width="44" height="18" rx="5" fill="rgba(125,99,168,0.11)"/>
+                    <text x="130" y="19.5" text-anchor="middle" class="mf-code">&lt;/&gt;</text>
+                  </g>
+                  <!-- Agent N -->
+                  <g class="mf-agent-n" transform="translate(11, 118)" opacity="0.78">
+                    <rect class="mf-subbox" width="162" height="32" rx="8" fill="#ffffff" stroke="rgba(125,99,168,0.26)" stroke-width="1" stroke-dasharray="3 3"/>
+                    <text x="10" y="20" class="mf-item" fill="#5e4689">Agent N</text>
+                    <rect x="108" y="7" width="44" height="18" rx="5" fill="rgba(125,99,168,0.09)"/>
+                    <text x="130" y="19.5" text-anchor="middle" class="mf-code">&lt;/&gt;</text>
+                  </g>
+                </g>
+
+                <!-- ===== CONNECTOR 2: POLICY -> SMOKE TEST & FAIL LOOP BACK ===== -->
+                <g class="mf-edge mf-edge-smoke">
+                  <path d="M390 88 H434" fill="none" stroke="#9b93b0" stroke-width="1.6" marker-end="url(#m2ArrGray)"/>
+                  <path class="mf-flow-line" d="M390 88 H434" fill="none" stroke="#7D63A8" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#m2ArrPurple)"/>
+                  <text x="412" y="79" text-anchor="middle" class="mf-lbl" fill="#684d96">Policy</text>
+                </g>
+                <!-- Fail feedback arc (Smoke Test -> Agents) -->
+                <g class="mf-edge mf-edge-revise">
+                  <path d="M438 148 C416 148 416 148 394 148" fill="none" stroke="rgba(196,83,77,0.55)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#m2ArrRed)"/>
+                  <path class="mf-flow-line" d="M438 148 H394" fill="none" stroke="#c4534d" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#m2ArrRed)"/>
+                  <text x="413" y="164" text-anchor="middle" class="mf-lbl" style="font-size:9.5px;" fill="#b44640">Revise</text>
+                </g>
+
+                <!-- ===== SHARED HARNESS FRAME AROUND SMOKE TEST + CLUSTER EXPANSION ===== -->
+                <rect x="436" y="8" width="388" height="190" rx="16" fill="rgba(79,112,184,0.025)" stroke="rgba(79,112,184,0.22)" stroke-width="1.2" stroke-dasharray="5 4"/>
+                <rect x="556" y="0" width="148" height="18" rx="9" fill="#eef2fb" stroke="rgba(79,112,184,0.26)" stroke-width="1"/>
+                <text x="630" y="12.5" text-anchor="middle" class="mf-harness-tag">SHARED HARNESS</text>
+
+                <!-- ===== BLOCK 3: SMALL-BATCH SMOKE TEST ===== -->
+                <g class="mf-block mf-smoke" transform="translate(446, 26)">
+                  <rect class="mf-card" width="160" height="160" rx="13" fill="#ffffff" stroke="rgba(79,112,184,0.30)" stroke-width="1.4"/>
+                  <!-- Flask / test icon -->
+                  <g transform="translate(12, 11)" stroke="#3f5ea3" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2 H11 M7 2 V6.5 L3.2 13.2 A1.2 1.2 0 0 0 4.2 15 H12.8 A1.2 1.2 0 0 0 13.8 13.2 L10 6.5 V2"/>
+                  </g>
+                  <text x="33" y="24" class="mf-title" fill="#355292">Smoke Test</text>
+                  <text x="14" y="43" class="mf-sub">Small batch (3 seeds)</text>
+                  <!-- 3 seed visual slots -->
+                  <g transform="translate(14, 56)">
+                    <rect class="mf-seed s1" x="0" y="0" width="38" height="44" rx="8" fill="rgba(54,135,87,0.12)" stroke="rgba(54,135,87,0.36)" stroke-width="1.2"/>
+                    <text x="19" y="19" text-anchor="middle" class="mf-seed-k">S1</text>
+                    <text x="19" y="36" text-anchor="middle" class="mf-seed-v ok">&#10003;</text>
+
+                    <rect class="mf-seed s2" x="47" y="0" width="38" height="44" rx="8" fill="rgba(196,83,77,0.12)" stroke="rgba(196,83,77,0.38)" stroke-width="1.2"/>
+                    <text x="66" y="19" text-anchor="middle" class="mf-seed-k">S2</text>
+                    <text x="66" y="36" text-anchor="middle" class="mf-seed-v s2-mark">&#10005;</text>
+
+                    <rect class="mf-seed s3" x="94" y="0" width="38" height="44" rx="8" fill="rgba(54,135,87,0.12)" stroke="rgba(54,135,87,0.36)" stroke-width="1.2"/>
+                    <text x="113" y="19" text-anchor="middle" class="mf-seed-k">S3</text>
+                    <text x="113" y="36" text-anchor="middle" class="mf-seed-v ok">&#10003;</text>
+                  </g>
+                  <!-- Video + log mini badges -->
+                  <g transform="translate(14, 114)">
+                    <rect x="0" y="0" width="62" height="22" rx="6" fill="#f4f6fc" stroke="rgba(79,112,184,0.18)"/>
+                    <text x="31" y="14.5" text-anchor="middle" class="mf-chip">Video</text>
+                    <rect x="70" y="0" width="62" height="22" rx="6" fill="#f4f6fc" stroke="rgba(79,112,184,0.18)"/>
+                    <text x="101" y="14.5" text-anchor="middle" class="mf-chip">Logs</text>
+                  </g>
+                  <text x="80" y="150" text-anchor="middle" class="mf-micro">Reset at t*</text>
+                </g>
+
+                <!-- ===== CONNECTOR 3: PASS -> EXPAND ===== -->
+                <g class="mf-edge mf-edge-expand">
+                  <path d="M606 106 H648" fill="none" stroke="#9b93b0" stroke-width="1.6" marker-end="url(#m2ArrGray)"/>
+                  <path class="mf-flow-line" d="M606 106 H648" fill="none" stroke="#368757" stroke-width="2.3" stroke-dasharray="5 5" marker-end="url(#m2ArrGreen)"/>
+                  <text x="627" y="96" text-anchor="middle" class="mf-lbl" fill="#2e754c">Pass</text>
+                </g>
+
+                <!-- ===== BLOCK 4: EXPAND TO CLUSTER (SAME-MODE TRAJECTORIES) ===== -->
+                <g class="mf-block mf-expand" transform="translate(652, 26)">
+                  <rect class="mf-card" width="162" height="160" rx="13" fill="#ffffff" stroke="rgba(54,135,87,0.32)" stroke-width="1.4"/>
+                  <!-- Grid / cluster icon -->
+                  <g transform="translate(12, 11)" stroke="#2e754c" stroke-width="1.6" fill="none">
+                    <rect x="2" y="2" width="5" height="5" rx="1.2"/><rect x="9.5" y="2" width="5" height="5" rx="1.2"/><rect x="2" y="9.5" width="5" height="5" rx="1.2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/>
+                  </g>
+                  <text x="33" y="24" class="mf-title" fill="#286943">Expand Cluster</text>
+                  <text x="14" y="43" class="mf-sub">Same-mode trajectories</text>
+                  <!-- 2x4 parallel trajectory tiles -->
+                  <g class="mf-cluster-tiles" transform="translate(14, 54)">
+                    <rect class="mf-tile t1" x="0" y="0" width="29" height="28" rx="6"/><text x="14.5" y="18.5" text-anchor="middle" class="mf-tile-ok">&#10003;</text>
+                    <rect class="mf-tile t2" x="35" y="0" width="29" height="28" rx="6"/><text x="49.5" y="18.5" text-anchor="middle" class="mf-tile-ok">&#10003;</text>
+                    <rect class="mf-tile t3" x="70" y="0" width="29" height="28" rx="6"/><text x="84.5" y="18.5" text-anchor="middle" class="mf-tile-ok">&#10003;</text>
+                    <rect class="mf-tile t4" x="105" y="0" width="29" height="28" rx="6"/><text x="119.5" y="18.5" text-anchor="middle" class="mf-tile-ok">&#10003;</text>
+                    <rect class="mf-tile t5" x="0" y="35" width="29" height="28" rx="6"/><text x="14.5" y="53.5" text-anchor="middle" class="mf-tile-ok">&#10003;</text>
+                    <rect class="mf-tile t6" x="35" y="35" width="29" height="28" rx="6"/><text x="49.5" y="53.5" text-anchor="middle" class="mf-tile-ok">&#10003;</text>
+                    <rect class="mf-tile t7" x="70" y="35" width="29" height="28" rx="6"/><text x="84.5" y="53.5" text-anchor="middle" class="mf-tile-ok">&#10003;</text>
+                    <rect class="mf-tile t8" x="105" y="35" width="29" height="28" rx="6"/><text x="119.5" y="53.5" text-anchor="middle" class="mf-tile-ok">&#10003;</text>
+                  </g>
+                  <text x="81" y="144" text-anchor="middle" class="mf-micro" fill="#2e754c">Parallel worker pool</text>
+                </g>
+
+                <!-- ===== CONNECTOR 4: -> REPAIR POOL ===== -->
+                <g class="mf-edge mf-edge-dataset">
+                  <path d="M814 106 H850" fill="none" stroke="#9b93b0" stroke-width="1.6" marker-end="url(#m2ArrGray)"/>
+                  <path class="mf-flow-line" d="M814 106 H850" fill="none" stroke="#368757" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#m2ArrGreen)"/>
+                </g>
+
+                <!-- ===== BLOCK 5: REPAIR DATASET OUTPUT ===== -->
+                <g class="mf-block mf-dataset" transform="translate(854, 48)">
+                  <rect class="mf-card" width="112" height="116" rx="13" fill="rgba(54,135,87,0.07)" stroke="rgba(54,135,87,0.34)" stroke-width="1.4"/>
+                  <!-- Database/layers icon -->
+                  <g transform="translate(46, 18)" stroke="#2b6f47" stroke-width="1.7" fill="none">
+                    <ellipse cx="10" cy="4.5" rx="8" ry="3.2"/>
+                    <path d="M2 4.5 V11 C2 12.8 5.6 14.2 10 14.2 C14.4 14.2 18 12.8 18 11 V4.5"/>
+                    <path d="M2 11 V17 C2 18.8 5.6 20.2 10 20.2 C14.4 20.2 18 18.8 18 17 V11"/>
+                  </g>
+                  <text x="56" y="61" text-anchor="middle" class="mf-title" fill="#286943">Repair Data</text>
+                  <text x="56" y="79" text-anchor="middle" class="mf-micro">Verified demos</text>
+                  <rect x="14" y="89" width="84" height="18" rx="9" fill="#ffffff" stroke="rgba(54,135,87,0.28)"/>
+                  <text x="56" y="101.5" text-anchor="middle" class="mf-micro" fill="#286943">&rarr; Data Curation</text>
+                </g>
+
+                <!-- ===== VERTICAL ARROWS: DISTILL DOWN (Cluster -> Knowledge) & REUSE UP (Knowledge + Tools -> Agents) ===== -->
+                <!-- Distill DOWN -->
+                <g class="mf-edge mf-edge-distill">
+                  <path d="M733 186 V254" fill="none" stroke="rgba(54,135,87,0.35)" stroke-width="1.7" marker-end="url(#m2ArrGreen)"/>
+                  <path class="mf-flow-line" d="M733 186 V254" fill="none" stroke="#368757" stroke-width="2.4" stroke-dasharray="5 5" marker-end="url(#m2ArrGreen)"/>
+                  <rect x="656" y="212" width="154" height="22" rx="11" fill="#f1faf4" stroke="rgba(54,135,87,0.28)"/>
+                  <text x="733" y="226.5" text-anchor="middle" class="mf-lbl" fill="#286943">&darr; Distill verified code</text>
+                </g>
+
+                <!-- Reuse UP from Knowledge -> Agents -->
+                <g class="mf-edge mf-edge-reuse">
+                  <path d="M460 258 C460 226 320 232 320 190" fill="none" stroke="rgba(125,99,168,0.35)" stroke-width="1.7" marker-end="url(#m2ArrPurple)"/>
+                  <path class="mf-flow-line" d="M460 258 C460 226 320 232 320 190" fill="none" stroke="#7D63A8" stroke-width="2.4" stroke-dasharray="5 5" marker-end="url(#m2ArrPurple)"/>
+                  <rect x="334" y="212" width="166" height="22" rx="11" fill="#f6f2fc" stroke="rgba(125,99,168,0.28)"/>
+                  <text x="417" y="226.5" text-anchor="middle" class="mf-lbl" fill="#5e4689">&uarr; Next agents reuse</text>
+                </g>
+
+                <!-- Tool call UP from Tool Library -> Agents -->
+                <g class="mf-edge mf-edge-tools">
+                  <path d="M242 258 V190" fill="none" stroke="rgba(79,112,184,0.35)" stroke-width="1.6" marker-end="url(#m2ArrBlue)"/>
+                  <path class="mf-flow-line" d="M242 258 V190" fill="none" stroke="#4f70b8" stroke-width="2.2" stroke-dasharray="5 5" marker-end="url(#m2ArrBlue)"/>
+                  <rect x="195" y="212" width="94" height="22" rx="11" fill="#f2f6fd" stroke="rgba(79,112,184,0.25)"/>
+                  <text x="242" y="226.5" text-anchor="middle" class="mf-lbl" fill="#355292">&uarr; Call APIs</text>
+                </g>
+
+                <!-- ===== BOTTOM ROW: TOOL LIBRARY + KNOWLEDGE & SKILL LIBRARY ===== -->
+                <!-- Tool Library -->
+                <g class="mf-block mf-tools" transform="translate(14, 258)">
+                  <rect class="mf-card" width="322" height="80" rx="13" fill="rgba(79,112,184,0.05)" stroke="rgba(79,112,184,0.26)" stroke-width="1.4"/>
+                  <!-- Wrench icon -->
+                  <g transform="translate(14, 12)" stroke="#355292" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12.5 3.5 A3.5 3.5 0 0 0 7.8 8.2 L3 13 A1.2 1.2 0 0 0 4.7 14.7 L9.5 9.9 A3.5 3.5 0 0 0 14.2 5.2 L12.2 7.2 L10.5 5.5 Z"/>
+                  </g>
+                  <text x="36" y="25" class="mf-title" fill="#355292">Tool Library</text>
+                  <g transform="translate(14, 41)">
+                    <rect x="0" y="0" width="72" height="24" rx="7" fill="#ffffff" stroke="rgba(79,112,184,0.22)"/><text x="36" y="15.5" text-anchor="middle" class="mf-chip">Perception</text>
+                    <rect x="78" y="0" width="66" height="24" rx="7" fill="#ffffff" stroke="rgba(79,112,184,0.22)"/><text x="111" y="15.5" text-anchor="middle" class="mf-chip">3D Pose</text>
+                    <rect x="150" y="0" width="64" height="24" rx="7" fill="#ffffff" stroke="rgba(79,112,184,0.22)"/><text x="182" y="15.5" text-anchor="middle" class="mf-chip">Grasp</text>
+                    <rect x="220" y="0" width="74" height="24" rx="7" fill="#ffffff" stroke="rgba(79,112,184,0.22)"/><text x="257" y="15.5" text-anchor="middle" class="mf-chip">Control</text>
+                  </g>
+                </g>
+
+                <!-- Knowledge & Skill Library -->
+                <g class="mf-block mf-knowledge" transform="translate(358, 258)">
+                  <rect class="mf-card" width="608" height="80" rx="13" fill="rgba(125,99,168,0.055)" stroke="rgba(125,99,168,0.28)" stroke-width="1.4"/>
+                  <!-- Book icon -->
+                  <g transform="translate(14, 12)" stroke="#5e4689" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 3.5 H7 A2.5 2.5 0 0 1 9.5 6 V15 A2 2 0 0 0 7.5 13 H2 Z"/>
+                    <path d="M17 3.5 H12 A2.5 2.5 0 0 0 9.5 6 V15 A2 2 0 0 1 11.5 13 H17 Z"/>
+                  </g>
+                  <text x="38" y="25" class="mf-title" fill="#5e4689">Knowledge &amp; Skill Library</text>
+                  <text x="218" y="25" class="mf-sub">Shared across tasks &amp; agents</text>
+                  <g transform="translate(14, 41)">
+                    <rect class="mf-know-chip k1" x="0" y="0" width="184" height="26" rx="8" fill="#ffffff" stroke="rgba(125,99,168,0.26)"/>
+                    <text x="92" y="17" text-anchor="middle" class="mf-chip" fill="#5e4689">&#9670; Reusable Skills</text>
+
+                    <rect class="mf-know-chip k2" x="198" y="0" width="184" height="26" rx="8" fill="#ffffff" stroke="rgba(54,135,87,0.28)"/>
+                    <text x="290" y="17" text-anchor="middle" class="mf-chip" fill="#286943">&#10003; Verified Policies</text>
+
+                    <rect class="mf-know-chip k3" x="396" y="0" width="184" height="26" rx="8" fill="#ffffff" stroke="rgba(196,83,77,0.24)"/>
+                    <text x="488" y="17" text-anchor="middle" class="mf-chip" fill="#9c3f3a">&#10005; Failure History</text>
+                  </g>
+                </g>
+              </svg>
             </div>
           </div>
 
@@ -1341,9 +1509,9 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=66"></script>
-  <script src="assets/js/fm_catalog.js?v=66"></script>
-  <script src="assets/js/curation_dist.js?v=66"></script>
-  <script src="assets/js/main.js?v=66"></script>
+  <script src="assets/js/curves_data.js?v=67"></script>
+  <script src="assets/js/fm_catalog.js?v=67"></script>
+  <script src="assets/js/curation_dist.js?v=67"></script>
+  <script src="assets/js/main.js?v=67"></script>
 </body>
 </html>
