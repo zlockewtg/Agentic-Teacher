@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=65" />
-  <link rel="stylesheet" href="assets/css/style.css?v=65" />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=66" />
+  <link rel="stylesheet" href="assets/css/style.css?v=66" />
 </head>
 <body>
 
@@ -317,134 +317,116 @@
               <h3 class="chart-title">Multi-agent parallel repair synthesis via shared harness and skill reuse</h3>
             </div>
             <div class="m2-arch-chips">
-              <span class="m2-arch-chip">4 parallel task agents</span>
-              <span class="m2-arch-chip">2 rollout workers / GPU</span>
-              <span class="m2-arch-chip">1-to-1 task ownership</span>
+              <span class="m2-arch-chip">Parallel task agents</span>
+              <span class="m2-arch-chip">Shared execution harness</span>
+              <span class="m2-arch-chip">Reusable skills &amp; tools</span>
             </div>
           </div>
 
-          <!-- Layer 1: Multi-Agent Parallel Orchestration (Real LIBERO-10 4-GPU Campaign) -->
-          <div class="m2-parallel-panel">
-            <div class="m2-parallel-head">
-              <span class="m2-parallel-title">Concurrent Task-Agent Execution &middot; Real LIBERO-10 Campaign (GPUs 0&ndash;3)</span>
-              <span class="m2-parallel-sub">Each dedicated agent owns an isolated GPU lease &amp; worker pool, releasing it on completion for the next queued task.</span>
-            </div>
+          <!-- Layer 1: General Multi-Agent Harness & Knowledge Accumulation Flowchart -->
+          <div class="m2-flow-panel">
+            <p class="m2-flow-intro">
+              Failure modes from multiple tasks are dispatched to independent coding agents running in parallel. All agents operate through one shared execution harness—querying unified tool and skill libraries, refining policies from rollout feedback, and distilling verified repairs back into the shared ecosystem.
+            </p>
 
-            <div class="m2-parallel-lanes">
-              <!-- GPU 0 -->
-              <div class="m2-lane-card is-focus">
-                <div class="m2-lane-head">
-                  <span class="m2-lane-gpu"><i class="m2-lane-dot active"></i>GPU 0</span>
-                  <span class="m2-lane-workers">2 workers</span>
-                </div>
-                <div class="m2-agent-job done">
-                  <div class="m2-job-top">
-                    <span class="m2-job-tag">Agent 1</span>
-                    <span class="m2-job-time">32m &middot; Done</span>
-                  </div>
-                  <div class="m2-job-task">Bowl in bottom drawer</div>
-                  <div class="m2-job-meta">1 FM &middot; <strong>2 / 2 solved</strong></div>
-                </div>
-                <div class="m2-lane-arrow" aria-hidden="true">&darr; lease released &rarr; next task</div>
-                <div class="m2-agent-job inspecting" id="m2FocusAgentCard">
-                  <div class="m2-job-top">
-                    <span class="m2-job-tag active">Agent 5</span>
-                    <span class="m2-job-live" id="m2LiveAgentBadge">Iter 1 &middot; Running</span>
-                  </div>
-                  <div class="m2-job-task">Soup &amp; cream cheese</div>
-                  <div class="m2-job-meta">3 FMs &middot; <strong>3 / 3 solved</strong> &middot; 55m</div>
+            <!-- Top Row: Dispatch -> Parallel Agents <-> Shared Execution Harness -->
+            <div class="m2-flow-main">
+              <!-- Stage 1: Task Dispatch -->
+              <div class="m2-flow-box dispatch">
+                <span class="m2-flow-k">1 &middot; Failure Dispatch</span>
+                <div class="m2-flow-stack">
+                  <div class="m2-flow-pill"><strong>Task A</strong><span>Failure modes &amp; <em>t</em><sup>*</sup></span></div>
+                  <div class="m2-flow-pill"><strong>Task B</strong><span>Failure modes &amp; <em>t</em><sup>*</sup></span></div>
+                  <div class="m2-flow-pill muted"><strong>Task N</strong><span>Queued failure modes</span></div>
                 </div>
               </div>
 
-              <!-- GPU 1 -->
-              <div class="m2-lane-card">
-                <div class="m2-lane-head">
-                  <span class="m2-lane-gpu"><i class="m2-lane-dot active"></i>GPU 1</span>
-                  <span class="m2-lane-workers">2 workers</span>
-                </div>
-                <div class="m2-agent-job done">
-                  <div class="m2-job-top">
-                    <span class="m2-job-tag">Agent 2</span>
-                    <span class="m2-job-time">60m &middot; Done</span>
+              <!-- Connector 1: Fan-out -->
+              <div class="m2-flow-conn" aria-hidden="true">
+                <svg viewBox="0 0 36 120" fill="none">
+                  <path d="M2 60 H14 C20 60 18 24 28 24 H33" stroke="#9b92b2" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M2 60 H33" stroke="#9b92b2" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M2 60 H14 C20 60 18 96 28 96 H33" stroke="#9b92b2" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M29 20 L34 24 L29 28 M29 56 L34 60 L29 64 M29 92 L34 96 L29 100" stroke="#9b92b2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Dispatch</span>
+              </div>
+
+              <!-- Stage 2: Parallel Coding Agents -->
+              <div class="m2-flow-box agents">
+                <span class="m2-flow-k">2 &middot; Parallel Coding Agents (1-to-1 Task Ownership)</span>
+                <div class="m2-agent-lanes">
+                  <div class="m2-agent-row">
+                    <span class="m2-agent-badge">Coding Agent 1</span>
+                    <span class="m2-agent-cycle">Retrieve &rarr; Synthesize &rarr; Revise</span>
                   </div>
-                  <div class="m2-job-task">Two mugs on plates</div>
-                  <div class="m2-job-meta">4 FMs &middot; <strong>12 / 12 solved</strong></div>
-                </div>
-                <div class="m2-lane-arrow" aria-hidden="true">&darr; lease released &rarr; next task</div>
-                <div class="m2-agent-job running">
-                  <div class="m2-job-top">
-                    <span class="m2-job-tag run">Agent 6</span>
-                    <span class="m2-job-time">Parallel</span>
+                  <div class="m2-agent-row">
+                    <span class="m2-agent-badge">Coding Agent 2</span>
+                    <span class="m2-agent-cycle">Retrieve &rarr; Synthesize &rarr; Revise</span>
                   </div>
-                  <div class="m2-job-task">Two moka pots on stove</div>
-                  <div class="m2-job-meta">8 FMs &middot; <strong>27 solved</strong></div>
+                  <div class="m2-agent-row muted">
+                    <span class="m2-agent-badge">Coding Agent N</span>
+                    <span class="m2-agent-cycle">Concurrent repair loop</span>
+                  </div>
                 </div>
               </div>
 
-              <!-- GPU 2 -->
-              <div class="m2-lane-card">
-                <div class="m2-lane-head">
-                  <span class="m2-lane-gpu"><i class="m2-lane-dot active"></i>GPU 2</span>
-                  <span class="m2-lane-workers">2 workers</span>
-                </div>
-                <div class="m2-agent-job done">
-                  <div class="m2-job-top">
-                    <span class="m2-job-tag">Agent 3</span>
-                    <span class="m2-job-time">58m &middot; Done</span>
-                  </div>
-                  <div class="m2-job-task">Book in caddy</div>
-                  <div class="m2-job-meta">2 FMs &middot; <strong>2 / 2 solved</strong></div>
-                </div>
-                <div class="m2-lane-arrow" aria-hidden="true">&darr; lease released &rarr; next task</div>
-                <div class="m2-agent-job done">
-                  <div class="m2-job-top">
-                    <span class="m2-job-tag">Agent 7</span>
-                    <span class="m2-job-time">115m &middot; Done</span>
-                  </div>
-                  <div class="m2-job-task">Mug in microwave</div>
-                  <div class="m2-job-meta">2 FMs &middot; <strong>6 / 6 solved</strong></div>
-                </div>
+              <!-- Connector 2: Bidirectional Candidates / Feedback -->
+              <div class="m2-flow-conn bi" aria-hidden="true">
+                <span class="conn-top">Policies</span>
+                <svg viewBox="0 0 44 40" fill="none">
+                  <path d="M4 13 H39 M34 8 L40 13 L34 18" stroke="#7D63A8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M40 27 H5 M10 22 L4 27 L10 32" stroke="#4f70b8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="conn-bot">Feedback</span>
               </div>
 
-              <!-- GPU 3 -->
-              <div class="m2-lane-card">
-                <div class="m2-lane-head">
-                  <span class="m2-lane-gpu"><i class="m2-lane-dot active"></i>GPU 3</span>
-                  <span class="m2-lane-workers">2 workers</span>
-                </div>
-                <div class="m2-agent-job running">
-                  <div class="m2-job-top">
-                    <span class="m2-job-tag run">Agent 4</span>
-                    <span class="m2-job-time">Parallel</span>
-                  </div>
-                  <div class="m2-job-task">Mug &amp; chocolate pudding</div>
-                  <div class="m2-job-meta">3 FMs &middot; <strong>10 solved</strong></div>
-                </div>
-                <div class="m2-lane-services">
-                  <span class="m2-svc-k">GPU-local tool services</span>
-                  <span class="m2-svc-v">SAM3 &middot; Contact-GraspNet &middot; PyRoKi</span>
-                </div>
+              <!-- Stage 3: Shared Execution Harness -->
+              <div class="m2-flow-box harness">
+                <span class="m2-flow-k">3 &middot; Shared Execution Harness</span>
+                <ul class="m2-harness-list">
+                  <li><strong>State reset</strong> at verified <em>t</em><sup>*</sup></li>
+                  <li><strong>Worker pool</strong> for parallel rollouts</li>
+                  <li><strong>Smoke-test &rarr; expand</strong> across cluster</li>
+                  <li><strong>Video &amp; log feedback</strong> + verification</li>
+                </ul>
               </div>
             </div>
 
-            <!-- Shared Harness & Reusable Skill Library Bus -->
-            <div class="m2-shared-strip">
-              <div class="m2-shared-node harness">
-                <span class="m2-shared-k">Shared Campaign Harness</span>
-                <span class="m2-shared-v">Verified state resets &middot; Parallel seed smoke-tests &amp; expansion &middot; Dual-view video &amp; log feedback</span>
+            <!-- Bidirectional Knowledge Bus between Top Loop and Shared Libraries -->
+            <div class="m2-flow-bus" aria-hidden="true">
+              <div class="m2-bus-arrow up">
+                <span class="m2-bus-line"></span>
+                <span class="m2-bus-pill">&uarr; Agents retrieve tools, reusable skills &amp; prior repair strategies</span>
               </div>
-              <div class="m2-shared-node skills">
-                <span class="m2-shared-k">Shared Experience &amp; Skill Library</span>
-                <span class="m2-shared-v"><code>guarded-grasp-acquisition</code> &middot; <code>grasp-state-estimation</code> &middot; <code>guarded-release</code> &middot; promoted policies</span>
+              <div class="m2-bus-arrow down">
+                <span class="m2-bus-line"></span>
+                <span class="m2-bus-pill">&darr; Verified policies distilled into skills &amp; promoted to training pool</span>
+              </div>
+            </div>
+
+            <!-- Bottom Row: Shared Ecosystem (Tool Library | Skill Library | Verified Policy Pool) -->
+            <div class="m2-eco-grid">
+              <div class="m2-eco-card tools">
+                <span class="m2-eco-tag">Tool Library</span>
+                <p>Unified perception, 3D pose estimation, grasp planning, and continuous motion-control APIs invoked across tasks.</p>
+              </div>
+              <div class="m2-eco-card skills">
+                <span class="m2-eco-tag">Reusable Skill Library</span>
+                <p>Composable manipulation primitives and recovery patterns distilled from successful repairs so new agents build on proven building blocks.</p>
+              </div>
+              <div class="m2-eco-card pool">
+                <span class="m2-eco-tag">Verified Policy &amp; Trajectory Pool</span>
+                <p>Validated repair programs act as cross-task references (with failed attempts logged to avoid repetition), while verified trajectories feed into Data Curation.</p>
               </div>
             </div>
           </div>
 
-          <!-- Layer 2: Single-Agent Closed-Loop Drill-Down (GPU 0 · Agent 5) -->
+          <!-- Layer 2: Concrete Single-Agent Closed-Loop Walkthrough -->
           <div class="m2-drill-head">
             <div class="m2-drill-title-wrap">
-              <span class="m2-drill-badge">GPU 0 &middot; Agent 5</span>
-              <span class="m2-drill-title">Inside one synthesis loop &middot; Soup &amp; cream cheese (<code>soup_open_approach_obstructed</code>)</span>
+              <span class="m2-drill-badge">Live Walkthrough</span>
+              <span class="m2-drill-title">Inside a single agent&rsquo;s iterative repair loop</span>
             </div>
             <div class="m2-step-pills" id="m2IterTabs" role="tablist">
               <button class="m2-step-pill active fail-pill" data-iter="0"><span class="m2-step-dot"></span>Iter 1 &middot; Fail</button>
@@ -1359,9 +1341,9 @@
     <img id="lightboxImg" src="" alt="" />
   </div>
 
-  <script src="assets/js/curves_data.js?v=65"></script>
-  <script src="assets/js/fm_catalog.js?v=65"></script>
-  <script src="assets/js/curation_dist.js?v=65"></script>
-  <script src="assets/js/main.js?v=65"></script>
+  <script src="assets/js/curves_data.js?v=66"></script>
+  <script src="assets/js/fm_catalog.js?v=66"></script>
+  <script src="assets/js/curation_dist.js?v=66"></script>
+  <script src="assets/js/main.js?v=66"></script>
 </body>
 </html>
