@@ -1166,9 +1166,11 @@
           </summary>
 
           <div class="collapsible-body">
-            <div class="chart-card-head" style="margin-bottom: 14px;">
-              <div>
-                <h3 class="chart-title" id="fmRedTitle">Audited failure-mode incidence before vs. after repair</h3>
+            <div class="chart-card-head" style="margin-bottom: 14px; flex-wrap: nowrap; align-items: center;">
+              <div class="seg" id="fmRedTabs" role="tablist">
+                <button class="seg-btn active" data-fmview="libero">LIBERO-10</button>
+                <button class="seg-btn" data-fmview="metaworld">MetaWorld-10</button>
+                <button class="seg-btn" data-fmview="robocasa">RoboCasa</button>
               </div>
               <span class="mono-tag" style="flex-shrink: 0;">Click a task to expand failure modes</span>
             </div>
@@ -1508,6 +1510,6 @@
   <script src="assets/js/curves_data.js?v=67"></script>
   <script src="assets/js/fm_catalog.js?v=67"></script>
   <script src="assets/js/curation_dist.js?v=67"></script>
-  <script src="assets/js/main.js?v=73"></script>
+  <script src="assets/js/main.js?v=74"></script>
 </body>
 </html>

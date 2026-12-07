@@ -3173,51 +3173,239 @@
     render('libero');
   }
 
-  /* ---------- 9. Audited Failure-Mode Analysis (Task-First Expandable Table from Paper Table 1) ---------- */
+  /* ---------- 9. 3-Benchmark Per-Task Expandable Failure-Mode Table (from qh01 Audits & Paired 50-Seed Evals) ---------- */
   function initFmReductionTable() {
     const thead = document.getElementById('fmRedThead');
     const tbody = document.getElementById('fmRedTbody');
+    const tabs = Array.from(document.querySelectorAll('#fmRedTabs .seg-btn'));
     const note = document.getElementById('fmRedNote');
     if (!thead || !tbody) return;
 
-    // Exact Paper Table 1 (per-FM audited before/after incidence across 50 trials/task)
-    // and Appendix Table 2 (task-level before/after failure rates: 100 - SR)
-    const AUDITED_TASKS = [
-      {
-        slug: 'two-moka-stove',
-        task: 'Put both moka pots on the stove.',
-        beforeFail: 76.0,
-        afterFail: 22.0,
-        modes: [
-          { name: 'Handle misalignment', before: 22.0, after: 0.0 },
-          { name: 'First-pot approach obstruction', before: 12.0, after: 0.0 },
-          { name: 'Second-pot transport deviation', before: 12.0, after: 0.0 },
-          { name: 'First-pot setdown rotation', before: 8.0, after: 0.0 }
+    const FM_BENCH_DATA = {
+      libero: {
+        name: 'LIBERO-10',
+        maxModePct: 38.0,
+        note: 'Per-failure-mode counts across all 10 LIBERO-10 tasks (50 evaluation trials/task), directly audited between base &pi;<sub>0</sub> and post-trained checkpoints.',
+        tasks: [
+          {
+            slug: 'two-moka-stove',
+            task: 'Put both moka pots on the stove',
+            beforeFail: 76.0,
+            afterFail: 22.0,
+            modes: [
+              { name: 'Handle misalignment before grasp', before: 22.0, after: 0.0 },
+              { name: 'First-pot approach obstruction', before: 12.0, after: 0.0 },
+              { name: 'Second-pot transport deviation', before: 12.0, after: 0.0 },
+              { name: 'First-pot setdown rotation', before: 8.0, after: 0.0 },
+              { name: 'First-pot offset edge support', before: 8.0, after: 0.0 },
+              { name: 'Second-pot approach obstruction', before: 10.0, after: 8.0 },
+              { name: 'First-pot press against table', before: 2.0, after: 0.0 },
+              { name: 'First-pot setdown hover stall', before: 2.0, after: 6.0 },
+              { name: 'Other newly emerged post-training failures (4 modes)', before: 0.0, after: 8.0, isNew: true }
+            ]
+          },
+          {
+            slug: 'mugs-plates',
+            task: 'Put white mug on left plate and yellow mug on right plate',
+            beforeFail: 24.0,
+            afterFail: 10.0,
+            modes: [
+              { name: 'White setdown terminated before stable placement', before: 14.0, after: 0.0 },
+              { name: 'White mug offset support at setdown', before: 4.0, after: 2.0 },
+              { name: 'White mug first grasp descent obstructed', before: 2.0, after: 0.0 },
+              { name: 'Yellow mug offset final support', before: 4.0, after: 8.0 }
+            ]
+          },
+          {
+            slug: 'cheese-butter',
+            task: 'Put cream cheese box and butter in the basket',
+            beforeFail: 14.0,
+            afterFail: 2.0,
+            modes: [
+              { name: 'Butter approach obstruction', before: 8.0, after: 2.0 },
+              { name: 'Basket-rim collision', before: 4.0, after: 0.0 },
+              { name: 'Cheese slippage during transfer', before: 2.0, after: 0.0 }
+            ]
+          },
+          {
+            slug: 'stove-moka',
+            task: 'Turn on the stove and put the moka pot on it',
+            beforeFail: 14.0,
+            afterFail: 4.0,
+            modes: [
+              { name: 'Open descent obstructed in moka/pan-handle corridor', before: 10.0, after: 4.0 },
+              { name: 'Terminal descent ends before handle acquisition', before: 2.0, after: 0.0 },
+              { name: 'Moka rotates within grasp during retained lift', before: 2.0, after: 0.0 }
+            ]
+          },
+          {
+            slug: 'mug-pudding',
+            task: 'Put white mug on plate and chocolate pudding to the right',
+            beforeFail: 30.0,
+            afterFail: 20.0,
+            modes: [
+              { name: 'First pudding grasp fails to retain box for lift', before: 18.0, after: 4.0 },
+              { name: 'Open-hand terminal approach obstructed before acquisition', before: 8.0, after: 2.0 },
+              { name: 'Pudding setdown persistent contact without release', before: 4.0, after: 10.0 },
+              { name: 'Pudding off-plate release / mug setdown tilt', before: 0.0, after: 4.0, isNew: true }
+            ]
+          },
+          {
+            slug: 'soup-cheese',
+            task: 'Put alphabet soup and cream cheese box in the basket',
+            beforeFail: 6.0,
+            afterFail: 0.0,
+            modes: [
+              { name: 'Incomplete soup-can release', before: 2.0, after: 0.0 },
+              { name: 'Soup-can approach obstruction', before: 2.0, after: 0.0 },
+              { name: 'Cheese approach obstruction', before: 2.0, after: 0.0 }
+            ]
+          },
+          {
+            slug: 'soup-tomato',
+            task: 'Put alphabet soup and tomato sauce in the basket',
+            beforeFail: 12.0,
+            afterFail: 6.0,
+            modes: [
+              { name: 'Soup descent blocked above can', before: 6.0, after: 0.0 },
+              { name: 'Soup approach obstructed by adjacent carton', before: 4.0, after: 2.0 },
+              { name: 'Tomato closure deflects can and misses', before: 2.0, after: 0.0 },
+              { name: 'Tomato setdown stall / offset release', before: 0.0, after: 4.0, isNew: true }
+            ]
+          },
+          {
+            slug: 'bowl-drawer',
+            task: 'Put black bowl in bottom drawer and close it',
+            beforeFail: 4.0,
+            afterFail: 2.0,
+            modes: [
+              { name: 'Drawer-closing push stalls at cabinet edge', before: 4.0, after: 0.0 },
+              { name: 'Bowl setdown obstructed inside drawer', before: 0.0, after: 2.0, isNew: true }
+            ]
+          },
+          {
+            slug: 'book-caddy',
+            task: 'Pick up book and place in back compartment of caddy',
+            beforeFail: 4.0,
+            afterFail: 12.0,
+            modes: [
+              { name: 'Open-hand descent pushes standing book before acquisition', before: 2.0, after: 0.0 },
+              { name: 'Held book catches compartment edge during insertion', before: 2.0, after: 10.0 },
+              { name: 'Pre-insertion hover deviation above caddy', before: 0.0, after: 2.0, isNew: true }
+            ]
+          },
+          {
+            slug: 'mug-microwave',
+            task: 'Put yellow-and-white mug in microwave and close it',
+            beforeFail: 12.0,
+            afterFail: 44.0,
+            modes: [
+              { name: 'Open-hand final descent obstructed at mug handle', before: 2.0, after: 2.0 },
+              { name: 'Retained mug obstructs at microwave doorway during insertion', before: 10.0, after: 38.0 },
+              { name: 'Door-closing approach missed after mug release', before: 0.0, after: 4.0, isNew: true }
+            ]
+          }
         ]
       },
-      {
-        slug: 'cheese-butter',
-        task: 'Put the cream cheese box and butter in the basket.',
-        beforeFail: 14.0,
-        afterFail: 2.0,
-        modes: [
-          { name: 'Butter approach obstruction', before: 8.0, after: 2.0 },
-          { name: 'Basket-rim collision', before: 4.0, after: 0.0 },
-          { name: 'Cheese slippage', before: 2.0, after: 0.0 }
+      metaworld: {
+        name: 'MetaWorld-10',
+        maxModePct: 30.0,
+        note: 'Paired 50-seed failure-mode recovery across all 4 base-failing MetaWorld-10 tasks (6 remaining tasks start at 100% base success); each mode tracks base-failing seeds remaining unsuccessful after post-training.',
+        tasks: [
+          {
+            slug: 'reach-v3',
+            task: 'reach-v3',
+            beforeFail: 60.0,
+            afterFail: 16.0,
+            modes: [
+              { name: 'Close target pass followed by retreat', before: 30.0, after: 4.0 },
+              { name: 'Offset approach turns away before close alignment', before: 18.0, after: 4.0 },
+              { name: 'Prolonged near-target oscillation or stall', before: 12.0, after: 4.0 },
+              { name: 'Regressions on previously passing base seeds', before: 0.0, after: 4.0, isNew: true }
+            ]
+          },
+          {
+            slug: 'push-v3',
+            task: 'push-v3',
+            beforeFail: 42.0,
+            afterFail: 16.0,
+            modes: [
+              { name: 'Misaligned push drives puck away from goal', before: 20.0, after: 6.0 },
+              { name: 'Near-goal pass followed by overshoot or disengagement', before: 10.0, after: 2.0 },
+              { name: 'Contact attempt produces no or weak puck motion', before: 12.0, after: 6.0 },
+              { name: 'Regressions on previously passing base seeds', before: 0.0, after: 2.0, isNew: true }
+            ]
+          },
+          {
+            slug: 'pick-place-v3',
+            task: 'pick-place-v3',
+            beforeFail: 52.0,
+            afterFail: 30.0,
+            modes: [
+              { name: 'Gripper closes without establishing lifted puck grasp', before: 18.0, after: 8.0 },
+              { name: 'Lifted puck follows off-target transport trajectory', before: 18.0, after: 10.0 },
+              { name: 'Near-goal placement loses or carries puck away', before: 16.0, after: 8.0 },
+              { name: 'Regressions on previously passing base seeds', before: 0.0, after: 4.0, isNew: true }
+            ]
+          },
+          {
+            slug: 'peg-insert-side-v3',
+            task: 'peg-insert-side-v3',
+            beforeFail: 42.0,
+            afterFail: 30.0,
+            modes: [
+              { name: 'Retained peg remains misaligned with side insertion', before: 18.0, after: 4.0 },
+              { name: 'Lifted peg is dropped before insertion', before: 14.0, after: 8.0 },
+              { name: 'Gripper closes without stable lifted peg grasp', before: 10.0, after: 6.0 },
+              { name: 'Regressions on previously passing base seeds', before: 0.0, after: 12.0, isNew: true }
+            ]
+          }
         ]
       },
-      {
-        slug: 'soup-cheese',
-        task: 'Put the alphabet soup and cream cheese box in the basket.',
-        beforeFail: 6.0,
-        afterFail: 0.0,
-        modes: [
-          { name: 'Incomplete soup-can release', before: 2.0, after: 0.0 },
-          { name: 'Soup-can approach obstruction', before: 2.0, after: 0.0 },
-          { name: 'Cheese approach obstruction', before: 2.0, after: 0.0 }
+      robocasa: {
+        name: 'RoboCasa',
+        maxModePct: 100.0,
+        note: 'Paired 50-seed (seeds 7–56) failure-category recovery across all 3 RoboCasa tasks starting from 0.0% base success.',
+        tasks: [
+          {
+            slug: 'CloseToasterOvenDoor',
+            task: 'CloseToasterOvenDoor',
+            beforeFail: 100.0,
+            afterFail: 52.0,
+            modes: [
+              { name: 'Door approach misses latch trajectory and stalls before closing', before: 100.0, after: 52.0 }
+            ]
+          },
+          {
+            slug: 'VeggieDipPrep',
+            task: 'VeggieDipPrep',
+            beforeFail: 100.0,
+            afterFail: 70.0,
+            modes: [
+              { name: 'Early departure / diffuse non-progress before completion', before: 58.0, after: 46.0 },
+              { name: 'Grasp alignment misses target vegetable or bowl', before: 20.0, after: 12.0 },
+              { name: 'Wrong-object acquisition / tray collision', before: 4.0, after: 0.0 },
+              { name: 'Retained vegetable lost during lift and transfer', before: 10.0, after: 8.0 },
+              { name: 'Grasp acquisition without retained lift', before: 2.0, after: 2.0 },
+              { name: 'Other unlocalized base failures', before: 6.0, after: 2.0 }
+            ]
+          },
+          {
+            slug: 'ClearCuttingBoard',
+            task: 'ClearCuttingBoard',
+            beforeFail: 100.0,
+            afterFail: 88.0,
+            modes: [
+              { name: 'Premature gripper opening before retention', before: 30.0, after: 24.0 },
+              { name: 'Early drift away from cutting board', before: 52.0, after: 50.0 },
+              { name: 'Grasp alignment offset on board object', before: 4.0, after: 2.0 },
+              { name: 'Grasp retention / placement / premature stage transition', before: 6.0, after: 6.0 },
+              { name: 'Other unlocalized base failures', before: 8.0, after: 6.0 }
+            ]
+          }
         ]
       }
-    ];
+    };
 
     const expandedSlugs = new Set();
 
@@ -3225,23 +3413,34 @@
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    function buildSubTable(row) {
+    function buildSubTable(row, maxPct) {
+      const scaleMax = Math.max(10, maxPct || 40);
       const subRows = row.modes.map((m) => {
-        const drop = +(m.before - m.after).toFixed(1);
-        const wBefore = Math.min(100, Math.max(8, (m.before / 22.0) * 100));
-        const wAfter = Math.min(100, (m.after / 22.0) * 100);
-        const dropBadge = m.after === 0
-          ? `<span class="badge success">&minus;${drop.toFixed(1)}% &middot; ELIMINATED</span>`
-          : `<span class="badge success">&minus;${drop.toFixed(1)}%</span>`;
+        const delta = +(m.after - m.before).toFixed(1);
+        const wBefore = m.before > 0 ? Math.min(100, Math.max(5, (m.before / scaleMax) * 100)) : 0;
+        const wAfter = m.after > 0 ? Math.min(100, Math.max(5, (m.after / scaleMax) * 100)) : 0;
+        let badgeHtml = '';
+        if (m.before > 0 && m.after === 0) {
+          badgeHtml = `<span class="badge success">&minus;${Math.abs(delta).toFixed(1)}% &middot; ELIMINATED</span>`;
+        } else if (delta < 0) {
+          badgeHtml = `<span class="badge success">&minus;${Math.abs(delta).toFixed(1)}%</span>`;
+        } else if (delta === 0) {
+          badgeHtml = `<span class="mono-tag">0.0%</span>`;
+        } else if (m.isNew) {
+          badgeHtml = `<span class="badge fail">New +${delta.toFixed(1)}%</span>`;
+        } else {
+          badgeHtml = `<span class="badge fail">+${delta.toFixed(1)}%</span>`;
+        }
+        const afterStyle = delta <= 0 ? 'color:var(--at-dark);font-weight:700;' : 'color:#b44640;font-weight:700;';
         return `
           <tr>
-            <td><div style="font-weight:600;color:var(--ink);">${esc(m.name)}</div></td>
+            <td><div style="font-weight:600;color:${m.isNew ? 'var(--muted)' : 'var(--ink)'};">${esc(m.name)}</div></td>
             <td class="num">${m.before.toFixed(1)}%</td>
-            <td class="num" style="color:var(--at-dark);font-weight:700;">${m.after.toFixed(1)}%</td>
+            <td class="num" style="${afterStyle}">${m.after.toFixed(1)}%</td>
             <td>
               <span class="fm-bar">
                 <span class="fm-track"><span class="fm-fill-before" style="width:${wBefore}%;"></span><span class="fm-fill-after" style="width:${wAfter}%;"></span></span>
-                ${dropBadge}
+                ${badgeHtml}
               </span>
             </td>
           </tr>`;
@@ -3251,56 +3450,67 @@
         <table class="fm-subtable">
           <thead>
             <tr>
-              <th>Diagnosed Failure Mode</th>
+              <th>Failure Mode</th>
               <th class="num">Before (%)</th>
               <th class="num">After (%)</th>
-              <th>Drop</th>
+              <th>Change</th>
             </tr>
           </thead>
           <tbody>${subRows}</tbody>
         </table>`;
     }
 
-    thead.innerHTML = `
-      <tr>
-        <th>Task (LIBERO-10)</th>
-        <th class="num">Audited Modes</th>
-        <th class="num">Before (%) &darr;</th>
-        <th class="num">After (%) &darr;</th>
-      </tr>`;
+    function render(view) {
+      const bench = FM_BENCH_DATA[view] || FM_BENCH_DATA.libero;
+      tabs.forEach((b) => b.classList.toggle('active', b.dataset.fmview === view));
 
-    tbody.innerHTML = AUDITED_TASKS.map((r) => `
-      <tr class="fm-task-row" data-slug="${esc(r.slug)}">
-        <td>
-          <div style="font-weight: 600; color: var(--ink);"><span class="fm-chev">&#9656;</span>${esc(r.task)}</div>
-        </td>
-        <td class="num"><span class="mono-tag">${r.modes.length} modes</span></td>
-        <td class="num">${r.beforeFail.toFixed(1)}%</td>
-        <td class="num b">${r.afterFail.toFixed(1)}%</td>
-      </tr>
-      <tr class="fm-detail-row" data-detail-for="${esc(r.slug)}">
-        <td colspan="4">${buildSubTable(r)}</td>
-      </tr>`).join('');
+      thead.innerHTML = `
+        <tr>
+          <th>Task (${esc(bench.name)})</th>
+          <th class="num">Failure Modes</th>
+          <th class="num">Before (%) &darr;</th>
+          <th class="num">After (%) &darr;</th>
+        </tr>`;
 
-    tbody.querySelectorAll('.fm-task-row').forEach((tr) => {
-      tr.addEventListener('click', () => {
-        const slug = tr.dataset.slug;
-        const det = tbody.querySelector(`.fm-detail-row[data-detail-for="${CSS.escape(slug)}"]`);
-        if (expandedSlugs.has(slug)) {
-          expandedSlugs.delete(slug);
-          tr.classList.remove('expanded');
-          if (det) det.classList.remove('open');
-        } else {
-          expandedSlugs.add(slug);
-          tr.classList.add('expanded');
-          if (det) det.classList.add('open');
-        }
+      tbody.innerHTML = bench.tasks.map((r) => {
+        const isOpen = expandedSlugs.has(r.slug);
+        const baseModeCount = r.modes.filter((m) => !m.isNew).length;
+        const afterCls = r.afterFail <= r.beforeFail ? 'b' : 'drop';
+        return `
+          <tr class="fm-task-row ${isOpen ? 'expanded' : ''}" data-slug="${esc(r.slug)}">
+            <td>
+              <div style="font-weight: 600; color: var(--ink);"><span class="fm-chev">&#9656;</span>${esc(r.task)}</div>
+            </td>
+            <td class="num"><span class="mono-tag">${baseModeCount} ${baseModeCount === 1 ? 'mode' : 'modes'}</span></td>
+            <td class="num">${r.beforeFail.toFixed(1)}%</td>
+            <td class="num ${afterCls}">${r.afterFail.toFixed(1)}%</td>
+          </tr>
+          <tr class="fm-detail-row ${isOpen ? 'open' : ''}" data-detail-for="${esc(r.slug)}">
+            <td colspan="4">${buildSubTable(r, bench.maxModePct)}</td>
+          </tr>`;
+      }).join('');
+
+      tbody.querySelectorAll('.fm-task-row').forEach((tr) => {
+        tr.addEventListener('click', () => {
+          const slug = tr.dataset.slug;
+          const det = tbody.querySelector(`.fm-detail-row[data-detail-for="${CSS.escape(slug)}"]`);
+          if (expandedSlugs.has(slug)) {
+            expandedSlugs.delete(slug);
+            tr.classList.remove('expanded');
+            if (det) det.classList.remove('open');
+          } else {
+            expandedSlugs.add(slug);
+            tr.classList.add('expanded');
+            if (det) det.classList.add('open');
+          }
+        });
       });
-    });
 
-    if (note) {
-      note.innerHTML = 'Per-task overall failure rates (50 evaluation trials/task) with expandable per-failure-mode audits from Table 1. Nine of ten audited failure modes drop to <strong>0.0%</strong> after Agentic-Teacher post-training.';
+      if (note) note.innerHTML = bench.note;
     }
+
+    tabs.forEach((b) => b.addEventListener('click', () => render(b.dataset.fmview)));
+    render('libero');
   }
 
   /* ---------- 10. Redesigned Interactive Web-Native Analysis Charts & Rollout Videos ---------- */
