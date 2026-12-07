@@ -408,6 +408,8 @@
     const ICON_PLAY = '<path d="M3 1.8L10.5 6L3 10.2V1.8Z"/>';
 
     const stageCard = document.getElementById('glanceStageCard');
+    const simStage = document.getElementById('glanceSimStage');
+    const rwStage = document.getElementById('glanceRwStage');
     const tabs = Array.from(document.querySelectorAll('#glanceBenchTabs .tab-pill'));
     const taskSelect = document.getElementById('glanceTaskSelect');
     const fmSelect = document.getElementById('glanceFmSelect');
@@ -711,6 +713,22 @@
       activeDomain = key;
       tabs.forEach((b) => b.classList.toggle('active', b.dataset.domain === key));
 
+      if (key === 'realworld') {
+        pauseSimAll();
+        if (simStage) simStage.style.display = 'none';
+        if (rwStage) rwStage.style.display = 'block';
+        if (typeof window.__setGlanceRwActive === 'function') {
+          window.__setGlanceRwActive(true, glanceInView, true);
+        }
+        return;
+      }
+
+      if (typeof window.__setGlanceRwActive === 'function') {
+        window.__setGlanceRwActive(false, false, false);
+      }
+      if (rwStage) rwStage.style.display = 'none';
+      if (simStage) simStage.style.display = 'block';
+
       const bench = benchMap[key];
       if (!bench) return;
       taskSelect.innerHTML = bench.tasks.map((t) =>
@@ -743,6 +761,12 @@
 
     observeVisibility(stageCard, (visible) => {
       glanceInView = visible;
+      if (activeDomain === 'realworld') {
+        if (typeof window.__setGlanceRwActive === 'function') {
+          window.__setGlanceRwActive(true, visible, false);
+        }
+        return;
+      }
       if (!visible) {
         pauseSimAll();
       } else if (!simUserPaused) {
@@ -751,7 +775,7 @@
     });
 
     function syncGlanceClock() {
-      syncSimUI();
+      if (activeDomain !== 'realworld') syncSimUI();
       requestAnimationFrame(syncGlanceClock);
     }
 
@@ -2293,7 +2317,7 @@
       }
     ];
 
-    const repCard = document.getElementById('rwRepairStageCard');
+    const repCard = document.getElementById('glanceRwStage') || document.getElementById('rwRepairStageCard');
     const repPairGrid = document.getElementById('rwRepairPairGrid');
     const repTaskSel = document.getElementById('rwRepTaskSelect');
     const repFmSel = document.getElementById('rwRepFmSelect');
@@ -2310,8 +2334,9 @@
     if (repCard && repTaskSel && repFmSel && repFailVid && repAfterVid) {
       let repTaskIdx = 0;
       let repFmIdx = 0;
+      let repTabActive = false;
       let repInView = false;
-      let repPlaying = true;
+      let repPlaying = false;
       let repUserPaused = false;
       let repRate = 1;
       let repAllDoneSince = 0;
@@ -2451,7 +2476,7 @@
           repAfterVid.load();
         }
         repUserPaused = !shouldPlay;
-        seekRepPair(0, shouldPlay && repInView);
+        seekRepPair(0, shouldPlay && repTabActive && repInView);
       }
 
       repTaskSel.innerHTML = RW_REPAIR_CATALOG.map((t, i) => `<option value="${i}">${escH(t.label)}</option>`).join('');
@@ -2471,10 +2496,10 @@
       [repFailVid, repAfterVid].forEach((v) => {
         v.addEventListener('loadedmetadata', () => {
           v.playbackRate = repRate;
-          if (v === repFailVid && repPhase === 'fail' && repPlaying && repInView && !isVidEnd(v)) {
+          if (v === repFailVid && repPhase === 'fail' && repPlaying && repTabActive && repInView && !isVidEnd(v)) {
             v.play().catch(() => {});
           } else if (v === repAfterVid) {
-            if (repPhase === 'repair' && repPlaying && repInView && !isVidEnd(v)) {
+            if (repPhase === 'repair' && repPlaying && repTabActive && repInView && !isVidEnd(v)) {
               v.play().catch(() => {});
             } else {
               v.pause();
@@ -2513,21 +2538,25 @@
         });
       }
 
-      observeVisibility(repCard, (visible) => {
-        repInView = visible;
-        if (!visible) {
+      window.__setGlanceRwActive = (isActive, inView, restart) => {
+        repTabActive = Boolean(isActive);
+        repInView = Boolean(inView);
+        if (!repTabActive || !repInView) {
           pauseRepPair();
+        } else if (restart) {
+          repUserPaused = false;
+          seekRepPair(0, true);
         } else if (!repUserPaused) {
           resumeRepPair();
         }
-      });
+      };
 
       function tickRepPair() {
-        syncRepUI();
+        if (repTabActive) syncRepUI();
         requestAnimationFrame(tickRepPair);
       }
 
-      loadRepPair(true);
+      loadRepPair(false);
       requestAnimationFrame(tickRepPair);
     }
 
@@ -3144,142 +3173,77 @@
     render('libero');
   }
 
-  /* ---------- 9. All-Simulation Expandable Failure-Mode Reduction Table ---------- */
+  /* ---------- 9. Audited Failure-Mode Analysis (Task-First Expandable Table from Paper Table 1) ---------- */
   function initFmReductionTable() {
-    const catalog = window.AGENTIC_FM_CATALOG;
     const thead = document.getElementById('fmRedThead');
     const tbody = document.getElementById('fmRedTbody');
-    const tabs = Array.from(document.querySelectorAll('#fmRedTabs .seg-btn'));
-    const expandAllBtn = document.getElementById('fmExpandAllBtn');
-    const eyebrow = document.getElementById('fmRedEyebrow');
-    const title = document.getElementById('fmRedTitle');
     const note = document.getElementById('fmRedNote');
-    if (!thead || !tbody || !catalog) return;
+    if (!thead || !tbody) return;
 
-    // Exact Table 1 per-FM before/after audited counts (keyed by taskSlug::fmId)
-    const AUDITED_AFTER_BY_ID = {
-      'cheese-butter::FM01': { before: 8.0, after: 2.0 },
-      'cheese-butter::FM02': { before: 4.0, after: 0.0 },
-      'cheese-butter::FM03': { before: 2.0, after: 0.0 },
-      'two-moka-stove::open_alignment_lost': { before: 22.0, after: 0.0 },
-      'two-moka-stove::first_open_contact_obstruction': { before: 12.0, after: 0.0 },
-      'two-moka-stove::second_retained_motion_deviation': { before: 12.0, after: 0.0 },
-      'soup-cheese::soup_release_aborted': { before: 2.0, after: 0.0 },
-      'soup-cheese::soup_open_approach_obstructed': { before: 2.0, after: 0.0 },
-      'soup-cheese::cheese_open_approach_obstructed': { before: 2.0, after: 0.0 }
-    };
-
-    const AUDIT_ROWS = [
-      { task: 'Put the cream cheese box and butter in the basket.', groupLen: 3, mode: 'Butter approach obstruction', before: 8.0, after: 2.0 },
-      { task: null, mode: 'Basket-rim collision', before: 4.0, after: 0.0 },
-      { task: null, mode: 'Cheese slippage', before: 2.0, after: 0.0 },
-      { task: 'Put both moka pots on the stove.', groupLen: 4, mode: 'First-pot setdown rotation', before: 8.0, after: 0.0 },
-      { task: null, mode: 'Handle misalignment', before: 22.0, after: 0.0 },
-      { task: null, mode: 'First-pot approach obstruction', before: 12.0, after: 0.0 },
-      { task: null, mode: 'Second-pot transport deviation', before: 12.0, after: 0.0 },
-      { task: 'Put the alphabet soup and cream cheese box in the basket.', groupLen: 3, mode: 'Incomplete soup-can release', before: 2.0, after: 0.0 },
-      { task: null, mode: 'Soup-can approach obstruction', before: 2.0, after: 0.0 },
-      { task: null, mode: 'Cheese approach obstruction', before: 2.0, after: 0.0 }
+    // Exact Paper Table 1 (per-FM audited before/after incidence across 50 trials/task)
+    // and Appendix Table 2 (task-level before/after failure rates: 100 - SR)
+    const AUDITED_TASKS = [
+      {
+        slug: 'two-moka-stove',
+        task: 'Put both moka pots on the stove.',
+        beforeFail: 76.0,
+        afterFail: 22.0,
+        modes: [
+          { name: 'Handle misalignment', before: 22.0, after: 0.0 },
+          { name: 'First-pot approach obstruction', before: 12.0, after: 0.0 },
+          { name: 'Second-pot transport deviation', before: 12.0, after: 0.0 },
+          { name: 'First-pot setdown rotation', before: 8.0, after: 0.0 }
+        ]
+      },
+      {
+        slug: 'cheese-butter',
+        task: 'Put the cream cheese box and butter in the basket.',
+        beforeFail: 14.0,
+        afterFail: 2.0,
+        modes: [
+          { name: 'Butter approach obstruction', before: 8.0, after: 2.0 },
+          { name: 'Basket-rim collision', before: 4.0, after: 0.0 },
+          { name: 'Cheese slippage', before: 2.0, after: 0.0 }
+        ]
+      },
+      {
+        slug: 'soup-cheese',
+        task: 'Put the alphabet soup and cream cheese box in the basket.',
+        beforeFail: 6.0,
+        afterFail: 0.0,
+        modes: [
+          { name: 'Incomplete soup-can release', before: 2.0, after: 0.0 },
+          { name: 'Soup-can approach obstruction', before: 2.0, after: 0.0 },
+          { name: 'Cheese approach obstruction', before: 2.0, after: 0.0 }
+        ]
+      }
     ];
 
-    let currentView = 'all';
     const expandedSlugs = new Set();
 
     function esc(s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    function collectTasks(filterBench) {
-      const rows = [];
-      catalog.benchmarks.forEach((b) => {
-        if (filterBench !== 'all' && b.id !== filterBench) return;
-        b.tasks.forEach((t) => {
-          const beforeFail = +(100 - t.baseSr).toFixed(1);
-          const afterFail = +(100 - t.oursSr).toFixed(1);
-          const delta = +(afterFail - beforeFail).toFixed(1);
-          const modes = t.failureModes.map((fm) => {
-            const key = `${t.slug}::${fm.id}`;
-            const audited = AUDITED_AFTER_BY_ID[key] || null;
-            const beforePct = audited ? audited.before : +((Number(fm.frequency || 0) / 50) * 100).toFixed(1);
-            let afterPct = null;
-            if (audited) afterPct = audited.after;
-            else if (afterFail === 0) afterPct = 0.0;
-            return {
-              id: fm.id,
-              name: fm.displayName || fm.label || fm.id,
-              category: fm.category || 'repair',
-              startFrame: fm.startFrame,
-              frequency: fm.frequency,
-              beforePct,
-              afterPct,
-              audited: Boolean(audited || afterFail === 0)
-            };
-          });
-          // Add Table 1's 4th audited FM on two-moka-stove (first-pot setdown rotation: 8% -> 0%) for complete audit fidelity
-          if (t.slug === 'two-moka-stove') {
-            modes.unshift({
-              id: 'first_setdown_rotation',
-              name: 'First-pot setdown rotation',
-              category: 'placement',
-              startFrame: null,
-              frequency: 4,
-              beforePct: 8.0,
-              afterPct: 0.0,
-              audited: true
-            });
-          }
-          rows.push({
-            benchId: b.id,
-            benchName: b.name,
-            slug: t.slug,
-            title: t.title,
-            fmCount: t.failureModes.length,
-            modes,
-            beforeFail,
-            afterFail,
-            delta
-          });
-        });
-      });
-      rows.sort((a, b) => a.delta - b.delta);
-      return rows;
-    }
-
     function buildSubTable(row) {
       const subRows = row.modes.map((m) => {
-        let afterCell = '';
-        let statusCell = '';
-        if (m.afterPct !== null) {
-          const d = +(m.afterPct - m.beforePct).toFixed(1);
-          afterCell = `<td class="num" style="color:var(--at-dark);font-weight:700;">${m.afterPct.toFixed(1)}%</td>`;
-          const wBefore = Math.min(100, Math.max(6, m.beforePct * 2.5));
-          const wAfter = Math.min(100, m.afterPct * 2.5);
-          const badge = m.afterPct === 0
-            ? '<span class="badge success">ELIMINATED</span>'
-            : `<span class="badge success">&minus;${Math.abs(d).toFixed(1)}</span>`;
-          statusCell = `
+        const drop = +(m.before - m.after).toFixed(1);
+        const wBefore = Math.min(100, Math.max(8, (m.before / 22.0) * 100));
+        const wAfter = Math.min(100, (m.after / 22.0) * 100);
+        const dropBadge = m.after === 0
+          ? `<span class="badge success">&minus;${drop.toFixed(1)}% &middot; ELIMINATED</span>`
+          : `<span class="badge success">&minus;${drop.toFixed(1)}%</span>`;
+        return `
+          <tr>
+            <td><div style="font-weight:600;color:var(--ink);">${esc(m.name)}</div></td>
+            <td class="num">${m.before.toFixed(1)}%</td>
+            <td class="num" style="color:var(--at-dark);font-weight:700;">${m.after.toFixed(1)}%</td>
             <td>
               <span class="fm-bar">
                 <span class="fm-track"><span class="fm-fill-before" style="width:${wBefore}%;"></span><span class="fm-fill-after" style="width:${wAfter}%;"></span></span>
-                ${badge}
+                ${dropBadge}
               </span>
-            </td>`;
-        } else {
-          afterCell = `<td class="num" style="color:var(--muted);">Task: ${row.afterFail.toFixed(1)}%</td>`;
-          const taskDelta = row.delta < 0
-            ? `<span class="badge success">Repaired</span>`
-            : `<span class="mono-tag">Evaluated</span>`;
-          statusCell = `<td>${taskDelta}</td>`;
-        }
-
-        return `
-          <tr>
-            <td>
-              <div style="font-weight:600;color:var(--ink);">${esc(m.name)}</div>
             </td>
-            <td class="num">${m.beforePct.toFixed(1)}%</td>
-            ${afterCell}
-            ${statusCell}
           </tr>`;
       }).join('');
 
@@ -3290,173 +3254,53 @@
               <th>Diagnosed Failure Mode</th>
               <th class="num">Before (%)</th>
               <th class="num">After (%)</th>
-              <th>Reduction / Repair Status</th>
+              <th>Drop</th>
             </tr>
           </thead>
           <tbody>${subRows}</tbody>
         </table>`;
     }
 
-    function updateExpandBtn(rows) {
-      if (!expandAllBtn) return;
-      if (currentView === 'audit') {
-        expandAllBtn.style.display = 'none';
-        return;
-      }
-      expandAllBtn.style.display = 'inline-flex';
-      const allOpen = rows.length > 0 && rows.every((r) => expandedSlugs.has(r.slug));
-      expandAllBtn.textContent = allOpen ? 'Collapse all' : 'Expand all';
-    }
+    thead.innerHTML = `
+      <tr>
+        <th>Task (LIBERO-10)</th>
+        <th class="num">Audited Modes</th>
+        <th class="num">Before (%) &darr;</th>
+        <th class="num">After (%) &darr;</th>
+      </tr>`;
 
-    function render(view) {
-      currentView = view;
-      tabs.forEach((b) => b.classList.toggle('active', b.dataset.fmview === view));
+    tbody.innerHTML = AUDITED_TASKS.map((r) => `
+      <tr class="fm-task-row" data-slug="${esc(r.slug)}">
+        <td>
+          <div style="font-weight: 600; color: var(--ink);"><span class="fm-chev">&#9656;</span>${esc(r.task)}</div>
+        </td>
+        <td class="num"><span class="mono-tag">${r.modes.length} modes</span></td>
+        <td class="num">${r.beforeFail.toFixed(1)}%</td>
+        <td class="num b">${r.afterFail.toFixed(1)}%</td>
+      </tr>
+      <tr class="fm-detail-row" data-detail-for="${esc(r.slug)}">
+        <td colspan="4">${buildSubTable(r)}</td>
+      </tr>`).join('');
 
-      if (view === 'audit') {
-        if (eyebrow) eyebrow.textContent = 'Fine-Grained Mode Audit · 3 LIBERO-10 Tasks · 50 Trials / Task';
-        if (title) title.innerHTML = 'Per-failure-mode incidence before vs. after repair';
-        thead.innerHTML = `
-          <tr>
-            <th>Task</th>
-            <th>Failure mode</th>
-            <th class="num">Before (%) &darr;</th>
-            <th class="num">After (%) &darr;</th>
-            <th>Reduction</th>
-          </tr>`;
-        tbody.innerHTML = AUDIT_ROWS.map((r) => {
-          const wPct = Math.max(6, Math.round((r.before / 22.0) * 100));
-          const wAfter = Math.round((r.after / 22.0) * 100);
-          const delta = +(r.after - r.before).toFixed(1);
-          const badge = r.after === 0
-            ? '<span class="badge success">ELIMINATED</span>'
-            : `<span class="badge success">&minus;${Math.abs(delta).toFixed(1)}</span>`;
-          return `
-            <tr>
-              ${r.task ? `<td class="task-group" rowspan="${r.groupLen}">${esc(r.task)}</td>` : ''}
-              <td>${esc(r.mode)}</td>
-              <td class="num">${r.before.toFixed(1)}</td>
-              <td class="num b">${r.after.toFixed(1)}</td>
-              <td><span class="fm-bar"><span class="fm-track"><span class="fm-fill-before" style="width:${wPct}%;"></span><span class="fm-fill-after" style="width:${wAfter}%;"></span></span>${badge}</span></td>
-            </tr>`;
-        }).join('');
-        if (note) note.innerHTML = 'Nine of ten audited failure modes drop to <strong>0.0%</strong> after Agentic-Teacher post-training, confirming targeted elimination of diagnosed failure mechanisms.';
-        updateExpandBtn([]);
-        return;
-      }
-
-      const rows = collectTasks(view);
-      const totalFms = rows.reduce((acc, r) => acc + r.fmCount, 0);
-      const avgBefore = rows.reduce((acc, r) => acc + r.beforeFail, 0) / Math.max(1, rows.length);
-      const avgAfter = rows.reduce((acc, r) => acc + r.afterFail, 0) / Math.max(1, rows.length);
-      const avgDelta = +(avgAfter - avgBefore).toFixed(1);
-
-      const labelMap = {
-        all: 'Failure-Mode Analysis',
-        libero: 'LIBERO-10',
-        metaworld: 'MetaWorld-10',
-        robocasa: 'RoboCasa'
-      };
-      if (eyebrow) eyebrow.textContent = labelMap[view] || labelMap.all;
-      if (title) title.innerHTML = 'Failure rate before vs. after repair';
-
-      thead.innerHTML = `
-        <tr>
-          <th>Benchmark</th>
-          <th>Task</th>
-          <th class="num">Before (%) &darr;</th>
-          <th class="num">After (%) &darr;</th>
-          <th>Failure Reduction</th>
-        </tr>`;
-
-      const bodyHtml = rows.map((r) => {
-        const isOpen = expandedSlugs.has(r.slug);
-        const afterCls = r.delta <= 0 ? 'b' : 'drop';
-        let badgeHtml = '';
-        if (r.afterFail === 0) {
-          badgeHtml = '<span class="badge success">ELIMINATED</span>';
-        } else if (r.delta < 0) {
-          badgeHtml = `<span class="badge success">&minus;${Math.abs(r.delta).toFixed(1)}</span>`;
+    tbody.querySelectorAll('.fm-task-row').forEach((tr) => {
+      tr.addEventListener('click', () => {
+        const slug = tr.dataset.slug;
+        const det = tbody.querySelector(`.fm-detail-row[data-detail-for="${CSS.escape(slug)}"]`);
+        if (expandedSlugs.has(slug)) {
+          expandedSlugs.delete(slug);
+          tr.classList.remove('expanded');
+          if (det) det.classList.remove('open');
         } else {
-          badgeHtml = `<span class="badge fail">+${r.delta.toFixed(1)}</span>`;
+          expandedSlugs.add(slug);
+          tr.classList.add('expanded');
+          if (det) det.classList.add('open');
         }
-        return `
-          <tr class="fm-task-row ${isOpen ? 'expanded' : ''}" data-slug="${esc(r.slug)}">
-            <td><span class="fm-bench-pill ${r.benchId}">${esc(r.benchName)}</span></td>
-            <td>
-              <div style="font-weight: 600; color: var(--ink);"><span class="fm-chev">&#9656;</span>${esc(prettyTaskName(r.slug))}</div>
-            </td>
-            <td class="num">${r.beforeFail.toFixed(1)}</td>
-            <td class="num ${afterCls}">${r.afterFail.toFixed(1)}</td>
-            <td>
-              <span class="fm-bar">
-                <span class="fm-track" title="Before: ${r.beforeFail.toFixed(1)}% · After: ${r.afterFail.toFixed(1)}%">
-                  <span class="fm-fill-before" style="width:${Math.min(100, r.beforeFail)}%;"></span>
-                  <span class="fm-fill-after" style="width:${Math.min(100, r.afterFail)}%;"></span>
-                </span>
-                ${badgeHtml}
-              </span>
-            </td>
-          </tr>
-          <tr class="fm-detail-row ${isOpen ? 'open' : ''}" data-detail-for="${esc(r.slug)}">
-            <td colspan="5">${buildSubTable(r)}</td>
-          </tr>`;
-      }).join('');
-
-      const avgRowHtml = `
-        <tr class="avg-row">
-          <td>Summary</td>
-          <td>${rows.length} failing tasks &middot; ${totalFms} repaired failure modes</td>
-          <td class="num">${avgBefore.toFixed(1)}</td>
-          <td class="num">${avgAfter.toFixed(1)}</td>
-          <td><span class="badge success">&minus;${Math.abs(avgDelta).toFixed(1)} avg</span></td>
-        </tr>`;
-
-      tbody.innerHTML = bodyHtml + avgRowHtml;
-
-      tbody.querySelectorAll('.fm-task-row').forEach((tr) => {
-        tr.addEventListener('click', () => {
-          const slug = tr.dataset.slug;
-          const det = tbody.querySelector(`.fm-detail-row[data-detail-for="${CSS.escape(slug)}"]`);
-          if (expandedSlugs.has(slug)) {
-            expandedSlugs.delete(slug);
-            tr.classList.remove('expanded');
-            if (det) det.classList.remove('open');
-          } else {
-            expandedSlugs.add(slug);
-            tr.classList.add('expanded');
-            if (det) det.classList.add('open');
-          }
-          updateExpandBtn(rows);
-        });
       });
+    });
 
-      updateExpandBtn(rows);
-
-      if (note) {
-        if (view === 'metaworld') {
-          note.innerHTML = 'All four base-failing MetaWorld-10 tasks drop from <strong>49.0% to 23.0%</strong> failure rate (<strong>&minus;26.0</strong>), reducing the 10-task average failure rate from 19.6% to <strong>9.4% (&minus;10.2)</strong>.';
-        } else if (view === 'all') {
-          note.innerHTML = '';
-        } else if (view === 'libero') {
-          note.innerHTML = 'Across all 10 LIBERO-10 tasks (31 repaired failure modes), failure rate drops from <strong>20.6% to 12.2% (&minus;8.4)</strong>, led by <strong>Two moka pots on stove</strong> (76.0% &rarr; 22.0%, <strong>&minus;54.0</strong>).';
-        } else {
-          note.innerHTML = 'All 3 RoboCasa tasks start at <strong>100.0%</strong> base failure (0% base &amp; RFT success); Agentic-Teacher cuts failure rate to <strong>70.0% (&minus;30.0)</strong> directly from failed rollouts.';
-        }
-      }
+    if (note) {
+      note.innerHTML = 'Per-task overall failure rates (50 evaluation trials/task) with expandable per-failure-mode audits from Table 1. Nine of ten audited failure modes drop to <strong>0.0%</strong> after Agentic-Teacher post-training.';
     }
-
-    if (expandAllBtn) {
-      expandAllBtn.addEventListener('click', () => {
-        const rows = collectTasks(currentView);
-        const allOpen = rows.length > 0 && rows.every((r) => expandedSlugs.has(r.slug));
-        if (allOpen) rows.forEach((r) => expandedSlugs.delete(r.slug));
-        else rows.forEach((r) => expandedSlugs.add(r.slug));
-        render(currentView);
-      });
-    }
-
-    tabs.forEach((b) => b.addEventListener('click', () => render(b.dataset.fmview)));
-    render('audit');
   }
 
   /* ---------- 10. Redesigned Interactive Web-Native Analysis Charts & Rollout Videos ---------- */
@@ -3625,7 +3469,7 @@
           ]
         });
       } else {
-        f6Title.textContent = 'Repair efficiency by individual task';
+        f6Title.textContent = 'Per-task sample efficiency';
         f6Legend.innerHTML = `
           <span class="legend-item"><span class="legend-swatch" style="background: #7D63A8;"></span>Open middle drawer (336)</span>
           <span class="legend-item"><span class="legend-swatch" style="background: #5D7FB8;"></span>Clear cutting board (178)</span>

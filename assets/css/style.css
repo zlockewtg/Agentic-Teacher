@@ -3830,6 +3830,9 @@ button {
   color: var(--muted);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+  min-width: 96px;
+  text-align: right;
+  flex-shrink: 0;
 }
 
 .speed-group {
@@ -4154,6 +4157,7 @@ button {
   background: var(--bg-tint);
   border: 1px solid var(--rule);
   gap: 2px;
+  flex-shrink: 0;
 }
 
 .seg-btn {
@@ -5455,6 +5459,20 @@ button {
 .analysis-card-rich {
   display: flex;
   flex-direction: column;
+}
+
+.analysis-card-rich .chart-card-head {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+
+.analysis-card-rich .chart-card-head > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.analysis-card-rich .chart-card-head .seg {
+  flex-shrink: 0;
 }
 
 .analysis-kpi-strip {
