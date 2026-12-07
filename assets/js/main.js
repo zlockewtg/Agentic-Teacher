@@ -413,6 +413,30 @@
     const tabs = Array.from(document.querySelectorAll('#glanceBenchTabs .tab-pill'));
     const taskSelect = document.getElementById('glanceTaskSelect');
     const fmSelect = document.getElementById('glanceFmSelect');
+    const gTaskPrompt = document.getElementById('gTaskPrompt');
+    const gTaskSr = document.getElementById('gTaskSr');
+    const gTaskSrSub = document.getElementById('gTaskSrSub');
+    const gTaskSrDelta = document.getElementById('gTaskSrDelta');
+
+    const SIM_TASK_PROMPTS = {
+      'soup-tomato': 'Put both the alphabet soup and the tomato sauce in the basket.',
+      'cheese-butter': 'Put both the cream cheese box and the butter in the basket.',
+      'stove-moka': 'Turn on the stove and put the moka pot on it.',
+      'bowl-drawer': 'Put the black bowl in the bottom drawer of the cabinet and close it.',
+      'mugs-plates': 'Put the white mug on the left plate and put the yellow and white mug on the right plate.',
+      'book-caddy': 'Pick up the book and place it in the back compartment of the caddy.',
+      'mug-pudding': 'Put the white mug on the plate and put the chocolate pudding to the right of the plate.',
+      'soup-cheese': 'Put both the alphabet soup and the cream cheese box in the basket.',
+      'two-moka-stove': 'Put both moka pots on the stove.',
+      'mug-microwave': 'Put the yellow and white mug in the microwave and close it.',
+      'reach-v3': 'Reach a goal position.',
+      'push-v3': 'Push the puck to a goal.',
+      'pick-place-v3': 'Pick and place a puck to a goal.',
+      'peg-insert-side-v3': 'Insert a peg sideways.',
+      'CloseToasterOvenDoor': 'Close the toaster oven door.',
+      'VeggieDipPrep': 'Place the two vegetables and the dipping bowl onto the tray.',
+      'ClearCuttingBoard': 'Clear the non-vegetable object off the cutting board and place the vegetables onto it.'
+    };
 
     const failFrame = document.getElementById('gFailFrame');
     const repFrame = document.getElementById('gRepFrame');
@@ -686,6 +710,23 @@
 
       if (gIntImg && fm.interventionImg) gIntImg.src = fm.interventionImg;
       if (gCauImg && fm.causalImg) gCauImg.src = fm.causalImg;
+
+      const promptText = SIM_TASK_PROMPTS[task.slug] || task.title || prettyTaskName(task.slug);
+      if (gTaskPrompt) {
+        gTaskPrompt.textContent = promptText;
+        gTaskPrompt.title = promptText;
+      }
+      if (gTaskSr && Number.isFinite(Number(task.oursSr))) {
+        const bSr = Number(task.baseSr) || 0;
+        const oSr = Number(task.oursSr) || 0;
+        const dSr = +(oSr - bSr).toFixed(1);
+        gTaskSr.textContent = `${oSr.toFixed(1)}%`;
+        if (gTaskSrSub) gTaskSrSub.textContent = `from ${bSr.toFixed(1)}%`;
+        if (gTaskSrDelta) {
+          gTaskSrDelta.textContent = `${dSr >= 0 ? '+' : '−'}${Math.abs(dSr).toFixed(1)}%`;
+          gTaskSrDelta.className = `glance-sr-delta ${dSr >= 0 ? 'pos' : 'neg'}`;
+        }
+      }
 
       simStartFrame = Number(fm.startFrame) || 0;
       simCausalFrame = (fm.causalFrame !== null && fm.causalFrame !== undefined) ? Number(fm.causalFrame) : 0;
@@ -2267,6 +2308,9 @@
       {
         slug: 'water-pouring',
         label: 'Water pouring',
+        prompt: 'Grasp the kettle handle, lift and align the spout, and pour water into the glass mug.',
+        baseSr: 10,
+        oursSr: 90,
         aspect4x3: false,
         failureModes: [
           {
@@ -2286,6 +2330,9 @@
       {
         slug: 'corn-roasting',
         label: 'Corn roasting',
+        prompt: 'Open the air fryer basket, place the corn inside, close the basket, and turn the timer knob.',
+        baseSr: 30,
+        oursSr: 100,
         aspect4x3: true,
         failureModes: [
           {
@@ -2305,6 +2352,9 @@
       {
         slug: 'tabletop-tidying',
         label: 'Tabletop tidying',
+        prompt: 'Pick up the chili, snack pack, and scrubber from the table and place them into the bin.',
+        baseSr: 50,
+        oursSr: 100,
         aspect4x3: true,
         failureModes: [
           {
@@ -2321,6 +2371,10 @@
     const repPairGrid = document.getElementById('rwRepairPairGrid');
     const repTaskSel = document.getElementById('rwRepTaskSelect');
     const repFmSel = document.getElementById('rwRepFmSelect');
+    const rwTaskPrompt = document.getElementById('rwTaskPrompt');
+    const rwTaskSr = document.getElementById('rwTaskSr');
+    const rwTaskSrSub = document.getElementById('rwTaskSrSub');
+    const rwTaskSrDelta = document.getElementById('rwTaskSrDelta');
     const repFailFrame = document.getElementById('rwRepFailFrame');
     const repAfterFrame = document.getElementById('rwRepAfterFrame');
     const repFailVid = document.getElementById('rwRepFailVideo');
@@ -2466,6 +2520,20 @@
         const task = RW_REPAIR_CATALOG[repTaskIdx] || RW_REPAIR_CATALOG[0];
         const fm = task.failureModes[repFmIdx] || task.failureModes[0];
         if (repPairGrid) repPairGrid.classList.toggle('aspect-4x3', Boolean(task.aspect4x3));
+
+        if (rwTaskPrompt && task.prompt) {
+          rwTaskPrompt.textContent = task.prompt;
+          rwTaskPrompt.title = task.prompt;
+        }
+        if (rwTaskSr && Number.isFinite(Number(task.oursSr))) {
+          const dSr = task.oursSr - task.baseSr;
+          rwTaskSr.textContent = `${task.oursSr}%`;
+          if (rwTaskSrSub) rwTaskSrSub.textContent = `from ${task.baseSr}%`;
+          if (rwTaskSrDelta) {
+            rwTaskSrDelta.textContent = `+${dSr}%`;
+            rwTaskSrDelta.className = 'glance-sr-delta pos';
+          }
+        }
 
         if (repFailVid.getAttribute('src') !== fm.failVideo) {
           repFailVid.src = fm.failVideo;

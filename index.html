@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=67" />
-  <link rel="stylesheet" href="assets/css/style.css?v=73" />
+  <link rel="stylesheet" href="assets/css/style.css?v=76" />
 </head>
 <body>
 
@@ -169,6 +169,18 @@
               <select class="catalog-select" id="glanceFmSelect" aria-label="Select failure mode"></select>
             </label>
           </div>
+          <div class="glance-meta-bar" id="glanceMetaBar">
+            <div class="glance-meta-block prompt-block">
+              <span class="picker-label">Task Prompt</span>
+              <span class="glance-prompt-text" id="gTaskPrompt">Put both moka pots on the stove.</span>
+            </div>
+            <div class="glance-meta-block sr-block">
+              <span class="picker-label">Post-Trained SR</span>
+              <span class="glance-sr-val" id="gTaskSr">78.0%</span>
+              <span class="glance-sr-sub" id="gTaskSrSub">from 24.0%</span>
+              <span class="glance-sr-delta pos" id="gTaskSrDelta">+54.0%</span>
+            </div>
+          </div>
           <div class="repair-triple-grid">
             <div>
               <div class="compare-col-head">
@@ -259,6 +271,18 @@
               <span class="picker-label">Failure Mode</span>
               <select class="catalog-select" id="rwRepFmSelect" aria-label="Select real-world failure mode"></select>
             </label>
+          </div>
+          <div class="glance-meta-bar" id="rwMetaBar">
+            <div class="glance-meta-block prompt-block">
+              <span class="picker-label">Task Prompt</span>
+              <span class="glance-prompt-text" id="rwTaskPrompt">Grasp the kettle handle, lift and align the spout, and pour water into the glass mug.</span>
+            </div>
+            <div class="glance-meta-block sr-block">
+              <span class="picker-label">Post-Trained SR</span>
+              <span class="glance-sr-val" id="rwTaskSr">90%</span>
+              <span class="glance-sr-sub" id="rwTaskSrSub">from 10%</span>
+              <span class="glance-sr-delta pos" id="rwTaskSrDelta">+80%</span>
+            </div>
           </div>
 
           <div class="rw-repair-pair-grid" id="rwRepairPairGrid">
@@ -1510,6 +1534,6 @@
   <script src="assets/js/curves_data.js?v=67"></script>
   <script src="assets/js/fm_catalog.js?v=67"></script>
   <script src="assets/js/curation_dist.js?v=67"></script>
-  <script src="assets/js/main.js?v=75"></script>
+  <script src="assets/js/main.js?v=76"></script>
 </body>
 </html>
