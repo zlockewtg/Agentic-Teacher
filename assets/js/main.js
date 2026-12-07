@@ -2860,7 +2860,7 @@
         sr: '0.0% SR',
         trajs: '120 trajectories',
         frames: '33,787 frames',
-        desc: 'Deterministic code-policy rollouts succeed in simulation but follow overly narrow paths with frequent stationary pauses (<strong>12.9%</strong> near-zero frames) and high frozen-base flow-matching loss (<strong>0.689</strong>), preventing effective standalone VLA transfer.',
+        desc: 'Deterministic code-policy rollouts complete the task but follow a single narrow path with frequent stationary pauses (<strong>12.9%</strong> near-zero frames) and high frozen-base flow-matching loss (<strong>0.689</strong>), causing the fine-tuned VLA to drift or stall and yielding <strong>0.0%</strong> standalone success.',
         jumpCur: 'analysis',
         jumpLabel: 'View raw vs. processed analysis in Data Curation'
       },
@@ -2870,7 +2870,7 @@
         sr: '81.0% SR',
         trajs: '120 trajectories',
         frames: '32,443 frames',
-        desc: 'Re-executes validated code policies with smooth, temporally correlated Ornstein–Uhlenbeck arm-action noise while keeping gripper commands unchanged—widening state-action coverage and lifting standalone VLA success from 0.0% to <strong>81.0%</strong>.',
+        desc: 'Re-executes verified repair policies while injecting smooth, temporally correlated noise into arm actions and leaving gripper commands unchanged—broadening state-action coverage as the closed-loop policy corrects deviations on the fly and lifting standalone VLA success from 0.0% to <strong>81.0%</strong>.',
         jumpCur: 'noise',
         jumpLabel: 'View Step 1 (Noise injection) in Data Curation'
       },
@@ -2880,7 +2880,7 @@
         sr: '89.0% SR',
         trajs: '120 trajectories',
         frames: '31,243 frames',
-        desc: 'Prunes near-stationary pauses below the translation/rotation idle thresholds while preserving active arm motion and all gripper transitions—cutting idle transitions from <strong>12.9%</strong> to <strong>0.9%</strong> (vs. 0.8% VLA) and raising VLA success to <strong>89.0%</strong>.',
+        desc: 'Removes stationary frames introduced by pauses between commands below our motion thresholds (&le;1&thinsp;mm translation, &le;3&thinsp;mrad rotation, &le;0.1&thinsp;mm finger motion) while preserving all gripper transitions—cutting near-zero frames from <strong>12.9%</strong> to <strong>0.9%</strong> (vs. 0.8% VLA) and raising success to <strong>89.0%</strong>.',
         jumpCur: 'idle',
         jumpLabel: 'View Step 2 (Idle-frame removal) in Data Curation'
       },
@@ -2890,7 +2890,7 @@
         sr: '95.0% SR',
         trajs: '110 / 120 trajectories',
         frames: '28,547 frames',
-        desc: 'Scores each candidate trajectory under the frozen base VLA (<em>s</em><sub>base</sub>(&tau;)) and removes high-loss kinematic outliers—retaining 110 of 120 trajectories and lifting standalone VLA success to <strong>95.0%</strong>.',
+        desc: 'Scores each candidate trajectory under the frozen base VLA\'s flow-matching loss (<em>s</em><sub>base</sub>(&tau;)) and discards 10 high-loss outlier trajectories (e.g., sharp detours or awkward arm configurations)—retaining 110 of 120 trajectories and lifting standalone VLA success to <strong>95.0%</strong>.',
         jumpCur: 'filter',
         jumpLabel: 'View Step 3 (Flow matching loss filter) in Data Curation'
       }
@@ -3217,7 +3217,7 @@
   function initPerTaskChart() {
     const DATA = {
       libero: {
-        note: 'Improves 8 of 10 LIBERO-10 tasks—led by <strong>Two moka pots on stove</strong> (<strong>24% &rarr; 78%</strong>, +54)—raising the benchmark average from 79.4% to <strong>87.8%</strong> (with decreases on Book in back caddy and Mug in microwave &amp; close).',
+        note: 'Improves 8 of 10 LIBERO-10 tasks—led by <strong>two-moka-stove</strong> (<strong>24% &rarr; 78%</strong>, +54), <strong>mugs-plates</strong> (<strong>76% &rarr; 90%</strong>, +14), and <strong>cheese-butter</strong> (<strong>86% &rarr; 98%</strong>, +12)—raising average success from 79.4% to <strong>87.8%</strong> (with decreases on <em>book-caddy</em> and <em>mug-microwave</em>).',
         rows: [
           ['soup-tomato', 88, 94],
           ['cheese-butter', 86, 98],
@@ -3233,7 +3233,7 @@
         avg: [79.4, 87.8]
       },
       metaworld: {
-        note: 'Improves all four base-failing MetaWorld-10 tasks—led by <strong>Reach</strong> (<strong>40% &rarr; 84%</strong>, +44) and <strong>Push</strong> (<strong>58% &rarr; 84%</strong>, +26)—while the six 100%-base tasks remain near ceiling (98–100%), lifting the average from 80.4% to <strong>90.6%</strong>.',
+        note: 'Improves all four base-failing MetaWorld-10 tasks—<strong>reach-v3</strong> (<strong>40% &rarr; 84%</strong>), <strong>push-v3</strong> (<strong>58% &rarr; 84%</strong>), <strong>pick-place-v3</strong> (<strong>48% &rarr; 70%</strong>), and <strong>peg-insert-side-v3</strong> (<strong>58% &rarr; 70%</strong>)—while the six 100%-base tasks remain near ceiling (98–100%), lifting average success from 80.4% to <strong>90.6%</strong>.',
         rows: [
           ['reach-v3', 40, 84],
           ['push-v3', 58, 84],
@@ -3249,7 +3249,7 @@
         avg: [80.4, 90.6]
       },
       robocasa: {
-        note: 'Across three challenging RoboCasa tasks where Base &pi;<sub>0</sub> scores <strong>0%</strong> (preventing RFT), Agentic-Teacher reaches <strong>48%</strong> on <strong>Close toaster oven door</strong>, <strong>30%</strong> on <strong>Veggie dip prep</strong>, and <strong>12%</strong> on <strong>Clear cutting board</strong> (average <strong>30.0%</strong>).',
+        note: 'On three RoboCasa kitchen tasks where Base &pi;<sub>0</sub> starts at <strong>0.0%</strong> (so RFT remains at 0.0%), synthesizing full-task code policies from initialization lifts average success to <strong>30.0%</strong>: <strong>48%</strong> on <em>CloseToasterOvenDoor</em>, <strong>30%</strong> on <em>VeggieDipPrep</em>, and <strong>12%</strong> on <em>ClearCuttingBoard</em>.',
         rows: [
           ['CloseToasterOvenDoor', 0, 48],
           ['VeggieDipPrep', 0, 30],
@@ -3800,7 +3800,7 @@
         f6Legend.innerHTML = `
           <span class="legend-item"><span class="legend-swatch" style="background: #7D63A8;"></span>Agentic-Teacher (139)</span>
           <span class="legend-item"><span class="legend-swatch dashed" style="color: #5D7FB8;"></span>PPO (0)</span>`;
-        f6Cap.innerHTML = 'Within 400 attempts per task, Agentic-Teacher produces an average of <strong>139 successful trajectories</strong> across the three RoboCasa tasks, whereas PPO produces <strong>0</strong>.';
+        f6Cap.innerHTML = 'Within 400 environment attempts per task on two zero-success RoboCasa tasks (<em>ClearCuttingBoard</em> and <em>VeggieDipPrep</em>), Agentic-Teacher collects an average of <strong>139 successful trajectories</strong> per task (counting all debugging rollouts), whereas PPO in RLinf-VLA collects <strong>0</strong>.';
         buildInteractiveLineChart(f6Host, {
           xMax: 400, yMax: 200,
           xTicks: [0, 100, 200, 300, 400],
@@ -3818,7 +3818,7 @@
           <span class="legend-item"><span class="legend-swatch" style="background: #7D63A8;"></span>Open middle drawer (336)</span>
           <span class="legend-item"><span class="legend-swatch" style="background: #5D7FB8;"></span>Clear cutting board (178)</span>
           <span class="legend-item"><span class="legend-swatch" style="background: #589474;"></span>Veggie dip prep (100)</span>`;
-        f6Cap.innerHTML = 'Selected individual tasks over 400 attempts: <strong>Open middle drawer</strong> (LIBERO-Goal, <strong>336</strong>), <strong>Clear cutting board</strong> (RoboCasa, <strong>178</strong>), and <strong>Veggie dip prep</strong> (RoboCasa, <strong>100</strong>).';
+        f6Cap.innerHTML = 'Cumulative successful samples over 400 environment attempts: <strong>Open middle drawer</strong> (LIBERO-Goal, <strong>336</strong>), <strong>ClearCuttingBoard</strong> (RoboCasa, <strong>178</strong>), and <strong>VeggieDipPrep</strong> (RoboCasa, <strong>100</strong>); geometrically complex RoboCasa tasks require more rounds of code debugging.';
         buildInteractiveLineChart(f6Host, {
           xMax: 400, yMax: 400,
           xTicks: [0, 100, 200, 300, 400],
@@ -3905,7 +3905,7 @@
           syncF7VidUI();
         }
         if (f7PhotoCap) f7PhotoCap.textContent = 'Open middle drawer';
-        f7Cap.innerHTML = 'On LIBERO-Goal middle-drawer opening, references reach <strong>100% coverage in ~49 min</strong> versus <strong>40.0%</strong> at 240 min without references.';
+        f7Cap.innerHTML = 'On LIBERO-Goal middle-drawer opening, successful reference trajectories directly indicate the target handle\'s spatial location and pulling direction—reaching <strong>100%</strong> repair coverage in <strong>~49 min</strong> versus <strong>40.0%</strong> at 240 min without references.';
         buildInteractiveLineChart(f7Host, {
           xMax: 240, yMax: 108,
           xTicks: [0, 60, 120, 180, 240],
@@ -3932,7 +3932,7 @@
           syncF7VidUI();
         }
         if (f7PhotoCap) f7PhotoCap.textContent = 'Pick and place';
-        f7Cap.innerHTML = 'On LIBERO-Object pick-and-place, Agentic-Teacher reaches <strong>82.6%</strong> coverage without references, closely matching <strong>84.8%</strong> with references.';
+        f7Cap.innerHTML = 'On LIBERO-Object pick-and-place, where failures stem from millimeter-level gripper misalignment, closed-loop execution feedback drives fine-tuning—reaching <strong>82.6%</strong> coverage without references vs. <strong>84.8%</strong> with references.';
         buildInteractiveLineChart(f7Host, {
           xMax: 360, yMax: 108,
           xTicks: [0, 90, 180, 270, 360],
