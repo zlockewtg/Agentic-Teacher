@@ -2854,18 +2854,97 @@
   /* ---------- 6. Trajectory Adaptation Interactive Stepper ---------- */
   function initAblationStepper() {
     const DETAILS = [
-      '<strong>Raw code-policy data (0.0% SR &middot; 120 trajectories &middot; 33,787 frames):</strong> Deterministic code rollouts follow overly narrow paths with frequent idle pauses (12.9%) and high base-model loss (0.689), preventing effective VLA transfer.',
-      '<strong>+ Noise injection (81.0% SR &middot; 120 trajectories &middot; 32,443 frames):</strong> Re-executes validated code policies with smooth, temporally correlated arm-action noise while keeping gripper commands unchanged—widening state-action coverage and jumping VLA success from 0.0% to <strong>81.0%</strong>.',
-      '<strong>+ Idle-frame removal (89.0% SR &middot; 120 trajectories &middot; 31,243 frames):</strong> Prunes near-stationary pauses while preserving active arm motion and all gripper transitions—cutting idle transitions from 12.9% to 0.9% and raising VLA success to <strong>89.0%</strong>.',
-      '<strong>+ Flow matching loss filter (95.0% SR &middot; 110 trajectories &middot; 28,547 frames):</strong> Scores each candidate trajectory under the frozen base VLA and removes high-loss outliers—retaining 110 of 120 trajectories and lifting standalone VLA success to <strong>95.0%</strong>.'
+      {
+        badge: 'BASELINE · RAW CODE POLICIES',
+        title: 'Raw code-policy data',
+        sr: '0.0% SR',
+        trajs: '120 trajectories',
+        frames: '33,787 frames',
+        desc: 'Deterministic code-policy rollouts succeed in simulation but follow overly narrow paths with frequent stationary pauses (<strong>12.9%</strong> near-zero frames) and high frozen-base flow-matching loss (<strong>0.689</strong>), preventing effective standalone VLA transfer.',
+        jumpCur: 'analysis',
+        jumpLabel: 'View raw vs. processed analysis in Data Curation'
+      },
+      {
+        badge: 'STEP 1 · COVERAGE EXPANSION',
+        title: '+ Noise injection',
+        sr: '81.0% SR',
+        trajs: '120 trajectories',
+        frames: '32,443 frames',
+        desc: 'Re-executes validated code policies with smooth, temporally correlated Ornstein–Uhlenbeck arm-action noise while keeping gripper commands unchanged—widening state-action coverage and lifting standalone VLA success from 0.0% to <strong>81.0%</strong>.',
+        jumpCur: 'noise',
+        jumpLabel: 'View Step 1 (Noise injection) in Data Curation'
+      },
+      {
+        badge: 'STEP 2 · TEMPORAL ALIGNMENT',
+        title: '+ Idle-frame removal',
+        sr: '89.0% SR',
+        trajs: '120 trajectories',
+        frames: '31,243 frames',
+        desc: 'Prunes near-stationary pauses below the translation/rotation idle thresholds while preserving active arm motion and all gripper transitions—cutting idle transitions from <strong>12.9%</strong> to <strong>0.9%</strong> (vs. 0.8% VLA) and raising VLA success to <strong>89.0%</strong>.',
+        jumpCur: 'idle',
+        jumpLabel: 'View Step 2 (Idle-frame removal) in Data Curation'
+      },
+      {
+        badge: 'STEP 3 · FINAL PIPELINE',
+        title: '+ Flow matching loss filter',
+        sr: '95.0% SR',
+        trajs: '110 / 120 trajectories',
+        frames: '28,547 frames',
+        desc: 'Scores each candidate trajectory under the frozen base VLA (<em>s</em><sub>base</sub>(&tau;)) and removes high-loss kinematic outliers—retaining 110 of 120 trajectories and lifting standalone VLA success to <strong>95.0%</strong>.',
+        jumpCur: 'filter',
+        jumpLabel: 'View Step 3 (Flow matching loss filter) in Data Curation'
+      }
     ];
 
     const cards = Array.from(document.querySelectorAll('#ablationSteps .ablation-step-card'));
     const detailBox = document.getElementById('ablationDetailBox');
 
+    function jumpToDataCuration(curTab) {
+      const m3Card = document.querySelector('#methodPoints .method-card[data-module="3"]');
+      if (m3Card) m3Card.click();
+      const subBtn = document.querySelector(`#m3SubTabs .m3-step-pill[data-cur="${curTab}"]`);
+      if (subBtn) subBtn.click();
+      const target = document.getElementById('methodDetailStage') || document.getElementById('method');
+      if (target) {
+        const y = target.getBoundingClientRect().top + window.scrollY - 82;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    }
+
+    function renderDetail(item) {
+      if (!detailBox || !item) return;
+      detailBox.innerHTML = `
+        <div class="ablation-detail-head">
+          <span class="ablation-detail-badge">${item.badge}</span>
+          <h4 class="ablation-detail-title">${item.title}</h4>
+          <div class="ablation-detail-stats">
+            <span class="ablation-stat-pill accent">${item.sr}</span>
+            <span class="ablation-stat-pill">${item.trajs}</span>
+            <span class="ablation-stat-pill">${item.frames}</span>
+          </div>
+        </div>
+        <p class="ablation-detail-desc">${item.desc}</p>
+        <div class="ablation-detail-foot">
+          <button type="button" class="ablation-curation-link" data-jump-cur="${item.jumpCur}">
+            <span>${item.jumpLabel}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      `;
+    }
+
+    if (detailBox) {
+      detailBox.addEventListener('click', (e) => {
+        const btn = e.target.closest('.ablation-curation-link');
+        if (btn && btn.dataset.jumpCur) {
+          jumpToDataCuration(btn.dataset.jumpCur);
+        }
+      });
+    }
+
     function selectStep(s) {
       cards.forEach((x) => x.classList.toggle('active', Number(x.dataset.step) === s));
-      if (detailBox && DETAILS[s]) detailBox.innerHTML = DETAILS[s];
+      if (DETAILS[s]) renderDetail(DETAILS[s]);
       window.dispatchEvent(new CustomEvent('agentic:ablation-step-changed', { detail: { step: s } }));
     }
 
@@ -2878,6 +2957,8 @@
         selectStep(Number(e.detail.step));
       }
     });
+
+    selectStep(3);
   }
 
   /* ---------- 6b. Web-Native Interactive Figure 3 Charts ((d)-(g)) ---------- */
@@ -2976,7 +3057,7 @@
             <!-- Value label -->
             <text x="${cx}" y="${labelY}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="${c.dark}">${fmt(s.mean)}</text>
             <!-- X label -->
-            <text x="${cx}" y="${H - 8}" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#32303c">${g === 'Initial' ? 'Init.' : g === 'Processed' ? 'Proc.' : 'VLA'}</text>
+            <text x="${cx}" y="${H - 8}" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#32303c">${g}</text>
           </g>`;
       });
 
@@ -3025,7 +3106,7 @@
             <!-- Value label -->
             <text x="${cx}" y="${labelY}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="${c.dark}">${fmt(s.mean)}</text>
             <!-- X label -->
-            <text x="${cx}" y="${H - 8}" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#32303c">${g === 'Initial' ? 'Init.' : g === 'Processed' ? 'Proc.' : 'VLA'}</text>
+            <text x="${cx}" y="${H - 8}" text-anchor="middle" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" fill="#32303c">${g}</text>
           </g>`;
       });
 

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=67" />
-  <link rel="stylesheet" href="assets/css/style.css?v=76" />
+  <link rel="stylesheet" href="assets/css/style.css?v=77" />
 </head>
 <body>
 
@@ -1065,15 +1065,15 @@
             <!-- Cropped End-Effector Trajectory Overlays -->
             <div class="fig3-paths-row">
               <div class="fig3-path-card" data-group="Initial">
-                <div class="fig3-path-head"><span>Initial</span><span>Raw code policies</span></div>
+                <div class="fig3-path-head"><span>(a) Initial</span></div>
                 <img src="assets/images/fig3_path_initial.png" alt="Initial code-policy end-effector paths" class="zoomable" />
               </div>
               <div class="fig3-path-card" data-group="Processed">
-                <div class="fig3-path-head"><span>Processed</span><span>Noise + idle pruned</span></div>
+                <div class="fig3-path-head"><span>(b) Processed</span></div>
                 <img src="assets/images/fig3_path_processed.png" alt="Processed episode end-effector paths" class="zoomable" />
               </div>
               <div class="fig3-path-card" data-group="VLA">
-                <div class="fig3-path-head"><span>VLA</span><span>Successful VLA rollouts</span></div>
+                <div class="fig3-path-head"><span>(c) VLA</span></div>
                 <img src="assets/images/fig3_path_vla.png" alt="Successful VLA rollout end-effector paths" class="zoomable" />
               </div>
             </div>
@@ -1082,39 +1082,35 @@
             <div class="fig3-charts-grid">
               <div class="fig3-subchart">
                 <div class="fig3-subchart-head">
-                  <h4 class="fig3-subchart-title">Translation magnitude</h4>
-                  <span class="fig3-subchart-unit">Normalized action &middot; mean</span>
+                  <h4 class="fig3-subchart-title">(d) Translation (normalized)</h4>
                 </div>
                 <div class="svg-chart-box" id="fig3ChartD"></div>
               </div>
 
               <div class="fig3-subchart">
                 <div class="fig3-subchart-head">
-                  <h4 class="fig3-subchart-title">Rotation magnitude</h4>
-                  <span class="fig3-subchart-unit">Normalized action &middot; mean</span>
+                  <h4 class="fig3-subchart-title">(e) Rotation (normalized)</h4>
                 </div>
                 <div class="svg-chart-box" id="fig3ChartE"></div>
               </div>
 
               <div class="fig3-subchart">
                 <div class="fig3-subchart-head">
-                  <h4 class="fig3-subchart-title">Idle transitions (%)</h4>
-                  <span class="fig3-subchart-unit">Near-zero fraction &darr;</span>
+                  <h4 class="fig3-subchart-title">(f) Near-zero (%)</h4>
                 </div>
                 <div class="svg-chart-box" id="fig3ChartF"></div>
               </div>
 
               <div class="fig3-subchart">
                 <div class="fig3-subchart-head">
-                  <h4 class="fig3-subchart-title">Flow matching loss</h4>
-                  <span class="fig3-subchart-unit">Frozen base &pi;<sub>0</sub> score &darr;</span>
+                  <h4 class="fig3-subchart-title">(g) Flow matching loss</h4>
                 </div>
                 <div class="svg-chart-box" id="fig3ChartG"></div>
               </div>
             </div>
 
             <p class="m3-step-prose" style="margin-top: 14px;">
-              Trajectory adaptation widens narrow code-policy paths, aligns translation and rotation action magnitudes with successful VLA rollouts, reduces idle transitions (12.9% &rarr; 0.9% vs. 0.8% VLA), and lowers flow matching loss (0.689 &rarr; 0.580).
+              Effect of trajectory curation on a representative LIBERO-Object task, comparing raw code-policy rollouts (<em>Initial</em>), processed rollouts after action noise injection and idle-frame removal (<em>Processed</em>), and successful base-VLA rollouts (<em>VLA</em>). <strong>(a&ndash;c)</strong> Overlaid 3D end-effector paths. <strong>(d&ndash;e)</strong> Distributions of per-step normalized translation and rotation magnitudes. <strong>(f)</strong> Percentage of stationary (near-zero) frames per trajectory below the idle-frame thresholds. <strong>(g)</strong> Flow-matching loss <em>s</em><sub>base</sub>(&tau;) computed under the frozen base VLA. Numeric labels above panels (d&ndash;g) report group means.
             </p>
             </div>
           </div>
@@ -1279,8 +1275,25 @@
             </div>
           </div>
 
-          <div class="ablation-detail-box" id="ablationDetailBox" style="margin-top: 0; align-self: center; line-height: 1.75; padding: 22px 24px;">
-            <strong>+ Flow matching loss filter:</strong> Scores each candidate trajectory under the frozen base VLA and removes high-loss outliers—retaining 110 of 120 trajectories and lifting standalone VLA success to <strong>95.0%</strong>.
+          <div class="ablation-detail-box" id="ablationDetailBox">
+            <div class="ablation-detail-head">
+              <span class="ablation-detail-badge">STEP 3 &middot; FINAL PIPELINE</span>
+              <h4 class="ablation-detail-title">+ Flow matching loss filter</h4>
+              <div class="ablation-detail-stats">
+                <span class="ablation-stat-pill accent">95.0% SR</span>
+                <span class="ablation-stat-pill">110 / 120 trajectories</span>
+                <span class="ablation-stat-pill">28,547 frames</span>
+              </div>
+            </div>
+            <p class="ablation-detail-desc">
+              Scores each candidate trajectory under the frozen base VLA (<em>s</em><sub>base</sub>(&tau;)) and removes high-loss kinematic outliers&mdash;retaining 110 of 120 trajectories and lifting standalone VLA success to <strong>95.0%</strong>.
+            </p>
+            <div class="ablation-detail-foot">
+              <button type="button" class="ablation-curation-link" data-jump-cur="filter">
+                <span>View Step 3 in Data Curation</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1534,6 +1547,6 @@
   <script src="assets/js/curves_data.js?v=67"></script>
   <script src="assets/js/fm_catalog.js?v=67"></script>
   <script src="assets/js/curation_dist.js?v=67"></script>
-  <script src="assets/js/main.js?v=76"></script>
+  <script src="assets/js/main.js?v=77"></script>
 </body>
 </html>

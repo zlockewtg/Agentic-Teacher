@@ -4853,21 +4853,113 @@ button {
 }
 
 .ablation-detail-box {
-  margin-top: 14px;
-  padding: 14px 16px;
-  border-radius: var(--radius-sm);
+  margin-top: 0;
+  padding: 28px 30px;
+  border-radius: var(--radius-md);
   background: var(--bg-tint);
   border: 1px solid var(--rule);
-  font-size: 13.5px;
   color: var(--ink-soft);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  align-self: stretch;
+}
+
+.ablation-detail-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ablation-detail-badge {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--at-dark);
+}
+
+.ablation-detail-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.ablation-detail-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ablation-stat-pill {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  color: var(--ink-soft);
+}
+
+.ablation-stat-pill.accent {
+  background: rgba(111, 79, 200, 0.10);
+  border-color: rgba(111, 79, 200, 0.28);
+  color: var(--at-dark);
+}
+
+.ablation-detail-desc {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.78;
+  color: var(--ink-soft);
+}
+
+.ablation-detail-desc strong {
+  color: var(--ink);
+}
+
+.ablation-detail-foot {
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.ablation-curation-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(111, 79, 200, 0.30);
+  background: #ffffff;
+  color: var(--at-dark);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.ablation-curation-link:hover {
+  background: rgba(111, 79, 200, 0.08);
+  border-color: var(--at);
+  transform: translateY(-1px);
 }
 
 .ablation-detail-box code {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   background: #ffffff;
   border: 1px solid var(--rule);
-  padding: 1px 6px;
+  padding: 2px 7px;
   border-radius: 5px;
   color: var(--at-dark);
 }
@@ -5705,8 +5797,8 @@ button {
 
 .ablation-unified-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 20px;
+  grid-template-columns: 0.92fr 1.08fr;
+  gap: 24px;
   align-items: stretch;
 }
 
