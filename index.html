@@ -144,7 +144,7 @@
       <p class="eyebrow">Repair Demonstrations</p>
       <h2 class="section-title">Examples of Agentic-Teacher Repairs and Post-Trained VLA Rollouts</h2>
       <p class="lede">
-        For each failed rollout, the coding agent selects a recoverable intervention point <em>t</em><sup>*</sup> before the failure onset (preserving the valid base-VLA prefix, or starting from initialization when base success is 0%), invokes perception and control tools (such as SAM3, GraspNet, and PyRoki), and retrieves reusable skills and verified examples from the shared knowledge base to synthesize and iteratively refine a closed-loop code policy that repairs the task. Below, compare the base VLA rollout, the code-policy repair, and the standalone post-trained VLA across LIBERO-10, MetaWorld-10, RoboCasa, and real-world manipulation.
+        For each failed rollout, the coding agent selects a recoverable intervention point <em>t</em><sup>*</sup> before the failure onset (preserving the valid base-VLA prefix, or starting from initialization when base success is 0%), invokes perception and control tools (such as SAM3, GraspNet, and PyRoki), and retrieves reusable skills and verified examples from the shared knowledge base to synthesize and iteratively refine a closed-loop code policy that repairs the task. These curated repairs then supervise VLA post-training, enabling the standalone post-trained rollouts shown alongside each base failure and code-policy repair across LIBERO-10, MetaWorld-10, RoboCasa, and real-world manipulation.
       </p>
 
       <div class="glance-stage-card" id="glanceStageCard">
