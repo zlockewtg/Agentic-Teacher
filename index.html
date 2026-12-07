@@ -133,7 +133,7 @@
       </p>
 
       <div class="overview-stage has-video" id="overviewStage">
-        <video controls playsinline preload="metadata" poster="assets/images/overview_poster.jpg?v=79" src="assets/videos/overview.mp4?v=79"></video>
+        <video controls playsinline preload="metadata" poster="assets/images/overview_poster.jpg?v=80" src="assets/videos/overview.mp4?v=80"></video>
       </div>
     </div>
   </section>
@@ -144,7 +144,7 @@
       <p class="eyebrow">Repair Demonstrations</p>
       <h2 class="section-title">Examples of Agentic-Teacher Repairs and Post-Trained VLA Rollouts</h2>
       <p class="lede">
-        Because intervention starts only where the base VLA fails, the VLM agent reuses the successful prefix and focuses strictly on the failing stage&mdash;tracing each failure to its causal frame, stepping back to a recoverable intervention state <em>t</em><sup>*</sup>, and executing a verified closed-loop code policy across LIBERO-10, MetaWorld-10, RoboCasa, and real-world manipulation (or exploring from initialization when the base VLA starts at 0% success).
+        For each failed rollout, the coding agent selects a recoverable intervention point <em>t</em><sup>*</sup> before the failure onset (preserving the valid base-VLA prefix, or starting from initialization when base success is 0%), invokes perception and control tools (such as SAM3, GraspNet, and PyRoki), and retrieves reusable skills and verified examples from the shared knowledge base to synthesize and iteratively refine a closed-loop code policy that repairs the task. Below, compare the base VLA rollout, the code-policy repair, and the standalone post-trained VLA across LIBERO-10, MetaWorld-10, RoboCasa, and real-world manipulation.
       </p>
 
       <div class="glance-stage-card" id="glanceStageCard">
