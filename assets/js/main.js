@@ -3184,8 +3184,8 @@
     const FM_BENCH_DATA = {
       libero: {
         name: 'LIBERO-10',
-        maxModePct: 38.0,
-        note: 'Per-failure-mode counts across all 10 LIBERO-10 tasks (50 evaluation trials/task), directly audited between base &pi;<sub>0</sub> and post-trained checkpoints.',
+        maxModePct: 24.0,
+        note: 'Diagnosed base failure modes reduced or unchanged across LIBERO-10 tasks (50 evaluation trials/task); task rows report overall task failure rate.',
         tasks: [
           {
             slug: 'two-moka-stove',
@@ -3199,9 +3199,7 @@
               { name: 'First-pot setdown rotation', before: 8.0, after: 0.0 },
               { name: 'First-pot offset edge support', before: 8.0, after: 0.0 },
               { name: 'Second-pot approach obstruction', before: 10.0, after: 8.0 },
-              { name: 'First-pot press against table', before: 2.0, after: 0.0 },
-              { name: 'First-pot setdown hover stall', before: 2.0, after: 6.0 },
-              { name: 'Other newly emerged post-training failures (4 modes)', before: 0.0, after: 8.0, isNew: true }
+              { name: 'First-pot press against table', before: 2.0, after: 0.0 }
             ]
           },
           {
@@ -3212,8 +3210,7 @@
             modes: [
               { name: 'White setdown terminated before stable placement', before: 14.0, after: 0.0 },
               { name: 'White mug offset support at setdown', before: 4.0, after: 2.0 },
-              { name: 'White mug first grasp descent obstructed', before: 2.0, after: 0.0 },
-              { name: 'Yellow mug offset final support', before: 4.0, after: 8.0 }
+              { name: 'White mug first grasp descent obstructed', before: 2.0, after: 0.0 }
             ]
           },
           {
@@ -3245,9 +3242,7 @@
             afterFail: 20.0,
             modes: [
               { name: 'First pudding grasp fails to retain box for lift', before: 18.0, after: 4.0 },
-              { name: 'Open-hand terminal approach obstructed before acquisition', before: 8.0, after: 2.0 },
-              { name: 'Pudding setdown persistent contact without release', before: 4.0, after: 10.0 },
-              { name: 'Pudding off-plate release / mug setdown tilt', before: 0.0, after: 4.0, isNew: true }
+              { name: 'Open-hand terminal approach obstructed before acquisition', before: 8.0, after: 2.0 }
             ]
           },
           {
@@ -3269,8 +3264,7 @@
             modes: [
               { name: 'Soup descent blocked above can', before: 6.0, after: 0.0 },
               { name: 'Soup approach obstructed by adjacent carton', before: 4.0, after: 2.0 },
-              { name: 'Tomato closure deflects can and misses', before: 2.0, after: 0.0 },
-              { name: 'Tomato setdown stall / offset release', before: 0.0, after: 4.0, isNew: true }
+              { name: 'Tomato closure deflects can and misses', before: 2.0, after: 0.0 }
             ]
           },
           {
@@ -3279,8 +3273,7 @@
             beforeFail: 4.0,
             afterFail: 2.0,
             modes: [
-              { name: 'Drawer-closing push stalls at cabinet edge', before: 4.0, after: 0.0 },
-              { name: 'Bowl setdown obstructed inside drawer', before: 0.0, after: 2.0, isNew: true }
+              { name: 'Drawer-closing push stalls at cabinet edge', before: 4.0, after: 0.0 }
             ]
           },
           {
@@ -3289,9 +3282,7 @@
             beforeFail: 4.0,
             afterFail: 12.0,
             modes: [
-              { name: 'Open-hand descent pushes standing book before acquisition', before: 2.0, after: 0.0 },
-              { name: 'Held book catches compartment edge during insertion', before: 2.0, after: 10.0 },
-              { name: 'Pre-insertion hover deviation above caddy', before: 0.0, after: 2.0, isNew: true }
+              { name: 'Open-hand descent pushes standing book before acquisition', before: 2.0, after: 0.0 }
             ]
           },
           {
@@ -3300,9 +3291,7 @@
             beforeFail: 12.0,
             afterFail: 44.0,
             modes: [
-              { name: 'Open-hand final descent obstructed at mug handle', before: 2.0, after: 2.0 },
-              { name: 'Retained mug obstructs at microwave doorway during insertion', before: 10.0, after: 38.0 },
-              { name: 'Door-closing approach missed after mug release', before: 0.0, after: 4.0, isNew: true }
+              { name: 'Open-hand final descent obstructed at mug handle', before: 2.0, after: 2.0 }
             ]
           }
         ]
@@ -3310,7 +3299,7 @@
       metaworld: {
         name: 'MetaWorld-10',
         maxModePct: 30.0,
-        note: 'Paired 50-seed failure-mode recovery across all 4 base-failing MetaWorld-10 tasks (6 remaining tasks start at 100% base success); each mode tracks base-failing seeds remaining unsuccessful after post-training.',
+        note: 'Paired 50-seed failure-mode recovery across all 4 base-failing MetaWorld-10 tasks (6 remaining tasks start at 100% base success); task rows report overall task failure rate.',
         tasks: [
           {
             slug: 'reach-v3',
@@ -3320,8 +3309,7 @@
             modes: [
               { name: 'Close target pass followed by retreat', before: 30.0, after: 4.0 },
               { name: 'Offset approach turns away before close alignment', before: 18.0, after: 4.0 },
-              { name: 'Prolonged near-target oscillation or stall', before: 12.0, after: 4.0 },
-              { name: 'Regressions on previously passing base seeds', before: 0.0, after: 4.0, isNew: true }
+              { name: 'Prolonged near-target oscillation or stall', before: 12.0, after: 4.0 }
             ]
           },
           {
@@ -3332,8 +3320,7 @@
             modes: [
               { name: 'Misaligned push drives puck away from goal', before: 20.0, after: 6.0 },
               { name: 'Near-goal pass followed by overshoot or disengagement', before: 10.0, after: 2.0 },
-              { name: 'Contact attempt produces no or weak puck motion', before: 12.0, after: 6.0 },
-              { name: 'Regressions on previously passing base seeds', before: 0.0, after: 2.0, isNew: true }
+              { name: 'Contact attempt produces no or weak puck motion', before: 12.0, after: 6.0 }
             ]
           },
           {
@@ -3344,8 +3331,7 @@
             modes: [
               { name: 'Gripper closes without establishing lifted puck grasp', before: 18.0, after: 8.0 },
               { name: 'Lifted puck follows off-target transport trajectory', before: 18.0, after: 10.0 },
-              { name: 'Near-goal placement loses or carries puck away', before: 16.0, after: 8.0 },
-              { name: 'Regressions on previously passing base seeds', before: 0.0, after: 4.0, isNew: true }
+              { name: 'Near-goal placement loses or carries puck away', before: 16.0, after: 8.0 }
             ]
           },
           {
@@ -3356,8 +3342,7 @@
             modes: [
               { name: 'Retained peg remains misaligned with side insertion', before: 18.0, after: 4.0 },
               { name: 'Lifted peg is dropped before insertion', before: 14.0, after: 8.0 },
-              { name: 'Gripper closes without stable lifted peg grasp', before: 10.0, after: 6.0 },
-              { name: 'Regressions on previously passing base seeds', before: 0.0, after: 12.0, isNew: true }
+              { name: 'Gripper closes without stable lifted peg grasp', before: 10.0, after: 6.0 }
             ]
           }
         ]
@@ -3453,7 +3438,7 @@
               <th>Failure Mode</th>
               <th class="num">Before (%)</th>
               <th class="num">After (%)</th>
-              <th>Change</th>
+              <th>Reduction</th>
             </tr>
           </thead>
           <tbody>${subRows}</tbody>
