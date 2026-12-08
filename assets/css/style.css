@@ -644,7 +644,7 @@ button {
   text-align: center;
   background:
     radial-gradient(circle at 50% 35%, rgba(125, 99, 168, 0.24), rgba(19, 17, 25, 0.92) 72%),
-    url('../images/fig1_overview.png') center / cover no-repeat;
+    url('../images/fig1_overview.png?v=81') center / cover no-repeat;
   color: #ffffff;
   transition: opacity 0.3s ease;
 }
