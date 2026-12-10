@@ -4965,6 +4965,97 @@ button {
   color: var(--at-dark);
 }
 
+.ablation-extra-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.ablation-sub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ablation-sub-card .chart-eyebrow {
+  margin-bottom: -6px;
+}
+
+.ablation-sub-card .chart-title {
+  margin: 0;
+}
+
+.ablation-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ablation-mini-row {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule);
+  background: #ffffff;
+}
+
+.ablation-mini-row.best {
+  border-color: rgba(125, 99, 168, 0.45);
+  background: var(--at-soft);
+}
+
+.ablation-mini-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.ablation-mini-name {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.ablation-mini-sr {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.ablation-mini-sr.best {
+  color: var(--at-dark);
+}
+
+.ablation-mini-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ablation-mini-note {
+  margin: auto 0 0;
+  font-size: 13px;
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+.ablation-mini-note strong {
+  color: var(--ink);
+}
+
+@media (max-width: 820px) {
+  .ablation-extra-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .diag-grid {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;

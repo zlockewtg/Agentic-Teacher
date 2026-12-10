@@ -2860,37 +2860,37 @@
         sr: '0.0% SR',
         trajs: '120 trajectories',
         frames: '33,787 frames',
-        desc: 'Deterministic code-policy rollouts complete the task but follow a single narrow path with frequent stationary pauses (<strong>12.9%</strong> near-zero frames) and high frozen-base flow-matching loss (<strong>0.689</strong>), causing the fine-tuned VLA to drift or stall and yielding <strong>0.0%</strong> standalone success.',
+        desc: 'Deterministic code policies follow nearly identical trajectories with near-constant end-effector orientations and frequent stationary pauses (<strong>12.9%</strong> near-zero frames, frozen-base loss <strong>0.689</strong>). Even small prediction errors push the learned VLA into out-of-distribution states, collapsing standalone success to <strong>0.0%</strong>.',
         jumpCur: 'analysis',
         jumpLabel: 'View raw vs. processed analysis in Data Curation'
       },
       {
         badge: 'STEP 1 · COVERAGE EXPANSION',
-        title: '+ Noise injection',
-        sr: '81.0% SR',
+        title: '+ Action noise injection',
+        sr: '68.0% SR',
         trajs: '120 trajectories',
         frames: '32,443 frames',
-        desc: 'Re-executes verified repair policies while injecting smooth, temporally correlated noise into arm actions and leaving gripper commands unchanged—broadening state-action coverage as the closed-loop policy corrects deviations on the fly and lifting standalone VLA success from 0.0% to <strong>81.0%</strong>.',
+        desc: 'Re-executes verified repair policies while injecting temporally correlated noise into arm actions (leaving gripper commands unchanged). Perturbations expose off-trajectory states while the closed-loop policy supplies corrective recovery actions—lifting standalone VLA success from 0.0% to <strong>68.0%</strong>.',
         jumpCur: 'noise',
         jumpLabel: 'View Step 1 (Noise injection) in Data Curation'
       },
       {
         badge: 'STEP 2 · TEMPORAL ALIGNMENT',
         title: '+ Idle-frame removal',
-        sr: '89.0% SR',
+        sr: '84.0% SR',
         trajs: '120 trajectories',
         frames: '31,243 frames',
-        desc: 'Removes stationary frames introduced by pauses between commands below our motion thresholds (&le;1&thinsp;mm translation, &le;3&thinsp;mrad rotation, &le;0.1&thinsp;mm finger motion) while preserving all gripper transitions—cutting near-zero frames from <strong>12.9%</strong> to <strong>0.9%</strong> (vs. 0.8% VLA) and raising success to <strong>89.0%</strong>.',
+        desc: 'Removes stationary pause frames below our motion thresholds (&le;1&thinsp;mm translation, &le;3&thinsp;mrad rotation, &le;0.1&thinsp;mm finger motion) while preserving all gripper transitions—cutting near-zero frames from <strong>12.9%</strong> to <strong>0.9%</strong> (vs. 0.8% VLA) and raising standalone VLA success to <strong>84.0%</strong>.',
         jumpCur: 'idle',
         jumpLabel: 'View Step 2 (Idle-frame removal) in Data Curation'
       },
       {
-        badge: 'STEP 3 · FINAL PIPELINE',
-        title: '+ Flow matching loss filter',
+        badge: 'STEP 3 · DEFAULT PIPELINE (10% FILTER)',
+        title: '+ Flow-matching loss filtering (10%)',
         sr: '95.0% SR',
-        trajs: '110 / 120 trajectories',
+        trajs: '108 / 120 trajectories',
         frames: '28,547 frames',
-        desc: 'Scores each candidate trajectory under the frozen base VLA\'s flow-matching loss (<em>s</em><sub>base</sub>(&tau;)) and discards 10 high-loss outlier trajectories (e.g., sharp detours or awkward arm configurations)—retaining 110 of 120 trajectories and lifting standalone VLA success to <strong>95.0%</strong>.',
+        desc: 'Scores each candidate trajectory under the frozen base VLA\'s flow-matching loss (<em>s</em><sub>base</sub>(&tau;)) and discards the highest-loss 10% outlier trajectories (sharp detours or awkward arm configurations)—retaining 108 of 120 trajectories and lifting standalone VLA success to <strong>95.0%</strong>.',
         jumpCur: 'filter',
         jumpLabel: 'View Step 3 (Flow matching loss filter) in Data Curation'
       }
@@ -3143,9 +3143,9 @@
     if (!host) return;
 
     const groups = [
-      { label: 'LIBERO-10', base: 79.4, rft: 81.4, ours: 87.8, rftNote: '81.4%' },
-      { label: 'MetaWorld-10', base: 80.4, rft: 85.2, ours: 90.6, rftNote: '85.2%' },
-      { label: 'RoboCasa (3 tasks)', base: 0.0, rft: 0.0, ours: 30.0, rftNote: '0.0% (N/A)' }
+      { label: 'LIBERO-10', base: 79.4, rft: 81.4, fullCode: 76.0, ours: 87.8, rftNote: '81.4%', fullCodeNote: '76.0%' },
+      { label: 'MetaWorld-10', base: 80.4, rft: 85.2, fullCode: 86.2, ours: 90.6, rftNote: '85.2%', fullCodeNote: '86.2%' },
+      { label: 'RoboCasa (3 tasks)', base: 0.0, rft: 0.0, fullCode: 30.0, ours: 30.0, rftNote: '0.0% (N/A)', fullCodeNote: '30.0% (equivalent under 0% base SR)' }
     ];
 
     const W = 760, H = 265;
@@ -3162,18 +3162,19 @@
     }
 
     const groupW = cw / groups.length;
-    const barW = 42;
-    const gap = 10;
+    const barW = 35;
+    const gap = 8;
 
     let bars = '';
     groups.forEach((g, gi) => {
       const cx = padL + groupW * (gi + 0.5);
-      const startX = cx - (barW * 3 + gap * 2) / 2;
+      const startX = cx - (barW * 4 + gap * 3) / 2;
 
       const items = [
-        { key: 'Base checkpoint (π₀)', val: g.base, fill: '#819CC8', stroke: '#5D7FB8', text: g.base.toFixed(1), bold: false },
-        { key: 'RFT', val: g.rft, fill: '#98B8A7', stroke: '#7AA38D', text: g.rft.toFixed(1), bold: false },
-        { key: 'Agentic-Teacher', val: g.ours, fill: '#A898C2', stroke: '#7D63A8', text: g.ours.toFixed(1), bold: true }
+        { key: 'Base checkpoint (π₀)', val: g.base, fill: '#819CC8', stroke: '#5D7FB8', text: g.base.toFixed(1), tip: `${g.base.toFixed(1)}%`, bold: false },
+        { key: 'RFT', val: g.rft, fill: '#98B8A7', stroke: '#7AA38D', text: g.rft.toFixed(1), tip: g.rftNote, bold: false },
+        { key: 'Full code-policy', val: g.fullCode, fill: '#D3A87C', stroke: '#B68452', text: g.fullCode.toFixed(1), tip: g.fullCodeNote, bold: false },
+        { key: 'Agentic-Teacher', val: g.ours, fill: '#A898C2', stroke: '#7D63A8', text: g.ours.toFixed(1), tip: `${g.ours.toFixed(1)}%`, bold: true }
       ];
 
       items.forEach((it, bi) => {
@@ -3181,9 +3182,9 @@
         const by = yOf(it.val);
         const bh = Math.max(2, yOf(0) - by);
         bars += `
-          <g class="bar-hover-item" data-tip="${g.label} · ${it.key}: ${bi === 1 ? g.rftNote : it.text + '%'}">
+          <g class="bar-hover-item" data-tip="${g.label} · ${it.key}: ${it.tip}">
             <rect x="${bx}" y="${by}" width="${barW}" height="${bh}" rx="5" fill="${it.fill}" stroke="${it.stroke}" stroke-width="${it.bold ? 1.6 : 1}" />
-            <text x="${bx + barW / 2}" y="${by - 8}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="${it.bold ? 13.5 : 12.5}" font-weight="${it.bold ? 700 : 600}" fill="${it.bold ? '#5E4787' : '#474454'}">${it.text}</text>
+            <text x="${bx + barW / 2}" y="${by - 8}" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="${it.bold ? 13 : 12}" font-weight="${it.bold ? 700 : 600}" fill="${it.bold ? '#5E4787' : '#474454'}">${it.text}</text>
           </g>`;
       });
 
@@ -3800,7 +3801,7 @@
         f6Legend.innerHTML = `
           <span class="legend-item"><span class="legend-swatch" style="background: #7D63A8;"></span>Agentic-Teacher (139)</span>
           <span class="legend-item"><span class="legend-swatch dashed" style="color: #5D7FB8;"></span>PPO (0)</span>`;
-        f6Cap.innerHTML = 'Within 400 environment attempts per task on two zero-success RoboCasa tasks (<em>ClearCuttingBoard</em> and <em>VeggieDipPrep</em>), Agentic-Teacher collects an average of <strong>139 successful trajectories</strong> per task (counting all debugging rollouts), whereas PPO in RLinf-VLA collects <strong>0</strong>.';
+        f6Cap.innerHTML = 'Within a budget of 400 environment attempts per task on two zero-success RoboCasa tasks (<em>ClearCuttingBoard</em> and <em>VeggieDipPrep</em>), PPO in RLinf-VLA fails to discover any positive-reward trajectory under sparse rewards (<strong>0</strong> successful rollouts), whereas Agentic-Teacher collects an average of <strong>139 successful trajectories</strong> per task (counting both failed and successful rollouts during code debugging).';
         buildInteractiveLineChart(f6Host, {
           xMax: 400, yMax: 200,
           xTicks: [0, 100, 200, 300, 400],
@@ -3818,7 +3819,7 @@
           <span class="legend-item"><span class="legend-swatch" style="background: #7D63A8;"></span>Open middle drawer (336)</span>
           <span class="legend-item"><span class="legend-swatch" style="background: #5D7FB8;"></span>Clear cutting board (178)</span>
           <span class="legend-item"><span class="legend-swatch" style="background: #589474;"></span>Veggie dip prep (100)</span>`;
-        f6Cap.innerHTML = 'Cumulative successful samples over 400 environment attempts: <strong>Open middle drawer</strong> (LIBERO-Goal, <strong>336</strong>), <strong>ClearCuttingBoard</strong> (RoboCasa, <strong>178</strong>), and <strong>VeggieDipPrep</strong> (RoboCasa, <strong>100</strong>); geometrically complex RoboCasa tasks require more rounds of code debugging.';
+        f6Cap.innerHTML = 'Cumulative successful trajectories over 400 environment attempts: on the simpler <strong>Open middle drawer</strong> task (LIBERO, <strong>336</strong>), the agent quickly synthesizes a working policy and collects successful rollouts steadily; on the more complex RoboCasa tasks (<strong>ClearCuttingBoard</strong>, <strong>178</strong>; <strong>VeggieDipPrep</strong>, <strong>100</strong>), it spends more early attempts debugging perception and motion parameters before steadily generating successful trajectories.';
         buildInteractiveLineChart(f6Host, {
           xMax: 400, yMax: 400,
           xTicks: [0, 100, 200, 300, 400],
