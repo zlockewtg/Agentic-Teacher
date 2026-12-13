@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=67" />
-  <link rel="stylesheet" href="assets/css/style.css?v=85" />
+  <link rel="stylesheet" href="assets/css/style.css?v=86" />
 </head>
 <body>
 
@@ -1109,8 +1109,8 @@
               </div>
             </div>
 
-            <p class="m3-step-prose" style="margin-top: 14px;">
-              Comparison of raw code-policy rollouts (<em>Initial</em>), processed rollouts after action noise injection and idle-frame removal (<em>Processed</em>), and successful base-VLA rollouts (<em>VLA</em>) on a representative LIBERO-Object task. <strong>(a&ndash;c)</strong> Visualized 3D end-effector paths. <strong>(d&ndash;e)</strong> Distributions of per-step normalized translation and rotation magnitudes (measured as the <em>L</em><sub>&infin;</sub> norm of the 3D action vector in the base VLA's normalized action space). <strong>(f)</strong> Percentage of near-zero idle transitions per trajectory as defined by our idle-frame thresholds. <strong>(g)</strong> Trajectory-level flow-matching loss <em>s</em><sub>base</sub>(&tau;) under the frozen base VLA. Numeric labels above panels (d&ndash;g) report group means.
+            <p class="card-prose m3-step-prose">
+              Comparison of raw code-policy rollouts (<em>Initial</em>), processed rollouts after action noise injection and idle-frame removal (<em>Processed</em>), and successful base-VLA rollouts (<em>VLA</em>) on a representative LIBERO-Object task. <strong>(a&ndash;c)</strong> Visualized 3D end-effector paths. <strong>(d&ndash;e)</strong> Distributions of per-step normalized translation and rotation magnitudes (measured as the <em>L</em><sub>&infin;</sub> norm of the 3D action vector in the base VLA's normalized action space). <strong>(f)</strong> Percentage of near-zero idle transitions per trajectory under our motion thresholds (1&thinsp;mm translation, 5&thinsp;mrad rotation, 0.1&thinsp;mm finger position). <strong>(g)</strong> Trajectory-level flow-matching loss <em>s</em><sub>base</sub>(&tau;) under the frozen base VLA. Even before loss filtering, noise injection and idle-frame removal reduce mean flow-matching loss from <strong>0.689</strong> on raw code trajectories to <strong>0.580</strong>, bringing repaired trajectories closer to the base VLA's distribution (<strong>0.134</strong>). Numeric labels above panels (d&ndash;g) report group means.
             </p>
             </div>
           </div>
@@ -1126,7 +1126,7 @@
       <p class="eyebrow">Simulation Results</p>
       <h2 class="section-title">Agentic-Teacher Enhances Base VLA Capabilities</h2>
       <p class="lede">
-        Evaluated over 50 closed-loop rollouts per task on held-out seeds across LIBERO-10, MetaWorld-10, and three RoboCasa kitchen tasks (operating solely on camera images and robot proprioception via perception APIs, without privileged simulator state), Agentic-Teacher consistently outperforms base &pi;<sub>0</sub>, Rejection-Sampling Fine-Tuning (RFT), and Full Code-Policy (replacing valid VLA prefixes with full code-policy trajectories from initialization, which increases trajectory length and widens the distribution shift from the base policy, dropping LIBERO-10 to 76.0%)&mdash;reaching 89.8% (+10.4%) on LIBERO-10, 90.6% (+10.2%) on MetaWorld-10, and 30.0% (from 0.0%) on RoboCasa.
+        Evaluated over 50 closed-loop rollouts per task on held-out evaluation seeds across LIBERO-10, MetaWorld-10, and three RoboCasa kitchen tasks, operating solely on camera images and robot proprioception via perception APIs without privileged simulator state.
       </p>
 
       <!-- Benchmark Results Chart -->
@@ -1144,6 +1144,9 @@
           </div>
         </div>
         <div class="svg-chart-box" id="benchmarkChartBox"></div>
+        <p class="card-prose">
+          Agentic-Teacher consistently outperforms base &pi;<sub>0</sub>, Rejection-Sampling Fine-Tuning (RFT, trained solely on successful base rollouts), and Full Code-Policy (curated code trajectories executed from the initial state rather than the local intervention state). On <strong>LIBERO-10</strong>, RFT adds only a small gain (79.4% &rarr; 81.4%) and Full Code-Policy drops to <strong>76.0%</strong> because replacing valid VLA prefixes increases trajectory length and widens distribution shift, whereas Agentic-Teacher reaches <strong>89.8%</strong> (+10.4%). On <strong>MetaWorld-10</strong>, Agentic-Teacher reaches <strong>90.6%</strong> (+10.2%, vs. 85.2% RFT and 86.2% Full Code-Policy). On three <strong>RoboCasa</strong> tasks starting from <strong>0.0%</strong> base success (leaving RFT with no successful trajectories), synthesizing and curating 184 code-policy trajectories lifts standalone success to <strong>30.0%</strong>.
+        </p>
       </div>
 
       <!-- Collapsible Per-Task Breakdown (Default Collapsed) -->
@@ -1168,7 +1171,7 @@
               </div>
             </div>
             <div class="svg-chart-box" id="perTaskChartBox"></div>
-            <p style="font-size: 13px; color: var(--muted); margin: 10px 0 0;" id="perTaskNote"></p>
+            <p class="card-prose" id="perTaskNote"></p>
           </div>
         </details>
       </div>
@@ -1202,7 +1205,7 @@
                 <tbody id="fmRedTbody"></tbody>
               </table>
             </div>
-            <p class="fm-red-footnote" id="fmRedNote" style="font-size: 12.5px; color: var(--muted); margin: 12px 0 0;"></p>
+            <p class="card-prose fm-red-footnote" id="fmRedNote"></p>
           </div>
         </details>
       </div>
@@ -1344,8 +1347,8 @@
           </table>
         </div>
 
-        <p class="ablation-mini-note" style="margin-top: 14px;">
-          Fine-tuning on raw code-policy trajectories yields <strong>0.0%</strong> success. Injecting clipped discrete Ornstein&ndash;Uhlenbeck action noise (&rho;&thinsp;=&thinsp;0.85, &sigma;&thinsp;=&thinsp;0.02, <em>c</em><sub>max</sub>&thinsp;=&thinsp;0.09 trans / 0.06 rot) lifts success to <strong>68.0%</strong>, removing idle frames (&le;1&thinsp;mm trans, &le;5&thinsp;mrad rot, &le;0.1&thinsp;mm finger) reaches <strong>84.0%</strong>, and discarding the top 10% highest flow-matching loss outliers (<em>K</em>&thinsp;=&thinsp;4, <em>H</em>&thinsp;=&thinsp;50, 32 Monte Carlo samples) reaches <strong>95.0%</strong>. Leave-one-out confirms every step is necessary (<strong>0.0%</strong> without noise; <strong>64.0%</strong> without idle-frame removal because stationary pauses distort chunk-level flow-matching scores), while randomly dropping 10% lowers success to <strong>79.0%</strong> (below no filtering).
+        <p class="card-prose">
+          Fine-tuning directly on the 120 raw code-policy trajectories yields <strong>0.0%</strong> success, reflecting their narrow state coverage and frequent pauses between commands. Injecting clipped discrete Ornstein&ndash;Uhlenbeck action noise (&rho;&thinsp;=&thinsp;0.85, &sigma;&thinsp;=&thinsp;0.02, <em>c</em><sub>max</sub>&thinsp;=&thinsp;0.09 translation / 0.06 rotation) broadens coverage around nominal paths and lifts success to <strong>68.0%</strong>. Removing idle frames (&le;1&thinsp;mm translation, &le;5&thinsp;mrad rotation, &le;0.1&thinsp;mm finger motion) further raises success to <strong>84.0%</strong>, and filtering out the top 10% highest flow-matching loss trajectories (<em>K</em>&thinsp;=&thinsp;4 equal temporal bins, <em>H</em>&thinsp;=&thinsp;50, 32 Monte Carlo samples) reaches <strong>95.0%</strong>, whereas randomly dropping 10% of trajectories reduces success to <strong>79.0%</strong>. Leave-one-out ablations confirm the role of each step: without action noise, success collapses to <strong>0.0%</strong>; without idle-frame removal, success falls to <strong>64.0%</strong> (below noise injection alone) because stationary segments distort chunk-level flow-matching scores. Varying the filtering threshold reveals a clear trade-off between outlier removal and data retention: <strong>5%</strong> filtering leaves high-loss outliers (<strong>84.0%</strong>), <strong>15%</strong> discards too many valid repairs (<strong>89.0%</strong>), and <strong>10%</strong> achieves the best result (<strong>95.0%</strong>).
         </p>
 
         <!-- Integrated Analysis Subsection inside Ablation: Wrist Orientation Drift (Figure 6) -->
@@ -1357,8 +1360,8 @@
           <div class="ablation-drift-fig">
             <img src="assets/images/fig6_wrist_drift.png?v=85" alt="Wrist orientation drift from the initial pose during closed-loop rollouts on LIBERO-Object task 0 and LIBERO-10 task 8, comparing training without vs. with action noise." class="zoomable" loading="lazy" />
           </div>
-          <p class="ablation-mini-note" style="margin-top: 12px;">
-            Tracking wrist orientation during closed-loop execution on <em>LIBERO-Object task 0</em> and <em>LIBERO-10 task 8</em> explains why action noise injection is critical. Without action noise, deterministic training trajectories cover a very narrow orientation range (deviating by at most <strong>7.0&deg;</strong> and <strong>9.5&deg;</strong> from the initial pose); once prediction errors push the policy past this boundary after 50&ndash;70 steps, wrist orientation rapidly diverges out of distribution and causes failure. Injecting correlated action noise expands training coverage up to <strong>25.5&deg;</strong> and <strong>14.0&deg;</strong> with corrective demonstrations back toward the nominal path, keeping the fine-tuned VLA in distribution throughout execution.
+          <p class="card-prose">
+            Tracking wrist orientation from the initial pose during closed-loop rollouts on <em>LIBERO-Object task 0</em> and <em>LIBERO-10 task 8</em> further illustrates the effect of action noise injection. Without action noise, the training data covers a very narrow range of wrist orientations, deviating by at most <strong>7.0&deg;</strong> on <em>LIBERO-Object task 0</em> and <strong>9.5&deg;</strong> on <em>LIBERO-10 task 8</em> (at most 9.5&deg; across both tasks). Once prediction errors push the policy beyond this boundary after 50 to 70 execution steps, it enters out-of-distribution (OOD) states where wrist orientation rapidly diverges and causes task failure. In contrast, injecting action noise expands the maximum orientation deviation in the training data to <strong>25.5&deg;</strong> (and <strong>14.0&deg;</strong> on <em>LIBERO-10 task 8</em>) and provides corrective demonstrations back toward the nominal trajectory, keeping the fine-tuned policy within the training distribution throughout execution.
           </p>
         </div>
       </div>
@@ -1480,6 +1483,10 @@
           </div>
         </div>
       </div>
+
+      <p class="card-prose" style="margin-top: 18px;">
+        Post-training raises end-to-end full-task success on <strong>corn roasting</strong> from <strong>30% (6/20)</strong> to <strong>100% (20/20)</strong>, on <strong>tabletop tidying</strong> from <strong>50% (10/20)</strong> to <strong>100% (20/20)</strong>, and on <strong>water pouring</strong> from <strong>10% (2/20)</strong> to <strong>90% (18/20)</strong>. These results demonstrate that Agentic-Teacher transfers skills accumulated in simulation to the physical world and substantially improves long-horizon real-world performance with only around 15 corrective trajectories per task and no human teleoperation.
+      </p>
     </div>
   </section>
 
@@ -1507,8 +1514,8 @@
           </div>
           <div class="chart-legend-row" id="fig6Legend"></div>
           <div class="svg-chart-box" id="fig6ChartBox"></div>
-          <p style="font-size: 13px; color: var(--muted); margin: 12px 0 0;" id="fig6Caption">
-            Within a budget of 400 environment attempts per task on two zero-success RoboCasa tasks (<em>ClearCuttingBoard</em> and <em>VeggieDipPrep</em>), PPO in RLinf-VLA fails to discover any positive-reward trajectory under sparse rewards (<strong>0</strong> successful rollouts), whereas Agentic-Teacher collects an average of <strong>139 successful trajectories</strong> per task (counting both failed and successful rollouts during code debugging).
+          <p class="card-prose" id="fig6Caption">
+            When the base VLA starts at 0% success under sparse binary rewards, reinforcement learning faces a severe exploration bottleneck. Within <strong>400 environment attempts</strong> per task on two zero-success RoboCasa tasks (<em>ClearCuttingBoard</em> and <em>VeggieDipPrep</em>), PPO in RLinf-VLA fails to find any positive-reward trajectory (<strong>0</strong> successes), whereas Agentic-Teacher collects an average of <strong>139 successful trajectories</strong> per task (counting both failed and successful debugging rollouts) through failure diagnosis, skill reuse, and iterative code refinement.
           </p>
         </div>
 
@@ -1539,7 +1546,7 @@
             </div>
             <div class="svg-chart-box" id="fig7ChartBox"></div>
           </div>
-          <p style="font-size: 13px; color: var(--muted); margin: 12px 0 0;" id="fig7Caption">
+          <p class="card-prose" id="fig7Caption">
             On LIBERO-Goal middle-drawer opening, successful reference trajectories directly indicate the target handle's spatial location and pulling direction&mdash;reaching <strong>100%</strong> repair coverage in <strong>~49 min</strong> versus <strong>40.0%</strong> at 240 min without references.
           </p>
         </div>
@@ -1615,6 +1622,6 @@
   <script src="assets/js/curves_data.js?v=67"></script>
   <script src="assets/js/fm_catalog.js?v=83"></script>
   <script src="assets/js/curation_dist.js?v=83"></script>
-  <script src="assets/js/main.js?v=84"></script>
+  <script src="assets/js/main.js?v=86"></script>
 </body>
 </html>

@@ -170,6 +170,18 @@ button {
   margin: 0 0 20px;
 }
 
+.card-prose {
+  margin: 16px 0 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+
+.card-prose strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
 /* ---------- Fixed Top Navigation ---------- */
 .topbar {
   position: fixed;
@@ -2794,14 +2806,15 @@ button {
 }
 
 .m3-step-prose {
-  margin: 14px 0 0;
-  font-size: 14px;
-  line-height: 1.65;
+  margin: 16px 0 0;
+  font-size: 15.5px;
+  line-height: 1.7;
   color: var(--ink-soft);
 }
 
 .m3-step-prose strong {
   color: var(--ink);
+  font-weight: 600;
 }
 
 .fig3-web-card.fig3-in-curation {
@@ -3261,8 +3274,8 @@ button {
 
 .m1-stage-note {
   margin: 0 0 14px;
-  font-size: 14.5px;
-  line-height: 1.65;
+  font-size: 15.5px;
+  line-height: 1.68;
   color: var(--ink-soft);
 }
 
@@ -4568,9 +4581,9 @@ button {
 }
 
 .rw-sr-criteria {
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--ink-soft);
   margin: 0 0 12px;
 }
 

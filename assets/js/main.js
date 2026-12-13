@@ -3219,7 +3219,7 @@
   function initPerTaskChart() {
     const DATA = {
       libero: {
-        note: 'Improves or matches 9 of 10 LIBERO-10 tasks—led by <strong>two-moka-stove</strong> (<strong>24% &rarr; 94%</strong>, +70), <strong>mug-pudding</strong> (<strong>70% &rarr; 84%</strong>, +14), and <strong>cheese-butter</strong> (<strong>86% &rarr; 98%</strong>, +12)—raising average success from 79.4% to <strong>89.8%</strong> (+10.4), with only a slight decrease on <em>book-caddy</em> (&minus;4%).',
+        note: 'The base &pi;<sub>0</sub> model achieves 79.4% average success, RFT adds only a small gain to 81.4%, and Full Code-Policy drops to 76.0% because replacing valid VLA prefixes with full code-policy trajectories increases trajectory length and widens distribution shift. In contrast, Agentic-Teacher raises average success to <strong>89.8%</strong> (+10.4%), improving or matching performance on <strong>9 of the 10</strong> tasks—led by <strong>two-moka-stove</strong> (<strong>24% &rarr; 94%</strong>), <strong>mug-pudding</strong> (<strong>70% &rarr; 84%</strong>), and <strong>cheese-butter</strong> (<strong>86% &rarr; 98%</strong>), with only a slight decrease on <em>book-caddy</em> (&minus;4%).',
         rows: [
           ['soup-tomato', 88, 94],
           ['cheese-butter', 86, 98],
@@ -3235,7 +3235,7 @@
         avg: [79.4, 89.8]
       },
       metaworld: {
-        note: 'Improves all four base-failing MetaWorld-10 tasks—<strong>reach-v3</strong> (<strong>40% &rarr; 84%</strong>), <strong>push-v3</strong> (<strong>58% &rarr; 84%</strong>), <strong>pick-place-v3</strong> (<strong>48% &rarr; 70%</strong>), and <strong>peg-insert-side-v3</strong> (<strong>58% &rarr; 70%</strong>)—while the six 100%-base tasks remain near ceiling (98–100%), lifting average success from 80.4% to <strong>90.6%</strong>.',
+        note: 'RFT improves average success from 80.4% to 85.2% and Full Code-Policy reaches 86.2%, whereas Agentic-Teacher achieves <strong>90.6%</strong> (+10.2%). It preserves near-perfect performance on the six tasks where base &pi;<sub>0</sub> already reaches 100% (98–100%), while substantially improving the remaining four tasks: <strong>reach-v3</strong> (<strong>40% &rarr; 84%</strong>), <strong>push-v3</strong> (<strong>58% &rarr; 84%</strong>), <strong>pick-place-v3</strong> (<strong>48% &rarr; 70%</strong>), and <strong>peg-insert-side-v3</strong> (<strong>58% &rarr; 70%</strong>).',
         rows: [
           ['reach-v3', 40, 84],
           ['push-v3', 58, 84],
@@ -3251,7 +3251,7 @@
         avg: [80.4, 90.6]
       },
       robocasa: {
-        note: 'On three RoboCasa kitchen tasks where Base &pi;<sub>0</sub> starts at <strong>0.0%</strong> (so RFT remains at 0.0%), synthesizing full-task code policies from initialization lifts average success to <strong>30.0%</strong>: <strong>48%</strong> on <em>CloseToasterOvenDoor</em>, <strong>30%</strong> on <em>VeggieDipPrep</em>, and <strong>12%</strong> on <em>ClearCuttingBoard</em>.',
+        note: 'On the three kitchen tasks, base &pi;<sub>0</sub> starts at <strong>0.0%</strong> success, leaving RFT with no successful rollouts to train on. By synthesizing and curating 184 code-policy trajectories across the three tasks, Agentic-Teacher lifts average success from 0.0% to <strong>30.0%</strong>, reaching <strong>48%</strong> on <em>CloseToasterOvenDoor</em>, <strong>30%</strong> on <em>VeggieDipPrep</em>, and <strong>12%</strong> on <em>ClearCuttingBoard</em>.',
         rows: [
           ['CloseToasterOvenDoor', 0, 48],
           ['VeggieDipPrep', 0, 30],
@@ -3336,7 +3336,7 @@
       libero: {
         name: 'LIBERO-10',
         maxModePct: 24.0,
-        note: 'Task rows report overall LIBERO-10 task failure rates from the latest 50-trial held-out evaluation (89.8% avg, Table II); expandable rows show diagnosed base failure-mode reductions from failure-mode audits (matching Table III on cheese-butter, two-moka-stove, and soup-cheese).',
+        note: 'Fine-tuning eliminates almost all targeted stage-specific errors: on <em>two-moka-stove</em>, for example, handle misalignment (22.0%), first-pot approach obstruction (12.0%), second-pot transport deviation (12.0%), and first-pot setdown rotation (8.0%) all fall to 0.0%. Task rows report overall LIBERO-10 task failure rates over 50 held-out rollouts per task (89.8% average success); expandable rows show diagnosed base failure-mode reductions.',
         tasks: [
           {
             slug: 'two-moka-stove',
@@ -3801,7 +3801,7 @@
         f6Legend.innerHTML = `
           <span class="legend-item"><span class="legend-swatch" style="background: #7D63A8;"></span>Agentic-Teacher (139)</span>
           <span class="legend-item"><span class="legend-swatch dashed" style="color: #5D7FB8;"></span>PPO (0)</span>`;
-        f6Cap.innerHTML = 'Within a budget of 400 environment attempts per task on two zero-success RoboCasa tasks (<em>ClearCuttingBoard</em> and <em>VeggieDipPrep</em>), PPO in RLinf-VLA fails to discover any positive-reward trajectory under sparse rewards (<strong>0</strong> successful rollouts), whereas Agentic-Teacher collects an average of <strong>139 successful trajectories</strong> per task (counting both failed and successful rollouts during code debugging).';
+        f6Cap.innerHTML = 'When the base VLA starts at 0% success under sparse binary rewards, reinforcement learning faces a severe exploration bottleneck. Within <strong>400 environment attempts</strong> per task on two zero-success RoboCasa tasks (<em>ClearCuttingBoard</em> and <em>VeggieDipPrep</em>), PPO in RLinf-VLA fails to find any positive-reward trajectory (<strong>0</strong> successes), whereas Agentic-Teacher collects an average of <strong>139 successful trajectories</strong> per task (counting both failed and successful debugging rollouts) through failure diagnosis, skill reuse, and iterative code refinement.';
         buildInteractiveLineChart(f6Host, {
           xMax: 400, yMax: 200,
           xTicks: [0, 100, 200, 300, 400],
@@ -3819,7 +3819,7 @@
           <span class="legend-item"><span class="legend-swatch" style="background: #7D63A8;"></span>Open middle drawer (336)</span>
           <span class="legend-item"><span class="legend-swatch" style="background: #5D7FB8;"></span>Clear cutting board (178)</span>
           <span class="legend-item"><span class="legend-swatch" style="background: #589474;"></span>Veggie dip prep (100)</span>`;
-        f6Cap.innerHTML = 'Cumulative successful trajectories over 400 environment attempts: on the simpler <strong>Open middle drawer</strong> task (LIBERO, <strong>336</strong>), the agent quickly synthesizes a working policy and collects successful rollouts steadily; on the more complex RoboCasa tasks (<strong>ClearCuttingBoard</strong>, <strong>178</strong>; <strong>VeggieDipPrep</strong>, <strong>100</strong>), it spends more early attempts debugging perception and motion parameters before steadily generating successful trajectories.';
+        f6Cap.innerHTML = 'Cumulative successful trajectories across tasks of varying difficulty over 400 environment attempts. On the simpler LIBERO-Goal <strong>Open middle drawer</strong> task (<strong>336</strong> successes), the agent quickly synthesizes a working policy; on the more complex RoboCasa tasks (<em>ClearCuttingBoard</em>, <strong>178</strong>; <em>VeggieDipPrep</em>, <strong>100</strong>), it spends more initial attempts tuning perception and control parameters before steadily accumulating successful trajectories.';
         buildInteractiveLineChart(f6Host, {
           xMax: 400, yMax: 400,
           xTicks: [0, 100, 200, 300, 400],
