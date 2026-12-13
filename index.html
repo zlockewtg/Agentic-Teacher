@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=67" />
-  <link rel="stylesheet" href="assets/css/style.css?v=84" />
+  <link rel="stylesheet" href="assets/css/style.css?v=85" />
 </head>
 <body>
 
@@ -1218,17 +1218,12 @@
         To evaluate each curation step and filtering ratio without confounding base-VLA rollouts, we collect 120 successful code-policy repair trajectories across task 8 of LIBERO-10 and task 0 of LIBERO-Object and fine-tune &pi;<sub>0</sub> on them alone (evaluated after 4,000 steps).
       </p>
 
-      <!-- Unified Data Curation Ablation Table (Table V) -->
+      <!-- Unified Data Curation Ablation Card (Table V + Figure 6 Analysis) -->
       <div class="chart-card ablation-table-card" id="curationAblation">
         <div class="chart-card-head ablation-table-head">
           <div>
             <p class="chart-eyebrow">Data Curation Ablation</p>
             <h3 class="chart-title">Ablation of the data curation pipeline and flow-matching loss filtering ratio</h3>
-          </div>
-          <div class="ablation-jump-pills" aria-label="Jump to Data Curation steps">
-            <button type="button" class="ablation-jump-pill" data-jump-cur="noise">Step 1: Noise <span aria-hidden="true">&nearr;</span></button>
-            <button type="button" class="ablation-jump-pill" data-jump-cur="idle">Step 2: Idle-frame <span aria-hidden="true">&nearr;</span></button>
-            <button type="button" class="ablation-jump-pill" data-jump-cur="filter">Step 3: Loss filter <span aria-hidden="true">&nearr;</span></button>
           </div>
         </div>
 
@@ -1352,22 +1347,20 @@
         <p class="ablation-mini-note" style="margin-top: 14px;">
           Fine-tuning on raw code-policy trajectories yields <strong>0.0%</strong> success. Injecting clipped discrete Ornstein&ndash;Uhlenbeck action noise (&rho;&thinsp;=&thinsp;0.85, &sigma;&thinsp;=&thinsp;0.02, <em>c</em><sub>max</sub>&thinsp;=&thinsp;0.09 trans / 0.06 rot) lifts success to <strong>68.0%</strong>, removing idle frames (&le;1&thinsp;mm trans, &le;5&thinsp;mrad rot, &le;0.1&thinsp;mm finger) reaches <strong>84.0%</strong>, and discarding the top 10% highest flow-matching loss outliers (<em>K</em>&thinsp;=&thinsp;4, <em>H</em>&thinsp;=&thinsp;50, 32 Monte Carlo samples) reaches <strong>95.0%</strong>. Leave-one-out confirms every step is necessary (<strong>0.0%</strong> without noise; <strong>64.0%</strong> without idle-frame removal because stationary pauses distort chunk-level flow-matching scores), while randomly dropping 10% lowers success to <strong>79.0%</strong> (below no filtering).
         </p>
-      </div>
 
-      <!-- Closed-Loop Wrist Orientation Drift Analysis (Figure 6) -->
-      <div class="chart-card ablation-drift-card" id="curationWristDrift">
-        <div class="chart-card-head">
-          <div>
-            <p class="chart-eyebrow">Closed-Loop Stability Analysis</p>
-            <h3 class="chart-title">Wrist orientation drift from the initial pose during closed-loop rollouts</h3>
+        <!-- Integrated Analysis Subsection inside Ablation: Wrist Orientation Drift (Figure 6) -->
+        <div class="ablation-analysis-sub" id="curationWristDrift">
+          <div class="ablation-analysis-head">
+            <p class="chart-eyebrow">Analysis &middot; Effect of Action Noise</p>
+            <h4 class="ablation-analysis-title">Wrist orientation drift from the initial pose during closed-loop rollouts</h4>
           </div>
+          <div class="ablation-drift-fig">
+            <img src="assets/images/fig6_wrist_drift.png?v=85" alt="Wrist orientation drift from the initial pose during closed-loop rollouts on LIBERO-Object task 0 and LIBERO-10 task 8, comparing training without vs. with action noise." class="zoomable" loading="lazy" />
+          </div>
+          <p class="ablation-mini-note" style="margin-top: 12px;">
+            Tracking wrist orientation during closed-loop execution on <em>LIBERO-Object task 0</em> and <em>LIBERO-10 task 8</em> explains why action noise injection is critical. Without action noise, deterministic training trajectories cover a very narrow orientation range (deviating by at most <strong>7.0&deg;</strong> and <strong>9.5&deg;</strong> from the initial pose); once prediction errors push the policy past this boundary after 50&ndash;70 steps, wrist orientation rapidly diverges out of distribution and causes failure. Injecting correlated action noise expands training coverage up to <strong>25.5&deg;</strong> and <strong>14.0&deg;</strong> with corrective demonstrations back toward the nominal path, keeping the fine-tuned VLA in distribution throughout execution.
+          </p>
         </div>
-        <div class="ablation-drift-fig">
-          <img src="assets/images/fig6_wrist_drift.png?v=84" alt="Wrist orientation drift from the initial pose during closed-loop rollouts on LIBERO-Object task 0 and LIBERO-10 task 8, comparing training without vs. with action noise." class="zoomable" loading="lazy" />
-        </div>
-        <p class="ablation-mini-note" style="margin-top: 12px;">
-          Tracking wrist orientation during closed-loop execution on <em>LIBERO-Object task 0</em> and <em>LIBERO-10 task 8</em> explains why action noise injection is critical. Without action noise, deterministic training trajectories cover a very narrow orientation range (deviating by at most <strong>7.0&deg;</strong> and <strong>9.5&deg;</strong> from the initial pose); once prediction errors push the policy past this boundary after 50&ndash;70 steps, wrist orientation rapidly diverges out of distribution and causes failure. Injecting correlated action noise expands training coverage up to <strong>25.5&deg;</strong> and <strong>14.0&deg;</strong> with corrective demonstrations back toward the nominal path, keeping the fine-tuned VLA in distribution throughout execution.
-        </p>
       </div>
     </div>
   </section>

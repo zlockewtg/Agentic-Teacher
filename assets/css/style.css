@@ -5065,10 +5065,6 @@ button {
   color: var(--ink);
 }
 
-.ablation-drift-card {
-  margin-top: 20px;
-}
-
 .ablation-table-card {
   display: flex;
   flex-direction: column;
@@ -5080,30 +5076,27 @@ button {
   margin-bottom: 14px;
 }
 
-.ablation-jump-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+.ablation-analysis-sub {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
 }
 
-.ablation-jump-pill {
-  appearance: none;
-  border: 1px solid var(--rule);
-  background: var(--bg-tint);
-  color: var(--ink-soft);
-  font-family: var(--font-mono);
-  font-size: 11px;
+.ablation-analysis-head {
+  margin-bottom: 12px;
+}
+
+.ablation-analysis-head .chart-eyebrow {
+  margin-bottom: 4px;
+}
+
+.ablation-analysis-title {
+  font-family: var(--font-display);
+  font-size: 17px;
   font-weight: 600;
-  padding: 5px 10px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
-}
-
-.ablation-jump-pill:hover {
-  border-color: var(--at);
-  color: var(--at-dark);
-  background: var(--at-soft);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
 }
 
 .ablation-table-wrap {
