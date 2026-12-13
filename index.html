@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=67" />
-  <link rel="stylesheet" href="assets/css/style.css?v=86" />
+  <link rel="stylesheet" href="assets/css/style.css?v=87" />
 </head>
 <body>
 
@@ -1500,26 +1500,43 @@
       </p>
 
       <div class="analysis-grid" id="analysisCharts">
-        <!-- Redesigned Collection Efficiency Card -->
+        <!-- Card 1: Collection Efficiency (Full-Width, Side-by-Side (a) vs. PPO & (b) Per Task) -->
         <div class="chart-card analysis-card-rich" id="analysisEffCard">
           <div class="chart-card-head">
             <div>
               <p class="chart-eyebrow">Collection Efficiency</p>
-              <h3 class="chart-title" id="fig6Title">Sample efficiency vs. PPO</h3>
-            </div>
-            <div class="seg" id="fig6Tabs">
-              <button class="seg-btn active" data-panel="a">vs. PPO</button>
-              <button class="seg-btn" data-panel="b">Per Task</button>
+              <h3 class="chart-title">Trajectory collection efficiency on zero-success tasks</h3>
             </div>
           </div>
-          <div class="chart-legend-row" id="fig6Legend"></div>
-          <div class="svg-chart-box" id="fig6ChartBox"></div>
+          <div class="eff-dual-grid">
+            <div class="eff-subpanel">
+              <div class="eff-subpanel-head">
+                <h4 class="eff-sub-title">(a) Sample efficiency vs. PPO</h4>
+                <div class="chart-legend-row eff-sub-legend">
+                  <span class="legend-item"><span class="legend-swatch" style="background: #7D63A8;"></span>Agentic-Teacher (139)</span>
+                  <span class="legend-item"><span class="legend-swatch dashed" style="color: #5D7FB8;"></span>PPO (0)</span>
+                </div>
+              </div>
+              <div class="svg-chart-box" id="fig6ChartBoxA"></div>
+            </div>
+            <div class="eff-subpanel">
+              <div class="eff-subpanel-head">
+                <h4 class="eff-sub-title">(b) Per-task cumulative successes</h4>
+                <div class="chart-legend-row eff-sub-legend">
+                  <span class="legend-item"><span class="legend-swatch" style="background: #7D63A8;"></span>Open middle drawer (336)</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background: #5D7FB8;"></span>Clear cutting board (178)</span>
+                  <span class="legend-item"><span class="legend-swatch" style="background: #589474;"></span>Veggie dip prep (100)</span>
+                </div>
+              </div>
+              <div class="svg-chart-box" id="fig6ChartBoxB"></div>
+            </div>
+          </div>
           <p class="card-prose" id="fig6Caption">
-            When the base VLA starts at 0% success under sparse binary rewards, reinforcement learning faces a severe exploration bottleneck. Within <strong>400 environment attempts</strong> per task on two zero-success RoboCasa tasks (<em>ClearCuttingBoard</em> and <em>VeggieDipPrep</em>), PPO in RLinf-VLA fails to find any positive-reward trajectory (<strong>0</strong> successes), whereas Agentic-Teacher collects an average of <strong>139 successful trajectories</strong> per task (counting both failed and successful debugging rollouts) through failure diagnosis, skill reuse, and iterative code refinement.
+            When the base VLA starts at 0% success under sparse binary rewards, reinforcement learning faces a severe exploration bottleneck. <strong>(a)</strong> Within <strong>400 environment attempts</strong> per task on two zero-success RoboCasa tasks (<em>ClearCuttingBoard</em> and <em>VeggieDipPrep</em>), PPO in RLinf-VLA fails to find any positive-reward trajectory (<strong>0</strong> successes), whereas Agentic-Teacher collects an average of <strong>139 successful trajectories</strong> per task (counting both failed and successful debugging rollouts) through failure diagnosis, skill reuse, and code refinement. <strong>(b)</strong> Across tasks of varying difficulty, the agent quickly synthesizes a working policy on the simpler LIBERO-Goal <em>Open middle drawer</em> task (<strong>336</strong> successes), while on the more complex RoboCasa tasks (<em>ClearCuttingBoard</em>, <strong>178</strong>; <em>VeggieDipPrep</em>, <strong>100</strong>) it spends more initial attempts tuning perception and control parameters before steadily accumulating successful trajectories.
           </p>
         </div>
 
-        <!-- Redesigned Role of References Card with Click-to-Play Rollout Video -->
+        <!-- Card 2: Role of Successful References (Full-Width, Video + Wide Curve) -->
         <div class="chart-card analysis-card-rich" id="analysisRefCard">
           <div class="chart-card-head">
             <div>
@@ -1622,6 +1639,6 @@
   <script src="assets/js/curves_data.js?v=67"></script>
   <script src="assets/js/fm_catalog.js?v=83"></script>
   <script src="assets/js/curation_dist.js?v=83"></script>
-  <script src="assets/js/main.js?v=86"></script>
+  <script src="assets/js/main.js?v=87"></script>
 </body>
 </html>

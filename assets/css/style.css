@@ -5485,12 +5485,50 @@ button {
   white-space: nowrap;
 }
 
-/* ---------- Analysis 2-Col Interactive Curve Cards ---------- */
+/* ---------- Analysis Full-Width Interactive Curve Cards ---------- */
 .analysis-grid {
   display: grid;
-  grid-template-columns: 0.72fr 1.28fr;
-  gap: 20px;
-  align-items: stretch;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+.eff-dual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.eff-subpanel {
+  min-width: 0;
+  padding: 16px 18px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--rule);
+  background: #fcfbfd;
+}
+
+.eff-subpanel-head {
+  margin-bottom: 8px;
+}
+
+.eff-sub-title {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+
+.eff-sub-legend {
+  margin: 0 0 4px !important;
+  gap: 10px 14px;
+  font-size: 12.5px;
+}
+
+@media (max-width: 860px) {
+  .eff-dual-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .ref-layout {
@@ -6001,9 +6039,23 @@ button {
 
 .ref-layout-video {
   display: grid;
-  grid-template-columns: 152px 1fr;
-  gap: 16px;
+  grid-template-columns: 230px 1fr;
+  gap: 28px;
   align-items: center;
+}
+
+@media (max-width: 780px) {
+  .analysis-card-rich .chart-card-head {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .ref-layout-video {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .ref-video-box {
+    max-width: 240px;
+  }
 }
 
 .ref-video-box {

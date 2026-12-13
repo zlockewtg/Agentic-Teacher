@@ -3787,56 +3787,38 @@
     if (!window.AGENTIC_CURVES) return;
     const { fig6, fig7 } = window.AGENTIC_CURVES;
 
-    // Collection Efficiency Card
-    const f6Host = document.getElementById('fig6ChartBox');
-    const f6Title = document.getElementById('fig6Title');
-    const f6Legend = document.getElementById('fig6Legend');
-    const f6Cap = document.getElementById('fig6Caption');
-    const f6Tabs = Array.from(document.querySelectorAll('#fig6Tabs .seg-btn'));
-
-    function renderFig6(panel) {
-      f6Tabs.forEach((b) => b.classList.toggle('active', b.dataset.panel === panel));
-      if (panel === 'a') {
-        f6Title.textContent = 'Sample efficiency vs. PPO';
-        f6Legend.innerHTML = `
-          <span class="legend-item"><span class="legend-swatch" style="background: #7D63A8;"></span>Agentic-Teacher (139)</span>
-          <span class="legend-item"><span class="legend-swatch dashed" style="color: #5D7FB8;"></span>PPO (0)</span>`;
-        f6Cap.innerHTML = 'When the base VLA starts at 0% success under sparse binary rewards, reinforcement learning faces a severe exploration bottleneck. Within <strong>400 environment attempts</strong> per task on two zero-success RoboCasa tasks (<em>ClearCuttingBoard</em> and <em>VeggieDipPrep</em>), PPO in RLinf-VLA fails to find any positive-reward trajectory (<strong>0</strong> successes), whereas Agentic-Teacher collects an average of <strong>139 successful trajectories</strong> per task (counting both failed and successful debugging rollouts) through failure diagnosis, skill reuse, and iterative code refinement.';
-        buildInteractiveLineChart(f6Host, {
-          xMax: 400, yMax: 200,
-          xTicks: [0, 100, 200, 300, 400],
-          yTicks: [0, 50, 100, 150, 200],
-          xLabel: 'Attempts', yLabel: 'Success samples',
-          xUnit: 'attempts', yUnit: ' samples',
-          series: [
-            { name: 'Agentic-Teacher', color: '#7D63A8', area: true, points: fig6.agentic_teacher_avg, endLabel: '139', endDy: -10 },
-            { name: 'PPO', color: '#5D7FB8', dash: '6 4', points: fig6.ppo_avg, endLabel: '0', endDy: -10 }
-          ]
-        });
-      } else {
-        f6Title.textContent = 'Per-task sample efficiency';
-        f6Legend.innerHTML = `
-          <span class="legend-item"><span class="legend-swatch" style="background: #7D63A8;"></span>Open middle drawer (336)</span>
-          <span class="legend-item"><span class="legend-swatch" style="background: #5D7FB8;"></span>Clear cutting board (178)</span>
-          <span class="legend-item"><span class="legend-swatch" style="background: #589474;"></span>Veggie dip prep (100)</span>`;
-        f6Cap.innerHTML = 'Cumulative successful trajectories across tasks of varying difficulty over 400 environment attempts. On the simpler LIBERO-Goal <strong>Open middle drawer</strong> task (<strong>336</strong> successes), the agent quickly synthesizes a working policy; on the more complex RoboCasa tasks (<em>ClearCuttingBoard</em>, <strong>178</strong>; <em>VeggieDipPrep</em>, <strong>100</strong>), it spends more initial attempts tuning perception and control parameters before steadily accumulating successful trajectories.';
-        buildInteractiveLineChart(f6Host, {
-          xMax: 400, yMax: 400,
-          xTicks: [0, 100, 200, 300, 400],
-          yTicks: [0, 100, 200, 300, 400],
-          xLabel: 'Attempts', yLabel: 'Success samples',
-          xUnit: 'attempts', yUnit: ' samples',
-          series: [
-            { name: 'Open middle drawer', color: '#7D63A8', area: true, points: fig6.OpenMiddleDrawer, endLabel: '336', endDy: -10 },
-            { name: 'Clear cutting board', color: '#5D7FB8', points: fig6.ClearCuttingBoard, endLabel: '178', endDy: -10 },
-            { name: 'Veggie dip prep', color: '#589474', points: fig6.VeggieDipPrep, endLabel: '100', endDy: 16 }
-          ]
-        });
-      }
+    // Collection Efficiency Card: Side-by-Side Panels (a) vs. PPO & (b) Per Task
+    const f6HostA = document.getElementById('fig6ChartBoxA');
+    const f6HostB = document.getElementById('fig6ChartBoxB');
+    if (f6HostA) {
+      buildInteractiveLineChart(f6HostA, {
+        width: 460, height: 246,
+        xMax: 400, yMax: 200,
+        xTicks: [0, 100, 200, 300, 400],
+        yTicks: [0, 50, 100, 150, 200],
+        xLabel: 'Attempts', yLabel: 'Success samples',
+        xUnit: 'attempts', yUnit: ' samples',
+        series: [
+          { name: 'Agentic-Teacher', color: '#7D63A8', area: true, points: fig6.agentic_teacher_avg, endLabel: '139', endDy: -10 },
+          { name: 'PPO', color: '#5D7FB8', dash: '6 4', points: fig6.ppo_avg, endLabel: '0', endDy: -10 }
+        ]
+      });
     }
-
-    f6Tabs.forEach((b) => b.addEventListener('click', () => renderFig6(b.dataset.panel)));
-    renderFig6('a');
+    if (f6HostB) {
+      buildInteractiveLineChart(f6HostB, {
+        width: 460, height: 246,
+        xMax: 400, yMax: 400,
+        xTicks: [0, 100, 200, 300, 400],
+        yTicks: [0, 100, 200, 300, 400],
+        xLabel: 'Attempts', yLabel: 'Success samples',
+        xUnit: 'attempts', yUnit: ' samples',
+        series: [
+          { name: 'Open middle drawer', color: '#7D63A8', area: true, points: fig6.OpenMiddleDrawer, endLabel: '336', endDy: -10 },
+          { name: 'Clear cutting board', color: '#5D7FB8', points: fig6.ClearCuttingBoard, endLabel: '178', endDy: -10 },
+          { name: 'Veggie dip prep', color: '#589474', points: fig6.VeggieDipPrep, endLabel: '100', endDy: 16 }
+        ]
+      });
+    }
 
     // Role of References Card + Auto-Playing Repaired Trajectory Player
     const f7Host = document.getElementById('fig7ChartBox');
@@ -3908,12 +3890,13 @@
         if (f7PhotoCap) f7PhotoCap.textContent = 'Open middle drawer';
         f7Cap.innerHTML = 'On LIBERO-Goal middle-drawer opening, successful reference trajectories directly indicate the target handle\'s spatial location and pulling direction—reaching <strong>100%</strong> repair coverage in <strong>~49 min</strong> versus <strong>40.0%</strong> at 240 min without references.';
         buildInteractiveLineChart(f7Host, {
+          width: 640, height: 245,
           xMax: 240, yMax: 108,
           xTicks: [0, 60, 120, 180, 240],
           yTicks: [0, 25, 50, 75, 100],
           xLabel: 'Repair time (min)', yLabel: 'Repair coverage (%)',
           xUnit: 'min', yUnit: '%',
-          callout: { x: 49, y: 100, color: '#7D63A8', text: '100% in ~49 min', w: 102 },
+          callout: { x: 49, y: 100, color: '#7D63A8', text: '100% in ~49 min', w: 116 },
           series: [
             { name: 'With reference', color: '#7D63A8', area: true, points: fig7.drawer_with_ref, endLabel: '100%', endDy: 16 },
             { name: 'Without reference', color: '#5D7FB8', dash: '6 4', points: fig7.drawer_no_ref, endLabel: '40%', endDy: -10 }
@@ -3935,6 +3918,7 @@
         if (f7PhotoCap) f7PhotoCap.textContent = 'Pick and place';
         f7Cap.innerHTML = 'On LIBERO-Object pick-and-place, where failures stem from millimeter-level gripper misalignment, closed-loop execution feedback drives fine-tuning—reaching <strong>82.6%</strong> coverage without references vs. <strong>84.8%</strong> with references.';
         buildInteractiveLineChart(f7Host, {
+          width: 640, height: 245,
           xMax: 360, yMax: 108,
           xTicks: [0, 90, 180, 270, 360],
           yTicks: [0, 25, 50, 75, 100],
