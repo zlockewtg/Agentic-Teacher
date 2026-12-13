@@ -1724,7 +1724,7 @@
         }).join(' ');
 
         const dTrans = pathFor(0, 1.0);
-        const dRot = pathFor(1, 0.003);
+        const dRot = pathFor(1, 0.005);
         const dFinger = pathFor(3, 0.1);
         const yTicks = [
           { r: 50, lbl: '50×' },
@@ -1741,14 +1741,14 @@
             <rect x="${pL}" y="${ty1.toFixed(1)}" width="${cw}" height="${(pT + ch - ty1).toFixed(1)}" fill="#FDECEB" opacity="0.58" />
             ${yTicks.filter((tk) => tk.r > 1).map((tk) => `<line x1="${pL}" y1="${m3s2NormY(tk.r).toFixed(1)}" x2="${W - pR}" y2="${m3s2NormY(tk.r).toFixed(1)}" stroke="#ece8f4" stroke-width="1" stroke-dasharray="3 4" />`).join('')}
             <line x1="${pL}" y1="${ty1.toFixed(1)}" x2="${W - pR}" y2="${ty1.toFixed(1)}" stroke="#c4534d" stroke-width="1.5" stroke-dasharray="6 4" />
-            <text x="${W - pR - 6}" y="${(ty1 - 5).toFixed(1)}" text-anchor="end" font-family="Space Mono, monospace" font-size="10.5" font-weight="700" fill="#b84a44">Retention threshold (1×)</text>
+            <text x="${W - pR - 6}" y="${(ty1 - 5).toFixed(1)}" text-anchor="end" font-family="Space Mono, monospace" font-size="10.5" font-weight="700" fill="#b84a44" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Retention threshold (1×)</text>
             <line x1="${pL}" y1="${pT + ch}" x2="${W - pR}" y2="${pT + ch}" stroke="#c9c2d8" stroke-width="1.15" />
             <path d="${dFinger}" fill="none" stroke="#4f70b8" stroke-width="1.95" stroke-linejoin="round" opacity="0.92" />
             <path d="${dRot}" fill="none" stroke="#368757" stroke-width="1.85" stroke-linejoin="round" opacity="0.9" />
             <path d="${dTrans}" fill="none" stroke="#7D63A8" stroke-width="2.1" stroke-linejoin="round" />
             <line id="m3s2Cursor" x1="${pL}" y1="${pT}" x2="${pL}" y2="${pT + ch}" stroke="#17161d" stroke-width="1.4" />
             <circle id="m3s2FingerDot" cx="${pL}" cy="${m3s2NormY((s2[0][3] || 0) / 0.1).toFixed(1)}" r="4.2" fill="#ffffff" stroke="#4f70b8" stroke-width="2.2" />
-            <circle id="m3s2RotDot" cx="${pL}" cy="${m3s2NormY((s2[0][1] || 0) / 0.003).toFixed(1)}" r="4.2" fill="#ffffff" stroke="#368757" stroke-width="2.2" />
+            <circle id="m3s2RotDot" cx="${pL}" cy="${m3s2NormY((s2[0][1] || 0) / 0.005).toFixed(1)}" r="4.2" fill="#ffffff" stroke="#368757" stroke-width="2.2" />
             <circle id="m3s2TransDot" cx="${pL}" cy="${m3s2NormY((s2[0][0] || 0) / 1.0).toFixed(1)}" r="4.5" fill="#ffffff" stroke="#7D63A8" stroke-width="2.4" />
             ${yTicks.map((tk) => `<text x="${pL - 9}" y="${(m3s2NormY(tk.r) + 4).toFixed(1)}" text-anchor="end" font-family="Space Mono, monospace" font-size="11" font-weight="${tk.r === 1 ? '700' : '400'}" fill="${tk.r === 1 ? '#b84a44' : '#7a748a'}">${tk.lbl}</text>`).join('')}
             ${stepTicks.map((st) => `<text x="${(pL + (st / s2.length) * cw).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-family="Space Mono, monospace" font-size="11" fill="#7a748a">${st}</text>`).join('')}
@@ -2029,7 +2029,7 @@
         const rDot = document.getElementById('m3s2RotDot');
         if (rDot) {
           rDot.setAttribute('cx', x);
-          rDot.setAttribute('cy', m3s2NormY(rotRad / 0.003).toFixed(1));
+          rDot.setAttribute('cy', m3s2NormY(rotRad / 0.005).toFixed(1));
         }
         const fDot = document.getElementById('m3s2FingerDot');
         if (fDot) {
@@ -2870,7 +2870,7 @@
         sr: '68.0% SR',
         trajs: '120 trajectories',
         frames: '32,443 frames',
-        desc: 'Re-executes verified repair policies while injecting temporally correlated noise into arm actions (leaving gripper commands unchanged). Perturbations expose off-trajectory states while the closed-loop policy supplies corrective recovery actions—lifting standalone VLA success from 0.0% to <strong>68.0%</strong>.',
+        desc: 'Re-runs verified repair policies while injecting clipped discrete Ornstein–Uhlenbeck noise (&rho;&thinsp;=&thinsp;0.85, &sigma;&thinsp;=&thinsp;0.02, <em>c</em><sub>max</sub>&thinsp;=&thinsp;0.09 trans / 0.06 rot) into 6-DoF arm actions (leaving gripper commands unchanged). We execute clip(<em>a<sub>t</sub></em>&thinsp;+&thinsp;&eta;<sub><em>t</em></sub>) in the environment while recording the unperturbed nominal action <em>a<sub>t</sub></em> as the training target—lifting standalone VLA success from 0.0% to <strong>68.0%</strong>.',
         jumpCur: 'noise',
         jumpLabel: 'View Step 1 (Noise injection) in Data Curation'
       },
@@ -2880,7 +2880,7 @@
         sr: '84.0% SR',
         trajs: '120 trajectories',
         frames: '31,243 frames',
-        desc: 'Removes stationary pause frames below our motion thresholds (&le;1&thinsp;mm translation, &le;3&thinsp;mrad rotation, &le;0.1&thinsp;mm finger motion) while preserving all gripper transitions—cutting near-zero frames from <strong>12.9%</strong> to <strong>0.9%</strong> (vs. 0.8% VLA) and raising standalone VLA success to <strong>84.0%</strong>.',
+        desc: 'Removes stationary pause frames below our motion thresholds (&le;1&thinsp;mm translation, &le;5&thinsp;mrad rotation, &le;0.1&thinsp;mm finger motion) while preserving all gripper transitions—cutting near-zero frames from <strong>12.9%</strong> to <strong>0.9%</strong> (vs. 0.8% VLA). Because removed pauses involve negligible motion (median 0.3–1.2&thinsp;mm vs. 5.6–7.9&thinsp;mm between active frames), remaining frames group directly into action chunks without recalculating actions, raising standalone VLA success to <strong>84.0%</strong>.',
         jumpCur: 'idle',
         jumpLabel: 'View Step 2 (Idle-frame removal) in Data Curation'
       },
@@ -2890,7 +2890,7 @@
         sr: '95.0% SR',
         trajs: '108 / 120 trajectories',
         frames: '28,547 frames',
-        desc: 'Scores each candidate trajectory under the frozen base VLA\'s flow-matching loss (<em>s</em><sub>base</sub>(&tau;)) and discards the highest-loss 10% outlier trajectories (sharp detours or awkward arm configurations)—retaining 108 of 120 trajectories and lifting standalone VLA success to <strong>95.0%</strong>.',
+        desc: 'Scores each candidate trajectory over the retained frames of its corrective segment under the frozen base VLA\'s flow-matching loss (<em>s</em><sub>base</sub>(&tau;), <em>K</em>&thinsp;=&thinsp;4 equal temporal bins, <em>H</em>&thinsp;=&thinsp;50, 32 Monte Carlo samples) and discards the highest-loss 10% outlier trajectories (sharp detours, workspace-limit oscillations, or unnatural wrist flips)—retaining 108 of 120 trajectories and lifting standalone VLA success to <strong>95.0%</strong>.',
         jumpCur: 'filter',
         jumpLabel: 'View Step 3 (Flow matching loss filter) in Data Curation'
       }
@@ -2933,9 +2933,10 @@
       `;
     }
 
-    if (detailBox) {
-      detailBox.addEventListener('click', (e) => {
-        const btn = e.target.closest('.ablation-curation-link');
+    const curationSection = document.getElementById('curation');
+    if (curationSection) {
+      curationSection.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-jump-cur]');
         if (btn && btn.dataset.jumpCur) {
           jumpToDataCuration(btn.dataset.jumpCur);
         }
@@ -3143,7 +3144,7 @@
     if (!host) return;
 
     const groups = [
-      { label: 'LIBERO-10', base: 79.4, rft: 81.4, fullCode: 76.0, ours: 87.8, rftNote: '81.4%', fullCodeNote: '76.0%' },
+      { label: 'LIBERO-10', base: 79.4, rft: 81.4, fullCode: 76.0, ours: 89.8, rftNote: '81.4%', fullCodeNote: '76.0%' },
       { label: 'MetaWorld-10', base: 80.4, rft: 85.2, fullCode: 86.2, ours: 90.6, rftNote: '85.2%', fullCodeNote: '86.2%' },
       { label: 'RoboCasa (3 tasks)', base: 0.0, rft: 0.0, fullCode: 30.0, ours: 30.0, rftNote: '0.0% (N/A)', fullCodeNote: '30.0% (equivalent under 0% base SR)' }
     ];
@@ -3173,7 +3174,7 @@
       const items = [
         { key: 'Base checkpoint (π₀)', val: g.base, fill: '#819CC8', stroke: '#5D7FB8', text: g.base.toFixed(1), tip: `${g.base.toFixed(1)}%`, bold: false },
         { key: 'RFT', val: g.rft, fill: '#98B8A7', stroke: '#7AA38D', text: g.rft.toFixed(1), tip: g.rftNote, bold: false },
-        { key: 'Full code-policy', val: g.fullCode, fill: '#D3A87C', stroke: '#B68452', text: g.fullCode.toFixed(1), tip: g.fullCodeNote, bold: false },
+        { key: 'Full Code-Policy', val: g.fullCode, fill: '#D3A87C', stroke: '#B68452', text: g.fullCode.toFixed(1), tip: g.fullCodeNote, bold: false },
         { key: 'Agentic-Teacher', val: g.ours, fill: '#A898C2', stroke: '#7D63A8', text: g.ours.toFixed(1), tip: `${g.ours.toFixed(1)}%`, bold: true }
       ];
 
@@ -3218,20 +3219,20 @@
   function initPerTaskChart() {
     const DATA = {
       libero: {
-        note: 'Improves 8 of 10 LIBERO-10 tasks—led by <strong>two-moka-stove</strong> (<strong>24% &rarr; 78%</strong>, +54), <strong>mugs-plates</strong> (<strong>76% &rarr; 90%</strong>, +14), and <strong>cheese-butter</strong> (<strong>86% &rarr; 98%</strong>, +12)—raising average success from 79.4% to <strong>87.8%</strong> (with decreases on <em>book-caddy</em> and <em>mug-microwave</em>).',
+        note: 'Improves or matches 9 of 10 LIBERO-10 tasks—led by <strong>two-moka-stove</strong> (<strong>24% &rarr; 94%</strong>, +70), <strong>mug-pudding</strong> (<strong>70% &rarr; 84%</strong>, +14), and <strong>cheese-butter</strong> (<strong>86% &rarr; 98%</strong>, +12)—raising average success from 79.4% to <strong>89.8%</strong> (+10.4), with only a slight decrease on <em>book-caddy</em> (&minus;4%).',
         rows: [
           ['soup-tomato', 88, 94],
           ['cheese-butter', 86, 98],
-          ['stove-moka', 86, 96],
-          ['bowl-drawer', 96, 98],
-          ['mugs-plates', 76, 90],
-          ['book-caddy', 96, 88],
-          ['mug-pudding', 70, 80],
-          ['soup-cheese', 94, 100],
-          ['two-moka-stove', 24, 78],
-          ['mug-microwave', 78, 56]
+          ['stove-moka', 86, 86],
+          ['bowl-drawer', 96, 96],
+          ['mugs-plates', 76, 80],
+          ['book-caddy', 96, 92],
+          ['mug-pudding', 70, 84],
+          ['soup-cheese', 94, 96],
+          ['two-moka-stove', 24, 94],
+          ['mug-microwave', 78, 78]
         ],
-        avg: [79.4, 87.8]
+        avg: [79.4, 89.8]
       },
       metaworld: {
         note: 'Improves all four base-failing MetaWorld-10 tasks—<strong>reach-v3</strong> (<strong>40% &rarr; 84%</strong>), <strong>push-v3</strong> (<strong>58% &rarr; 84%</strong>), <strong>pick-place-v3</strong> (<strong>48% &rarr; 70%</strong>), and <strong>peg-insert-side-v3</strong> (<strong>58% &rarr; 70%</strong>)—while the six 100%-base tasks remain near ceiling (98–100%), lifting average success from 80.4% to <strong>90.6%</strong>.',
@@ -3335,20 +3336,19 @@
       libero: {
         name: 'LIBERO-10',
         maxModePct: 24.0,
-        note: 'Diagnosed base failure modes reduced or unchanged across LIBERO-10 tasks (50 evaluation trials/task); task rows report overall task failure rate.',
+        note: 'Task rows report overall LIBERO-10 task failure rates from the latest 50-trial held-out evaluation (89.8% avg, Table II); expandable rows show diagnosed base failure-mode reductions from failure-mode audits (matching Table III on cheese-butter, two-moka-stove, and soup-cheese).',
         tasks: [
           {
             slug: 'two-moka-stove',
             task: 'Put both moka pots on the stove',
             beforeFail: 76.0,
-            afterFail: 22.0,
+            afterFail: 6.0,
             modes: [
               { name: 'Handle misalignment before grasp', before: 22.0, after: 0.0 },
               { name: 'First-pot approach obstruction', before: 12.0, after: 0.0 },
               { name: 'Second-pot transport deviation', before: 12.0, after: 0.0 },
               { name: 'First-pot setdown rotation', before: 8.0, after: 0.0 },
               { name: 'First-pot offset edge support', before: 8.0, after: 0.0 },
-              { name: 'Second-pot approach obstruction', before: 10.0, after: 8.0 },
               { name: 'First-pot press against table', before: 2.0, after: 0.0 }
             ]
           },
@@ -3356,7 +3356,7 @@
             slug: 'mugs-plates',
             task: 'Put white mug on left plate and yellow mug on right plate',
             beforeFail: 24.0,
-            afterFail: 10.0,
+            afterFail: 20.0,
             modes: [
               { name: 'White setdown terminated before stable placement', before: 14.0, after: 0.0 },
               { name: 'White mug offset support at setdown', before: 4.0, after: 2.0 },
@@ -3378,7 +3378,7 @@
             slug: 'stove-moka',
             task: 'Turn on the stove and put the moka pot on it',
             beforeFail: 14.0,
-            afterFail: 4.0,
+            afterFail: 14.0,
             modes: [
               { name: 'Open descent obstructed in moka/pan-handle corridor', before: 10.0, after: 4.0 },
               { name: 'Terminal descent ends before handle acquisition', before: 2.0, after: 0.0 },
@@ -3389,7 +3389,7 @@
             slug: 'mug-pudding',
             task: 'Put white mug on plate and chocolate pudding to the right',
             beforeFail: 30.0,
-            afterFail: 20.0,
+            afterFail: 16.0,
             modes: [
               { name: 'First pudding grasp fails to retain box for lift', before: 18.0, after: 4.0 },
               { name: 'Open-hand terminal approach obstructed before acquisition', before: 8.0, after: 2.0 }
@@ -3399,7 +3399,7 @@
             slug: 'soup-cheese',
             task: 'Put alphabet soup and cream cheese box in the basket',
             beforeFail: 6.0,
-            afterFail: 0.0,
+            afterFail: 4.0,
             modes: [
               { name: 'Incomplete soup-can release', before: 2.0, after: 0.0 },
               { name: 'Soup-can approach obstruction', before: 2.0, after: 0.0 },
@@ -3421,7 +3421,7 @@
             slug: 'bowl-drawer',
             task: 'Put black bowl in bottom drawer and close it',
             beforeFail: 4.0,
-            afterFail: 2.0,
+            afterFail: 4.0,
             modes: [
               { name: 'Drawer-closing push stalls at cabinet edge', before: 4.0, after: 0.0 }
             ]
@@ -3430,7 +3430,7 @@
             slug: 'book-caddy',
             task: 'Pick up book and place in back compartment of caddy',
             beforeFail: 4.0,
-            afterFail: 12.0,
+            afterFail: 8.0,
             modes: [
               { name: 'Open-hand descent pushes standing book before acquisition', before: 2.0, after: 0.0 }
             ]
@@ -3439,7 +3439,7 @@
             slug: 'mug-microwave',
             task: 'Put yellow-and-white mug in microwave and close it',
             beforeFail: 12.0,
-            afterFail: 44.0,
+            afterFail: 22.0,
             modes: [
               { name: 'Open-hand final descent obstructed at mug handle', before: 2.0, after: 2.0 }
             ]

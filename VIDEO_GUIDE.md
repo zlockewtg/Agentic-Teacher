@@ -20,6 +20,6 @@ Once you copy the `.mp4` file (H.264 / `yuv420p` recommended) into `assets/video
 | **Real-World Comparisons** | `rw_corn_base.mp4` / `rw_corn_ours.mp4` | 16:10 | Corn roasting: Base $\pi_0$ (30%) vs. Agentic-Teacher (100%) |
 | | `rw_tidying_base.mp4` / `rw_tidying_ours.mp4` | 16:10 | Tabletop tidying: Base $\pi_0$ (50%) vs. Agentic-Teacher (100%) |
 | | `rw_pouring_base.mp4` / `rw_pouring_ours.mp4` | 16:10 | Water pouring: Base $\pi_0$ (10%) vs. Agentic-Teacher (90%) |
-| **Simulation Comparisons** | `sim_libero_base.mp4` / `sim_libero_ours.mp4` | 16:10 | LIBERO-10 `two-moka-stove`: Base $\pi_0$ (24%) vs. Agentic-Teacher (78%) |
+| **Simulation Comparisons** | `sim_libero_base.mp4` / `sim_libero_ours.mp4` | 16:10 | LIBERO-10 `two-moka-stove`: Base $\pi_0$ (24%) vs. Agentic-Teacher (94%) |
 | | `sim_metaworld_base.mp4` / `sim_metaworld_ours.mp4` | 16:10 | MetaWorld-10 `reach-v3`: Base $\pi_0$ (40%) vs. Agentic-Teacher (84%) |
 | | `sim_robocasa_base.mp4` / `sim_robocasa_ours.mp4` | 16:10 | RoboCasa `CloseToasterOvenDoor`: Base $\pi_0$ (0%) vs. Agentic-Teacher (48%) |

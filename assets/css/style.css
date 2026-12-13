@@ -4564,7 +4564,14 @@ button {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 6px;
+}
+
+.rw-sr-criteria {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 0 0 12px;
 }
 
 .rw-sr-card h4 {
@@ -4586,7 +4593,7 @@ button {
 
 .bar-row {
   display: grid;
-  grid-template-columns: 112px 1fr 44px;
+  grid-template-columns: 112px 1fr 94px;
   align-items: center;
   gap: 10px;
   margin-top: 8px;
@@ -4608,6 +4615,7 @@ button {
 
 .bar-fill.base { background: var(--base-fill); }
 .bar-fill.rft { background: var(--rft-fill); }
+.bar-fill.rand { background: #C88D82; }
 .bar-fill.ours { background: var(--at); }
 
 .bar-num {
@@ -4616,6 +4624,13 @@ button {
   font-weight: 700;
   text-align: right;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bar-num small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
 }
 
 /* ---------- Trajectory Adaptation Section & Web-Native Figure 3 ---------- */
@@ -5048,6 +5063,199 @@ button {
 
 .ablation-mini-note strong {
   color: var(--ink);
+}
+
+.ablation-drift-card {
+  margin-top: 20px;
+}
+
+.ablation-table-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.ablation-table-head {
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ablation-jump-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ablation-jump-pill {
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: var(--bg-tint);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.ablation-jump-pill:hover {
+  border-color: var(--at);
+  color: var(--at-dark);
+  background: var(--at-soft);
+}
+
+.ablation-table-wrap {
+  border-radius: var(--radius-md);
+}
+
+.ablation-table th.center,
+.ablation-table td.center {
+  text-align: center;
+}
+
+.ablation-table td.ab-setting {
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.ablation-table tr.ab-group-sep td {
+  border-top: 1.5px solid #dcd7e8;
+}
+
+.ablation-table tr.ab-best-row td {
+  background: var(--at-soft);
+  color: var(--at-dark);
+}
+
+.ablation-table tr.ab-best-row td.ab-setting {
+  color: var(--at-dark);
+}
+
+.ab-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(54, 135, 87, 0.12);
+  color: #2c744a;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.ab-check.best {
+  background: rgba(125, 99, 168, 0.18);
+  color: var(--at-dark);
+}
+
+.ab-dash {
+  color: #b4aec4;
+  font-weight: 500;
+}
+
+.ab-check-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(54, 135, 87, 0.11);
+  color: #2c744a;
+  white-space: nowrap;
+}
+
+.ab-check-tag.best {
+  background: rgba(125, 99, 168, 0.2);
+  color: var(--at-dark);
+  font-weight: 700;
+}
+
+.ab-rand-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(200, 141, 130, 0.18);
+  color: #8f4d43;
+  white-space: nowrap;
+}
+
+.ab-sr-cell {
+  white-space: nowrap;
+}
+
+.ab-sr-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.ab-sr-track {
+  display: inline-block;
+  width: 84px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--rule);
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+.ab-sr-bar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.ab-sr-bar.base { background: var(--base-fill); }
+.ab-sr-bar.rft { background: var(--rft-fill); }
+.ab-sr-bar.rand { background: #C88D82; }
+.ab-sr-bar.ours { background: var(--at); }
+
+.ab-sr-val {
+  display: inline-block;
+  min-width: 46px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.ab-sr-val.best {
+  color: var(--at-dark);
+  font-size: 13.5px;
+}
+
+.ablation-drift-fig {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--rule);
+  background: #ffffff;
+  text-align: center;
+}
+
+.ablation-drift-fig img {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 6px;
+}
+
+@media (max-width: 720px) {
+  .ab-sr-track {
+    width: 48px;
+  }
 }
 
 @media (max-width: 820px) {

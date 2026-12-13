@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=67" />
-  <link rel="stylesheet" href="assets/css/style.css?v=82" />
+  <link rel="stylesheet" href="assets/css/style.css?v=84" />
 </head>
 <body>
 
@@ -84,7 +84,7 @@
               </svg>
             </summary>
             <div class="hero-abs-body">
-              Correcting deployment failures in pretrained vision-language-action (VLA) models still depends heavily on human demonstrations, making VLA post-training expensive to scale. To address this, we introduce <strong>Agentic-Teacher</strong>, a failure-driven data engine that replaces human experts with vision-language model (VLM) agents. Given failed VLA rollouts, a VLM agent diagnoses recurring failure modes and iteratively develops closed-loop code policies that take over from failure states to generate corrective trajectories. To make these trajectories effective for VLA fine-tuning, we inject action noise during collection, remove idle frames, and filter out trajectories with high flow-matching loss under the base VLA. After fine-tuning with Agentic-Teacher, the success rates of &pi;<sub>0</sub> rise by <strong>8.4%</strong> and <strong>10.2%</strong> on LIBERO-10 and MetaWorld-10, <strong>30.0% points</strong> on three RoboCasa tasks, and to <strong>more than 90%</strong> on three long-horizon real-world tasks.
+              Correcting deployment failures in pretrained vision-language-action (VLA) models still depends heavily on human demonstrations, making VLA post-training expensive to scale. To address this, we introduce <strong>Agentic-Teacher</strong>, a failure-driven data engine that replaces human experts with vision-language model (VLM) agents. Given failed VLA rollouts, a VLM agent diagnoses recurring failure modes and iteratively develops closed-loop code policies that take over from failure states to generate corrective trajectories. To make these trajectories effective for VLA fine-tuning, we inject action noise during collection, remove idle frames, and filter out trajectories with high flow-matching loss under the base VLA. After fine-tuning with Agentic-Teacher, the success rates of &pi;<sub>0</sub> rise by <strong>10.4%</strong> and <strong>10.2%</strong> on LIBERO-10 and MetaWorld-10, <strong>30.0%</strong> on three RoboCasa tasks, and to <strong>more than 90%</strong> on three long-horizon real-world tasks.
             </div>
           </details>
 
@@ -349,7 +349,7 @@
         </div>
 
         <div class="figure-frame">
-          <img src="assets/images/fig1_overview.png?v=81" alt="Overview of Agentic-Teacher: Rollout and failure diagnosis, code-policy synthesis, and data curation." class="zoomable" />
+          <img src="assets/images/fig1_overview.png?v=84" alt="Overview of Agentic-Teacher: Rollout and failure diagnosis, code-policy synthesis, and data curation." class="zoomable" />
         </div>
       </div>
 
@@ -394,7 +394,7 @@
           <div class="stage-toolbar">
             <div>
               <p class="chart-eyebrow">Rollout and Failure Diagnosis</p>
-              <h3 class="chart-title">Failure-mode clustering and causal frame localization</h3>
+              <h3 class="chart-title">Failure-mode clustering and intervention state localization</h3>
             </div>
             <div class="pill-tabs" id="m1BenchTabs" role="tablist" aria-label="Select benchmark">
               <button class="tab-pill active" data-bench="libero">LIBERO-10</button>
@@ -466,7 +466,7 @@
               <button class="play-btn" id="m1PlayBtn" aria-label="Play or pause rollout">
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" id="m1PlayIcon"><rect x="2" y="1.5" width="2.8" height="9" rx="0.8"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.8"/></svg>
               </button>
-              <div class="m1-single-timeline" id="m1Timeline" role="slider" aria-label="Causal frame localization timeline" tabindex="0">
+              <div class="m1-single-timeline" id="m1Timeline" role="slider" aria-label="Intervention state localization timeline" tabindex="0">
                 <div class="m1-tl-seg prefix" id="m1SegPrefix"></div>
                 <div class="m1-tl-seg causal" id="m1SegCausal"></div>
                 <div class="m1-tl-seg fail" id="m1SegFail"></div>
@@ -963,7 +963,7 @@
                     <span class="m3-pf-chart-title">Per-step change relative to retention threshold (1&times;)</span>
                     <div class="m3-s2-live-metrics">
                       <span class="m3-s2-chip"><i style="background:#7D63A8;"></i>Translation <strong id="m3s2TransVal">0.000 mm</strong> <em>/ 1.0 mm</em></span>
-                      <span class="m3-s2-chip"><i style="background:#368757;"></i>Rotation <strong id="m3s2RotVal">0.00000 rad</strong> <em>/ 0.003 rad</em></span>
+                      <span class="m3-s2-chip"><i style="background:#368757;"></i>Rotation <strong id="m3s2RotVal">0.00000 rad</strong> <em>/ 0.005 rad</em></span>
                       <span class="m3-s2-chip"><i style="background:#4f70b8;"></i>Gripper <strong id="m3s2FingerVal">0.000 mm</strong> <em>/ 0.1 mm</em></span>
                     </div>
                   </div>
@@ -971,7 +971,7 @@
 
                   <div class="m3-pf-film-block">
                     <div class="m3-sub-head" style="margin-bottom: 6px;">
-                      <span>Retained trajectory &middot; <strong id="m3s2FrameCount">375 &rarr; 265 frames</strong></span>
+                      <span>Retained trajectory &middot; <strong id="m3s2FrameCount">375 &rarr; 262 frames</strong></span>
                       <span class="m3-legend-inline">
                         <span><i style="background:rgba(54,135,87,0.45);"></i>Motion</span>
                         <span><i style="background:rgba(79,112,184,0.50);"></i>Gripper (kept)</span>
@@ -1126,7 +1126,7 @@
       <p class="eyebrow">Simulation Results</p>
       <h2 class="section-title">Agentic-Teacher Enhances Base VLA Capabilities</h2>
       <p class="lede">
-        Evaluated over 50 closed-loop rollouts per task using held-out initializations across LIBERO-10, MetaWorld-10, and three RoboCasa kitchen tasks (operating solely on visual observations and robot proprioception via perception APIs, without privileged simulator state), Agentic-Teacher consistently outperforms base &pi;<sub>0</sub>, Rejection-Sampling Fine-Tuning (RFT), and Full code-policy (replacing local intervention with full-trajectory code demos for failed cases, which drops to 76.0% on LIBERO-10 due to larger distribution shift)&mdash;reaching 87.8% (+8.4%) on LIBERO-10, 90.6% (+10.2%) on MetaWorld-10, and 30.0% (from 0.0%) on RoboCasa.
+        Evaluated over 50 closed-loop rollouts per task on held-out seeds across LIBERO-10, MetaWorld-10, and three RoboCasa kitchen tasks (operating solely on camera images and robot proprioception via perception APIs, without privileged simulator state), Agentic-Teacher consistently outperforms base &pi;<sub>0</sub>, Rejection-Sampling Fine-Tuning (RFT), and Full Code-Policy (replacing valid VLA prefixes with full code-policy trajectories from initialization, which increases trajectory length and widens the distribution shift from the base policy, dropping LIBERO-10 to 76.0%)&mdash;reaching 89.8% (+10.4%) on LIBERO-10, 90.6% (+10.2%) on MetaWorld-10, and 30.0% (from 0.0%) on RoboCasa.
       </p>
 
       <!-- Benchmark Results Chart -->
@@ -1134,12 +1134,12 @@
         <div class="chart-card-head">
           <div>
             <p class="chart-eyebrow">Downstream VLA Performance</p>
-            <h3 class="chart-title">Standalone VLA success rates: Base &pi;<sub>0</sub> vs. RFT vs. Full code-policy vs. Agentic-Teacher</h3>
+            <h3 class="chart-title">Standalone VLA success rates: Base &pi;<sub>0</sub> vs. RFT vs. Full Code-Policy vs. Agentic-Teacher</h3>
           </div>
           <div class="chart-legend-row" style="margin: 0;">
             <span class="legend-item"><span class="dot-inline" style="background: var(--base-fill); width: 10px; height: 10px; border-radius: 3px;"></span><span>Base checkpoint (&pi;<sub>0</sub>)</span></span>
             <span class="legend-item"><span class="dot-inline" style="background: var(--rft-fill); width: 10px; height: 10px; border-radius: 3px;"></span><span>RFT</span></span>
-            <span class="legend-item"><span class="dot-inline" style="background: #D3A87C; width: 10px; height: 10px; border-radius: 3px;"></span><span>Full code-policy</span></span>
+            <span class="legend-item"><span class="dot-inline" style="background: #D3A87C; width: 10px; height: 10px; border-radius: 3px;"></span><span>Full Code-Policy</span></span>
             <span class="legend-item"><span class="dot-inline" style="background: var(--at-fill); width: 10px; height: 10px; border-radius: 3px;"></span><span><strong>Agentic-Teacher</strong></span></span>
           </div>
         </div>
@@ -1215,175 +1215,159 @@
       <p class="eyebrow">Ablation</p>
       <h2 class="section-title">Successful execution alone does not ensure effective VLA learning.</h2>
       <p class="lede">
-        To evaluate each curation step and filtering ratio without confounding base-VLA rollouts, we collect 120 successful code-policy repair trajectories across task 8 of LIBERO-10 and task 0 of LIBERO-Object and fine-tune &pi;<sub>0</sub> on them alone (evaluated after 4,000 steps). Raw rollouts yield 0.0% success, while action noise injection (68.0%), idle-frame removal (84.0%), and 10% flow-matching loss filtering lift standalone VLA success to 95.0%.
+        To evaluate each curation step and filtering ratio without confounding base-VLA rollouts, we collect 120 successful code-policy repair trajectories across task 8 of LIBERO-10 and task 0 of LIBERO-Object and fine-tune &pi;<sub>0</sub> on them alone (evaluated after 4,000 steps).
       </p>
 
-      <div class="chart-card ablation-unified-card" id="curationAblation">
-        <div class="chart-card-head">
+      <!-- Unified Data Curation Ablation Table (Table V) -->
+      <div class="chart-card ablation-table-card" id="curationAblation">
+        <div class="chart-card-head ablation-table-head">
           <div>
-            <h3 class="chart-title">Cumulative trajectory-adaptation ablation</h3>
+            <p class="chart-eyebrow">Data Curation Ablation</p>
+            <h3 class="chart-title">Ablation of the data curation pipeline and flow-matching loss filtering ratio</h3>
+          </div>
+          <div class="ablation-jump-pills" aria-label="Jump to Data Curation steps">
+            <button type="button" class="ablation-jump-pill" data-jump-cur="noise">Step 1: Noise <span aria-hidden="true">&nearr;</span></button>
+            <button type="button" class="ablation-jump-pill" data-jump-cur="idle">Step 2: Idle-frame <span aria-hidden="true">&nearr;</span></button>
+            <button type="button" class="ablation-jump-pill" data-jump-cur="filter">Step 3: Loss filter <span aria-hidden="true">&nearr;</span></button>
           </div>
         </div>
 
-        <div class="ablation-unified-grid">
-          <div class="ablation-steps" id="ablationSteps">
-            <div class="ablation-step-card" data-step="0">
-              <div class="ablation-step-top">
-                <span class="ablation-step-name">Raw code-policy data</span>
-                <span class="ablation-step-sr">0.0%</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill base" style="width: 1.5%;"></div></div>
-              <div class="ablation-step-meta">
-                <span>120 trajectories</span>
-                <span>33,787 frames</span>
-              </div>
-            </div>
-
-            <div class="ablation-step-card" data-step="1">
-              <div class="ablation-step-top">
-                <span class="ablation-step-name">+ Action noise injection</span>
-                <span class="ablation-step-sr">68.0%</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill base" style="width: 68%;"></div></div>
-              <div class="ablation-step-meta">
-                <span>120 trajectories</span>
-                <span>32,443 frames</span>
-              </div>
-            </div>
-
-            <div class="ablation-step-card" data-step="2">
-              <div class="ablation-step-top">
-                <span class="ablation-step-name">+ Idle-frame removal</span>
-                <span class="ablation-step-sr">84.0%</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill rft" style="width: 84%;"></div></div>
-              <div class="ablation-step-meta">
-                <span>120 trajectories</span>
-                <span>31,243 frames</span>
-              </div>
-            </div>
-
-            <div class="ablation-step-card active" data-step="3">
-              <div class="ablation-step-top">
-                <span class="ablation-step-name">+ Flow-matching loss filtering (10%)</span>
-                <span class="ablation-step-sr">95.0%</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill ours" style="width: 95%;"></div></div>
-              <div class="ablation-step-meta">
-                <span>108 trajectories retained</span>
-                <span>28,547 frames</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="ablation-detail-box" id="ablationDetailBox">
-            <div class="ablation-detail-head">
-              <span class="ablation-detail-badge">STEP 3 &middot; DEFAULT PIPELINE (10% FILTER)</span>
-              <h4 class="ablation-detail-title">+ Flow-matching loss filtering (10%)</h4>
-              <div class="ablation-detail-stats">
-                <span class="ablation-stat-pill accent">95.0% SR</span>
-                <span class="ablation-stat-pill">108 / 120 trajectories</span>
-                <span class="ablation-stat-pill">28,547 frames</span>
-              </div>
-            </div>
-            <p class="ablation-detail-desc">
-              Scores each candidate trajectory under the frozen base VLA's flow-matching loss (<em>s</em><sub>base</sub>(&tau;)) and discards the highest-loss 10% outlier trajectories (sharp detours or awkward arm configurations)&mdash;retaining 108 of 120 trajectories and lifting standalone VLA success to <strong>95.0%</strong>.
-            </p>
-            <div class="ablation-detail-foot">
-              <button type="button" class="ablation-curation-link" data-jump-cur="filter">
-                <span>View Step 3 in Data Curation</span>
-                <span aria-hidden="true">&rarr;</span>
-              </button>
-            </div>
-          </div>
+        <div class="table-wrap ablation-table-wrap">
+          <table class="results-table ablation-table">
+            <thead>
+              <tr>
+                <th>Curation Setting</th>
+                <th class="center">Action Noise</th>
+                <th class="center">Idle-Frame Removal</th>
+                <th class="center">Flow-Matching Loss Filtering</th>
+                <th class="num">Remaining Trajectories</th>
+                <th class="num">Frames</th>
+                <th class="num">VLA SR (%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="ab-setting">Raw code-policy data</td>
+                <td class="center"><span class="ab-dash">&mdash;</span></td>
+                <td class="center"><span class="ab-dash">&mdash;</span></td>
+                <td class="center"><span class="ab-dash">&mdash;</span></td>
+                <td class="num">120</td>
+                <td class="num">33,787</td>
+                <td class="num ab-sr-cell">
+                  <span class="ab-sr-wrap"><span class="ab-sr-track"><span class="ab-sr-bar base" style="width: 1.5%;"></span></span><span class="ab-sr-val">0.0%</span></span>
+                </td>
+              </tr>
+              <tr>
+                <td class="ab-setting">Action noise injection only</td>
+                <td class="center"><span class="ab-check" aria-label="Included">&#10003;</span></td>
+                <td class="center"><span class="ab-dash">&mdash;</span></td>
+                <td class="center"><span class="ab-dash">&mdash;</span></td>
+                <td class="num">120</td>
+                <td class="num">32,443</td>
+                <td class="num ab-sr-cell">
+                  <span class="ab-sr-wrap"><span class="ab-sr-track"><span class="ab-sr-bar base" style="width: 68%;"></span></span><span class="ab-sr-val">68.0%</span></span>
+                </td>
+              </tr>
+              <tr class="ab-group-sep">
+                <td class="ab-setting">w/o Action noise injection</td>
+                <td class="center"><span class="ab-dash">&mdash;</span></td>
+                <td class="center"><span class="ab-check" aria-label="Included">&#10003;</span></td>
+                <td class="center"><span class="ab-check-tag">&#10003; (10%)</span></td>
+                <td class="num">108</td>
+                <td class="num">28,593</td>
+                <td class="num ab-sr-cell">
+                  <span class="ab-sr-wrap"><span class="ab-sr-track"><span class="ab-sr-bar base" style="width: 1.5%;"></span></span><span class="ab-sr-val">0.0%</span></span>
+                </td>
+              </tr>
+              <tr>
+                <td class="ab-setting">w/o Idle-frame removal</td>
+                <td class="center"><span class="ab-check" aria-label="Included">&#10003;</span></td>
+                <td class="center"><span class="ab-dash">&mdash;</span></td>
+                <td class="center"><span class="ab-check-tag">&#10003; (10%)</span></td>
+                <td class="num">108</td>
+                <td class="num">29,611</td>
+                <td class="num ab-sr-cell">
+                  <span class="ab-sr-wrap"><span class="ab-sr-track"><span class="ab-sr-bar base" style="width: 64%;"></span></span><span class="ab-sr-val">64.0%</span></span>
+                </td>
+              </tr>
+              <tr>
+                <td class="ab-setting">w/o Flow-matching loss filtering</td>
+                <td class="center"><span class="ab-check" aria-label="Included">&#10003;</span></td>
+                <td class="center"><span class="ab-check" aria-label="Included">&#10003;</span></td>
+                <td class="center"><span class="ab-dash">&mdash;</span></td>
+                <td class="num">120</td>
+                <td class="num">31,243</td>
+                <td class="num ab-sr-cell">
+                  <span class="ab-sr-wrap"><span class="ab-sr-track"><span class="ab-sr-bar rft" style="width: 84%;"></span></span><span class="ab-sr-val">84.0%</span></span>
+                </td>
+              </tr>
+              <tr class="ab-group-sep">
+                <td class="ab-setting">Random dropping (10%)</td>
+                <td class="center"><span class="ab-check" aria-label="Included">&#10003;</span></td>
+                <td class="center"><span class="ab-check" aria-label="Included">&#10003;</span></td>
+                <td class="center"><span class="ab-rand-tag">Random (10%)</span></td>
+                <td class="num">108</td>
+                <td class="num">28,056</td>
+                <td class="num ab-sr-cell">
+                  <span class="ab-sr-wrap"><span class="ab-sr-track"><span class="ab-sr-bar rand" style="width: 79%;"></span></span><span class="ab-sr-val">79.0%</span></span>
+                </td>
+              </tr>
+              <tr>
+                <td class="ab-setting">Ours (5% filtering)</td>
+                <td class="center"><span class="ab-check" aria-label="Included">&#10003;</span></td>
+                <td class="center"><span class="ab-check" aria-label="Included">&#10003;</span></td>
+                <td class="center"><span class="ab-check-tag">&#10003; (5%)</span></td>
+                <td class="num">114</td>
+                <td class="num">29,678</td>
+                <td class="num ab-sr-cell">
+                  <span class="ab-sr-wrap"><span class="ab-sr-track"><span class="ab-sr-bar rft" style="width: 84%;"></span></span><span class="ab-sr-val">84.0%</span></span>
+                </td>
+              </tr>
+              <tr class="ab-best-row">
+                <td class="ab-setting"><strong>Ours (10% filtering, default)</strong></td>
+                <td class="center"><span class="ab-check best" aria-label="Included">&#10003;</span></td>
+                <td class="center"><span class="ab-check best" aria-label="Included">&#10003;</span></td>
+                <td class="center"><span class="ab-check-tag best">&#10003; (10%)</span></td>
+                <td class="num"><strong>108</strong></td>
+                <td class="num"><strong>28,547</strong></td>
+                <td class="num ab-sr-cell">
+                  <span class="ab-sr-wrap"><span class="ab-sr-track"><span class="ab-sr-bar ours" style="width: 95%;"></span></span><span class="ab-sr-val best">95.0%</span></span>
+                </td>
+              </tr>
+              <tr>
+                <td class="ab-setting">Ours (15% filtering)</td>
+                <td class="center"><span class="ab-check" aria-label="Included">&#10003;</span></td>
+                <td class="center"><span class="ab-check" aria-label="Included">&#10003;</span></td>
+                <td class="center"><span class="ab-check-tag">&#10003; (15%)</span></td>
+                <td class="num">102</td>
+                <td class="num">26,488</td>
+                <td class="num ab-sr-cell">
+                  <span class="ab-sr-wrap"><span class="ab-sr-track"><span class="ab-sr-bar base" style="width: 89%;"></span></span><span class="ab-sr-val">89.0%</span></span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+
+        <p class="ablation-mini-note" style="margin-top: 14px;">
+          Fine-tuning on raw code-policy trajectories yields <strong>0.0%</strong> success. Injecting clipped discrete Ornstein&ndash;Uhlenbeck action noise (&rho;&thinsp;=&thinsp;0.85, &sigma;&thinsp;=&thinsp;0.02, <em>c</em><sub>max</sub>&thinsp;=&thinsp;0.09 trans / 0.06 rot) lifts success to <strong>68.0%</strong>, removing idle frames (&le;1&thinsp;mm trans, &le;5&thinsp;mrad rot, &le;0.1&thinsp;mm finger) reaches <strong>84.0%</strong>, and discarding the top 10% highest flow-matching loss outliers (<em>K</em>&thinsp;=&thinsp;4, <em>H</em>&thinsp;=&thinsp;50, 32 Monte Carlo samples) reaches <strong>95.0%</strong>. Leave-one-out confirms every step is necessary (<strong>0.0%</strong> without noise; <strong>64.0%</strong> without idle-frame removal because stationary pauses distort chunk-level flow-matching scores), while randomly dropping 10% lowers success to <strong>79.0%</strong> (below no filtering).
+        </p>
       </div>
 
-      <!-- Leave-One-Out Component Ablation & Flow-Matching Filtering Ratio -->
-      <div class="ablation-extra-grid" id="curationExtraAblations">
-        <div class="chart-card ablation-sub-card">
-          <p class="chart-eyebrow">Component Necessity</p>
-          <h3 class="chart-title">Leave-one-out ablation</h3>
-          <div class="ablation-mini-list">
-            <div class="ablation-mini-row">
-              <div class="ablation-mini-top">
-                <span class="ablation-mini-name">w/o Action noise injection</span>
-                <span class="ablation-mini-sr">0.0%</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill base" style="width: 1.5%;"></div></div>
-              <div class="ablation-mini-meta"><span>108 traj (10% filter)</span><span>28,593 frames</span></div>
-            </div>
-            <div class="ablation-mini-row">
-              <div class="ablation-mini-top">
-                <span class="ablation-mini-name">w/o Idle-frame removal</span>
-                <span class="ablation-mini-sr">64.0%</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill base" style="width: 64%;"></div></div>
-              <div class="ablation-mini-meta"><span>108 traj (10% filter)</span><span>29,611 frames</span></div>
-            </div>
-            <div class="ablation-mini-row">
-              <div class="ablation-mini-top">
-                <span class="ablation-mini-name">w/o Flow-matching loss filtering</span>
-                <span class="ablation-mini-sr">84.0%</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill rft" style="width: 84%;"></div></div>
-              <div class="ablation-mini-meta"><span>120 traj (no filter)</span><span>31,243 frames</span></div>
-            </div>
-            <div class="ablation-mini-row best">
-              <div class="ablation-mini-top">
-                <span class="ablation-mini-name"><strong>Ours (full pipeline, 10% filter)</strong></span>
-                <span class="ablation-mini-sr best">95.0%</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill ours" style="width: 95%;"></div></div>
-              <div class="ablation-mini-meta"><span>108 traj retained</span><span>28,547 frames</span></div>
-            </div>
+      <!-- Closed-Loop Wrist Orientation Drift Analysis (Figure 6) -->
+      <div class="chart-card ablation-drift-card" id="curationWristDrift">
+        <div class="chart-card-head">
+          <div>
+            <p class="chart-eyebrow">Closed-Loop Stability Analysis</p>
+            <h3 class="chart-title">Wrist orientation drift from the initial pose during closed-loop rollouts</h3>
           </div>
-          <p class="ablation-mini-note">
-            Omitting action noise collapses success to <strong>0.0%</strong>. Omitting idle-frame removal drops success to <strong>64.0%</strong>&mdash;even below noise injection alone (68.0%)&mdash;because retained pauses bias flow-matching loss and misguide trajectory filtering.
-          </p>
         </div>
-
-        <div class="chart-card ablation-sub-card">
-          <p class="chart-eyebrow">Sensitivity Analysis</p>
-          <h3 class="chart-title">Flow-matching loss filtering ratio</h3>
-          <div class="ablation-mini-list">
-            <div class="ablation-mini-row">
-              <div class="ablation-mini-top">
-                <span class="ablation-mini-name">0% filtering (w/o loss filter)</span>
-                <span class="ablation-mini-sr">84.0%</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill rft" style="width: 84%;"></div></div>
-              <div class="ablation-mini-meta"><span>120 trajectories</span><span>31,243 frames</span></div>
-            </div>
-            <div class="ablation-mini-row">
-              <div class="ablation-mini-top">
-                <span class="ablation-mini-name">Ours (5% filtering)</span>
-                <span class="ablation-mini-sr">84.0%</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill rft" style="width: 84%;"></div></div>
-              <div class="ablation-mini-meta"><span>114 trajectories</span><span>29,678 frames</span></div>
-            </div>
-            <div class="ablation-mini-row best">
-              <div class="ablation-mini-top">
-                <span class="ablation-mini-name"><strong>Ours (10% filtering, default)</strong></span>
-                <span class="ablation-mini-sr best">95.0%</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill ours" style="width: 95%;"></div></div>
-              <div class="ablation-mini-meta"><span>108 trajectories</span><span>28,547 frames</span></div>
-            </div>
-            <div class="ablation-mini-row">
-              <div class="ablation-mini-top">
-                <span class="ablation-mini-name">Ours (15% filtering)</span>
-                <span class="ablation-mini-sr">89.0%</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill base" style="width: 89%;"></div></div>
-              <div class="ablation-mini-meta"><span>102 trajectories</span><span>26,488 frames</span></div>
-            </div>
-          </div>
-          <p class="ablation-mini-note">
-            Filtering <strong>5%</strong> leaves high-loss outliers intact (84.0%), while <strong>15%</strong> overly discards useful corrective trajectories (89.0%); <strong>10%</strong> achieves the best balance at <strong>95.0%</strong>.
-          </p>
+        <div class="ablation-drift-fig">
+          <img src="assets/images/fig6_wrist_drift.png?v=84" alt="Wrist orientation drift from the initial pose during closed-loop rollouts on LIBERO-Object task 0 and LIBERO-10 task 8, comparing training without vs. with action noise." class="zoomable" loading="lazy" />
         </div>
+        <p class="ablation-mini-note" style="margin-top: 12px;">
+          Tracking wrist orientation during closed-loop execution on <em>LIBERO-Object task 0</em> and <em>LIBERO-10 task 8</em> explains why action noise injection is critical. Without action noise, deterministic training trajectories cover a very narrow orientation range (deviating by at most <strong>7.0&deg;</strong> and <strong>9.5&deg;</strong> from the initial pose); once prediction errors push the policy past this boundary after 50&ndash;70 steps, wrist orientation rapidly diverges out of distribution and causes failure. Injecting correlated action noise expands training coverage up to <strong>25.5&deg;</strong> and <strong>14.0&deg;</strong> with corrective demonstrations back toward the nominal path, keeping the fine-tuned VLA in distribution throughout execution.
+        </p>
       </div>
     </div>
   </section>
@@ -1394,7 +1378,7 @@
       <p class="eyebrow">Real-World Experiments</p>
       <h2 class="section-title">Autonomous recovery and corrective post-training on physical manipulation.</h2>
       <p class="lede">
-        Reusing the skill library built in simulation, the VLM agent constructs multi-stage closed-loop repair policies and physical stage-completion checkers (SAM3 segmentation and gripper force feedback) to monitor base VLA execution in real time, rewind the arm to recoverable intervention states upon failure, and collect around 15 curated corrective trajectories per task for 2,000-step &pi;<sub>0</sub> fine-tuning, evaluated over 20 closed-loop trials per task.
+        Reusing the skill library built in simulation, the VLM agent constructs multi-stage closed-loop repair policies and stage-completion monitors (SAM3 visual segmentation and gripper force feedback) that track base VLA execution in real time and stop the robot immediately upon stage failure&mdash;preventing major scene collisions so kinematic arm rewind restores the recoverable intervention state with near-100% reliability. We collect around 15 curated corrective trajectories per task, fine-tune &pi;<sub>0</sub> for 2,000 steps, and evaluate full end-to-end completion over 20 closed-loop trials per task.
       </p>
 
       <div class="hw-strip">
@@ -1454,15 +1438,16 @@
             <h4>Corn roasting</h4>
             <span class="delta-pill">+70</span>
           </div>
+          <p class="rw-sr-criteria">Place corn into the oven and turn it on</p>
           <div class="bar-row">
             <span>&pi;<sub>0</sub> (base)</span>
             <div class="bar-track"><div class="bar-fill base" style="width: 30%;"></div></div>
-            <span class="bar-num">30%</span>
+            <span class="bar-num">30% <small>(6/20)</small></span>
           </div>
           <div class="bar-row">
             <span><strong>Agentic-Teacher</strong></span>
             <div class="bar-track"><div class="bar-fill ours" style="width: 100%;"></div></div>
-            <span class="bar-num" style="color: var(--at-dark);">100%</span>
+            <span class="bar-num" style="color: var(--at-dark);">100% <small>(20/20)</small></span>
           </div>
         </div>
 
@@ -1471,15 +1456,16 @@
             <h4>Tabletop tidying</h4>
             <span class="delta-pill">+50</span>
           </div>
+          <p class="rw-sr-criteria">Place all three target objects into the basket</p>
           <div class="bar-row">
             <span>&pi;<sub>0</sub> (base)</span>
             <div class="bar-track"><div class="bar-fill base" style="width: 50%;"></div></div>
-            <span class="bar-num">50%</span>
+            <span class="bar-num">50% <small>(10/20)</small></span>
           </div>
           <div class="bar-row">
             <span><strong>Agentic-Teacher</strong></span>
             <div class="bar-track"><div class="bar-fill ours" style="width: 100%;"></div></div>
-            <span class="bar-num" style="color: var(--at-dark);">100%</span>
+            <span class="bar-num" style="color: var(--at-dark);">100% <small>(20/20)</small></span>
           </div>
         </div>
 
@@ -1488,15 +1474,16 @@
             <h4>Water pouring</h4>
             <span class="delta-pill">+80</span>
           </div>
+          <p class="rw-sr-criteria">Align kettle spout &le;7&thinsp;mm of cup center at tilt &gt;30&deg;</p>
           <div class="bar-row">
             <span>&pi;<sub>0</sub> (base)</span>
             <div class="bar-track"><div class="bar-fill base" style="width: 10%;"></div></div>
-            <span class="bar-num">10%</span>
+            <span class="bar-num">10% <small>(2/20)</small></span>
           </div>
           <div class="bar-row">
             <span><strong>Agentic-Teacher</strong></span>
             <div class="bar-track"><div class="bar-fill ours" style="width: 90%;"></div></div>
-            <span class="bar-num" style="color: var(--at-dark);">90%</span>
+            <span class="bar-num" style="color: var(--at-dark);">90% <small>(18/20)</small></span>
           </div>
         </div>
       </div>
@@ -1633,8 +1620,8 @@
   </div>
 
   <script src="assets/js/curves_data.js?v=67"></script>
-  <script src="assets/js/fm_catalog.js?v=67"></script>
-  <script src="assets/js/curation_dist.js?v=67"></script>
-  <script src="assets/js/main.js?v=82"></script>
+  <script src="assets/js/fm_catalog.js?v=83"></script>
+  <script src="assets/js/curation_dist.js?v=83"></script>
+  <script src="assets/js/main.js?v=84"></script>
 </body>
 </html>
