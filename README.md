@@ -1,4 +1,4 @@
-# Agentic-Teacher: An Agentic Data Engine for Failure-Driven VLA Post-Training
+# Agentic-Teacher: An Autonomous Data Engine for VLA Post-Training
 
 <p align="left">
   <a href="https://zlockewtg.github.io/Agentic-Teacher/">
@@ -36,7 +36,7 @@
 
 ```bibtex
 @misc{teng2026agenticteacher,
-  title         = {Agentic-Teacher: An Agentic Data Engine for Failure-Driven VLA Post-Training},
+  title         = {Agentic-Teacher: An Autonomous Data Engine for VLA Post-Training},
   author        = {Gongyue Teng and Yuqing Xie and Yixian Zhang and Feng Gao and
                    Shu'ang Yu and Wenhao Tang and Jiaji Rao and Sukai Wang and Guanghui Ren and
                    Ya Zhang and Maoqing Yao and Yu Wang and Chao Yu and Xinlei Chen},
