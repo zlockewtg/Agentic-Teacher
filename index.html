@@ -1347,10 +1347,6 @@
           </table>
         </div>
 
-        <p class="card-prose">
-          Fine-tuning directly on the 120 raw code-policy trajectories yields <strong>0.0%</strong> success, reflecting their narrow state coverage and frequent pauses between commands. Injecting clipped discrete Ornstein&ndash;Uhlenbeck action noise (&rho;&thinsp;=&thinsp;0.85, &sigma;&thinsp;=&thinsp;0.02, <em>c</em><sub>max</sub>&thinsp;=&thinsp;0.09 translation / 0.06 rotation) broadens coverage around nominal paths and lifts success to <strong>68.0%</strong>. Removing idle frames (&le;1&thinsp;mm translation, &le;5&thinsp;mrad rotation, &le;0.1&thinsp;mm finger motion) further raises success to <strong>84.0%</strong>, and filtering out the top 10% highest flow-matching loss trajectories (<em>K</em>&thinsp;=&thinsp;4 equal temporal bins, <em>H</em>&thinsp;=&thinsp;50, 32 Monte Carlo samples) reaches <strong>95.0%</strong>, whereas randomly dropping 10% of trajectories reduces success to <strong>79.0%</strong>. Leave-one-out ablations confirm the role of each step: without action noise, success collapses to <strong>0.0%</strong>; without idle-frame removal, success falls to <strong>64.0%</strong> (below noise injection alone) because stationary segments distort chunk-level flow-matching scores. Varying the filtering threshold reveals a clear trade-off between outlier removal and data retention: <strong>5%</strong> filtering leaves high-loss outliers (<strong>84.0%</strong>), <strong>15%</strong> discards too many valid repairs (<strong>89.0%</strong>), and <strong>10%</strong> achieves the best result (<strong>95.0%</strong>).
-        </p>
-
         <!-- Integrated Analysis Subsection inside Ablation: Wrist Orientation Drift (Figure 6) -->
         <div class="ablation-analysis-sub" id="curationWristDrift">
           <div class="ablation-analysis-head">
